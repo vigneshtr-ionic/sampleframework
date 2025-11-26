@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterinsert_evaluation_responses AFTER INSERT ON public.evaluation_responses REFERENCING NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgafterinsert_evaluation_responses();

@@ -1,0 +1,187 @@
+$tab-component-height: 40;
+$border: #DDE1E8;
+$text-light-2: rgba(98, 113, 122, 0.6);
+.tabs-container {
+  height: #{$tab-component-height}px;
+  position: relative;
+  padding: 0 4px;
+
+  .tab-item {
+    @include make-dir-style-value(float, left, right);
+    @include center-content-inside-div;
+    flex-direction: row;
+    align-items: center;
+    line-height: #{$tab-component-height}px;
+    color: #fff;
+    border: 1px solid #fff;
+
+    .tab-item-icon {
+      fill: white;
+      width: #{$tab-component-height}px;
+      height: #{$tab-component-height}px;
+
+      @include media-sm-devices-down {
+        width: 25px;
+        height: 25px;
+      }
+    }
+
+    .tab-item-text {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      line-height: normal;
+      position: relative;
+    }
+
+    .tab-count {
+      padding: 4px;
+      @include themeColor(background-color,$accent);
+      color: #fff;
+      position: relative;
+      top: -14px;
+      @include make-dir-style-attribute(right,left,-2px);
+      @include fontSmall;
+      border-radius: 4px;
+      &:after {
+        display: none;
+      }
+    }
+
+    @include hover-and-active("&") {
+      color: white;
+      opacity: 0.7;
+      cursor: pointer;
+    }
+  }
+
+  .tab-item.active-tab {
+    @include hover-and-active("&") {
+      opacity: 1;
+      cursor: auto;
+    }
+  }
+
+  .tab-item.disabled-tab {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.center-tab-switch {
+    text-align: center;
+
+    .tab-item {
+      display: inline-block;
+      margin: 0 10px;
+      min-width: 200px;
+      width: auto !important;
+      float: none !important;
+
+      &.active-tab > div:first-child {
+        width: 100% !important;
+      }
+    }
+  }
+
+  &.new-tabs-container {
+    width: 100%;
+    border-bottom: 1px solid $border;
+    height: 50px;
+
+    .tab-item {
+      border: none !important;
+      margin: 0 2px;
+      width: initial !important;
+
+      .tab-item-text {
+        @include fontBoldNormal;
+        color: $text-light-2;
+        transition: color 0.25s;
+        padding: 0 16px;
+      }
+
+      &.active-tab {
+        @include themeColor("background-color", $accentVeryMildLight, !important);
+        .tab-item-text {
+          position: relative;
+          @include themeColor("color", $accent, !important);
+
+          :after {
+            content: '';
+            width: 100%;
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            @include themeColor("border-color", $accent, !important);
+            @include themeColor("color", $accent, !important);
+            border: 2px solid;
+            border-top-left-radius: 50px !important;
+            border-top-right-radius: 50px !important;
+          }
+        }
+      }
+
+      &:hover:not(.disabled-tab) {
+        cursor: pointer;
+        @include themeColor("color", $accentLight, !important);
+        @include themeColor("background-color", $accentVeryMildLight, !important);
+        .tab-item-text {
+          @include themeColor("color", $accentLight, !important);
+        }
+      }
+    }
+  }
+
+  &.new-tabs-container.center-tab-switch {
+    text-align: center;
+
+    .tab-item {
+      display: inline-block;
+      float: none !important;
+      min-width: initial;
+      margin: 0 2px;
+
+      &.active-tab > div:first-child {
+        width: 100% !important;
+      }
+    }
+  }
+  &.v2{
+    .tab-item{
+      margin: 0 5px;
+      @include fontSemiboldNormal;
+      .tab-item-text{
+        padding: 0 15px;
+      }
+      &.active-tab{
+        @include themeColor(color, $accent, !important);
+        background: linear-gradient(to bottom, rgba(255,0,0,0), var(--accentVeryMildLight));
+      }
+    }
+  }
+}
+
+.sub-tabs-container{
+  display: flex;
+  align-items: center;
+  .sub-tab-item{
+    @include fontSemiboldNormal;
+    padding: 3px 7px;
+    border-radius: 4px;
+    margin: 20px 5px 10px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.65);
+    @include hover-and-active("&") {
+      cursor: pointer;
+    }
+    &.active-tab{
+      @include themeColor(background-color, $accent);
+      color: $light-forecolor-1;
+      @include hover-and-active("&") {
+        cursor: auto;
+      }
+    }
+  }
+}

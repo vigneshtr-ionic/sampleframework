@@ -1,0 +1,332 @@
+.batch-list-overlay {
+    height: 100vh;
+    margin: unset;
+
+    .toast-container {
+        position: absolute;
+        max-width: 350px;
+        background: rgb(40 40 40);
+        border: 1px solid rgb(40 40 40);
+        .toast-header-title {
+            text-transform: uppercase;
+        }
+        .toast-close-icon svg {
+            fill: #b7b7b7;
+        }
+        .toast-message {
+            @include make-dir-style-attribute("padding-left", "padding-right", 32px);
+            @include make-dir-style-value(text-align, left, right);
+        }
+    }
+
+    .local-overlay-batch-and-session-ctr {
+        position: relative;
+        width: 644px;
+        min-width: 644px;
+        margin: auto;
+        height: calc(100vh - 90px);
+
+        .close-alert-button {
+            background: #ffffff;
+            box-shadow: 0px 40px 55px -11px rgba(0, 0, 0, 0.12);
+            border-radius: 21px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            @include make-dir-style-attribute(right, left, -35px);
+
+            &:hover {
+                background: #ffffff !important;
+
+                .app-icon {
+                    fill: #000000 !important;
+                }
+            }
+
+            .app-icon {
+                width: 12px;
+                height: 12px;
+                fill: #000000;
+            }
+        }
+
+        .batches-and-session-popup-ctr {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            color: $textcolor;
+
+            .popup-header {
+                padding: 15px 20px;
+                background: #f0f0f0;
+                border-radius: 8px 8px 0 0;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+
+                .popup-heading {
+                    margin: 0;
+                    color: $textcolor;
+                    @include fontBoldMedium;
+                    @include make-dir-style-value(text-align, left, right);
+                }
+
+                .sync-all-attendance-btn {
+                    background: transparent;
+                    @include fontBoldNormal;
+                    @include themeColor(color, $accent);
+                    cursor: pointer;
+                    padding: 0 !important;
+                    display: flex;
+                    align-items: center;
+                    gap: 7px;
+
+                    &.disabled {
+                        color: gray; 
+                        cursor: not-allowed;
+                        .app-icon {
+                            fill: gray;
+                        }   
+                    }
+                    &.synctooltip{
+                        .sync-icon-ctr {
+                            .tooltip-label {
+                                display:  none !important;
+                            }
+                        }
+                    }
+                    &.synctooltip:hover{
+                        .sync-icon-ctr {
+                            .tooltip-label {
+                                max-width: 377px;
+                                display:  inline-block !important;
+                            }
+                        }
+                    }
+
+                    .sync-icon-ctr {
+                        display: inline-flex;
+                        align-items: center;
+                        position: relative;
+                        justify-content: center;
+                        .app-icon {
+                            width: 23px;
+                            height: 23px;
+                            display: inline-block !important;
+                            transform-origin: 12px 12px;
+                            &.rotate {
+                                @include custom-animation(rotate 1.5s infinite linear);
+                                @include generate-keyframes(rotate) {
+                                    from {
+                                        @include prefix-provider("transform", rotate(0));
+                                    }
+                                    to {
+                                        @include prefix-provider("transform", rotate(359deg));
+                                    }
+                                }
+                            }
+                        }
+                        .tooltip-label {
+                            position: absolute;
+                            background: #262626;
+                            border-radius: 8px;
+                            color: #fff;
+                            @include fontNormal;
+                            padding: 7px 15px;
+                            top: calc(100% + 10px);
+                            width: max-content;
+                            text-align: center;
+                            z-index: 1;
+                            display: none !important;
+                            max-width: 280px;
+                            &.show {
+                                display: inline-block !important;
+                            }
+                            &:after {
+                                width: 13px;
+                                height: 13px;
+                                display: inline-block;
+                                background: #262626;
+                                content: "";
+                                position: absolute;
+                                top: -5px;
+                                left: 0;
+                                right: 0;
+                                margin: auto;
+                                border-radius: 3px;
+                                transform: rotate(46deg);
+                            }                        
+                        }
+                    }
+                }
+            }
+
+            .popup-body {
+                height: calc(100% - 48px);
+
+                .session-empty-view {
+                    height: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+
+                    .no-session {
+                        color: $forecolor;
+                        margin: 0;
+                        margin-top: 20px;
+                        @include fontBoldMedium;
+                    }
+
+                    .empty-session-img {
+                        height: 25%;
+                        min-width: 175px;
+                        min-height: 155px;
+                    }
+                }
+
+                .spinner-container {
+                    height: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding-bottom: 30px;
+
+                    &.fetching-spinner {
+                        height: unset;
+
+                        .loading-spinner {
+                            width: 20px;
+                            height: 20px;
+                        }
+                    }
+
+                    .loading-spinner {
+                        width: 40px;
+                        height: 40px;
+                    }
+                }
+
+                .batches-session-scrollbar {
+                    padding: 0 15px 15px;
+
+                    .batch-and-session-row-ctr {
+                        background: #ffffff;
+                        border: 1px solid rgba(0, 0, 0, 0.12);
+                        border-radius: 8px;
+                        padding-top: 10px;
+                        padding-bottom: 0;
+                        margin-top: 15px;
+                        @include make-dir-style-value(text-align, left, right);
+
+                        .top-batch-details-ctr {
+                            padding: 0 15px;
+                            display: flex;
+                            justify-content: space-between;
+
+                            .batch-details {
+                                @include make-dir-style-attribute(padding-right,
+                                    padding-left,
+                                    15px);
+                            }
+
+                            .batch-name {
+                                color: $forecolor;
+                                margin-top: 6px;
+                                @include fontBoldMedium;
+                            }
+
+                            .module-name {
+                                @include fontNormal;
+                            }
+
+                            .session-name {
+                                @include fontBoldNormal;
+                            }
+
+                            .session-name,
+                            .module-name,
+                            .batch-name {
+                                margin: 8px 0;
+                            }
+
+                            .button-ctr {
+                                margin: 0;
+                                display: flex;
+                                flex-direction: column;
+                                justify-content: unset;
+
+                                button {
+                                    margin: 12px 0 0;
+                                    min-width: 158px;
+                                    width: 158px;
+                                    max-width: 158px;
+                                    border-radius: 8px;
+
+                                    &:first-child {
+                                        margin-top: 7px;
+                                    }
+
+                                    &.success-button {
+                                        border-color: #B3B3B3;
+                                        color: #3AB876;
+                                        background-color: #F0F0F0 !important;
+                                        &:active {
+                                            background-color: #F0F0F0 !important;
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+
+                        .bottom-date-ctr {
+                            background: #f0f0f0;
+                            border-radius: 0px 0px 8px 8px;
+                            padding: 8px 15px;
+                            margin-top: 15px;
+                            display: flex;
+                            align-items: center;
+
+                            .tooltip-ctr {
+                                display: inline-flex;
+                                height: 19px;
+                            }
+
+                            .session-type-tooltip {
+                                display: inline-flex;
+                                align-items: center;
+                                @include make-dir-style-attribute(margin-right,
+                                    margin-left,
+                                    15px);
+
+                                .tooltip-bubble {
+                                    min-width: max-content;
+                                }
+                            }
+
+                            .app-icon {
+                                width: 19px;
+                                height: 19px;
+                            }
+
+                            .batch-date {
+                                margin: auto 0;
+                                height: 100%;
+                                color: $textcolor;
+                                @include fontSmall;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

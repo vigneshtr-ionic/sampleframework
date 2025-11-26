@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="UKApiE8V3" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="6" osVersion="*" schemaVersion="2015-04.2.6">
+  <Role name="WebAPIService">
+    <Instances count="1" />
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.Enabled" value="true" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="Disprz" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="MIIBnQYJKoZIhvcNAQcDoIIBjjCCAYoCAQAxggFOMIIBSgIBADAyMB4xHDAaBgNVBAMME1dpbmRvd3MgQXp1cmUgVG9vbHMCEEs3whyDT4aQQ+twfYF/usMwDQYJKoZIhvcNAQEBBQAEggEAUcjWLb9gt70cr+6tFU49KCxWCnqkS9X/hec5WdPQZZ5d+4PYZywi6cMqgpr7EFrBOFNdDpFAr25IIfavydtlYgup0SMgaV8DAZL02UcOlLPp8obvl9+Npov0Vh98W0sUmCVVEiNEu+OUd0+ko8sVPv7YuBvrFmFrfAv7fgfEw9YX+cTMywYMh0jdMGw1UngY+uLrnCXd/d8dcwP6KnHquaI8wUk2NoGqaPICNDOokDxp//By4Kl+zcl5ThGpigcNEbkHVR4J3uHxvdvA//7WDt87oVY4kElBlCKnGglu3Z9Fvsd8dJc3L0LsyqonGXVsi3j/N/b8D305fbIemgZ2WTAzBgkqhkiG9w0BBwEwFAYIKoZIhvcNAwcECEcVrRK72kdMgBDAOicx/BIxUQf1ZdydGdam" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="2025-12-31T23:59:59.0000000+05:30" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteForwarder.Enabled" value="true" />
+      <Setting name="APPINSIGHTS_INSTRUMENTATIONKEY" value="80f3ce43-7632-463b-ad2e-9c3818e6c239" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" value="UseDevelopmentStorage=true" />
+    </ConfigurationSettings>
+    <Certificates>
+      <Certificate name="Disprz" thumbprint="3F94F82767B4B8FC99D7F6E2E99E014C0F3DC010" thumbprintAlgorithm="sha1" />
+      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="1AF82D84F32D77BF4628555C3D0AE35200C6E52D" thumbprintAlgorithm="sha1" />
+    </Certificates>
+  </Role>
+</ServiceConfiguration>

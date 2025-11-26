@@ -1,0 +1,6 @@
+{
+  "DBPrefix": "Skilltron_",
+  "SqlFilePath": "#{CombinedSqlScriptPath}#",
+  "LogFilePath": "#{SqlExecutionLogPath}#",
+  "SkipDBNames": ["Master", "Model", "Msdb", "Tempdb"]
+}

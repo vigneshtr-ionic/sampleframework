@@ -1,0 +1,9 @@
+.iframe-container{
+    height: calc(100% - 56px);
+    width: 100%;
+    iframe.web-app-iframe{
+        height: 100%;
+        width: 100%;
+        border: none;
+    }
+}

@@ -1,0 +1,185 @@
+.trainer-search-view {
+    padding: 10px;
+    height: calc(100% - 100px);
+    padding-top: 20px;
+    background-color: rgba(0, 0, 0, 0.03);
+    .results-container {
+        height: 100%;
+        overflow: hidden;
+        .search-title {
+            @include fontLarge;
+            display: flex;
+            align-items: center;
+            @include make-dir-style-attribute(margin-left, margin-right, 15px);
+            .search-text {
+                @include fontBoldLarge;
+            }
+        }
+        .search-results-count {
+            @include fontMedium;
+            .count {
+                @include fontBoldMedium;
+            }
+        }
+        .search-results-content {
+            padding-bottom: 0;
+            height: calc(100% - 70px);
+            .flex-row-with-wrap {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: left;
+            }
+            .search-result-section {
+                padding: 10px 0;
+                clear: both;
+                height: calc(100% - 50px);
+                .search-result-section-title {
+                    @include fontSemiboldMedium;
+                }
+                hr{
+                    border-color:rgba(0,0,0,0.1);
+                    margin-top: 10px;
+                    margin-bottom: 10px;
+                }
+                .import-activities-container, .explore-preview-container {
+                    height: 100%;
+                }
+                .trainer-search-container {
+                    height: 100%;
+                    .modules-listing {
+                        .module-search-results-container {
+                            height: 100%;
+                            .search-results {
+                                margin-top: 0;
+                            }
+                        }
+                    }
+                }
+            }
+            .tabs-container {
+                .tab-item-text {
+                    .tab-item-icon {
+                        display: none;
+                    }
+                }
+            }
+            .skills-section{
+                .skills-content{
+                    .new-corp-skill-item-container{
+                        .img-container{
+                            .gradient-container{
+                                visibility:visible;
+                            }
+                            .program-desc-container{
+                                visibility: visible;
+                            }
+                        }
+                    }
+                }
+            }
+            .programs-section {
+                .new-trainer-listing {
+                    height: 310px;
+                    .img-container {
+                        height: 208px;
+                    }
+                }
+            }
+            .corp-skill-panel-container {
+                max-width: 100%;
+            }
+        }
+        .tag-container {
+            max-width: 100%;
+        }
+    }
+    .show-more-button {
+        display: block;
+        margin: 10px 0;
+    }
+    .show-more-button {
+        .app-icon {
+            @include make-dir-style-value(float, right, left);
+            width: 15px;
+            height: 15px;
+            @include themeColor(fill, $accentLight);
+        }
+        @include hover-and-active("&") {
+            .app-icon {
+                @include themeColor(fill, $accentLight,  !important);
+            }
+        }
+
+        .app-button-label{
+            @include fontSemiboldSmall;
+        }
+    }
+    .created-by-filter {
+        border: 0;
+        width: 190px;
+        .Select-menu-outer {
+            width:200px;
+            margin-top:0;
+            z-index:102;
+            .Select-menu {
+                @include make-dir-style-value(text-align, left, right);
+                text-transform: capitalize;
+                color: black;
+
+                .Select-option{
+                    @include fontSemiboldSmall;
+                }
+            }
+        }
+        .Select-control {
+            @include fontBoldNormal;
+            font-weight: bold; //This is intentional to make the font better inside button
+            .Select-multi-value-wrapper {
+                .Select-input {
+                    display: none !important;
+                }
+                .Select-value {
+                    text-align: center;
+                    @include make-dir-style-attribute(padding-right, padding-left, 22px);
+                    .Select-placeholder {
+                        padding: 0;
+                        color: black;
+                    }
+                    .Select-value-label {
+                        text-transform: capitalize;
+                        padding: 0;
+                        color: black;
+                        @include fontSmall;
+                    }
+                }
+            }
+            .Select-arrow-zone {
+                width: 180px;
+                @include make-dir-style-value(text-align, right, left);
+                @include make-dir-style-attribute(padding-right, padding-left, 16px);
+                .select-arrow {
+                    height: 20px;
+                    width: 25px;
+                }
+            }
+        }
+    }
+    .search-input {
+        display: inline-block;
+    }
+}
+
+.permission-denied-alert{
+    .message{
+        color:white;
+        @include fontMedium;
+    }
+    .dismiss-btn{
+        margin-top:2px;
+    }
+}
+
+.trainer-listing-overlay{
+    border-radius:inherit;
+}
+

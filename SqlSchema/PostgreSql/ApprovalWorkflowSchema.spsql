@@ -1,0 +1,62 @@
+CREATE TABLE approval_workflow_request (
+    request_id uuid,
+    db_pointer varchar(100),
+    workflow_Id uuid,
+    entity_id int,
+    entity_name varchar(200),
+    entity_type varchar(100),
+    user_id int,
+    user_display_name varchar(200),
+    approver_Id int,
+    approver_name varchar(200),
+    status varchar(100),
+    comments text,
+    order_no int,
+    cost float,
+    action_date timestamp,
+    responded_date timestamp,
+    created_on timestamp,
+    created_by int,
+    created_by_name varchar(200),
+    updated_on timestamp,
+    updated_by int,
+    proxy_user_id int,
+    proxy_user_name varchar(200),
+    batch_id int
+)
+GO
+
+SELECT create_distributed_table('approval_workflow_request', 'db_pointer')
+GO
+
+CREATE TABLE approval_workflow_history (
+    request_id uuid,
+    db_pointer varchar(100),
+    workflow_Id uuid,
+    entity_id int,
+    entity_name varchar(200),
+    entity_type varchar(100),
+    user_id int,
+    user_display_name varchar(200),
+    approver_Id int,
+    approver_name varchar(200),
+    status varchar(100),
+    comments text,
+    order_no int,
+    cost float,
+    action_date timestamp,
+    responded_date timestamp,
+    created_on timestamp,
+    created_by int,
+    created_by_name varchar(200),
+    updated_on timestamp,
+    updated_by int,
+    proxy_user_id int,
+    proxy_user_name varchar(200),
+    final_status varchar(100),
+    batch_id int
+)
+GO
+
+SELECT create_distributed_table('approval_workflow_history', 'db_pointer')
+GO

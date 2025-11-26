@@ -1,0 +1,107 @@
+.IE-support{
+    .user-profile-form{
+        .input-item{
+            display: flex !important;
+        }
+    }
+    .top-bar-container .collapsible-top-bar .user-thumbnail.client-branding{
+        border-radius: 0 !important;
+        width: auto !important;
+    }
+    ul{
+        padding: 0;
+    }
+    .profile-info-and-image-upload{
+        display: flex;
+        .input-item{
+            flex-direction: column !important;
+        }
+    }
+    .profile-document-container{
+        display: flex !important;
+    }
+    .lesson-planning .topic-listing .topic-wrapper .topic-view .topic-view-items .topic-delivery-table{
+        display: inline
+    }
+    .document-selector .file-selection-buttons{
+        display: flex;
+        justify-content: center;
+        .file-source-button{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            .app-button-label{
+                line-height: 15px;
+            }
+        }
+    }
+    .document-activity-viewer.include-embed-buttons .buttons-ctr{
+        flex-direction: row
+    }
+    .learner-completion-container .learner-completion-bar{
+        height: 5px;
+    }
+    .courses-view .skill-panel-container .course-list .course-item .skill-image{
+        height: 263px;
+    }
+    .skill-panel-container.manager-reportee-tracking-ctr .reportees-competency-analytics .reportees-competency-listing .tables-ctr .image-ctr .image{
+        width: 150px;
+        height: auto;
+    }.skill-panel-container.manager-reportee-tracking-ctr .reportees-competency-analytics .reportees-competency-listing .tables-ctr .image-ctr .empty-module-placeholder{
+        width: 150px;
+        height: 120px;
+    }
+    .skill-details .skill-detail-container .skill-details .skill-detail .module-count{
+        display: inline-table;
+    }
+    .program-side-bar .program-name{
+        -ms-writing-mode: bt-rl;
+    }
+    .activity-type-selector .category-types .category-ctr .category-details .category-name{
+        width: 100%;
+    }
+    .activity-details .activity-type-info{
+        height: 120px;
+    }
+    .filters-container .filter-item .filter-item-content{
+        align-items: center;
+    }
+    .large-thumbnail{
+        min-height: 80px;
+    }
+    .buzz-post-creation-form{
+        .user-admin-tasks-selector{
+            justify-content: space-between !important;
+        }
+    }
+    .media-comment-form .recording-controls-container .overlay-transparent{
+        width: 500px !important;
+    }
+    .document-selector .file-progressbar-style .result{
+        margin: 44px 20px 20px 20px !important;
+    }
+    .weblink-container .section.weblink-preview-section{
+        width: 100% !important;
+        .center-message{
+            width: 100%;
+        }
+    }
+    .weblink-container .buttons-ctr{
+        flex-direction: row !important;
+    }
+    .app-button.large-button{
+        display: -ms-inline-flexbox;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    &.login-container{
+        .login-top-pane{
+            background-size: cover !important;
+        }
+        .app-button{
+            max-width: 150px;
+            text-align: center !important;
+        }
+    }
+}

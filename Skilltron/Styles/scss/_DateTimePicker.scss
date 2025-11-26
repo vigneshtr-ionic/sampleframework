@@ -1,0 +1,69 @@
+
+.datetime-picker-ctr {
+  position: relative;
+  .datetime-picker-input {
+    height: 35px;
+    line-height: 35px;
+  }
+}
+
+// Overriding Rome styles below
+@include themify(".rd-day-selected", "background-color", $accent);
+@include themify(".rd-time-selected", "background-color", $accent);
+@include not-touch-devices {
+  @include themify(".rd-time-option:hover", "background-color", $accent);
+  @include themify(".rd-day-body:hover", "background-color", $accent);
+  @include themify(".rd-back:hover", "background-color", $accent);
+  @include themify(".rd-next:hover", "background-color", $accent);
+}
+
+.rd-container-attachment {
+  position: absolute;
+  bottom: calc(0% + 35px) !important;
+  @include make-dir-style-attribute(left, right, 0% !important);
+  top: initial !important;
+  border: 1px solid lightgray;
+  width: max-content;
+}
+
+.rd-back, .rd-next {
+  padding: 5px;
+}
+
+.rd-back, .rd-next {
+  @include hover-and-active("&") {
+    color: $light-forecolor-1;
+  }
+}
+
+.rd-day-head, .rd-day-body {
+  padding: 5px;
+}
+
+.rd-day-body.rd-day-disabled {
+  color: #b8b8b8 !important;
+}
+
+.rd-day-next-month, .rd-day-prev-month {
+    color: #efefef !important;
+}
+
+@include hover-and-active(".rd-day-body") {
+  color: white;
+}
+
+.rd-day-selected, .rd-time-selected {
+  cursor: pointer;
+  color: #fff;
+}
+@include not-touch-devices {
+  .rd-time-option:hover {
+    cursor: pointer;
+    color: #fff;
+  }
+}
+
+.rd-time-list {
+  border: solid 1px lightgray;
+  z-index: 1;
+}

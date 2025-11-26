@@ -1,0 +1,175 @@
+.progress-popup-ctr {
+    background: $light-forecolor-1;
+    width: 512px;
+    min-height: 400px;
+    border-radius: 8px;
+    z-index: 9;
+    .progress-popup-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: radial-gradient(134.42% 675.6% at -20% -15.91%, rgba(106, 28, 166, 0.12) 0%, rgba(106, 28, 166, 0) 81.42%) , #FFFFFF;
+        border-radius: 8px 8px 0px 0px;
+        padding: 7px 20px; 
+        p {
+            @include fontBoldMedium;
+            color: rgba(0, 0, 0, 0.9);
+            margin-bottom: 0;
+            @include make-dir-style-value("text-align", "left", "right");
+            &.alert{
+                @include fontSmall;
+                margin-bottom: 15px;
+            }
+        }
+        .progress-popup-close {
+            &.app-button {
+                padding: 10px;
+            }
+            svg {
+                height: 15px;
+                width: 15px;
+            }
+        }
+    }
+    .progress-popup-body {
+        padding: 20px;
+        text-align: center;
+        .center-image {
+            text-align: center;
+        }
+        .content-text {
+            margin: 35px 0 15px;
+            color: rgba(0, 0, 0, 0.9);
+            text-align: center;
+            @include fontBoldMedium;
+        }
+        .progress-img {            
+            max-width: 100%;
+            width: 300px;
+            margin: 20px auto 0;
+        }
+        .progress-popup-bar {
+            margin: 25px 10px;
+            .progress-percentage {
+                @include fontSmall;
+                color: rgba(0, 0, 0, 0.65);
+                margin-bottom: 5px;
+                @include make-dir-style-value("text-align", "left", "right")
+            }
+            .progress-section {
+                .learner-completion-text  {
+                    display: none;                
+                }
+                .learner-completion-bar {
+                    svg {
+                        height: 4px;
+                        border-radius: 10px;
+                        > path:first-child {
+                            @include themeColor(stroke, $accent);
+                            opacity: 0.24;
+                        }
+                        > path:nth-child(2) {
+                            @include themeColor(stroke, $accent);
+                        }   
+                    }
+                }
+            }
+        }
+    }
+    .progress-popup-footer {
+        padding: 10px 20px 20px;
+        @include make-dir-style-value("text-align", "right", "left");
+        .btn-disabled{
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.full-app-overlay{
+  .translate{
+    width: 80%;
+    height: 90%;
+    .model-body{
+      width: 100%;
+      height: calc(100% - 100px);
+      padding: 15px 15px 3px 15px;
+      .alert-container{
+        padding: 10px;
+        max-width: max-content;
+        border-radius: 8px;
+        color: $light-forecolor-1;
+        background-color: $forecolor;
+        margin-bottom: 12px;
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        @include flex($align-items:center);
+        div{
+          @include fontSmall;
+        }
+        svg{
+          width: 22px;
+          height: 22px;
+          fill: #FFAB3A;
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        }
+      }
+      .accordion{
+        height: calc(100% - 50px);
+        .accordion-item{
+          box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+          border-radius: 4px;
+          margin-top: 10px;
+          margin-bottom: 15px;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          @include make-dir-style-attribute(margin-right, margin-left, 20px);
+          .accordion-additional-header{
+            height: 100%;
+            @include make-dir-style-attribute(padding-left, padding-right, 10px);
+            padding-top: 14px;
+          }
+          label{
+            @include make-dir-style-attribute(margin-left, margin-right, 30px);
+            width: calc(100% - 30px);
+          }
+          .accordion-body{
+            border-radius: 0px 0px 4px 4px;
+            .sub-list{
+              text-align: start;
+              padding: 5px 10px 10px 10px;
+              @include flex();
+              .checkbox-row{
+                align-items: flex-start;
+                .checkbox-btn{
+                  @include make-dir-style-attribute(margin-right, margin-left, 8px !important);
+                }
+              }
+              .sub-list-section{
+                flex-grow: 1;
+                p{
+                  margin-bottom: 10px;
+                  @include fontSemiboldNormal;
+                }
+                textarea {
+                  padding: 5px;
+                  width: 100%;
+                  border: 1px solid $border-light-color;
+                  border-radius: 4px;
+                }
+                img{
+                  height: 200px;
+                }
+              }
+            }
+          }
+        }
+      }
+    
+
+  }
+  .progress-popup-footer{
+    border-top: 1px solid $dark-grey;
+    background-color: $light-forecolor-1;
+  }
+}
+  
+}

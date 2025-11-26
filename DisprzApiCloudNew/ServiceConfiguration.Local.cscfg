@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="DisprzApiCloudNew" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="6" osVersion="*" schemaVersion="2015-04.2.6">
+  <Role name="WebAPIService">
+    <Instances count="1" />
+    <ConfigurationSettings> 
+      <Setting name="APPINSIGHTS_INSTRUMENTATIONKEY" value="e50887d7-cab4-4808-ba59-f4ba11a1363c" />
+	  <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" value="UseDevelopmentStorage=true" />
+    </ConfigurationSettings>
+    <Certificates>
+      <Certificate name="Disprz" thumbprint="ECD9004F45D32C03C124D61B68FBB81E3247729C" thumbprintAlgorithm="sha1" />
+    </Certificates>
+  </Role>
+</ServiceConfiguration>

@@ -1,0 +1,167 @@
+.leaderboard-points-report {
+    height: 100%;
+
+    .tab-leaderboard-ctr {
+        height: calc(100% - 50px) !important;
+        overflow: auto;
+      }
+    .leaderboard-points-report-ctr{
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        .learners-list-full-view{
+            display: flex;
+            width: 200%;
+            height: 100%;
+            @include prefix-provider("transform", translateX(0%));
+            @include prefix-provider("transition-property", transform);
+            @include prefix-provider("transition-duration", 0.5s);
+            overflow: hidden;
+            .learner-list-wrapper{
+                height: 100%;
+                width: 100%;
+                .header-ctr{
+                    display: flex;
+                    align-items: center;
+                    padding: 10px 6px;
+                    width: 100%;
+                    justify-content: space-between;
+                    position: relative;
+                    @include fontBoldNormal;
+                    @include themeColor(color, $accent);
+                    background-color: $themeNeutral-8;
+                    .header-text-ctr{
+                        display: flex;
+                        align-items: center;
+                        width: 100%;
+                        .header-text{
+                            padding: 0 5px;
+                            @include make-line-clamp(2);
+                            word-break: break-all;
+                        }
+                    }
+                    .multi-buttons-ctr{
+                        display: flex;
+                        justify-content: flex-end;
+                        align-items: center;
+                        
+                        &.exclude-default-filters {
+                            .user-search-control {
+                              .default-filters:not(.completion-time-period) {
+                                display: none !important;
+                              }
+                            }
+                        }
+				
+                        .user-search-control {
+                            width: auto !important;
+                            .search-form-wrapper {
+                              display: none;
+                            }
+                            .advance-search-container {
+                                &.show-advanced-search {
+                                    height: 60vh;
+                                }
+                                .input-label-item, .input-item {
+                                    color: $textcolor;
+                                }
+                                .datetime-picker-ctr .rd-container-attachment  .rd-time {
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                } 
+
+                .module-analytics{
+                    margin: 0px 30px;
+                    height: calc(100% - 30px);
+                    overflow: auto;
+                    position: relative;
+                    background-color: transparent;
+
+                    .search-widget {
+                        height: 100%;
+                        border: 1px solid #efefef;
+                        padding: 20px 0;
+
+                        .widget-grid-ctr {
+                            height: calc(100% - 80px) !important;
+                        }
+
+                        .rendering-rows-ctr {
+                            position: absolute;
+                            width: 100%;
+                            height: 100%;
+                            background: rgba(255, 255, 255, 0.8);
+                            z-index: 5;
+                        }
+                        .header-and-filters-ctr{
+                            .header-row {
+                                align-items: center;
+                                padding: 0 !important;
+                                .header-text {
+                                    @include fontBoldSmall;
+                                }
+                            }
+                        }
+
+                        .widget-title {
+                            display: none;
+                        }
+                        .widget-grid{
+                            .data-row {
+                                display: flex;
+                                align-items: center;
+                                padding: 0;
+                                .row-item{
+                                    @include fontSmall;
+                                }
+                            }
+                        }
+                        .numbered-pagination-ctr {
+                            width: 100%;
+                            align-items: center;
+                            .paginator-ctr, .pagination-count-ctr {
+                                margin-top: 0;
+                            }
+                         }
+                    }
+                }
+            }
+
+            &.drill-down-view-state-0{
+                @include prefix-provider("transform", translateX(0%) !important);
+            }
+
+            &.drill-down-view-state-1{
+                @include prefix-provider("transform", translateX(-50%) !important);
+            }
+
+            &.type-view{
+                width: 100%;
+                height: calc(100% - 30px);
+
+                .module-analytics{
+                    margin: 0 30px;
+                    .search-widget {
+                        .widget-grid-ctr {
+                            height: calc(100% - 25px) !important;
+                        }
+                        .long-string-column {
+                            min-width: 500px !important;
+                            max-width: 500px !important;
+                        }
+                        .visual-number-column {
+                            text-align: left;
+                        }
+                        .buttons-ctr {
+                            display: none;
+                        }
+
+                    }
+                }
+            }
+        }  
+    }
+  }

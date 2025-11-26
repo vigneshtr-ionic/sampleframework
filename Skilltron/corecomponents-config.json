@@ -1,0 +1,20 @@
+﻿{
+  "core-js-modules": {
+    "core-components": [
+      "../Skilltron/Scripts/App/Components/AppButton.js",
+      "../Skilltron/Scripts/App/components/mixins/RequestChangeMixin.js",
+      "../Skilltron/Scripts/App/components/AppIcon.js",
+      "../Skilltron/Scripts/App/components/inputcontrols/Dropdown.js",
+      "../Skilltron/Scripts/App/components/inputcontrols/InputWithIcon.js",
+      "../Skilltron/Scripts/App/components/mixins/DataFetchAndDisplayMixin.js",
+      "../Skilltron/Scripts/App/Components/LoadingMask.js",
+      "../Skilltron/Scripts/App/Components/TabbedComponent.js",
+      "../Skilltron/Scripts/App/Components/widgets/EmptyDataView.js",
+      "../Skilltron/Scripts/App/Components/widgets/SlickImage.js",
+      "../Skilltron/Scripts/App/Components/widgets/LocalizedOverlay.js",
+      "../Skilltron/Scripts/App/components/inputcontrols/ExpandingTextArea.js",
+      "../Skilltron/Scripts/App/components/inputcontrols/LocalFileSelector.js",
+      "../Skilltron/Scripts/App/components/inputcontrols/ImageSelectorAndCropper.js"
+    ]
+  }
+}

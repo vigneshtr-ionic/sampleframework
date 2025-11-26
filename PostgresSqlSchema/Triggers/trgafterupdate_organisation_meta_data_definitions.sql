@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterupdate_organisation_meta_data_definitions AFTER UPDATE ON public.organisation_meta_data_definitions REFERENCING OLD TABLE AS deleted NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgafterupdate_organisation_meta_data_definitions();

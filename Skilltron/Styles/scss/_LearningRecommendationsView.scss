@@ -1,0 +1,132 @@
+// This Style Sheet is for new recommendation UI for LLP Dashboard
+
+.dashboard-right-pane {
+  &.my-recommendations-widget {
+    .learning-recommendations-view-ctr {
+      display: flex;
+      flex-direction: column;
+      height: calc(100% - 30px) !important;
+      .learning-recommendations-container {
+        height: 120px;
+        .scrollbar-track.track-horizontal {
+          display: none;
+        }
+        .horizontal-scroller {
+          .app-button {
+            background-color: #7b64ff !important;
+            .app-icon {
+              fill: white;
+            }
+          }
+          .rtl-scrollbar {
+            @include dir-rtl {
+              padding: 0 10px;
+              margin-right: 0px !important;
+              margin-left: 0px !important;
+            }
+          }
+        }
+        .recommendation-categories {
+          height: unset !important;
+          width: 100% !important;
+          display: flex;
+          gap: 16px;
+          box-shadow: unset !important;
+          flex-wrap: nowrap;
+          margin-top: 5px !important;
+          @include make-dir-style-attribute(
+            margin-right,
+            margin-left,
+            unset !important
+          );
+          .recommendation-category-item {
+            border-radius: 8px;
+            border: 1px solid #d8d8d8 !important;
+            min-height: 86px !important;
+            min-width: 225px !important;
+            flex: 1;
+            flex-direction: column;
+            align-items: flex-start !important;
+            padding: 5px 10px !important;
+            height: 100px;
+            .header-icon-container {
+              display: flex;
+              @include make-dir-style-value(
+                justify-content,
+                flex-start,
+                flex-end
+              );
+              align-items: center;
+              padding: 2px 5px;
+              .app-icon {
+                @include make-dir-style-attribute(
+                  margin-right,
+                  margin-left,
+                  unset !important
+                );
+                fill: none !important;
+                stroke: #5d38df !important;
+                &.active {
+                  stroke: white !important;
+                }
+              }
+              .recommendation-item-header {
+                color: #262626;
+                @include make-dir-style-attribute(
+                  padding-left,
+                  padding-right,
+                  2px
+                );
+                &.active {
+                  color: white !important;
+                }
+              }
+            }
+            .recommemndation-lbl {
+              min-width: unset !important;
+              padding-bottom: 10px;
+              .recommendation-category-description {
+                word-break: break-word;
+              }
+            }
+          }
+          &:after {
+            content: " ";
+            width: 2px;
+            flex-shrink: 0;
+          }
+        }
+      }
+      .recommended-modules-listing {
+        width: unset !important;
+        height: calc(100% - 120px) !important;
+        .module-listing {
+          flex-wrap: wrap !important;
+          justify-content: center !important;
+          .new-corp-module-explore-item {
+            border-radius: 16px !important;
+            .img-container {
+              border-radius: 16px !important;
+            }
+          }
+        }
+        .recommended-modules-row {
+          padding: unset !important;
+        }
+      }
+    }
+    .dashboard-header-container {
+      .enrollment-type-filter-container {
+        .recom-filter-type .recom-filter-item {
+          min-height: 36px !important;
+          padding: 12px 16px 12px 12px !important;
+          border-radius: 8px !important;
+          > svg {
+            height: 16px;
+            width: 16px;
+          }
+        }
+      }
+    }
+  }
+}

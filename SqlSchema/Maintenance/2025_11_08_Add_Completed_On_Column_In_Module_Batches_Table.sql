@@ -1,0 +1,43 @@
+IF EXISTS (
+    SELECT 1 
+    FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_NAME = 'Module_Batches' 
+      AND COLUMN_NAME = 'Completed_On'
+)
+BEGIN
+    ALTER TABLE Module_Batches DROP COLUMN Completed_On;
+END
+GO
+
+IF NOT EXISTS (
+    SELECT 1 
+    FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_NAME = 'Module_Batches' 
+      AND COLUMN_NAME = 'Batch_Completed_On'
+)
+BEGIN
+    ALTER TABLE Module_Batches ADD Batch_Completed_On DATETIME NULL;
+END
+GO
+
+IF EXISTS (
+    SELECT 1 
+    FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_NAME = 'Module_Batches_DELETED' 
+      AND COLUMN_NAME = 'Completed_On'
+)
+BEGIN
+    ALTER TABLE Module_Batches_DELETED DROP COLUMN Completed_On;
+END
+GO
+
+IF NOT EXISTS (
+    SELECT 1 
+    FROM INFORMATION_SCHEMA.COLUMNS 
+    WHERE TABLE_NAME = 'Module_Batches_DELETED' 
+      AND COLUMN_NAME = 'Batch_Completed_On'
+)
+BEGIN
+    ALTER TABLE Module_Batches_DELETED ADD Batch_Completed_On DATETIME NULL;
+END
+GO

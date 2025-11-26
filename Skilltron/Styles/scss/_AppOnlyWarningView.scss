@@ -1,0 +1,73 @@
+.mobile-landing-page-ctr {
+	height:100vh;
+	background-color: #81AEC3; 
+	color: white;
+    width: 100vw;
+    display:flex;
+    flex-direction:column;
+    justify-content: center;
+    @include media-xs-devices-landscape{
+    	flex-direction:row;
+    }
+    .mobile-landing-page-primary {
+    	padding:10px;
+    	.mobile-landing-page-header {
+    		@include fontSmall;
+    		font-weight:600;
+    		text-align:center;
+    		@include media-md-devices {
+		       @include fontHuge;
+		       margin-top:30px;
+		    }    		
+		    @include media-sm-devices {
+		       @include fontHuge;
+		       margin-top:30px;
+		    }
+    	}
+		.image-ctr {
+			.img-mobile {
+				height:60vh; 
+				display: block;
+				@include make-dir-style-attribute(margin-left, margin-right, auto);
+				@include make-dir-style-attribute(margin-right, margin-left, auto);
+				padding: 10px;
+			}
+			.img-tablet {
+				width: 90vw;
+				height: initial;
+			}
+		}
+    }
+    .mobile-landing-page-secondary {
+    	.text-sm {
+		    @include media-md-devices {
+		        @include fontHuge;
+		    }    
+		    @include media-sm-devices {
+				@include fontHuge;
+		    }		    		
+    	}	
+	    @include media-xs-devices-landscape{
+	    	display:flex;
+	    	flex-direction:column;
+	    	justify-content: center;
+	    }
+    
+    }
+};
+.button-ctr {
+    margin-top:20px;    		
+    .btn-mobile {
+		padding-left:10px;
+		padding-right:10px;
+		height:28px;
+
+	    @include media-sm-devices {
+	       height:48px;
+	    }	
+
+	    @include media-md-devices {
+	       height:48px;
+	    }	    		
+    }
+}

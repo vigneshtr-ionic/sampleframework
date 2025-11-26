@@ -1,0 +1,210 @@
+.corporate-learner-dashboard-page {
+  .dashboard-learning-sections {
+    background-color: #ffffff;
+    height: 420px;
+    position: relative;
+    border: 1px solid #d8d8d8;
+    background: #f7f7f7;
+    border-radius: 16px;
+    padding: 20px;
+    .dashboard-widget-view {
+      &.widget-container {
+        padding: 0 25px;
+        &.my-pending-courses-widget {
+          height: 445px;
+          .widget-view-all {
+            bottom: 15px;
+          }
+          .scrollbar-track.track-horizontal {
+            display: none;
+          }
+        }
+        &.Categorized-skills-widget {
+          margin: 30px 0;
+          height: 435px;
+          &.with-program-categories {
+            height: 525px;
+          }
+          .my-skill-listing-page-view {
+            height: calc(100% - 20px);
+          }
+          .program-categories-list {
+            height: 110px;
+            margin: 20px 5px 0px;
+            .program-categories {
+              display: flex;
+              height: 100px;
+              .program-category-name {
+                width: 100%;
+                height: 90px;
+                display: flex;
+                align-items: center;
+                padding: 0 25px;
+                @include fontSemiboldNormal;
+                background: #fbfbfb;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                justify-content: space-between;
+                @include make-dir-style-attribute(
+                  margin-right,
+                  margin-left,
+                  20px
+                );
+                min-width: 240px;
+                border: 1px solid #d8d8d8;
+                box-shadow: none;
+                &.selected {
+                  @include themeColor(background-color, $accent);
+                  color: $light-forecolor-1 !important;
+                }
+                .app-icon {
+                  width: 60px;
+                  height: 60px;
+                }
+                @include hover-and-active("&") {
+                  cursor: pointer;
+                }
+                &:last-child {
+                  margin-bottom: 0;
+                }
+              }
+            }
+          }
+          .My-new-Skills-Listing-View-ctr {
+            height: 375px;
+            &.with-program {
+              height: 450px;
+            }
+            .Skills-Listing-View {
+              &.programs-listing {
+                width: 300px;
+                @include make-dir-style-attribute(
+                  padding-right,
+                  padding-left,
+                  5px
+                );
+              }
+              &.skills-under-program {
+                width: calc(100% - 300px);
+                .skills {
+                  .learner-new-skill-listing-element {
+                    min-width: 245px;
+                    max-width: 245px;
+                    height: 345px;
+                    margin: 10px;
+                    border-radius: 16px;
+                    border: 1px solid #0000001f;
+                    .flip-card-inner {
+                      height: 343px;
+                      border-radius: 16px;
+                      .flip-card-front {
+                        .skill-image {
+                          height: 180px;
+                          border-top-left-radius: 16px;
+                          border-top-right-radius: 16px;
+                          img {
+                            border-top-left-radius: 16px;
+                            border-top-right-radius: 16px;
+                          }
+                        }
+                        .skill-info-ctr {
+                          border-bottom-left-radius: 16px;
+                          border-bottom-right-radius: 16px;
+                          .skill-description-ctr {
+                            @include make-line-clamp(2);
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          .widget-view-all {
+            bottom: -10px;
+          }
+          .horizontal-scroller {
+            &::-webkit-scrollbar {
+              display: none;
+            }
+            .scrollbar-track.track-horizontal {
+              display: none;
+            }
+          }
+        }
+        &.content-collection-widget {
+          height: 400px;
+          padding-bottom: 25px;
+          .widget-view-all {
+            bottom: 0px;
+          }
+        }
+        &.my-development-plan-widget {
+          .widget-view-all {
+            bottom: 20px;
+            @include make-dir-style-attribute(right, left, 75px);
+          }
+          .scrollbar-track.track-horizontal {
+            display: none;
+          }
+        }
+      }
+      .landing-page-todo-ctr {
+        .pending-courses-container {
+          .module-listing {
+            .pending-courses {
+              &.full-screen-module-list-item-container {
+                height: 360px;
+                margin: 5px 20px;
+                border-radius: 25px !important;
+                &:first-child {
+                  @include make-dir-style-attribute(
+                    margin-left,
+                    margin-right,
+                    5px
+                  );
+                }
+                .image-and-lock {
+                  .image {
+                    border-radius: 25px 25px 0 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.corporate-learner-landing-page {
+      .full-screen-module-list-item-container {
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        .module-progress-percentage-bar {
+          margin: 0 18px;
+        }
+      }
+      .tabs-container {
+        .tab-item {
+          @include hover-and-active("&") {
+            opacity: 1;
+          }
+          .tab-item-text {
+            color: #585561;
+            @include fontMedium;
+          }
+        }
+      }
+    }
+
+    .widget-view-all {
+      position: absolute;
+      bottom: 70px;
+      @include make-dir-style-attribute(right, left, 50px);
+      .app-button {
+        @include fontBoldMedium;
+      }
+    }
+  }
+}

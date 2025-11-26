@@ -1,0 +1,53 @@
+diff --git a/node_modules/react-mini-router/.DS_Store b/node_modules/react-mini-router/.DS_Store
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/react-mini-router/lib/.DS_Store b/node_modules/react-mini-router/lib/.DS_Store
+new file mode 100644
+index 0000000..5008ddf
+Binary files /dev/null and b/node_modules/react-mini-router/lib/.DS_Store differ
+diff --git a/node_modules/react-mini-router/lib/RouterMixin.js b/node_modules/react-mini-router/lib/RouterMixin.js
+index e4d7353..aee2df7 100644
+--- a/node_modules/react-mini-router/lib/RouterMixin.js
++++ b/node_modules/react-mini-router/lib/RouterMixin.js
+@@ -91,7 +91,12 @@ module.exports = {
+         var matchedRoute = this.matchRoute(parsedPath);
+ 
+         if (matchedRoute) {
+-            return matchedRoute.handler.apply(this, matchedRoute.params.concat(queryParams));
++            const args = matchedRoute.params.concat(queryParams);
++            return this.suspenseWrapper({
++                handler: matchedRoute.handler,
++                args: args,
++                originalUrl: matchedRoute.originalUrl
++            })
+         } else if (this.notFound) {
+             return this.notFound(parsedPath, queryParams);
+         } else {
+@@ -142,6 +147,7 @@ module.exports = {
+             if (matches) {
+                 matchedRoute.handler = route.handler;
+                 matchedRoute.params = matches.slice(1, route.params.length + 1);
++                matchedRoute.originalUrl = route.originalUrl;
+ 
+                 return true;
+             }
+@@ -227,7 +233,7 @@ function processRoutes(root, routes, component) {
+             handler = routes[path];
+             handlerFn = component[handler];
+ 
+-            patterns.push({ pattern: pattern, params: keys, handler: handlerFn });
++            patterns.push({ pattern: pattern, params: keys, handler: handlerFn, originalUrl: path });
+         }
+     }
+ 
+@@ -235,6 +241,10 @@ function processRoutes(root, routes, component) {
+ }
+ 
+ function parseSearch(str) {
++
++    if (str === "") {
++        return {};
++    }
+     var parsed = {};
+ 
+     if (str.indexOf('?') === 0) str = str.slice(1);

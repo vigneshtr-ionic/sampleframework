@@ -1,0 +1,65 @@
+trigger: none  # manually triggered or CI on changes
+
+parameters:
+  - name: buildNumber
+    type: string
+    default: '2025.7.1b'
+  - name: deploymentRegion
+    type: string
+    default: 'regression'
+
+pool:
+  vmImage: windows-latest
+
+jobs:
+- job: TriggerPipelines
+  displayName: 'Trigger Data science Pipelines'
+  steps:
+    - checkout: none
+    - task: TriggerPipeline@2
+      inputs:
+        serviceConnection: 'PipelineTrigger-Devops'
+        project: '64b12c24-8295-4a8c-8835-110972d01b9a'
+        Pipeline: 'Build'
+        buildDefinition: '639'
+        Branch: '$(Build.SourceBranch)'
+        buildapiversion: '6.0'
+        VariableInput: >
+          {
+            'deploymentRegion': '${{ parameters.deploymentRegion }}',
+            'buildNumber': '${{ parameters.buildNumber }}'
+          }
+    - task: TriggerPipeline@2
+      inputs:
+        serviceConnection: 'PipelineTrigger-Devops'
+        project: '64b12c24-8295-4a8c-8835-110972d01b9a'
+        Pipeline: 'Build'
+        buildDefinition: '638'
+        Branch: '$(Build.SourceBranch)'
+        buildapiversion: '6.0'
+        VariableInput: |
+          {
+            'deploymentRegion': '${{ parameters.deploymentRegion }}',
+            'buildNumber': '${{ parameters.buildNumber }}'
+          }
+    - task: TriggerPipeline@2
+      inputs:
+        serviceConnection: 'PipelineTrigger-Devops'
+        project: '64b12c24-8295-4a8c-8835-110972d01b9a'
+        Pipeline: 'Build'
+        buildDefinition: '673'
+        Branch: '$(Build.SourceBranch)'
+        buildapiversion: '6.0'
+        VariableInput: |
+          {
+            'deploymentRegion': '${{ parameters.deploymentRegion }}',
+            'buildNumber': '${{ parameters.buildNumber }}'
+          }
+    # - task: TriggerPipeline@2
+    #   inputs:
+    #     serviceConnection: 'PipelineTrigger-Devops'
+    #     project: 'ef53fb45-f19c-42de-ad48-e528f06b0ab7'
+    #     Pipeline: 'Build'
+    #     buildDefinition: '522'
+    #     Branch: '$(Build.SourceBranch)'
+    #     buildapiversion: '6.0'

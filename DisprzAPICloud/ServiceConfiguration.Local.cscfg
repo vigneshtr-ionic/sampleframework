@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="DisprzAPICloud" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="5" osVersion="*" schemaVersion="2015-04.2.6">
+  <Role name="WebAPIService">
+    <Instances count="1" />
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" value="UseDevelopmentStorage=true" />
+      <Setting name="APPINSIGHTS_INSTRUMENTATIONKEY" value="41911e7e-1750-4e02-b957-e232c7d2023f" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.Enabled" value="true" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="Disprz" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="MIIBnQYJKoZIhvcNAQcDoIIBjjCCAYoCAQAxggFOMIIBSgIBADAyMB4xHDAaBgNVBAMME1dpbmRvd3MgQXp1cmUgVG9vbHMCEDXIiN/P/m+PQAXdrMo4xdAwDQYJKoZIhvcNAQEBBQAEggEAAgzaNi91ZQLWOVkFQJOKZ+CmIisBG6Uey3KHbgb87NYq5yJr6Jh14l/XbYkOzf8suwvtJ7J8G6NCo+BEZZLXR35DwfqOqXYB42UyIKF1C77EW2RLtU6A2fSUzD7q/8BEJvHMT1sYVSkLL3jaOIZL7+0FtHhpwT3HnY2i8P6z01gKOQwP7oXMljrUPRTwiVhG5LPjIq07GqM5vBXHcIb+Cc6Za1+O+bwnQdnDgIWiWkaAFMjSg2l3vFfmwBYj3CshAoru/PXZ6GtU3xpQuIEfNgSqe94SiZu5/qPOwxQdJv9UyV4uU0Mq924e6x0978OUDrWG7mL/JA7B+wZUoK/shDAzBgkqhkiG9w0BBwEwFAYIKoZIhvcNAwcECOL1dxtzUSYcgBArjEomrt22MGDJrBEM/X0p" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="2021-02-24T23:59:59.0000000+05:30" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteForwarder.Enabled" value="true" />
+    </ConfigurationSettings>
+    <Certificates>
+      <Certificate name="Disprz" thumbprint="C0F1E8838EC162F1AAFFC36C81EAF3BBD9392529" thumbprintAlgorithm="sha1" />
+      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="A3517FE6933CF9C64249E6586F91B6317B90C92A" thumbprintAlgorithm="sha1" />
+    </Certificates>
+  </Role>
+</ServiceConfiguration>

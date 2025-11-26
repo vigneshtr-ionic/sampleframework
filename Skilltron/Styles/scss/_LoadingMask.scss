@@ -1,0 +1,38 @@
+.loading-mask-overlay {
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(black, 0.5);
+  position: absolute;
+  top: 0;
+  @include center-content-inside-div;
+  align-items: center;
+  z-index: 600; // Some high number. Can be bumped up, as needed.
+
+  .loading-content{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    .disprz-loader{
+      height:75px;
+    }
+  }
+
+  &.show {
+    display: flex !important;
+  }
+
+  .loading-mask-message {
+    color: white;
+    // padding: 10px;
+    // padding-top: 30px;
+    @include make-dir-style-attribute(margin-left,margin-right,10px);
+    margin-top:10px;
+    @include fontLarge;
+    @include media-xs-devices {
+      @include mobile-fontLarge;
+    };
+  }
+
+}

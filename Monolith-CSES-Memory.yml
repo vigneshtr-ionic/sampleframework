@@ -1,0 +1,199 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- none
+
+variables:
+  solution: '**\CSES-APISolution.sln'
+  serviceName: ''
+  vnetName: ''
+  vmSize: ''
+  stgAccount: ''
+  stgContainer: ''
+  stgKey: ''
+  stgPrefix: ''
+  stgUrl: ''
+  deploymentConfiguration: ''
+  deploymentListenerConfiguration: ''
+  resourceGroup: ''
+  listenerResourceGroup: ''
+  url_cscfg: ''
+  url_cspkg: ''
+  listenerServiceName: ''
+  listenerVnetName: ''
+  listenerVmSize: ''
+  listenerstgPrefix: ''
+  listenerurl_cscfg: ''
+  listenerurl_cspkg: ''
+  weburl_cscfg: ''
+  weburl_cspkg: ''
+  APICloudServiceName: ''
+  WebCloudServiceName: ''
+  ListenerCloudServiceName: ''
+  publicIpApi: ''
+  publicIpWeb: ''
+  publicIpListener: ''
+  vmCount: ''
+  apiParameterJson: ''
+  apiTemplateJson: ''
+  webParameterJson: ''
+  webTemplateJson: ''
+  listenerParameterJson: ''
+  listenerTemplateJson: ''
+  
+
+stages:
+    
+- stage: API
+  displayName: 'API Service'
+  jobs:
+  - job: BuildAndDeployAPI
+    displayName: 'Build and Deploy API'
+    pool:
+      vmImage: 'windows-latest'
+    steps:
+    - checkout: self
+      fetchDepth: -1
+    - task: PowerShell@2 
+      displayName: Setting Variables for build
+      inputs:
+        targetType: filePath
+        filePath: cloudservices_variables.ps1
+      env:
+        variables: env
+
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: 'env | sort'
+
+    - task: replacetokens@5
+      displayName: Replacing variables in deployment file
+      inputs:
+        targetFiles: |
+          CSES-API/ServiceConfiguration.Cloud.cscfg
+          CSES-API/ServiceConfiguration.Local.cscfg
+          CSES-API/ServiceDefinition.csdef
+          WebAPIService/Startup/iisconfigchanges.cmd
+          WebAPIService/Startup/iislistenerconfigchanges.cmd
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          $originalCfgFile = "$(Build.SourcesDirectory)\CSES-API\ServiceConfiguration.Cloud.cscfg"
+                    
+          # Read the original file
+          $content = Get-Content $originalCfgFile
+          
+          # Replace tokens with environment variables (modify variable names as needed)
+          $content = $content.Replace("__INSTRUMENTATIONKEY__", $env:instrumentationKey)
+          
+          # Save the transformed content to a new file
+          Set-Content -Path $originalCfgFile -Value $content
+          
+          Write-Host "Transformed configuration file saved to: $originalCfgFile"
+
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          $originalCfgFile = "$(Build.SourcesDirectory)\WebAPIService\ApplicationInsights.config"
+                    
+          # Read the original file
+          $content = Get-Content $originalCfgFile
+          
+          # Replace tokens with environment variables (modify variable names as needed)
+          $content = $content.Replace("__INSTRUMENTATIONKEY__", $env:instrumentationKey)
+          
+          # Save the transformed content to a new file
+          Set-Content -Path $originalCfgFile -Value $content
+          
+          Write-Host "Transformed configuration file saved to: $originalCfgFile"
+    - task: NuGetCommand@2
+      displayName: 'NuGet restore Solution'
+      inputs:
+        restoreSolution: '**\CSES-APISolution.sln'
+        feedsToUse: config
+        nugetConfigPath: Nuget.config
+        externalFeedCredentials: 'DisprzFeatureTracker_New'
+  
+  
+    - task: VSBuild@1
+      displayName: "Build Solution"
+      inputs:
+        solution: '**\CSES-APISolution.sln'
+        msbuildArgs: '/t:Publish /p:DeployOnBuild=true /p:AutomatedBuild=True  /p:TargetProfile=Cloud /p:PublishDir=%SYSTEM_DEFAULTWORKINGDIRECTORY%/Debug/publish'
+        configuration: '$(deploymentConfiguration)'
+
+    - task: CopyFiles@2
+      displayName: "Copy Files"
+      inputs:
+        SourceFolder: 'CSES-API/%SYSTEM_DEFAULTWORKINGDIRECTORY%/Debug/publish'
+        Contents: '**'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+    - task: CopyFiles@2
+      displayName: "Copy CSdef"
+      inputs:
+        SourceFolder: 'CSES-API'
+        Contents: '*.csdef'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+    - task: AzureFileCopy@6
+      inputs:
+        SourcePath: '$(Build.ArtifactStagingDirectory)\*'
+        azureSubscription: 'FreeCredit'
+        Destination: 'AzureBlob'
+        storage: '$(stgAccount)'
+        ContainerName: '$(stgContainer)'
+        BlobPrefix: '$(stgPrefix)'
+        AdditionalArgumentsForBlobCopy: '--recursive'
+    # - task: AzureFileCopy@6
+    #   condition: or(eq(variables['deploymentRegion'], 'amazonload'), eq(variables['deploymentRegion'], 'healthtest'))
+    #   inputs:
+    #     SourcePath: '$(Build.ArtifactStagingDirectory)\*'
+    #     azureSubscription: 'Prod_Subscription'
+    #     Destination: 'AzureBlob'
+    #     storage: '$(stgAccount)'
+    #     ContainerName: '$(stgContainer)'
+    #     BlobPrefix: '$(stgPrefix)'
+    #     AdditionalArgumentsForBlobCopy: '--recursive'
+  
+#Generate temp SAS token for 5 mins
+
+    - task: AzurePowerShell@5
+      inputs:
+        azureSubscription: 'FreeCredit'
+        ScriptType: 'InlineScript'
+        Inline: |
+          $account_name = ${env:stgAccount}
+                  $account_key = ${env:stgKey}
+                  $context = New-AzStorageContext -StorageAccountName $account_name -StorageAccountKey $account_key
+                  $sas = New-AzStorageAccountSASToken -Service Blob -ResourceType Service,Container,Object -Permission "rl" -ExpiryTime (Get-Date).AddMinutes(5) -Context $context
+                  $cspkg = ${env:URL_CSPKG} +'?'+ $sas
+                  $cscfg = ${env:URL_CSCFG} + '?' + $sas
+                  Write-Host $cspkg
+                  Write-Host $cscfg
+                  Write-Host ("##vso[task.setvariable variable=cspkg]$cspkg")             # output $cspkg in PowerShell to global variable cspkg
+                  Write-Host ("##vso[task.setvariable variable=cscfg]$cscfg")             # output $cscfg in PowerShell to global variable cscfg
+        azurePowerShellVersion: 'LatestVersion'
+
+#Azure Resource Manager template deployment
+    - task: AzureResourceManagerTemplateDeployment@3                              
+      inputs:
+        deploymentScope: 'Resource Group'
+        azureResourceManagerConnection: 'FreeCredit'
+        subscriptionId: '316f648e-20c5-4969-99e1-f261636638e1'
+        action: 'Create Or Update Resource Group'
+        resourceGroupName: '$(resourceGroup)'
+        location: 'Central India'
+        templateLocation: 'URL of the file'
+        csmFileLink: '$(apiTemplateJson)'
+        csmParametersFileLink: '$(apiParameterJson)'
+        overrideParameters: '-packageSasUri $(cspkg) -configurationSasUri $(cscfg) -cloudServiceName $(APICloudServiceName) -deploymentLabel deploy$(stgPrefix) -publicIPName $(publicIpApi)'
+        deploymentMode: 'Incremental'
+    
+ 

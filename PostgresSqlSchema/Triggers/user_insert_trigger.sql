@@ -1,0 +1,1 @@
+CREATE TRIGGER user_insert_trigger AFTER INSERT ON public.users FOR EACH ROW EXECUTE FUNCTION trgafterinsert_users();

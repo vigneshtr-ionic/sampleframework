@@ -1,0 +1,50 @@
+.application-settings-ctr {
+  height: 100%;
+  padding: 10px;
+  &.data-input-form {
+    .form-heading.small-heading {
+      @include fontNormal;
+    }
+    .input-item {
+      &.full-width {
+        width: 100%;
+        .input-label {
+          display: flex;
+          height: auto;
+          min-height: 36px;
+          align-items: center;
+          justify-content: flex-start;
+          width: calc(100% - 51px);
+        }
+        &.checkbox-ctr {
+          display: flex;
+          min-height: 36px;
+          align-items: center;
+        }
+        .expanding-textarea {
+          width: 100%;
+          .readonly{
+            opacity: 0.5;
+          }
+          @include input-placeholder{
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+  }
+  .settings-ctr {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    height: calc(100% - 100px);
+    overflow: auto;
+    margin-bottom: 10px;
+  }
+  .btn-ctr {
+    text-align: center;
+    height: 50px;
+  }
+
+}

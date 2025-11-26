@@ -1,0 +1,4222 @@
+$topic-batch-section-height: 60;
+$class-inprogress-notification-height: 70;
+$red-background: #c92434;
+$green-background: #00b37d;
+$orange-background: orange;
+
+.survey-element {
+  .topic-text {
+    flex-direction: row !important;
+    align-items: center;
+    .topic-description {
+      flex: 1;
+    }
+    .answerAnalyticsBtn {
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+    }
+  }
+}
+
+.feedback-analytics-container {
+  .heading-panel {
+    display: flex;
+    align-items: center;
+    &.full-width {
+      .title {
+        width: 99%;
+      }
+    }
+    .title {
+      width: 70%;
+      @include make-dir-style-value(text-align, left, right);
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    .batch-selector-container {
+      display: flex;
+      align-items: center;
+      @include fontNormal;
+      justify-content: flex-end;
+      .batch-title {
+        padding: 10px;
+      }
+      .Select-menu-outer {
+        .Select-option {
+          @include make-dir-style-value(text-align, left, right);
+          padding: 8px 10px;
+          @include fontNormal;
+        }
+      }
+    }
+    .close-alert-button {
+      z-index: 9;
+      @include make-dir-style-attribute(padding-right, padding-left, 10px);
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+      margin-top: 5px;
+      .app-icon {
+        fill: $light-forecolor-1;
+      }
+    }
+  }
+  &.survey-analytics-container {
+    .lesson-feedback-analytics-heading {
+      padding: 0;
+    }
+  }
+  .lesson-feedback-analytics-heading {
+    @include fontBoldLarge;
+    padding: 10px 0;
+    position: relative;
+    @include themeColor(background-color, $accent);
+    color: $light-forecolor-1;
+  }
+
+}
+
+.lesson-feedback-analytics-container {
+  &.analytics-container {
+    display: block;
+    width: 100%;
+    margin: 0;
+    height: calc(100% - 85px);
+    .questions-list-container {
+      width: 100%;
+      overflow: hidden;
+      overflow-y: auto;
+    }
+    .question-container {
+      @include make-dir-style-value(float, left, right);
+      width: 100%;
+      padding: 15px 0;
+      .individual-rating {
+        @include make-dir-style-value(float, left, right);
+        @include make-dir-style-attribute(margin-left, margin-right, 35px);
+        width: calc(100% - 35px);
+        &.agree_multiple_choice {
+          height: 200px;
+        }
+        &.satisfied_multiple_choice {
+          height: 250px;
+        }
+        &.yes_no {
+          height: 100px;
+        }
+      }
+      .question-serial {
+        @include make-dir-style-value(float, left, right);
+        width: 25px;
+        text-align: center;
+        height: 25px;
+        border-radius: 50%;
+        border: 1px solid;
+        line-height: 25px;
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      }
+      .question-text {
+        @include make-dir-style-value(float, left, right);
+        line-height: 30px;
+        @include fontBoldLarge;
+      }
+
+      .avg-rating {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        @include fontLarge;
+        @include make-dir-style-attribute(margin-left, margin-right, 35px);
+        .app-icon {
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      .answers, .answer-text {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        .answer-text {
+          @include make-dir-style-attribute(margin-left, margin-right, 35px);
+          padding: 15px 0;
+          width: calc(100% - 35px);
+        }
+        .answer-count {
+          width: 20px;
+          text-align: center;
+          height: 20px;
+          border-radius: 50%;
+          border: 1px solid;
+          line-height: 20px;
+          @include make-dir-style-value(float, left, right);
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        }
+        .answer-content {
+          @include make-dir-style-value(float, left, right);
+          width: calc(100% - 35px);
+          text-align: justify;
+        }
+      }
+    }
+  }
+}
+
+.survey-section {
+  padding: 0;
+  .close-alert-button {
+    right: 35px;
+  }
+  .survey-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+.lesson-planning {
+  .single-digit-sequence {
+    display: inline-block;
+    min-width: 20px;
+  }
+  .double-digit-sequence {
+    display: inline-block;
+    min-width: 26px;
+    @include make-dir-style-attribute(padding-right, padding-left, 5px);
+  }
+
+  .tabs-container {
+    &.more-tabs {
+      @include media-xs-devices {
+        .tab-item {
+          border: none;
+          &.topics-tab {
+            // color: $bg-color-k12;
+            // background-color: #dad7e9;
+            @include themeColor(background-color, $accent);
+            color: #fff;
+            padding: 0 5px;
+            .tab-item-icon {
+              // fill: $bg-color-k12;
+              fill: #fff;
+            }
+          }
+
+          &.buzz-tab {
+            // background-color: $buzz-bg-color;
+            @include themeColor(background-color, $accent);
+          }
+        }
+      }
+    }
+  }
+
+  &.online-mobile {
+    .lesson-planning-container {
+      height: calc(100% - 105px + 3px); // In mobile view tabs should be displayed in the bottom of screen
+    }
+  }
+
+  .lesson-planning-container {
+    height: calc(100% - 65px + 3px); // 3px for removing white seperator below top-bar container
+    width: 100%;
+    display: flex;
+    margin-top: -3px;
+    .lesson-activity-analytics-holder {
+      .lesson-activity-analytics {
+        &.widget-grid-ctr {
+          .lesson-activity-tab-content {
+            .widget-grid {
+              overflow-y: auto;
+              .data-row {
+                min-height: 40px;
+                line-height: 30px;
+                border-bottom: solid 1px #e2e8e9;
+              }
+            }
+          }
+        }
+      }
+    }
+    .done-reordering {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: solid 1px $lesson-planning-color-text;
+      &.lesson-reordering {
+        border-bottom: initial;
+      }
+      .summary-text {
+        padding: 0 10px;
+        margin: 5px;
+      }
+    }
+    .redownload-alert {
+      .alert-notification-icon {
+        height: 50px;
+        width: 50px;
+      }
+      .confirmation-text {
+        padding: 15px;
+      }
+      .notification-text {
+        text-transform: capitalize;
+        @include fontSmall;
+        padding-bottom: 15px;
+      }
+    }
+
+    &.is-mobile {
+      .lesson-listing {
+      }
+      .topic-listing {
+        width: 0%;
+        padding: 0px;
+      }
+    }
+    //to-do check
+    .assignment-form {
+      .attachment-buttons {
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .attachments-container {
+        .file-attachments-list {
+          @include occupy-full-width;
+          .attachment-item {
+            @include occupy-full-width;
+            padding: 5px 0;
+            & > * {
+              @include make-dir-style-value(float, left, right);
+            }
+            .attachment-file-type-icon {
+              height: 40px;
+              width: 40px;
+            }
+
+            .settings-container {
+              display: flex;
+              align-items: center;
+            }
+
+            .remove-attachment-btn, .selected-pointer {
+              @include make-dir-style-value(float, right !important, left !important);
+            }
+
+            .attachment-file-name {
+              line-height: 40px;
+              @include overflow-ellipsis;
+              width: calc(100% - 280px);
+            }
+            .download-attachment-btn {
+              @include make-dir-style-value(float, right, left);
+            }
+
+            .download-attachment {
+              .app-icon {
+                fill: $light-forecolor-1;
+              }
+            }
+            .selected-pointer {
+              width: 25px;
+              @include make-dir-style-attribute(margin-left, margin-right, -10px);
+              margin-top: 5px;
+            }
+            .loading-spinner {
+              height: 24px;
+              width: 24px;
+              margin: 6px 4px;
+            }
+          }
+        }
+      }
+    }
+    .live-class-inprogress-notification {
+      background-color: #41c9cd;
+      border-radius: #{$class-inprogress-notification-height}px 0 0 #{$class-inprogress-notification-height}px;
+      height: #{$class-inprogress-notification-height}px;
+      width: 180px;
+      display: flex;
+      align-items: center;
+      @include fontNormal;
+      color: white;
+      .app-icon {
+        height: #{$class-inprogress-notification-height - 10}px;
+        width: #{$class-inprogress-notification-height - 10}px;
+        background-color: white;
+        border-radius: 50%;
+        margin: 5px;
+      }
+      .inprogress-text {
+        text-align: center;
+        flex: 1;
+        padding: 0 10px;
+      }
+    }
+
+    &.floating-sidepanel {
+      .activity-viewer {
+        width: 100%;
+        padding: 0;
+      }
+      .lesson-listing {
+        position: absolute;
+        z-index: 9;
+        height: calc(100% - 60px);
+      }
+    }
+
+    &.collapsed {
+      .lesson-listing {
+        width: 0;
+        @include make-dir-style-attribute(margin-right, margin-left, 0);
+      }
+      .topic-listing {
+        width: 100%;
+        .topic-heading-plan-container {
+          .plan-deliver-container {
+            // width: calc(100% - 520px);
+            &.full-width {
+              width: 100%;
+            }
+          }
+          .delivery-element {
+            // width: 520px;
+          }
+
+        }
+        .topic-wrapper .topic-view .table-wrapper {
+          .topic-view-items.scroll.hide-activity-details {
+
+            .topic-delivery-table {
+              .topic-element {
+                // width: calc(100% - 520px);
+                color: $lesson-planning-color-more-light-bg;
+                .app-icon {
+                  fill: $lesson-planning-color-more-light-bg;
+                }
+                .topic-element-details {
+                  border-color: $lesson-planning-color-more-light-bg;
+                  .app-icon {
+                    fill: $lesson-planning-color-more-light-bg;
+                  }
+                  .topic-text .topic-title {
+                    color: inherit;
+                  }
+                  .personal-item-indicator {
+                    background-color: inherit;
+                  }
+                }
+              }
+            }
+            .topic-addition-container .topic-addition-overlay .app-button {
+              color: $lesson-planning-color-more-light-bg;
+              border-color: $lesson-planning-color-more-light-bg;
+              .app-icon {
+                fill: $lesson-planning-color-more-light-bg;
+              }
+            }
+            .special-class-header {
+              // width: calc(100% - 520px);
+              color: $lesson-planning-color-more-light-bg;
+            }
+
+          }
+          .topic-view-items.absolute-position {
+            // width: calc(100% - 520px);
+            //ramesh
+          }
+        }
+      }
+      .activity-viewer {
+        width: 100%;
+        padding: 0;
+      }
+    }
+
+    .topic-view-activity-selector {
+      .assignment-activity {
+        /* display: none;*/
+      }
+
+      &.in-class {
+        .assessments-category {
+          .quiz-activity {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .lesson-activity-analytics.widget-grid-ctr {
+      margin-top: 10px;
+      border: 1px solid lightgray;
+      height: calc(100% - 10px);
+      overflow: auto;
+      .topic-view-header {
+        margin: 0;
+      }
+      .topic-details {
+        padding: 10px;
+        .topic-detail-row {
+          display: flex;
+          padding-bottom: 10px;
+          .topic-detail-item {
+            @include fontLarge;
+            .topic-detail-label {
+              @include fontBoldNormal;
+            }
+            .topic-detail-value {
+              @include fontNormal;
+              color: gray;
+            }
+          }
+
+        }
+      }
+      .quiz-analytics {
+        padding: 0;
+      }
+      .data-row.separator {
+        color: white;
+      }
+      .analytics-details.grid-widget {
+        margin: 0;
+        .widget-grid-ctr {
+          margin: 0;
+        }
+        .header-row {
+          @include fontNormal;
+          .header-text {
+            color: white;
+          }
+          .row-item {
+            color: white;
+          }
+        }
+        .sortable-icon {
+          svg {
+            fill: white;
+          }
+        }
+      }
+      .lesson-activity-tab-content {
+        height: calc(100% - 50px - 120px - 20px); // header, topic detail div and grid header
+        padding: 15px;
+        .panel-title, .analytics-details-header {
+          @include fontBoldNormal;
+        }
+        .widget-grid {
+          height: calc(100% - 60px - 50px);
+        }
+        .button-container {
+          @include make-dir-style-value(float, left, right);
+          width: 100%;
+        }
+      }
+      .analytics-more-button-container {
+        margin: 10px;
+      }
+      .progressbar-item {
+        .progressbar-text.negative-mark {
+          color: #c92434;
+        }
+      }
+    }
+    &.master-lesson-selected.only-teacher-level-lessons.current-topic-not-personalized { // If this is case, restrict some activity privileges
+      .activity-viewer { // WILL NOT WORK FOR PERSONALIZED TOPIC!!
+        .document-activity-viewer {
+          .download-manipulator, .mandatory-manipulator, .reupload-activity-button,
+          .download-activity-button, .add-interactive-question-btn {
+            display: none;
+          }
+        }
+        .weblink-container {
+          .weblink-change-button, .weblink-settings-button {
+            display: none;
+          }
+        }
+        .youtube-container {
+          .youtube-change-button {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+  .lesson-planning-container.empty-data {
+    justify-content: center;
+  }
+  .lesson-planning-tabbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    // background-color: $bg-color-k12;
+    background: $themeNeutral-8 !important;
+    // @include themeColor(background-color, $accentLight);
+    height: 60px;
+    margin-bottom: 5px;
+    position: relative;
+    top: -3px;
+    @include media-xs-devices {
+      display: block;
+      height: 65px;
+    }
+    .tabs-container {
+      @include media-xs-devices {
+        display: none;
+        // height: 100px;
+      }
+      width: 300px;
+      // margin: 0 auto !important;
+      position: relative;
+      top: -7px;
+      &.more-tabs {
+        @include media-md-devices-up {
+          // min-width: 500px;
+          width: 100%;
+          // max-width: 80%;
+        }
+      }
+
+      display: flex;
+      justify-content: center;
+      // background-color: $lesson-planning-color-light-bg;
+      .tab-item {
+        // color: #B0B8BC;
+        @include themeColor(color, $accentDark);
+        background-color: transparent !important;
+        // border-bottom: solid !important;
+        border-width: 0 !important;
+        height: 56px;
+        // @include themeColor(border-color, $accentLight);
+        @include fontNormal;
+        @include media-xs-devices {
+          @include mobile-fontSmall;
+        }
+        //border-bottom: solid 1px $lesson-planning-color-text;
+        .app-icon {
+          // fill: #B0B8BC;
+          @include themeColor(fill, $accentDark);
+        }
+        & + .tab-item {
+          @include make-dir-style-attribute(margin-left, margin-right, 2px);
+        }
+        &.topics-tab {
+          // .tab-item-icon {
+          //   @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          // }
+        }
+        &.tab-item-ctr {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      &:not(.more-tabs) {
+        .tab-item {
+          border-radius: 0px !important;
+        }
+      }
+      .tab-item.left-tab {
+        border-radius: 0px !important;
+      }
+      .tab-item.right-tab {
+        border-radius: 0px !important;
+      }
+      .tab-item.active-tab {
+        position: relative;
+        top: 2px;
+        @include themeColor(color, $accentDark);
+        // @include themeColor(border-color, $accentDark);
+        // border-bottom: solid !important;
+        // border-width: 4px !important;
+        background-color: #fff !important;
+        transition: border-color 0.3s, color 0.3s;
+        @include fontBoldNormal;
+        @include media-xs-devices {
+          @include mobile-fontBoldSmall;
+        }
+        .app-icon {
+          @include themeColor(fill, $accentDark);
+          transition: fill 0.3s;
+        }
+        border: none;
+        & > div:first-child {
+          position: relative;
+          //width: 50%;
+          width: auto;
+        }
+        @include media-sm-devices-down {
+          width: initial;
+        }
+        //border-bottom-width: 4px;
+      }
+      .tab-item-pointer {
+        height: 0px !important;
+        width: 90px !important;
+        &.active-tab {
+          @include themeColor(border-color, $accentDark);
+          border-bottom: solid !important;
+          border-width: 4px !important;
+        }
+      }
+      .tab-item-pointer.active-tab:after, .tab-item-pointer.active-tab:before {
+        top: 100%;
+        left: 50%;
+        border: solid transparent;
+        content: " ";
+        height: 0;
+        width: 0;
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .tab-item-pointer.active-tab:after {
+        border-color: rgba(136, 183, 213, 0);
+        // @include themeColor(border-top-color, $accentLight);
+        border-top-color: $themeNeutral-8;
+        border-width: 8px;
+        margin-left: -8px;
+        top: -1px;
+        transition: border-color 0.3s, border-width 0.3s;
+      }
+      .tab-item-pointer.active-tab:before {
+        border-color: rgba(194, 225, 245, 0);
+        @include themeColor(border-top-color, $accentDark);
+        border-width: 13px;
+        margin-left: -13px;
+        transition: border-color 0.3s, border-width 0.3s;
+      }
+      .tab-item-pointer:after, .tab-item-pointer:before {
+        top: 100%;
+        left: 50%;
+        border: solid transparent;
+        content: " ";
+        height: 0;
+        width: 0;
+        position: absolute;
+        pointer-events: none;
+      }
+
+      .tab-item-pointer:after {
+        border-color: rgba(136, 183, 213, 0);
+        border-top-color: #fff;
+        border-width: 0px;
+        margin-left: -7px;
+        top: 35px;
+        transition: border-width 0.3s, border-color 0.3s;
+      }
+      .tab-item-pointer:before {
+        border-color: rgba(194, 225, 245, 0);
+        @include themeColor(border-top-color, $accentDark);
+        border-width: 0px;
+        margin-left: -13px;
+        transition: border-width 0.3s, border-color 0.3s;
+      }
+    }
+
+    .course-info {
+      @include make-dir-style-attribute(padding-right, padding-left, 0);
+      @include media-sm-devices-up {
+        flex: 1;
+        height: 100%;
+      }
+      .course-detail-container {
+        display: flex;
+        color: white;
+        height: 50px;
+        flex: 1;
+        margin-top: 7px;
+        @include fontBoldLarge;
+        @include media-xs-devices {
+          margin-top: 3px;
+          padding: 2px;
+        }
+        @include media-xs-devices {
+          // padding: 5px;
+          @include mobile-fontBoldLarge;
+        }
+        .course-image {
+          border: solid 1px white;
+          background-size: contain;
+          width: 66px;
+          height: 50px;
+          @include media-xs-devices {
+            width: 60px;
+            height: 45px;
+          }
+        }
+        .course-data-name {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          @include overflow-ellipsis;
+          white-space: inherit;
+          @include fontMedium;
+        }
+        .summary-text {
+          display: flex;
+          // align-items: center;
+          @include fontLarge;
+          flex: 1;
+          text-overflow: ellipsis;
+          @include make-dir-style-attribute(padding-left, padding-right, 5px);
+          // flex: 1;
+          // padding-top: 5px;
+          @include media-xs-devices {
+            padding-top: 15px;
+          }
+          @include make-dir-style-value(text-align, left !important, right !important);
+          // padding-top: 10px;
+          height: fit-content !important;
+          position: relative;
+          top: 50% !important;
+          transform: translate(0, -50%);
+          // color: #fff !important;
+          @include themeColor(color, $accentDark);
+          flex-direction: column;
+          line-height: 1;
+          a {
+            // color: #fff;
+            @include themeColor(color, $accent);
+            @include make-dir-style-value(text-align, left, right);
+            @include fontSmall;
+            padding-top: 3px;
+            text-decoration: underline;
+            cursor: pointer;
+            width: fit-content;
+            @include hover-and-active("&") {
+              @include themeColor(color, $accent);
+            }
+          }
+        }
+        .course-level-dropdown {
+          @include fontSmall;
+          line-height: initial;
+          .user-context-item {
+            .app-icon {
+              @include make-dir-style-attribute(padding-right, padding-left, 5px);
+            }
+          }
+        }
+      }
+
+    }
+    .manage-students-button-container {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+
+      .manage-students-button {
+        margin: 0 10px;
+        color: white;
+        background-color: transparent;
+        border-color: white;
+        @include fontSmall;
+        border-radius: 12px;
+        /*Changed as it is not aligned in iPad*/
+        height: 50px;
+        width: 140px;
+        display: flex;
+        align-items: center;
+        @include media-md-devices {
+          width: 120px;
+        }
+        .app-button-label {
+          line-height: 1;
+          display: flex;
+          align-items: center;
+        }
+
+        .app-icon {
+          fill: white;
+          /*Addedd as it is not aligned in iPad*/
+          margin: 0 auto;
+        }
+        @include hover-and-active("&") {
+          background-color: darken($bg-color-k12, 10%);
+        }
+      }
+    }
+  }
+
+  // .lesson-planning-tabbar {
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+  //   // background-color: $bg-color-k12;
+  //   background: #fff !important;
+  //   .tab-container{
+  //     &.lesson{
+  //       .tab-item{
+  //         margin-top: 12px;
+  //       }
+  //       background: #8E9193 !important;
+  //       height: 100% !important;
+  //       display: flex !important;
+  //       justify-content: center !important;
+  //     }
+  //     width: 100%;
+  //   }
+  //   height: 65px;
+  //   position: relative;
+  //   top: -3px;
+  //   .tabs-container {
+  //     width: 300px;
+  //     &.more-tabs {
+  //       @include media-md-devices-up {
+  //         width: 500px;
+  //       }
+  //     }
+  //
+  //     display: flex;
+  //     justify-content: center;
+  //     // background-color: $lesson-planning-color-light-bg;
+  //     .tab-item {
+  //       color: white;
+  //       @include themeColor(background-color, $accent);
+  //       border: solid 2px white;
+  //       @include fontNormal;
+  //       @include media-xs-devices {
+  //         @include mobile-fontSmall;
+  //       }
+  //       //border-bottom: solid 1px $lesson-planning-color-text;
+  //       .app-icon {
+  //         fill: white;
+  //       }
+  //       & + .tab-item {
+  //         @include make-dir-style-attribute(margin-left, margin-right, 2px);
+  //       }
+  //       &.topics-tab {
+  //         .tab-item-icon {
+  //           @include make-dir-style-attribute(margin-left, margin-right, 10px);
+  //         }
+  //       }
+  //     }
+  //     &:not(.more-tabs){
+  //       .tab-item{
+  //         border-radius: 50px;
+  //       }
+  //     }
+  //     .tab-item.left-tab {
+  //       @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 50px);
+  //       @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 50px);
+  //     }
+  //     .tab-item.right-tab {
+  //       @include make-dir-style-attribute(border-top-right-radius, border-top-left-radius, 50px);
+  //       @include make-dir-style-attribute(border-bottom-right-radius, border-bottom-left-radius, 50px);
+  //     }
+  //     .tab-item.active-tab {
+  //       @include themeColor(color, $accent);
+  //       background-color: #fff !important;
+  //       @include fontBoldNormal;
+  //       @include media-xs-devices {
+  //         @include mobile-fontBoldSmall;
+  //       }
+  //       .app-icon {
+  //         @include themeColor(fill, $accent);
+  //       }
+  //       border: none;
+  //       & > div:first-child {
+  //         position: relative;
+  //         //width: 50%;
+  //         width: auto;
+  //       }
+  //       @include media-sm-devices-down {
+  //         width: initial;
+  //       }
+  //       //border-bottom-width: 4px;
+  //     }
+  //   }
+  //
+  //   .course > .tabs-container {
+  //     width: 300px;
+  //     margin: 0 auto !important;
+  //     &.more-tabs {
+  //       @include media-md-devices-up {
+  //         width: 500px;
+  //       }
+  //     }
+  //
+  //     display: flex;
+  //     justify-content: center;
+  //     // background-color: $lesson-planning-color-light-bg;
+  //     .tab-item {
+  //       color: #B0B8BC;
+  //       background-color: #fff !important;
+  //       border-bottom: solid !important;
+  //       border-width: 0 0 2px 0 !important;
+  //       @include themeColor(border-color, $accent);
+  //       @include fontNormal;
+  //       @include media-xs-devices {
+  //         @include mobile-fontSmall;
+  //       }
+  //       //border-bottom: solid 1px $lesson-planning-color-text;
+  //       .app-icon {
+  //         fill: #B0B8BC;
+  //       }
+  //       & + .tab-item {
+  //         @include make-dir-style-attribute(margin-left, margin-right, 2px);
+  //       }
+  //       &.topics-tab {
+  //         .tab-item-icon {
+  //           @include make-dir-style-attribute(margin-left, margin-right, 10px);
+  //         }
+  //       }
+  //     }
+  //     &:not(.more-tabs){
+  //       .tab-item{
+  //         border-radius: 0px !important;
+  //       }
+  //     }
+  //     .tab-item.left-tab {
+  //         border-radius: 0px !important;
+  //     }
+  //     .tab-item.right-tab {
+  //         border-radius: 0px !important;
+  //     }
+  //     .tab-item.active-tab {
+  //       position: relative;
+  //       top: 2px;
+  //       @include themeColor(color, $accent);
+  //       @include themeColor(border-color, $accent);
+  //       border-bottom: solid !important;
+  //       border-width: 4px !important;
+  //       background-color: #fff !important;
+  //       transition: border-color 0.3s , color 0.3s;
+  //       @include fontBoldNormal;
+  //       @include media-xs-devices {
+  //         @include mobile-fontBoldSmall;
+  //       }
+  //       .app-icon {
+  //         @include themeColor(fill, $accent);
+  //         transition: fill 0.3s;
+  //       }
+  //       border: none;
+  //       & > div:first-child {
+  //         position: relative;
+  //         //width: 50%;
+  //         width: auto;
+  //       }
+  //       @include media-sm-devices-down {
+  //         width: initial;
+  //       }
+  //       //border-bottom-width: 4px;
+  //     }
+  //     .tab-item.active-tab:after, .tab-item.active-tab:before {
+  //       top: 100%;
+  //       left: 50%;
+  //       border: solid transparent;
+  //       content: " ";
+  //       height: 0;
+  //       width: 0;
+  //       position: absolute;
+  //       pointer-events: none;
+  //     }
+  //
+  //     .tab-item.active-tab:after {
+  //       border-color: rgba(136, 183, 213, 0);
+  //       border-top-color: #fff;
+  //       border-width: 7px;
+  //       margin-left: -7px;
+  //       top: 35px;
+  //       transition: border-color 0.3s , border-width 0.3s;
+  //     }
+  //     .tab-item.active-tab:before {
+  //       border-color: rgba(194, 225, 245, 0);
+  //       @include themeColor(border-top-color, $accent);
+  //       border-width: 13px;
+  //       margin-left: -13px;
+  //       transition: border-color 0.3s , border-width 0.3s;
+  //     }
+  //     .tab-item:after, .tab-item:before {
+  //       top: 100%;
+  //       left: 50%;
+  //       border: solid transparent;
+  //       content: " ";
+  //       height: 0;
+  //       width: 0;
+  //       position: absolute;
+  //       pointer-events: none;
+  //     }
+  //
+  //     .tab-item:after {
+  //       border-color: rgba(136, 183, 213, 0);
+  //       border-top-color: #fff;
+  //       border-width: 0px;
+  //       margin-left: -7px;
+  //       top: 35px;
+  //       transition: border-width 0.3s , border-color 0.3s;
+  //     }
+  //     .tab-item:before {
+  //       border-color: rgba(194, 225, 245, 0);
+  //       @include themeColor(border-top-color, $accent);
+  //       border-width: 0px;
+  //       margin-left: -13px;
+  //       transition: border-width 0.3s ,  border-color 0.3s;
+  //     }
+  //   }
+  //
+  //
+  //   .course-info {
+  //     background: #8E9193;
+  //     margin: 0 !important;
+  //     padding: 8px 11px !important;
+  //     min-width: 33.2%;
+  //     @include media-sm-devices-up {
+  //       flex: 1;
+  //       @include make-dir-style-attribute(margin-left, margin-right, 10px);
+  //     }
+  //     .course-detail-container {
+  //       display: flex;
+  //       color: white;
+  //       height: 50px;
+  //       flex: 1;
+  //       @include fontBoldLarge;
+  //       @include media-xs-devices {
+  //         padding: 5px;
+  //         @include mobile-fontBoldLarge;
+  //       }
+  //       .course-image {
+  //         border: solid 1px white;
+  //         background-size: contain;
+  //         width: 66px;
+  //         height: 50px;
+  //         @include media-xs-devices {
+  //           width: 60px;
+  //           height: 45px;
+  //         }
+  //       }
+  //       .summary-text {
+  //         display: flex;
+  //         align-items: center;
+  //         @include fontLarge;
+  //         text-overflow: ellipsis;
+  //         @include make-dir-style-attribute(padding-left, padding-right, 5px);
+  //         flex: 1;
+  //         padding-top: 5px;
+  //       }
+  //     }
+  //
+  //   }
+  //   .manage-students-button-container {
+  //     flex: 1;
+  //     display: flex;
+  //     justify-content: flex-end;
+  //
+  //     .manage-students-button {
+  //       margin: 0 10px;
+  //       color: white;
+  //       background-color: transparent;
+  //       border-color: white;
+  //       @include fontSmall;
+  //       border-radius: 12px;
+  //       /*Changed as it is not aligned in iPad*/
+  //       height: 50px;
+  //       width: 140px;
+  //       display: flex;
+  //       align-items: center;
+  //       @include media-md-devices {
+  //         width: 120px;
+  //       }
+  //       .app-button-label {
+  //         line-height: 1;
+  //         display: flex;
+  //         align-items: center;
+  //       }
+  //
+  //       .app-icon {
+  //         fill: white;
+  //         /*Addedd as it is not aligned in iPad*/
+  //         margin: 0 auto;
+  //       }
+  //       @include hover-and-active("&") {
+  //         background-color: darken($bg-color-k12, 10%);
+  //       }
+  //     }
+  //   }
+  // }
+  .empty-buzz-ctr {
+    // background-color: $buzz-bg-color;
+    background-color: #fff !important;
+    .app-button .app-icon, .app-icon {
+      // fill: $light-forecolor-1 !important;
+      @include themeColor(fill, $accent);
+    }
+    // .app-button {
+    //   background-color: #fff !important;
+    //   @include themeColor(color, $accent);
+    //   border-color: transparent !important;
+    //   @include hover-and-active("&") {
+    //     // background-color: rgba(255, 255, 255, 0.3) !important;
+    //     // @include themeColor(background-color, $accent);
+    //
+    //     color: #fff !important;
+    //     // background-color: #fff !important;
+    //     // @include themeColor(background-color, $accent, !important);
+    //     border-color: transparent !important;
+    //   }
+    // }
+    .summary-text {
+      // color: $light-forecolor-1 !important;
+      @include themeColor(color, $accent, !important);
+      // border-color: $light-forecolor-1;
+      @include themeColor(border-color, $accent);
+    }
+  }
+  .course-buzz {
+    padding: 0;
+    background-color: $buzz-bg-color;
+    overflow-y: auto;
+    .buzz-item-container {
+      padding: 0 80px;
+      @include media-md-devices-down {
+        padding: 0 10px;
+      }
+    }
+    &.buzz-empty-view {
+      // background-color: $buzz-bg-color;
+      background-color: #fff !important;
+      .app-button .app-icon, .app-icon {
+        // fill: $light-forecolor-1 !important;
+        @include themeColor(fill, $accent, !important);
+      }
+      // .app-button {
+      //   background-color: #fff !important;
+      //   @include themeColor(color, $accent);
+      //   border-color: transparent !important;
+      //   @include hover-and-active("&") {
+      //     // background-color: rgba(255, 255, 255, 0.3) !important;
+      //     // @include themeColor(background-color, $accent);
+      //     color: #fff !important;
+      //     // @include themeColor(background-color, $accent, !important);
+      //     border-color: transparent !important;
+      //   }
+      // }
+      .summary-text {
+        // color: $light-forecolor-1 !important;
+        @include themeColor(color, $accent, !important);
+        // border-color: $light-forecolor-1;
+        @include themeColor(border-color, $accent);
+      }
+    }
+    .new-buzz-post-btn {
+      bottom: 0;
+      @include media-xs-devices {
+        bottom: 40px;
+      }
+    }
+  }
+
+  .course-forum {
+    height: calc(100% - 65px); // minus subject forum tab heights
+
+    @include media-xs-devices {
+      height: calc(100% - 105px);
+    }
+    .course-buzz-analytics {
+      padding: 0 15px;
+      height: 100%;
+      // background: linear-gradient(to top, #355C95, #2f4e7e);
+      // background-color: $lesson-planning-color-light-bg;
+      @include themeColor(background-color, $accent);
+      @include media-sm-devices {
+        padding: 0;
+      }
+      .lesson-heading-text { // Repeating from .lesson-listing CSS
+        display: flex;
+        height: 50px;
+        color: $light-forecolor-1;
+        align-items: center;
+        padding: 0 10px;
+        margin-top: 10px;
+        @include fontBoldLarge;
+        @include media-xs-devices {
+          padding: 0 10px;
+          @include mobile-fontBoldLarge;
+        }
+        .app-icon {
+          // @include themeColor(fill, $accent);
+          fill: #fff !important;
+          width: 30px;
+          height: 30px;
+          @include make-dir-style-attribute(margin-right, margin-left, 8px);
+        }
+      }
+      .buzz-analytics-tile-container {
+        display: flex;
+        flex-wrap: wrap;
+        .buzz-analytics-tile {
+          width: 45%;
+          height: 100px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          margin: 9px;
+          padding: 0 20px;
+          border-radius: 15px;
+          // background-color: rgb(77, 109, 158);
+          @include themeColor(background-color, $accentLight);
+
+          @include media-md-devices-down {
+            margin: 7px;
+          }
+
+          @include media-sm-devices-up {
+            margin: 5px;
+          }
+
+          .scalar-display-caption {
+            // color: #2FCACA;
+            color: #fff !important;
+            @include fontNormal;
+            text-align: center;
+          }
+          .icon-and-value {
+            align-items: center;
+            .scalar-display-value {
+              color: $light-forecolor-1;
+              @include media-sm-devices-up {
+                height: 36px;
+                line-height: 36px;
+              }
+            }
+            .app-icon {
+              width: 50px;
+              height: 50px;
+              margin-right: 5px;
+              // fill: #85a1c7;
+              fill: #efefef;
+              @include media-md-devices-down {
+                width: 40px;
+                height: 40px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .activity-viewer {
+    background-color: white;
+    height: 100%;
+    z-index: 2;
+    padding: 0; // adding for removing padding in assignment activity
+    .quiz-creator {
+      .large-button {
+        border: solid 1px;
+      }
+    }
+
+    .videoplayer-container {
+      height: 100%;
+      .restricted-element {
+        .local-overlay {
+          background: transparent;
+        }
+        height: 100%;
+        padding-top: 0;
+        .restricted {
+          height: calc(100% - 110px);
+          display: flex;
+          margin-top: 55px;
+          margin-bottom: 10px;
+          align-items: center;
+          color: $cancellation-color;
+          justify-content: center;
+          background: rgba(0, 0, 0, 0.1);
+          .app-icon {
+            fill: $cancellation-color;
+            height: 50px;
+            width: 50px;
+          }
+        }
+
+      }
+    }
+
+    .mandatory-manipulator {
+      display: none;
+    }
+
+    .weblink-container {
+      .weblink-activity-options {
+        .mandatory-manipulator { // Hiding Mandatory setting for Education
+          display: none;
+        }
+      }
+    }
+    .youtube-container {
+      .settings-container {
+        display: none;
+      }
+    }
+
+  }
+
+  .activity-viewer.full-width {
+    width: 100%;
+  }
+  .add-lesson-view {
+    // background-color: $lesson-planning-color-dark-bg;
+    // @include themeColor(background-color, $accentLight, !important);
+    background-color: #CBD0D3 !important;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    .lesson-item.lesson-addition {
+      margin-top: 25px;
+      display: flex;
+      align-items: center;
+    }
+    .expanding-textarea {
+      width: 60%;
+      @include make-dir-style-attribute(margin-right, margin-left, 25px);
+
+      @include fontLarge;
+    }
+    .lesson-heading-text {
+      display: flex;
+      align-items: center;
+      .app-icon {
+        // fill: $lesson-planning-color-text;
+        // fill: #fff !important;
+        fill: #000 !important;
+        width: 40px;
+        height: 40px;
+        @include make-dir-style-attribute(margin-right, margin-left, 8px);
+
+      }
+      .summary-text {
+        @include fontLarge;
+        // color: $lesson-planning-color-text;
+        // color: #fff !important;
+        color: #000 !important;
+      }
+    }
+  }
+  .floating-action-button {
+    @include themeColor(background-color, $accent);
+    @include hover-and-active("&") {
+      @include themeColor(background-color, $accentDark);
+    }
+  }
+
+  .lesson-planning-options-dropdown {
+    .Select.is-open {
+      @include themeColor(background-color, $accent);
+      .app-icon {
+        fill: #fff;
+      }
+    }
+    @include hover-and-active("&") {
+      @include themeColor(background-color, $accentLight);
+      .Select-value .Select-value-label .user-context-item .app-icon {
+        fill: #fff !important;
+      }
+    }
+
+    .Select-menu-outer {
+      border: initial;
+      border-top: solid 1px $dark-grey !important;
+      .Select-option {
+        background-color: white !important;
+
+        @include hover-and-active("&") {
+          background-color: $lesson-planning-color-hover !important;
+        }
+      }
+    }
+  }
+
+  .lesson-planning-options-dropdown {
+    min-width: 40px;
+    height: 50px;
+    @include make-dir-style-attribute(right, left, 0);
+    top: 0px;
+
+    .Select-arrow-zone {
+      display: none;
+    }
+    .Select-control {
+      width: 40px;
+      height: 50px;
+      background-color: transparent;
+      border: none !important;
+      .Select-multi-value-wrapper {
+        width: 100%;
+      }
+    }
+    .Select-input {
+      display: none;
+      padding: 0px;
+    }
+    .Select-value {
+      @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      width: 100%;
+      .app-icon {
+        transform: rotate(90deg);
+        fill: white;
+      }
+      .Select-value-label {
+        .user-context-item {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .app-icon {
+            // fill: #fff;
+            @include themeColor(fill, $accentLight);
+          }
+          .item-text {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .Select-menu-outer {
+      width: 210px;
+      @include make-dir-style-attribute(right, left, 1px);
+
+      @include fontSmall();
+      max-height: initial;
+      z-index: 102; // Above localized-overlay since this UI contains it
+      .Select-menu {
+        max-height: initial;
+      }
+      .Select-option {
+        padding: 2px 8px 2px 5px;
+        // color: $lesson-planning-color-forecolor;
+        @include themeColor(color, $accent);
+        border-bottom: solid 1px $dark-grey;
+        border-left: solid 1px $dark-grey;
+        border-right: solid 1px $dark-grey;
+
+        &:last-child {
+          border-bottom-right-radius: 0;
+          border-bottom-left-radius: 0;
+        }
+
+        .app-icon {
+          // fill: $lesson-planning-color-forecolor !important;
+          @include themeColor(fill, $accent);
+        }
+
+        .user-context-item {
+          display: flex;
+          align-items: center;
+        }
+      }
+    }
+  }
+  .topic-element.topic-class {
+    // margin: 8px 0;
+    // border-bottom: solid 1px $lesson-planning-color-text;
+    // border-top: solid 1px $lesson-planning-color-text;
+  }
+
+  .topic-element {
+    width: 100%;
+    position: relative;
+    &[disabled] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    @include media-xs-devices {
+      @include mobile-fontLarge;
+      padding: 0;
+      width: 100%;
+      @include make-dir-style-attribute(margin-right, margin-left, 0);
+    }
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    // removed color from personalise lesson
+    background-color: #F2F4F4;
+    color: #62717A;
+    margin-bottom: 3px;
+    padding: 8px 10px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    @include make-dir-style-attribute(margin-right, margin-left, 5px);
+
+    @include fontLarge;
+    @include hover-and-active("&") {
+      cursor: pointer;
+      background-color: #f9f9f9;
+    }
+
+    &.active {
+      @include themeColor(background-color, $accent);
+      .app-icon {
+        fill: white !important;
+      }
+      .topic-text {
+        .topic-description {
+          color: white !important;
+        }
+        .topic-title {
+          color: white !important;
+
+        }
+      }
+    }
+    .topic-element-more-icon {
+      transform: rotate(90deg);
+      .app-icon {
+        fill: $lesson-planning-color-text;
+      }
+    }
+
+    .topic-element-home-icon {
+      // margin-right: 18px;
+      width: 36px;
+      height: 36px;
+      fill: #62717A !important;
+      &:last-child {
+        @include make-dir-style-value(float, left, right);
+        margin: 0 10px;
+      }
+    }
+    .topic-element-activity-type {
+      fill: $lesson-planning-color-text;
+      width: 36px;
+      height: 36px;
+      @include make-dir-style-attribute(margin-right, margin-left, 2px);
+    }
+    .topic-element-details {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      @include media-xs-devices {
+        width: 48%
+      }
+    ;
+      /*Commented as two icons are not aligned properly - Ashwin*/
+      /*padding-bottom: 5px;*/
+      .app-icon {
+        // fill: $lesson-planning-color-text;
+        @include themeColor(fill, $accent);
+      }
+      .topic-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 0 10px;
+        @include media-xs-devices {
+          width: 75%
+        }
+      ;
+        .topic-description {
+          //   color: $very-dark-grey;
+          display: flex;
+          @include fontMedium;
+          @include media-xs-devices {
+            @include mobile-fontMedium;
+            word-wrap: break-word;
+            display: inline-block;
+          }
+          .expanding-textarea {
+            flex: 1;
+            border: 1px solid $dark-grey;
+          }
+        }
+        .video-view-restrict {
+          @include fontSmall;
+          color: $cancellation-color;
+        }
+        .topic-title {
+          @include fontSmall;
+          @include media-xs-devices {
+            @include mobile-fontSmall;
+          }
+          color: #62717A;
+        }
+        .topic-item-indicator {
+          display: flex;
+          align-items: center;
+          .topic-element-activity-type {
+            width: 20px;
+            height: 20px;
+            fill: #62717A !important;
+          }
+        }
+      }
+      .personal-item-indicator {
+        border-radius: 50%;
+        text-align: center;
+        width: 12px;
+        height: 12px;
+        background-color: #62717A;
+        // background-color: $action-color;
+        display: block;
+        color: white;
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 0);
+        top: 4px;
+        @include fontTiny;
+      }
+    }
+    .app-button.trash-icon {
+      .app-icon {
+        fill: #c92434;
+      }
+    }
+    .app-button.edit-icon {
+      .app-icon {
+        // fill: $lesson-planning-color-text;
+        @include themeColor(fill, $accentLight);
+        background-color: transparent !important;
+      }
+      @include hover-and-active('&') {
+        // background-color: $lesson-planning-color-medium-bg;
+        // background-color: transparent !important;
+        @include themeColor(background-color, $accentLight, !important);
+      }
+    }
+    .topic-element-completion-details {
+      flex: 1;
+      margin: 0 10px;
+      .completion-container {
+        display: flex;
+        align-items: center;
+        &.no-due-date {
+          color: $action-color;
+          padding: 0 10px;
+        }
+        .app-icon .topic-element-completion-icon {
+          fill: #00b37d !important;
+        }
+      }
+      .app-icon {
+        margin: 0 5px;
+        width: 30px;
+        height: 30px;
+        @include media-xs-devices {
+          width: 30px;
+          height: 30px;
+        }
+      }
+      .summary-text {
+        @include fontSmall;
+        @include media-xs-devices {
+          @include mobile-fontSmall;
+        }
+      }
+      .peer-benchmark-widget {
+        width: inherit;
+        margin: 0;
+        display: flex;
+        align-items: center;
+      }
+    }
+    .alert-container {
+      .module-buttons-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .heading-text {
+          flex: 1;
+        }
+      }
+    }
+
+  }
+  .topic-element.edit-mode, .topic-element.topic-class.edit-mode {
+    @include hover-and-active("&") {
+      cursor: initial !important;
+      background-color: $lesson-planning-color-more-light-bg !important;
+    }
+  }
+  .delivery-element {
+    display: flex;
+    flex-shrink: 0;
+    margin-bottom: 3px;
+    color: $lesson-planning-color-text;
+    &.special-class {
+      border-bottom: solid 1px #00b37d;
+      margin-bottom: 0;
+    }
+    .app-button.launch-button {
+      width: 140px;
+      display: flex;
+      border-radius: inherit;
+      .app-button-label {
+        flex: 1;
+      }
+      @include media-sm-devices {
+        width: 90px;
+        padding: 0 5px;
+        display: flex;
+      }
+      @include media-md-devices {
+        width: 90px;
+        padding: 0 5px;
+        display: flex;
+      }
+
+      background-color: transparent;
+      // border-color: $lesson-planning-color-text;
+      @include themeColor(border-color, $accent);
+      @include themeColor(color, $accent);
+      // color: $lesson-planning-color-text;
+      .app-icon {
+        // fill: $lesson-planning-color-text;
+        @include themeColor(fill, $accent);
+        margin: 0 !important;
+      }
+      @include hover-and-active('&:not(.btn-disabled)') {
+        // background-color: $lesson-planning-color-light;
+        @include themeColor(background-color, $accent, !important);
+        color: #fff !important;
+        .app-icon {
+          fill: #fff;
+        }
+      }
+    }
+    .progress-bar-container {
+      width: 150px;
+      margin-right: 5px;
+      padding: 0 5px;
+      position: relative;
+      @include media-sm-devices {
+        // width: 100px;
+        @include mobile-fontSmall;
+      }
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      // color: $lesson-planning-color-text;
+      // @include themeColor(color, $accent, !important);
+      color: #fff !important;
+      // background-color: $lesson-planning-color-more-light-bg;
+      background-color: #F2F4F4;
+      @include fontSmall;
+      .progress-icon {
+        @include make-dir-style-value(float, left, right);
+        width: 24px;
+        @include themeColor(fill, $accent, !important);
+
+      }
+      &.lock-btn-container {
+        flex-direction: column;
+        .app-button {
+          margin-top: 5px;
+          margin-bottom: 5px;
+          @include make-dir-style-attribute(margin-left, margin-right, 0);
+        }
+      }
+      .progress-icon.icon-correct {
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 10px);
+        bottom: 1px;
+      }
+      .progress-section {
+        @include make-dir-style-value(float, left, right);
+        @include make-dir-style-attribute(right, left, 12px);
+        width: 150px;
+        .learner-completion-text {
+          width: 100%;
+          // color: $lesson-planning-color-text;
+          @include themeColor(color, $accent, !important);
+          @include fontSmall;
+          @include media-xs-devices {
+            @include mobile-fontSmall;
+          }
+        }
+      }
+      .progress-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        // color: $lesson-planning-color-text;
+        @include themeColor(color, $accent, !important);
+      }
+      .analytics-data {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        .progress-bar-container {
+          padding-bottom: 5px;
+          .app-icon {
+            display: none;
+          }
+          .progress-section {
+            right: initial;
+          }
+        }
+      }
+
+      * > * {
+        margin: 0 !important;
+      }
+      &.delivery {
+        width: 140px;
+        margin: 0;
+
+      }
+      .activity-info-wrapper {
+        width: calc(100% - 30px);
+        .delivery {
+          width: 100%;
+          .progress-section {
+            .learner-completion-text {
+              @include make-dir-style-value(text-align, right, left);
+
+            }
+          }
+        }
+
+      }
+      .dropdown-container {
+        .batch-level-launch-indicator {
+          min-width: 30px;
+          .Select-control {
+            width: 30px;
+          }
+        }
+      }
+    }
+    .progress-bar-container.whiteboard-container {
+      flex-direction: column;
+      .whiteboard-schedule-status {
+        text-align: center;
+        color: #00b37d;
+      }
+      .launch-button {
+        background: transparent;
+        margin: 3px 0 0 0 !important;
+        @include media-sm-devices {
+          margin: 3px 3px 0 3px;
+        }
+      }
+      .copied-transient-message {
+        position: absolute;
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        // background-color: rgba(66, 69, 169, 0.7);
+        @include themeColor(background-color, $accentTranslucent, !important);
+        color: white;
+        @include fontNormal;
+        animation: disappear-animation 4s ease;
+      }
+      .online-class-overlay-message {
+        position: fixed;
+        .empty-data-view-ctr {
+          background-color: transparent !important;
+          .app-icon {
+            fill: white
+          }
+          .summary-text {
+            color: white;
+          }
+          .add-button {
+            .app-icon {
+              @include themeColor(fill, $accent);
+            }
+            @include hover-and-active("&") {
+              @include themeColor(background-color, $accent, !important);
+              color: #fff !important;
+              border-color: #fff !important;
+              .app-icon {
+                fill: #fff !important;
+              }
+            }
+          }
+        }
+      }
+      .start-session-confirmation {
+        position: fixed;
+        .heading-text {
+          padding: 10px;
+        }
+        .app-button {
+          margin: 5px !important;
+        }
+        .confirmation-icon {
+          width: 100px;
+          height: 100px;
+          fill: white;
+        }
+      }
+      .more-options-container {
+        display: flex;
+        .launch-button {
+          width: initial;
+
+        }
+        * > * {
+          margin: 0 !important;
+        }
+        .dropdown-container {
+          margin-left: 3px;
+          .lesson-planning-options-dropdown {
+            height: 40px;
+            .Select-control {
+              height: inherit;
+            }
+            .Select-menu-outer {
+              width: 150px;
+              .Select-option {
+                min-height: 30px;
+              }
+            }
+          }
+        }
+      }
+
+    }
+    .progress-bar-container.delivery {
+      @include hover-and-active("&") {
+        cursor: pointer;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+    .progress-bar-container.red-background {
+      background-color: $red-background;
+      color: white;
+    }
+    .progress-bar-container.green-background {
+      background-color: $green-background;
+      color: white;
+    }
+    .progress-bar-container.orange-background {
+      background-color: $orange-background;
+      color: white;
+    }
+    .launch-button + .progress-bar-container, .progress-bar-container + .progress-bar-container,
+    .progress-bar-container + .launch-button {
+      //   margin: 8px 10px !important;
+      @include media-sm-devices {
+        margin: inherit;
+      }
+    }
+
+    .due-date-container {
+      // flex-direction: column;
+      .due-date-change-display {
+        @include themeColor(color, $accent);
+        text-decoration: underline;
+        padding: 10px;
+        @include fontSmall;
+        @include hover-and-active("&") {
+          cursor: pointer;
+          background-color: rgba(0, 0, 0, 0.1);
+        }
+      }
+      .launch-button.app-button { // CAN BE REMOVED AFTER CHECKING ONCE
+        @include fontSmall;
+        width: 140px;
+        height: 40px;
+
+        .app-button-label {
+          line-height: 20px;
+          display: block;
+          width: inherit;
+        }
+      }
+    }
+    //batch header
+
+    .app-icon {
+      fill: $lesson-planning-color-text;
+    }
+    .launch-button-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 8px 0;
+      width: 150px;
+    }
+    .launch-button-container + .launch-button-container, .progress-bar-container + .launch-button-container {
+      margin: 0 10px;
+    }
+    .batch-level-indicator {
+      display: flex;
+      align-items: center;
+      width: 200px;
+      border: none !important;
+      //   border-right: 1px solid #cccccc !important;
+      margin-right: 5px;
+      background-color: #F2F4F4;
+      // background-color: $lesson-planning-color-more-light-bg;
+      &.red-background {
+        .app-icon {
+          fill: $red-background !important;
+        }
+      }
+      &.green-background {
+        .app-icon {
+          fill: $green-background !important;
+        }
+      }
+      .rounded-icon {
+        // .app-icon {
+        //   fill: white;
+        // }
+        &.red-background {
+          background-color: $red-background;
+        }
+        &.orange-background {
+          background-color: $orange-background;
+        }
+        &.green-background {
+          background-color: $green-background;
+        }
+      }
+    }
+  }
+
+  .topic-listing.analytics-container {
+    width: 100%;
+    .topic-wrapper {
+      margin-bottom: 12px;
+      .topic-view .table-wrapper .batch-level-indicator-table {
+        width: 400px;
+      }
+      .delivery-element {
+        .group-details {
+          width: 200px;
+          align-items: center;
+          justify-content: center;
+          min-height: 55px;
+          border-right: 1px solid #cccccc;
+          .batch-text {
+            width: 160px;
+          }
+          > div {
+            line-height: 14px;
+          }
+        }
+        .progress-bar-container {
+          width: 170px;
+          min-height: 53px;
+        }
+      }
+    }
+    .topic-heading-plan-container .delivery-element {
+      width: 400px;
+      &.single-batch {
+        width: 205px !important;
+        .group-details {
+          width: 205px;
+          margin-right: 0;
+        }
+      }
+
+      .group-details {
+        width: 200px;
+        .batch-text {
+          width: 160px;
+        }
+      }
+      // .group-details + .group-details {
+      //   margin: 0;
+      // }
+    }
+
+  }
+  .topic-listing {
+    transition: width 300ms ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    // @include media-lg-devices {
+    //   @include make-dir-style-attribute(padding-left, padding-right, 24px);
+    // }
+    background-color: #fff;
+    .add-lesson-view .activity-type-selector {
+      width: 100%;
+      .list-item:not(.not-clickable) :hover {
+        outline-color: $lesson-planning-color-text !important;
+      }
+      .app-icon {
+        fill: $lesson-planning-color-text;
+      }
+    }
+    .share-icon {
+      @include make-dir-style-attribute(left, right, 0);
+      @include make-dir-style-attribute(border-top-right-radius, border-top-left-radius, 100% !important);
+      @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 0% !important);
+      .app-icon {
+        @include make-dir-style-attribute(margin-left, margin-right, 6px !important);
+      }
+    }
+    .lesson-sharing-container {
+      z-index: 101; // Same as localized-overlay since this UI contains it
+      position: absolute;
+      bottom: 30px;
+      background-color: white;
+      max-height: 80%;
+      width: 55%;
+      @include media-sm-devices {
+        width: 75%;
+      }
+
+      border-radius: 15px 15px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      border: solid 2px;
+      @include themeColor(border-color, $accent);
+      .lesson-sharing-header {
+        @include fontBoldLarge;
+        @include media-xs-devices {
+          @include mobile-fontBoldLarge;
+        }
+        // background-color: $lesson-planning-color-text;
+        @include themeColor(background-color, $accent);
+        color: white;
+        border-radius: 10px 10px 0 0;
+        min-height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .app-icon {
+          fill: white;
+          @include make-dir-style-attribute(margin-right, margin-left, 12px);
+        }
+      }
+      .lesson-sharing-rows {
+        padding: 10px;
+        overflow: auto;
+        display: block;
+        .lesson-sharing-element {
+          padding: 5px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          .batch-left-pane {
+            display: flex;
+            .batch-details-container {
+              padding: 6px;
+              .batch-header {
+                @include fontBoldLarge;
+                @include media-xs-devices {
+                  @include mobile-fontBoldLarge;
+                }
+              }
+            }
+          }
+          .dropdown {
+            min-width: inherit;
+            .Select-control {
+              width: 120px;
+              border: none;
+              border-radius: 0;
+              color: $lesson-planning-color-text;
+              background-color: white;
+              align-items: center;
+              @include fontSmall;
+              @include media-xs-devices {
+                @include mobile-fontSmall;
+              }
+
+              .Select-multi-value-wrapper {
+                // width: inherit;
+                .user-context-item {
+                  color: $lesson-planning-color-text;
+                  .app-icon {
+                    fill: $lesson-planning-color-text;
+                    @include make-dir-style-attribute(margin-right, margin-left, 3px);
+
+                  }
+                }
+              }
+              @include hover-and-active('&') {
+                background-color: $lesson-planning-color-text;
+                .Select-multi-value-wrapper {
+                  // width: inherit;
+                  .user-context-item {
+                    color: white;
+                    .app-icon {
+                      fill: white;
+                    }
+                  }
+                }
+                .Select-arrow-zone .Select-arrow {
+                  border-color: white transparent transparent;
+                }
+              }
+
+              .Select-arrow-zone .Select-arrow {
+                border-color: $lesson-planning-color-text transparent transparent;
+              }
+            }
+            .Select-menu-outer {
+              @include fontSmall;
+              .Select-option {
+                background-color: white !important;
+                color: $lesson-planning-color-text !important;
+                .app-icon {
+                  fill: $lesson-planning-color-forecolor !important;
+                }
+                @include hover-and-active("&") {
+                  background-color: $lesson-planning-color-hover !important;
+                }
+              }
+            }
+            .user-context-item {
+              display: flex;
+              align-items: center;
+              .item-text {
+                display: block;
+
+              }
+            }
+          }
+        }
+      }
+      .button-container {
+        display: flex;
+        justify-content: center;
+        min-height: 50px;
+      }
+    }
+
+    .topic-heading-plan-container {
+      height: 50px;
+      display: flex;
+      color: white;
+      align-items: center;
+      flex-shrink: 0;
+      // margin: 0 26px 0 12px;
+      //   margin-bottom: #{$topic-batch-section-height}px;
+      .plan-container {
+        .app-icon {
+          // fill: white;
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      .deliver-button {
+        border-radius: initial;
+        // border-color: white;
+        @include themeColor(color, $accent);
+        @include themeColor(border-color, $accent);
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        .app-icon {
+          @include themeColor(fill, $accent);
+        }
+      }
+      &.is-tablet {
+        // width: calc(100% - 400px);
+      }
+
+      .plan-deliver-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        //flex: 1;
+        width: calc(100% - 310px);
+        &.single-batch {
+          width: calc(100% - 155px) !important;
+        }
+        // margin-right: 5px;
+        background: #E0E3E4 !important;
+        height: inherit;
+        &.is-tablet {
+          flex-shrink: 0;
+
+        }
+        .plan-container {
+          display: flex;
+          align-items: center;
+          flex: 1;
+          color: #000 !important;
+          svg.app-icon {
+            fill: #000 !important;
+          }
+          .summary-text {
+            margin: 0 4px;
+            @include fontLarge;
+            @include media-xs-devices {
+              @include mobile-fontLarge;
+            }
+          }
+        }
+        &.full-width {
+          width: 100%;
+        }
+        &.analytics-width {
+          width: calc(100% - 400px + 10px);
+          &.is-tablet {
+            width: calc(100% - 400px);
+
+          }
+          &.single-batch {
+            width: calc(100% - 210px) !important;
+          }
+        }
+      }
+      .delivery-element {
+        margin-bottom: initial;
+        width: 305px;
+        margin-left: 5px;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        flex-shrink: initial;
+        background-color: white;
+        height: 100%; //batch header
+        &.single-batch {
+          width: 150px !important;
+        }
+        .group-details {
+          display: flex;
+          height: inherit;
+          align-items: center;
+          justify-content: center;
+          width: 150px;
+          color: white;
+          flex-shrink: 0;
+          margin-right: 5px;
+          // background-color: $lesson-planning-color-light;
+          @include themeColor(background-color, $accentLight);
+          .group-peers {
+            width: 40px;
+            height: 40px;
+            fill: $lesson-planning-color-text;
+          }
+          .batch-text {
+            width: 110px;
+            text-align: center;
+          }
+
+          .summary-text {
+            //   &:first-child {
+            //     @include fontNormal;
+            //     @include media-sm-devices {
+            //       @include mobile-fontNormal;
+            //     }
+            //   }
+            @include fontSmall;
+            @include media-xs-devices {
+              @include mobile-fontSmall;
+            }
+          }
+        }
+        //   .group-details + .group-details {
+        //     margin: 0 10px;
+        //   }
+        // hide scrollbar
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+      }
+
+    }
+
+    .datepicker-view {
+      position: fixed;
+      height: 100%;
+      z-index: 4; // greater than collapsable button
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.2);
+      top: 0;
+      @include make-dir-style-attribute(left, right, 0);
+      width: 100%;
+      .datepicker-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 10px;
+        border-radius: 30px 30px 20px 20px;
+        background-color: white;
+        width: 470px;
+
+        .container {
+          display: flex;
+          justify-content: center;
+          padding: 0;
+          .due-date-picker.datetime-picker-ctr {
+            display: flex;
+            flex-direction: column;
+            margin: 0 5px;
+            .datetime-picker-input-container {
+              display: flex;
+              margin-bottom: 8px;
+              border: none;
+              border-bottom: solid 1px lightgrey;
+              &:focus {
+                border-bottom: 1px solid #2f96ea;
+                outline: none;
+              }
+              .datetime-picker-input {
+                border: none !important;
+                flex: 1;
+              }
+            }
+            .app-button {
+              margin-top: 5px;
+              line-height: 24px;
+              height: 24px;
+              @include make-dir-style-value(float, right, left);
+              .app-icon {
+                width: 24px;
+                height: 24px;
+              }
+            }
+
+          }
+        }
+        .rd-container.rd-container-attachment {
+          display: block !important;
+          position: relative;
+          // background-color: $lesson-planning-color-dark-bg;
+          @include themeColor(background-color, $accentLight);
+        }
+        .datepicker-header-container {
+          padding: 0 10px;
+          display: flex;
+          border-top-left-radius: 20px;
+          border-top-right-radius: 20px;
+          align-items: center;
+          justify-content: center;
+          // background: $lesson-planning-color-dark;
+          @include themeColor(background-color, $accent);
+          height: 50px;
+          width: 100%;
+          padding: 0 5px;
+          @include fontLarge;
+          @include media-xs-devices {
+            @include mobile-fontLarge;
+          }
+
+          color: white;
+          .app-icon {
+            fill: white;
+          }
+          .heading-text {
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            padding: 0 5px;
+          }
+        }
+        .batch-selection-container {
+          .batch-label {
+            display: flex;
+            .required-field {
+              position: relative;
+              bottom: 5px;
+            }
+          }
+          padding: 0 15px;
+          input {
+            height: initial;
+          }
+          .batch-selector {
+            min-width: 250px;
+            @include fontSmall;
+          }
+        }
+      }
+      .scheduling-wrapper {
+        height: initial;
+        width: initial;
+        .datepicker-header-container {
+          justify-content: flex-start;
+          padding: 0 20px;
+        }
+        .scheduling-input-container {
+          display: flex;
+          margin: 0 10px;
+          align-items: center;
+          .schedule-item {
+            @include fontNormal;
+            margin: 10px;
+            .schedule-item-heading {
+              @include fontBoldNormal;
+            }
+            .datetime-picker-ctr {
+              margin: 5px 0;
+              .datetime-picker-input {
+                text-align: initial;
+              }
+            }
+            .total-duration {
+              margin: 5px 0;
+              border: solid 1px $lesson-planning-color-dark;
+              padding: 0 10px;
+              line-height: 34px;
+            }
+          }
+
+          .Select {
+            margin: 5px 0;
+            width: 150px;
+            .Select-control {
+              border-color: $lesson-planning-color-dark;
+              .Select-value {
+                color: black;
+              }
+              .Select-clear-zone {
+                display: none;
+              }
+            }
+            .Select-menu-outer {
+              border-color: $lesson-planning-color-dark;
+              .Select-option, .Select-value {
+                @include hover-and-active("&") {
+                  background-color: $lesson-planning-color-hover !important;
+                }
+              }
+
+            }
+          }
+        }
+      }
+    }
+
+    .topic-view-header.analytics-header {
+      justify-content: space-between;
+      // background-color: $lesson-planning-color-dark;
+      @include themeColor(background-color, $accent);
+      color: #fff !important;
+      padding: 0 8px;
+      position: relative;
+      .analytics-title {
+        display: flex;
+        align-items: center;
+        .app-icon {
+          fill: white;
+        }
+      }
+      .analytics-close {
+        .app-icon {
+          fill: white;
+        }
+        @include hover-and-active('&') {
+          background-color: $lesson-planning-color-hover;
+        }
+      }
+      .analytics-print {
+        background-color: transparent;
+        color: white;
+        text-transform: uppercase;
+        border: none;
+        position: absolute;
+        top: 0;
+        @include make-dir-style-attribute(right, left, 50px);
+        bottom: 0;
+        margin: auto;
+        .app-icon {
+          fill: white;
+        }
+        @include hover-and-active('&') {
+          // background-color: $lesson-planning-color-hover;
+          @include themeColor(background-color, $accentDark);
+        }
+      }
+    }
+
+    .topic-view-header {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      margin: 20px 0 12px 0;
+      @include themeColor(color, $accent);
+      @include fontBoldLarge;
+
+      @include media-md-devices-down {
+        margin: 0;
+      }
+
+      @include media-xs-devices {
+        @include mobile-fontBoldLarge;
+        margin: 10px 0 0;
+      }
+      .summary-text {
+        padding: 0 6px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        width: calc(100% - 36px);
+        @include media-xs-devices {
+          padding: 0 10px;
+        }
+      }
+      .app-icon {
+        @include themeColor(fill, $accent);
+        /*Removed as it's not showing close button so User cannot navigate back*/
+        /*@include media-md-devices-down {
+          display: none;
+        }*/
+      }
+      .app-button {
+        border-color: $lesson-planning-color-text;
+        color: $lesson-planning-color-text;
+        background-color: transparent;
+        @include hover-and-active('&') {
+          background-color: $lesson-planning-color-text;
+          color: white;
+          .app-icon {
+            fill: white;
+          }
+        }
+      }
+      &.topic-lesson-title {
+        margin: 0;
+        .summary-text.lesson-name {
+          padding: 0 11px;
+        }
+        .teacher-selector {
+          min-width: 250px;
+          @include fontNormal;
+          .Select-menu-outer {
+            z-index: 3; //greater than stick topic title
+          }
+        }
+      }
+
+      .heading-part {
+        display: flex;
+        align-items: center;
+      }
+
+      .batch-selector-container {
+        @include fontBoldNormal;
+        display: flex;
+        align-items: center;
+        .Select {
+          width: 200px;
+          margin: 0 10px;
+          .option-render {
+            width: 100%;
+            display: flex;
+            align-items: center;
+          }
+        }
+      }
+    }
+    .app-button.delivery-icon {
+      position: absolute;
+      top: 0;
+      @include make-dir-style-attribute(right, left, 8px);
+      width: 48px;
+      height: 48px;
+      background-color: $lesson-planning-color-light !important;
+
+      @include hover-and-active('&') {
+        background-color: $lesson-planning-color-dark !important;
+        .app-icon {
+          fill: white;
+        }
+      }
+      .app-icon {
+        width: inherit;
+        height: inherit;
+        fill: $lesson-planning-color-text;
+
+      }
+    }
+
+    .add-button-container {
+      position: fixed;
+      bottom: 20px;
+      @include make-dir-style-attribute(right, left, 20px);
+      display: flex;
+      flex-direction: column;
+      width: 160px;
+      border-radius: 12px;
+      background-color: white;
+      .app-button {
+        width: inherit;
+      }
+      .add-button-items {
+        display: flex;
+        align-items: center;
+        @include hover-and-active("&") {
+          background-color: $lesson-planning-color-hover;
+          cursor: pointer;
+        }
+      }
+    }
+    .topics-scroll-container {
+      height: calc(100% - 150px - 20px - 12px);
+      //ipad portrait
+      @include media-md-devices-down {
+        height: calc(100% - 150px);
+      }
+    ;
+      @include media-xs-devices {
+        height: calc(100% - 50px - 10px);
+      }
+    ;
+      .topic-wrapper {
+        height: 100%;
+        flex: initial;
+      }
+    }
+    .topic-wrapper {
+      //adding 30px for analytics button
+      //   height: calc(100% - 135px); // Based on available aesthetic real-estate in UI
+      flex: 1;
+      //margin: 0 12px;
+      overflow-y: auto;
+      //   overflow-x: hidden;
+      @include media-xs-devices {
+        height: calc(100% - 100px);
+        // margin: auto;
+        margin: 0;
+      }
+      .topic-container {
+        // display: flex;
+        flex-direction: column;
+        position: relative;
+        // removed as lesson detail container is not center aligner
+        // @include media-lg-devices {
+        //   @include make-dir-style-attribute(padding-left, padding-right, 24px);
+        // }
+        margin-bottom: 18px;
+
+        @include media-xs-devices {
+          padding: 0 !important;
+        }
+        .holderCls {
+          transform: none !important;
+        }
+        .sticky-topic {
+          background-color: white;
+          z-index: 2; // greater than localised overlay
+          // transform: none !important;
+        }
+        .custom {
+          background-color: #c92434;
+        }
+        .guesturl-overlay {
+          position: fixed;
+          .heading-text {
+            margin: 0 10px;
+          }
+        }
+        .topic-header {
+          color: black;
+          display: flex;
+          align-items: center;
+          min-height: 50px;
+          .topic-details {
+            flex: 1;
+            display: flex;
+            .add-topic-view {
+              width: 100%;
+            }
+            .summary-text {
+              color: $very-dark-grey;
+              display: flex;
+              @include fontBoldMedium;
+              @include media-xs-devices {
+                @include mobile-fontBoldMedium;
+                padding: 0 10px;
+              }
+              .offline-btn {
+                @include hover-and-active("&") {
+                  background-color: $lesson-planning-color-text;
+                  .app-icon {
+                    fill: $light-forecolor-1;
+                  }
+                }
+                .app-icon {
+                  fill: $lesson-planning-color-text;
+                }
+              }
+            }
+          }
+          .objectives-button {
+            border: none;
+            .app-icon {
+              @include themeColor(fill, $accent);
+            }
+            .app-button-label {
+              @include make-dir-style-value(float, left, right);
+              text-transform: uppercase;
+              @include fontSmall;
+            }
+            .small-dropdown-icon {
+              width: 16px;
+            }
+          }
+        }
+
+        .objective-content-container {
+          // background-color: $lesson-planning-color-more-light-bg;
+          background-color: #F2F4F4;
+          padding: 15px 25px;
+          // color: $lesson-planning-color-text;
+          @include themeColor(color, $accentLight);
+          border-bottom: solid 3px white;
+          overflow: hidden;
+          overflow-y: auto;
+          max-height: 440px; // This height is calculated with some assumption to fit inside the content section in iPad & Larger devices (assumed this will not be used in lesser sized devices)
+          .objective-header {
+            @include fontLarge;
+          }
+          .add-objective-view {
+            display: flex;
+            @include make-dir-style-attribute(margin-left, margin-right, 20px);
+            .expanding-textarea {
+              width: 60%;
+            }
+            .expanding-textarea + .expanding-textarea {
+              @include make-dir-style-attribute(margin-left, margin-right, 10px);
+            }
+          }
+          .objective-list {
+            list-style-type: disc;
+            @include make-dir-style-attribute(margin-left, margin-right, 20px);
+          }
+          .app-button {
+            // background-color: $lesson-planning-color-more-light-bg;
+            // color: $lesson-planning-color-text;
+            // border-color: $lesson-planning-color-text;
+            margin-top: 5px;
+            @include fontSmall;
+            // .app-icon {
+            // fill: $lesson-planning-color-text;
+            // }
+            // @include hover-and-active("&") {
+            // background-color: $lesson-planning-color-medium-bg;
+            // color: $lesson-planning-color-text;
+            // .app-icon {
+            // fill: $lesson-planning-color-text;
+            // }
+            // }
+            &.add-objective-button {
+              margin: 5px 0 10px 0;
+            }
+          }
+          .objective-item {
+            color: $very-dark-grey;
+            display: inline-flex;
+            width: 100%;
+            position: relative;
+            min-height: 46px;
+            .summary-text {
+              display: flex;
+              align-items: center;
+              min-width: 50%;
+            }
+            .button-container {
+              height: initial;
+            }
+            .local-overlay .module-buttons-container {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              color: white;
+              .heading-text {
+                margin-right: 10px;
+              }
+              .app-button {
+                background-color: white;
+              }
+            }
+            &.clickable {
+              @include hover-and-active('&') {
+                cursor: pointer;
+                // background-color: $lesson-planning-color-medium-bg;
+                background-color: #e7e7e7;
+              }
+            }
+            &.options-enabled {
+              background-color: $lesson-planning-color-medium-bg;
+            }
+            .app-button {
+              background-color: $lesson-planning-color-medium-bg;
+            }
+            .topic-objective-edit-mode {
+              flex: 1;
+              align-items: center;
+              @include hover-and-active('&') {
+                cursor: initial;
+                background-color: $lesson-planning-color-more-light-bg;
+              }
+              .app-button {
+                background-color: inherit;
+                @include hover-and-active('&') {
+                  background-color: $lesson-planning-color-medium-bg;
+                }
+              }
+              @include make-dir-style-attribute(margin-left, margin-right, initial);
+            }
+          }
+        }
+
+        .topic-delivery-container {
+          display: flex;
+          position: relative;
+          &.non-flex {
+            display: block;
+          }
+
+          .deliver-overlay {
+            width: 300px;
+            flex-shrink: 0;
+            position: relative;
+            .local-overlay {
+              z-index: 1;
+              .empty-data-view-ctr {
+                background-color: inherit;
+                // @include themeColor(background-color, $accentTranslucent);
+                .app-icon {
+                  fill: #fff !important;
+                }
+                .summary-text {
+                  color: #fff !important;
+                }
+              }
+            }
+          }
+        }
+        .delivery-section {
+          flex: 1;
+          @include make-dir-style-attribute(margin-left, margin-right, 8px);
+
+          .deliver-header {
+            display: flex;
+            height: 50px;
+            background-color: $lesson-planning-color-dark;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            .summary-text {
+              @include fontLarge;
+              @include media-xs-devices {
+                @include mobile-fontLarge;
+              }
+              margin: 0 4px;
+            }
+            .app-icon {
+              fill: white;
+              width: 40px;
+              height: 40px;
+            }
+          }
+          .delivery-element.delivery-class {
+            height: 91px;
+          }
+
+        }
+        .mobile-deliver-wrapper-ctr {
+          width: 100%;
+          position: relative;
+          .mobile-deliver-container {
+            padding: 30px 10px 10px;
+            background-color: $lesson-planning-color-light;
+            color: white;
+            z-index: 1;
+            /*.heading-text{
+                flex:1;
+                display:flex;
+                justify-content: center;
+                align-items: center;
+                @include mobile-fontLarge;
+            }
+            .share-container{
+                margin-top: 30px;
+            }*/
+            & > .summary-text {
+              @include fontNormal;
+              height: 40px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+            .deliver-mobile-row, .app-button:not(.close-button) {
+              height: 100%;
+              width: calc(100% - 10px);
+              margin: 10px auto;
+              background-color: transparent;
+              border-color: white;
+              color: white;
+              border-radius: 0;
+              @include fontNormal;
+              .app-button-label {
+                display: block;
+                padding: 3px;
+              }
+              //display: flex;
+              //justify-content: center;
+              //align-items: center;
+              //margin:10px 0;
+              /*.summary-text{
+                  @include mobile-fontLarge;
+              }
+              .progress-bar-container{
+                  display: flex;
+              }
+              .app-button{
+                  color: white;
+                  border-color: white;
+                  background-color: $lesson-planning-color-light;
+                  border-radius: 0;
+                  width: 100%;
+                  border-width: 2px;
+              }*/
+            }
+          }
+          .close-button {
+            z-index: 1;
+            position: absolute;
+            top: 0;
+            @include make-dir-style-attribute(right, left, 0);
+            .app-icon {
+              fill: white !important;
+            }
+          }
+        }
+
+        .deletion-overlay.local-overlay {
+          height: 50px;
+          bottom: inherit;
+          margin-right: 3px;
+          //   @include make-dir-style-attribute(margin-left, margin-right, 24px);
+          .module-buttons-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            .heading-text {
+              margin: 0 10px;
+              flex: 1;
+            }
+          }
+        }
+      }
+
+      .topic-container + .add-topic-view {
+        margin-top: 16px;
+        @include make-dir-style-attribute(margin-left, margin-right, 24px);
+        .expanding-textarea {
+          width: 55%;
+        }
+      }
+      .add-topic-view {
+        display: flex;
+        align-items: center;
+        padding: 8px;
+        // margin-top: 16px;
+        // margin-left: 24px;
+        .expanding-textarea {
+          width: 80%;
+          margin: 0 5px;
+          @include fontLarge;
+          border: 1px solid $normal-grey;
+        }
+
+        .summary-text {
+          @include fontBoldLarge;
+          color: $very-dark-grey;
+          .double-digit-sequence {
+            display: inline-block;
+            min-width: 26px;
+          }
+        }
+      }
+
+      .topic-view {
+        flex: 1;
+        &.single-topic {
+          overflow: auto;
+        }
+        // flex: 2;
+        //background-color: $lesson-planning-color-medium-bg;
+        .table-wrapper {
+          // display: flex;
+          .topic-view-items {
+            // flex:2;
+            &.absolute-position {
+              position: absolute;
+              @include make-dir-style-attribute(left, right, 0);
+              top: 0;
+              width: calc(100% - 310px);
+              &.single-batch {
+                width: calc(100% - 155px) !important;
+              }
+              z-index: 1;
+              background-color: white;
+              &.analytics {
+                width: calc(100% - 400px);
+                &.single-batch {
+                  width: calc(100% - 210px) !important;
+                }
+              }
+              .topic-delivery-table {
+                .topic-element {
+                  width: 100%;
+                }
+              }
+              .special-class-header.analytics-row {
+                width: 100%;
+              }
+            }
+            &.scroll {
+              overflow-x: auto;
+              overflow-y: hidden;
+              .topic-delivery-table.analytics-row {
+                .topic-element {
+                  width: calc(100% - 400px);
+                }
+                &.single-batch {
+                  .topic-element {
+                    width: calc(100% - 210px) !important;
+                  }
+                  .delivery-element .batch-level-indicator {
+                    width: 205px;
+                    margin-right: 0;
+                  }
+                }
+              }
+              .special-class-header.analytics-row {
+                width: calc(100% - 400px);
+                &.single-batch {
+                  width: calc(100% - 210px) !important;
+                }
+              }
+              &.hide-activity-details {
+                &.single-topic {
+                  &.scroll {
+                    overflow-x: initial;
+                    overflow-y: initial;
+                  }
+                  .Select-menu-outer {
+                    top: -40px;
+                  }
+                }
+                &.single-batch {
+                  .topic-element {
+                    width: calc(100% - 155px) !important;
+                  }
+                  .special-class-header {
+                    width: calc(100% - 155px) !important;
+                  }
+                }
+                .class-bottom-seperator {
+                  display: none;
+                }
+                .topic-element {
+                  // width: calc(100% - 170px);
+                  width: calc(100% - 310px);
+
+                  color: $lesson-planning-color-more-light-bg;
+                  .app-icon {
+                    fill: $lesson-planning-color-more-light-bg;
+                  }
+                  .topic-element-details {
+                    border-color: $lesson-planning-color-more-light-bg;
+                    .app-icon {
+                      fill: $lesson-planning-color-more-light-bg;
+                    }
+                    .topic-text .topic-title {
+                      color: inherit;
+                    }
+                    .personal-item-indicator {
+                      background-color: inherit;
+                    }
+                  }
+                }
+                .topic-addition-container .topic-addition-overlay .app-button {
+                  border-color: $lesson-planning-color-more-light-bg;
+                  color: $lesson-planning-color-more-light-bg;
+                  .app-icon {
+                    fill: $lesson-planning-color-more-light-bg;
+                  }
+                }
+                .special-class-header {
+                  // width: calc(100% - 170px);
+                  width: calc(100% - 310px);
+                  color: $lesson-planning-color-more-light-bg;
+
+                  &.analytics-row {
+                    width: calc(100% - 400px);
+                    &.single-batch {
+                      width: calc(100% - 210px);
+                    }
+                  }
+                }
+              }
+            }
+
+          }
+
+          .batch-level-indicator-table {
+            overflow-x: auto;
+            width: 320px;
+
+          }
+        }
+        .topic-view-items {
+          position: relative;
+          .special-class {
+            // background-color: $lesson-planning-color-more-light-bg;
+            // height: 100px;
+            .topic-element {
+              @include hover-and-active("&") {
+                cursor: pointer;
+                background-color: rgba(255, 255, 255, 0.9);
+              }
+              &.analytics-row {
+                @include hover-and-active('&') {
+                  cursor: auto;
+                  background-color: inherit;
+                }
+              }
+            }
+          }
+          // .online-live-class {
+          //   .topic-description {
+          //     // color: #00b37d;
+          //
+          //   }
+          //   .topic-element-home-icon.app-icon, .topic-element-activity-type.app-icon {
+          //     // fill: #00b37d;
+          //   }
+          // }
+          .online-live-class.disable-hover {
+            .topic-element {
+              @include hover-and-active('&') {
+                cursor: auto;
+                background-color: $lesson-planning-color-more-light-bg;
+              }
+            }
+          }
+          .special-class-header {
+            width: 100%;
+            @include make-dir-style-value(text-align, left, right);
+            padding: 5px 12px;
+            @include fontBoldMedium;
+            @include themeColor(color, $accent);
+            align-items: flex-start;
+            .topic-addition-container .topic-addition-overlay {
+              min-height: inherit;
+            }
+          }
+          .topic-addition-container {
+            display: flex;
+            .empty-div-container {
+              @include make-dir-style-attribute(left, right, 100%);
+              display: flex;
+              position: absolute;
+              .empty-div {
+                width: 165px;
+                @include media-sm-devices {
+                  width: 120px;
+                }
+                height: 75px;
+                background-color: $lesson-planning-color-more-light-bg;
+                position: relative;
+              }
+              .empty-div + .empty-div {
+                width: 170px;
+                @include media-sm-devices {
+                  width: 120px;
+                }
+              }
+            }
+
+            .topic-addition-overlay {
+              display: flex;
+              top: 0;
+              justify-content: center;
+              align-items: center;
+              width: 100%;
+              height: 100%;
+              min-height: 75px;
+              background-color: transparent;
+              flex-wrap: wrap;
+              .summary-text {
+                @include fontLarge;
+              }
+              .app-button {
+                @include themeColor(border-color, $accent);
+                @include themeColor(color, $accent);
+                margin: 5px;
+                border-radius: inherit;
+                font-weight: normal;
+                .app-icon {
+                  @include themeColor(fill, $accent);
+                  margin: 0 5px;
+                }
+              }
+              .online-live-class.app-button {
+                color: #00b37d;
+                border-color: #00b37d;
+                .app-icon {
+                  fill: #00b37d;
+                }
+                @include hover-and-active('&') {
+                  background-color: #00b37d;
+                  color: white;
+                  .app-icon {
+                    fill: white;
+                  }
+                }
+              ;
+              }
+            }
+          }
+          .topic-delivery-table.special-class + .special-class-footer {
+            margin-top: 0px;
+            margin-bottom: 3px;
+          }
+
+          //   .topic-delivery-table.special-class + .topic-delivery-table :not(.special-class-header) {
+          //     margin-top: 3px;
+          //   }
+
+          .topic-delivery-table.analytics-row {
+            min-height: 56px;
+            .topic-element {
+              @include hover-and-active('&') {
+                cursor: auto;
+                background-color: $lesson-planning-color-more-light-bg;
+
+              }
+            }
+            .progress-bar-container {
+              height: initial;
+            }
+          }
+
+          .topic-delivery-table.special-class {
+            min-height: 100px;
+            .topic-element {
+              @include themeColor(color, $accent);
+              margin-bottom: 0;
+              border-bottom: solid 1px;
+              @include themeColor(border-color, $accent);
+              .topic-element-details {
+                .app-icon {
+                  // fill: green;
+
+                  @include themeColor(fill, $accent);
+                }
+              }
+              .topic-element-activity-type {
+                fill: transparent;
+              }
+              @include hover-and-active('&') {
+                // @include themeColor(background-color, $accentLight);
+                background-color: #f9f9f9;
+              }
+            }
+            .last-element {
+              .topic-element {
+                border-bottom: inherit;
+              }
+            }
+
+          }
+          .topic-delivery-table {
+            display: flex;
+            width: 100%;
+            min-height: 89px;
+            position: relative;
+            .empty-div {
+              flex: 1;
+            }
+            .class-bottom-seperator {
+              position: absolute;
+              width: 50px;
+              height: 2px;
+              bottom: -1px;
+              left: 0;
+              @include themeColor(background-color, $accent);
+            }
+            &:last-child {
+              // have more option menu in top position for last child
+              .Select-menu-outer {
+                top: auto;
+                bottom: 60%;
+              }
+            }
+            &:nth-last-child(2) {
+              .Select-menu-outer {
+                top: -10px;
+              }
+            }
+            &.online-live-class:only-child {
+              /* min-height: 189px;*/
+              .delivery-element .progress-bar-container.whiteboard-container {
+                /*justify-content: flex-end;*/
+              }
+            }
+            .live-class-inprogress-notification {
+              border-radius: #{$class-inprogress-notification-height - 10}px 0 0 #{$class-inprogress-notification-height - 10}px;
+              height: #{$class-inprogress-notification-height - 10}px; // Want it to be 60
+              width: inherit;
+              color: white;
+              .app-icon {
+                width: #{$class-inprogress-notification-height - 10 - 10}px; // Want it to be 50
+                height: #{$class-inprogress-notification-height - 10 - 10}px; // Want it to be 50
+              }
+              .inprogress-text {
+                text-align: inherit;
+              }
+            }
+          }
+
+          .batch-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: $lesson-planning-color-medium-bg;
+            color: $lesson-planning-color-text;
+            border-bottom: solid 1px $lesson-planning-color-text;
+          }
+
+        }
+        .topic-view-items.addition-overlay {
+          // background-color: $lesson-planning-color-more-light-bg;
+          background-color: #F2F4F4;
+
+        }
+
+        /*.topic-class-container{
+          background-color: $lesson-planning-color-dark ;
+          color: white;
+        }*/
+      }
+      @media print {
+        overflow: unset;
+        page-break-after: always;
+        /*&:not(:first-child){
+          page-break-after: always;
+        }*/
+      }
+    }
+
+    .topic-view-activity-selector {
+      height: 100%;
+
+      /*@include touch-devices {
+        height: calc(100% - 50px);
+      }*/
+
+      .activity-type-selector {
+        //justify-content: flex-start; By Ashwin
+        /*overflow: auto;
+        @include touch-devices {
+          height: auto;
+        }*/
+        //By Ashwin
+
+        .input-container {
+          display: flex;
+          .dropdown-input + .dropdown-input {
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          }
+        }
+        .dropdown-input {
+          input {
+            height: initial;
+          }
+          .Select-value-label {
+            color: black;
+          }
+        }
+        .lesson-dropdown {
+          flex: 1;
+        }
+        .lesson-listing, .empty-data-view-ctr {
+          height: calc(100% - 210px - 50px);
+          width: 100%;
+          margin-right: 0;
+          margin-top: 10px;
+          .collapsable-collar {
+            display: none;
+          }
+          .topic-element.selected-for-importing {
+            @include themeColor(background-color, $accent);
+            color: white;
+            .topic-element-home-icon {
+              fill: white !important;
+            }
+            .topic-text {
+              .topic-item-indicator {
+                .topic-element-activity-type {
+                  fill: white !important;
+                }
+                .topic-title {
+                  color: white !important;
+                }
+              }
+            }
+          }
+        }
+        .cancel-button-ctr {
+          width: 100%;
+          margin: 5px 0;
+          @include make-dir-style-value(float, left, right);
+
+        }
+      }
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 50px;
+      .analytics-button {
+        @include themeColor(border-color, $accent);
+        @include themeColor(color, $accent);
+        .app-icon {
+          @include themeColor(fill, $accent);
+        }
+      }
+    }
+
+    .widget-grid-ctr {
+      margin: 0 100px;
+      .analytics-close {
+        @include make-dir-style-value(float, right, left);
+      }
+      .header-row {
+        background-color: #2f96ea;
+        color: white;
+        @include fontLarge;
+        display: flex;
+        align-items: center;
+        height: 60px;
+
+      }
+      .activity-title {
+        display: flex;
+        justify-content: center;
+        color: #2f96ea;
+        @include fontHuge;
+        padding-bottom: 10px;
+      }
+      .activity-dates {
+        display: flex;
+        justify-content: space-around;
+        @include fontLarge;
+        padding: 10px 0;
+        .date {
+          display: flex;
+          .date-label {
+            font-weight: bold;
+            padding-right: 5px;
+          }
+        }
+      }
+      .widget-grid {
+        .data-row.seperator {
+          color: #2f96ea;
+          background-color: #c1ebff !important;
+          padding: 8px 0;
+          @include fontLarge;
+          .number {
+            font-size: 38px;
+            padding: 0 5px 0 15px;
+            color: black;
+          }
+        }
+        .data-row {
+          display: flex;
+          align-items: center;
+          @include hover-and-active('&') {
+            cursor: auto !important;
+          }
+        ;
+        }
+        .data-row:nth-child(odd) {
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+      }
+    }
+
+    &.feedback-container {
+      .form-wrapper {
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 45px);
+      }
+      display: block;
+      .form-heading {
+        display: flex;
+        align-items: center;
+      }
+      .feedback-name {
+        display: flex;
+        align-items: center;
+        &.template {
+          height: calc(100% - 65px);
+          justify-content: center;
+          .input-label-item {
+            padding: 10px;
+          }
+          .Select {
+            min-width: 250px;
+          }
+        }
+        .input-label-item {
+          @include fontMedium;
+        }
+        .feedback-name-input {
+          flex: 1;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        }
+        .required-field-icon {
+          width: 15px;
+          height: 10px;
+          @include make-dir-style-attribute(margin-left, margin-right, 5px);
+        }
+      }
+
+      .survey-question-list {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        height: calc(100% - 150px);
+        overflow: hidden;
+        overflow-y: auto;
+      }
+
+      .buttons-ctr {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+      }
+    }
+  }
+
+  .lesson-listing {
+    transition: width 300ms ease;
+    background-color: #CBD0D3 !important;
+    color: #000;
+    @include make-dir-style-attribute(margin-right, margin-left, 5px);
+    height: 100%;
+    padding: 0;
+    position: relative;
+    @include media-xs-devices {
+      width: 100%;
+      margin: 0 !important;
+    }
+    .floating-action-button {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+    }
+    .compact-topic-container {
+      overflow: auto;
+      height: 100%;
+      .topic-element {
+        margin-bottom: 2px;
+      }
+      .compact-lesson-text {
+        @include fontHuge;
+        padding: 24px 12px 0px 24px;
+      }
+      .compact-topic-text {
+        @include fontLarge;
+        padding: 12px 12px 6px 24px;
+        display: flex;
+      }
+      .special-class-header {
+        //   background-color: #efefef;
+        @include fontBoldMedium;
+        padding: 5px 10px 0 10px;
+      }
+      .special-class {
+        .topic-element {
+          //   background-color: #efefef;
+          &.active {
+            //   background-color: darkgrey;
+          }
+          .topic-element-completion-details {
+            display: none;
+          }
+        }
+      }
+      .topic-element {
+        width: 100%;
+      }
+    }
+    .lesson-container {
+      height: 200px;
+      .lesson-image {
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+      }
+    }
+    // .course-info {
+    //   display: flex;
+    //   padding: 10px 0 0 24px;
+    //   @include media-xs-devices {
+    //     padding: 0;
+    //   }
+    //
+    // }
+
+    .lesson-list-container {
+      height: calc(100% - 50px - 50px); // minus lessons heading + floating button
+      overflow: auto;
+
+      .lesson-item {
+        display: flex;
+        align-items: center;
+        min-height: 54px;
+        padding: 4px 0;
+        // border-bottom: solid 1px $lesson-planning-color-text;
+        justify-content: space-between;
+        position: relative;
+        @include fontLarge;
+        @include media-xs-devices {
+          padding: 0 15px;
+          @include mobile-fontLarge;
+        }
+        .offline-loading-spinner {
+          position: absolute;
+          right: 10px;
+          height: 20px;
+          width: 20px;
+          top: 15px;
+          @include media-xs-devices {
+            right: 20px;
+          }
+        }
+        .download-alert-overlay {
+          position: fixed;
+        }
+        .summary-text {
+          @include make-dir-style-attribute(padding-left, padding-right, 28px);
+          flex: 1;
+          display: flex;
+          @include media-xs-devices {
+            padding: 0 !important;
+          }
+          .single-digit-sequence {
+            display: inline-block;
+            min-width: 20px;
+          }
+          .double-digit-sequence {
+            display: inline-block;
+            min-width: 26px;
+          }
+
+          .lesson-sub-details-single-digit-sequence {
+            @include fontSmall;
+            @include make-dir-style-attribute(padding-left, padding-right, 20px);
+          }
+
+          .lesson-sub-details-double-digit-sequence {
+            @include fontSmall;
+            @include make-dir-style-attribute(padding-left, padding-right, 26px);
+          }
+
+          .offline-btn {
+            @include make-dir-style-attribute(margin-left,margin-right,auto);
+            .app-icon {
+              fill: $light-forecolor-1;
+            }
+          }
+        }
+
+        @include hover-and-active('&') {
+          @include themeColor(background-color, $accentLight);
+          cursor: pointer;
+        }
+        .button-container {
+          min-width: 80px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          @include media-sm-devices {
+            .app-button {
+              .app-icon {
+                width: 24px;
+                height: 24px;
+              }
+            }
+          }
+        }
+        .expanding-textarea {
+          width: 70%;
+          @include media-sm-devices {
+            width: 65%;
+          }
+          color: black;
+        }
+        .lesson-details {
+          display: flex;
+          align-items: center;
+        }
+        .local-overlay {
+          .module-buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .heading-text {
+              flex: 1;
+            }
+          }
+        }
+      }
+      .lesson-item.active {
+        @include themeColor(background-color, $accent);
+        color: white;
+        .app-icon {
+          fill: white;
+        }
+      }
+      .lesson-item.lesson-addition {
+        .expanding-textarea {
+          width: 70%;
+        }
+        .button-container {
+          flex: 1;
+          display: flex;
+          justify-content: center;
+        }
+      }
+    }
+    &.lesson-reorder-mode {
+      .lesson-list-container {
+        height: calc(100% - 60px - 50px - 50px); // minus Course details + lessons heading + reordering
+      }
+    }
+
+    .lesson-heading-text {
+      display: flex;
+      height: 50px;
+      // color: $lesson-planning-color-text;
+      color: #000;
+      align-items: center;
+      padding: 0 24px;
+      @include fontBoldLarge;
+      @include media-xs-devices {
+        padding: 0 10px;
+        @include mobile-fontBoldLarge;
+      }
+      .app-icon {
+        // fill: $lesson-planning-color-text;
+        fill: #000;
+        width: 40px;
+        height: 40px;
+        @include make-dir-style-attribute(margin-right, margin-left, 8px);
+      }
+    }
+
+    .collapsable-collar {
+      z-index: 3;
+      @include themeColor(background-color, $accent);
+      .app-icon {
+        fill: white !important;
+      }
+    }
+  }
+
+  .deliver-listing {
+    background-color: $lesson-planning-color-light-bg;
+    display: flex;
+    flex: 1;
+
+  }
+}
+
+.lesson-planning, .topic-listing {
+  .empty-data-view-ctr {
+    //background-color: $lesson-planning-color-light-bg;
+    background-color: #fff;
+    .app-icon {
+      @include themeColor(fill, $accent);
+      width: 100px;
+      height: 100px;
+    }
+    .summary-text {
+      @include themeColor(color, $accent);
+      @include fontLarge;
+    }
+    .app-button {
+      // color: $lesson-planning-color-text !important;
+      @include themeColor(color, $accent);
+      // border-color: $lesson-planning-color-text !important;
+      @include themeColor(border-color, $accent, !important);
+      .app-icon {
+        // fill: $lesson-planning-color-text !important;
+        @include themeColor(fill, $accent);
+        width: 36px;
+        height: 36px;
+      }
+      @include hover-and-active("&") {
+        // background-color: $lesson-planning-color-text !important;
+        // @include themeColor(background-color, $accentLight, !important);
+        color: white !important;
+        // .app-icon {
+        //   fill: white !important;
+        // }
+        .app-icon {
+          fill: #fff !important;
+        }
+      }
+    }
+  }
+}
+
+.is-impersonated {
+  .activity-viewer {
+    .start-now-button {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    .question-detail-ctr .action-buttons-container .quiz-submit-button,
+    .assignment-view-v2 .question-response-container .attachment-buttons,
+    .assignment-view-v2 .question-response-container + .button-container {
+      display: none;
+    }
+  }
+  .top-bar-container {
+    .collapsible-top-bar {
+      .home-button {
+        display: block !important;
+      }
+    }
+  }
+
+  .buzz-home-container > .new-buzz-post-btn {
+    display: none !important;
+  }
+
+  .buzz-home-container {
+    .buzz-detail-container {
+      .buzz-detail-topbar {
+        display: none !important;
+      }
+    }
+  }
+
+  .buzz-home-container {
+    .buzz-detail-container {
+      .first-to-respond-container {
+        display: none !important;
+      }
+      .feed-detail-content {
+        .buzz-posted-by {
+          @include hover-and-active("&") {
+            .reply-to-comment-button {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/*.empty-data-view-ctr.lesson-planning{
+    background-color: $lesson-planning-color-light-bg;
+    .app-icon {
+      fill: $lesson-planning-color-dark-bg;
+      width: 200px;
+      height: 200px;
+    }
+    .summary-text {
+      color: $lesson-planning-color-text;
+      @include fontLarge;
+    }
+}*/
+
+@include themify(".lesson-planning .activity-viewer .quiz-creator .large-button", "border-color", $accent);
+
+/*Media print query for Teacher Analytics - Need to move to separate file*/
+@page {
+  size: A4 landscape;
+  margin: 0 !important;
+}
+
+@media print {
+  body {
+    background-color: #eeeeee !important;
+  }
+  .topic-delivery-container.non-flex {
+    display: flex !important;
+  }
+  .lesson-planning-tabbar {
+    display: none !important;
+  }
+  .app-icon {
+    fill: black !important;
+  }
+  .analytics-container {
+    .topic-delivery-table.analytics-row {
+      border: 1px solid black !important;
+    }
+    .analytics-header {
+      .analytics-print {
+        display: none;
+      }
+      .analytics-close {
+        display: none;
+      }
+    }
+    .topic-heading-plan-container {
+      border: 1px solid black !important;
+    }
+  }
+  .top-bar-container {
+    display: none !important;
+  }
+  .hierarchy-back-button {
+    display: none;
+  }
+  .contextual-info.single-line.hidden-xs {
+    .primary-text {
+      display: none !important;
+    }
+  }
+  .user-thumbnail.clickable {
+    .thumbnail-name {
+      display: none !important;
+    }
+  }
+
+  .lesson-planning .topic-listing .topic-wrapper .topic-view .topic-view-items .topic-delivery-table.special-class .topic-element {
+    border: none !important;
+  }
+
+  .lesson-planning .topic-listing .topic-wrapper .topic-view .table-wrapper .topic-view-items.scroll .topic-delivery-table.analytics-row .topic-element, .lesson-planning .topic-listing .topic-heading-plan-container .plan-deliver-container.analytics-width {
+    min-width: 530px !important;
+    width: auto !important;
+    max-width: 28%;
+  }
+
+  .lesson-planning .topic-listing.analytics-container .topic-heading-plan-container .delivery-element {
+    width: 100% !important;
+  }
+
+  .batch-level-indicator {
+    border-right: 1px solid #eee !important;
+  }
+  .lesson-planning .delivery-element.special-class {
+    border: none !important;
+  }
+
+  .lesson-planning .topic-listing.analytics-container .topic-heading-plan-container .delivery-element {
+    overflow-x: unset !important;
+
+    .group-details {
+      border-right: 1px solid #cccccc !important;
+      height: 100% !important;
+      .batch-text {
+        width: 160px !important;
+        padding-right: 10px !important;
+      }
+    }
+  }
+  .lesson-planning-container .topic-wrapper .topic-container:not(:first-child) {
+    page-break-before: always !important;
+    margin-top: 100px !important;
+  }
+  .app-button.analytics-button {
+    display: none;
+  }
+
+  .topic-view-items.absolute-position {
+    display: none !important;
+  }
+  .lesson-planning .topic-listing .topic-wrapper .topic-view .table-wrapper .topic-view-items.scroll {
+    overflow-x: hidden;
+  }
+}
+
+@keyframes disappear-animation {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.module-empty-view.empty-data-view-ctr {
+  background: #fff !important;
+  .app-icon {
+    // fill: #555 !important;
+    @include themeColor(fill, $accent, !important);
+  }
+  .summary-text {
+    // color: #555 !important;
+    @include themeColor(color, $accent, !important);
+  }
+}
+
+.feedback-delete-container {
+  .heading-text {
+    padding: 10px;
+  }
+}
+
+.live-module-analytics-view {
+  position: fixed;
+  height: calc(100% - 60px);
+  width: 100%;
+  bottom: 0px;
+  transform: scale(0, 0);
+  z-index: 999 !important;
+  background: #fff;
+  left: 0px;
+  transition: transform 0.5s;
+  &.open {
+    transform: scale(1, 1)
+  }
+
+  .attendance-outer-ctr{
+    .attendance-details-ctr{
+      .student-details-ctr{
+        .search-widget-ctr{
+          .search-widget{
+            .buttons-ctr{
+              .use-btn{
+                display:none;
+              }
+            }
+            .widget-scroll-container{
+              .widget-grid-ctr{
+                .header-and-filters-ctr{
+                  z-index:1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.lesson-planning {
+  .lesson-planning-container {
+    .topic-listing {
+      .data-input-form {
+        .container {
+          .input-label-item {
+            @include media-ipad-device {
+              @include make-dir-style-attribute(margin-left, margin-right, 5px);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.local-overlay {
+  &.lock-overlay {
+    background-color: rgba(41, 44, 70, 0.8) !important;
+  }
+}

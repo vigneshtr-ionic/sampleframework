@@ -1,0 +1,10 @@
+﻿<Project ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ExcludeFromPackageFolders Include="Styles\scss;Scripts\App\components;Scripts\App\model;Scripts\App\views">
+      <FromTarget>PresentationLayer.wpp.targets</FromTarget>
+    </ExcludeFromPackageFolders>
+    <ExcludeFromPackageFiles Include="PresentationLayer.wpp.targets;gulpfile.js;package.json;package-lock.json;corecomponents-config.json;Scripts\App\AppContainer.js;Scripts\App\AppHelper.js;Scripts\App\AppRouteDefinitions.js;Scripts\App\ConnectivityHelper.js;Scripts\App\LiveSessionsHelper.js;Scripts\App\NativeAppHelper.js;Scripts\App\SimpleFileHelper.js;Scripts\App\TerminologyHelper.js">
+      <FromTarget>PresentationLayer.wpp.targets</FromTarget>
+    </ExcludeFromPackageFiles>
+  </ItemGroup>
+</Project>

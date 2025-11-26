@@ -1,0 +1,47 @@
+.accordion{
+    width: 100%;
+    color: $forecolor;
+    .accordion-item{
+        position: relative;
+        .accordion-additional-header{
+            position: absolute;
+            left: 0;
+            top:0;
+        }
+        label{
+            width: 100%;
+            .accordion-header{
+                padding: 8px;
+                @include flex($justify-content:center);
+                .accordion-header-text{
+                    text-align: start;
+                    margin: auto 0;
+                    flex-grow: 1;
+                    @include fontBoldMedium;
+                }
+                .accordion-header-icon{
+                    transition: transform 0.2s ease-in-out;
+                }
+            }
+        }
+
+        .accordion-body{
+            background-color: $themeNeutral-9;
+            overflow: hidden;
+            height: 0px;
+            transition: height 0.5, transform 0.4s ease-in-out;
+            transform: scaleY(0);
+            transform-origin: top;
+        }
+
+        .check:checked + label {
+            & .app-icon{
+              transform: rotate(180deg);
+            }
+            & + .accordion-body{
+              height: auto;
+            transform: scaleY(1);
+            }
+          }
+    }
+}

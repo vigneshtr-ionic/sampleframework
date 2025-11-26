@@ -1,0 +1,1 @@
+CREATE TRIGGER trg_after_delete BEFORE DELETE ON public.evaluation_audiences FOR EACH ROW EXECUTE FUNCTION fn_trgafterdelete_evaluation_audiences();

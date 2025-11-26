@@ -1,0 +1,114 @@
+// Animation Keyframes
+//********************************************************//
+@keyframes build-wall {
+  0% {
+    transform: translate3d(-1200px, 0, 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate3d(20px, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0px, 0, 0);
+    opacity: 1;
+  }
+}
+@keyframes hinge-text {
+  0% {
+    transform: translate3d(0px, -150%, 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate3d(0px, 200%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0px, 150%, 0);
+    opacity: 1;
+  }
+}
+@keyframes horizontal-swipe-across {
+  0% {
+    transform: translate3d(-150%, 0, 0);
+  }
+  100% {
+    transform: translate3d(650%, 0, 0); // Move skater across screen 650
+  }
+}
+@keyframes horizontal-swipe-across-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  90% {
+    transform: translate3d(-90%, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+  }
+}
+// SplashScreen Layout
+//********************************************************//
+.splash-screen-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: horizontal-swipe-across-left 0.5s linear forwards;
+  animation-delay: 9.5s;
+}
+.splash-message-container {
+  width: 100%;
+  height: 50%;
+  position: relative;
+  .splash-message {
+    @include fontLarge;
+    text-align: center;
+    animation: hinge-text 1s linear forwards;
+  }
+  .splash-screen-skater {
+    position: absolute;
+    bottom: 0;
+    width: 20%;
+    height: 100px;
+    transform: translate3d(-100%, 0, 0);
+    animation: horizontal-swipe-across 0.5s linear forwards;
+    animation-delay: 9s;
+    svg {
+      height: 100px;
+      width: auto;
+    }
+  }
+}
+.brick-container {
+  overflow: hidden;
+  width: 100%;
+  height: 50%;
+}
+.brick-row {
+  font-size: 0;
+  text-align: center;
+  width: 100%;
+  height: calc(16.666% - 5px); // 6 rows of bricks excluding the top margin
+  margin-top: 5px;
+  overflow: hidden;
+  display: flex;
+  .brick {
+    height: 100%;
+    display: block;
+    backface-visibility: hidden;
+    margin: 0 0.333%; // Approximate margins around a brick to fill 100% width
+    width: 16%; // 6 bricks per row
+  }
+  .brick.animated {
+    opacity: 0;
+    animation: build-wall 1s linear forwards;
+  }
+  .brick.half {
+    width: 7.666%; // 6x2 bricks per row
+  }
+}

@@ -1,0 +1,182 @@
+// BUTTON STYLE - START
+@include themify(".app-button", "color", $accent);
+@include themify(".app-button", "border-color", $accent);
+@include not-touch-devices {
+  @include themify(".app-button.icon-only:not(.btn-disabled):hover", "background-color", $accentLight);
+}
+@include themify(".app-button.icon-only:not(.btn-disabled):active", "background-color", $accentLight);
+@include not-touch-devices {
+  @include themify(".app-button:not(.btn-disabled):hover", "background-color", $accentLight);
+}
+@include themify(".app-button:not(.btn-disabled):active", "background-color", $accentLight);
+
+// *:not(.not-clickable) .app-button { - Run this by Subash
+$app-button-height: 36;
+$app-button-height-xs: 32;
+.app-button {
+  height: #{$app-button-height}px;
+  line-height: #{$app-button-height}px;
+  padding: 0 10px;
+  background-color: white;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: #{$app-button-height / 2}px;
+  transition: background-color 0.35s , color 0.35s !important;
+
+  @include fontNormal;
+  @include media-xs-devices {
+    @include mobile-fontNormal;
+    height: #{$app-button-height-xs}px;
+    line-height: #{$app-button-height-xs}px;
+    border-radius: #{$app-button-height-xs / 2}px;
+  }
+
+  .app-button-label {
+    @include make-dir-style-attribute(padding-right, padding-left, 6px);
+  }
+
+  .app-icon {
+    width: #{$app-button-height - 2}px;
+    height: #{$app-button-height - 2}px;
+    background-repeat: no-repeat;
+    transition: fill 0.35s !important;
+    @include make-dir-style-value(float, left, right);
+    @include media-xs-devices {
+      width: #{$app-button-height-xs - 2}px;
+      height: #{$app-button-height-xs - 2}px;
+    }
+  }
+  &.large-button {
+    width: 136px;
+    height: 100px;
+    @include prefix-provider(border-radius,0);
+    border:none;
+    .app-icon {
+      display: block;
+      width: 50px;
+      height: 50px;
+      margin: 5px auto 0;
+      float: initial !important;
+    }
+  }
+  &.btn-disabled {
+    opacity: 0.5;
+  }
+  &.btn-readonly, &.btn-disabled {
+    cursor: default;
+  }
+  &:focus {
+    outline: none;
+  }
+  @include hover-and-active("&:not(.btn-disabled)") {
+    color: white;
+    .app-icon {
+      fill: #fff !important;
+      svg.icon-correct{
+        fill: #00b37d !important;
+      }
+      svg.icon-cross{
+        fill: #c92434 !important;
+      }
+    }
+  }
+
+  &.icon-only {
+    background-color: transparent;
+    .app-icon {
+      width: #{$app-button-height}px;
+      height: #{$app-button-height}px;
+      @include media-xs-devices {
+        width: #{$app-button-height-xs - 2}px;
+        height: #{$app-button-height-xs - 2}px;
+      }
+    }
+  }
+  &.btn-disabled, &.btn-readonly {
+    @include hover-and-active("&") {
+      background-color: transparent;
+    }
+  }
+  &:not(.icon-only) + &:not(.icon-only) { // Have gap between buttons when they are side-by-side
+    @include make-dir-style-attribute(margin-left, margin-right, 10px);
+  }
+}
+
+//default-color for icon-correct && icon-wrong
+
+.app-icon{
+  svg{
+    #icon-correct{
+      fill: #00a652 !important;
+    }
+    #icon-wrong{
+      fill: #ed1c24 !important;
+    }
+  }
+  .result{
+    fill: $action-color !important;
+  }
+}
+
+// Action button will in @action-color
+.app-button.action {
+  color: $action-color !important;
+  border-color: $action-color !important;
+  .app-icon {
+    fill: $action-color !important;
+  }
+  @include hover-and-active("&:not(.btn-disabled)") {
+    background-color: $action-color !important;
+    color: white !important;
+    .app-icon {
+      fill: #fff !important;
+    }
+  }
+}
+
+// Cancellation button will in @action-color
+.app-button.cancellation {
+  color: $cancellation-color !important;
+  border-color: $cancellation-color !important;
+  .app-icon {
+    fill: $cancellation-color !important;
+  }
+  @include hover-and-active("&:not(.btn-disabled)") {
+    background-color: $cancellation-color !important;
+    color: white !important;
+    .app-icon {
+      fill: white !important;
+    }
+  }
+}
+
+.app-button.icon-only {
+  border: solid 0px lightgray;
+  padding: 0;
+}
+
+@mixin app-button-before {
+  width: 36px;
+  height: 36px;
+  background-repeat: no-repeat;
+  @include make-dir-style-value(float, left, right);
+}
+
+ .icon-correct > .app-icon:not(.not-themed){
+  fill: #00aa74 !important;
+}
+.icon-cross > .app-icon:not(.not-themed){
+ fill: #c92434 !important;
+}
+
+// RTL Button icons transformation
+.app-icon[data-icon="icon-back"],
+.app-icon[data-icon="icon-previous"],
+.app-icon[data-icon="icon-next"],
+.app-icon[data-icon="icon-continue"],
+.app-icon[data-icon="icon-start"],
+.app-icon[data-icon="icon-join"] {
+  @include dir-rtl {
+    transform: rotateZ(180deg);
+  }
+}

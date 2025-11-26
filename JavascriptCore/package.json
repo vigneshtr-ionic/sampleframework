@@ -1,0 +1,28 @@
+{
+  "name": "skilltron-javascriptcore",
+  "version": "1.0.0",
+  "dependencies": {
+    "gulp": "^3.9.1",
+    "gulp-concat": "^2.6.0",
+    "gulp-uglify": "^1.5.1",
+    "stream-combiner": "^0.2.2"
+  },
+  "devDependencies": {
+    "jest": "^29.5.0",
+    "jest-cli": "^29.5.0"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "author": "",
+  "license": "ISC",
+  "main": "gulpfile.js",
+  "description": "",
+  "jest": {
+    "verbose": true,
+    "testRegex": "(/tests/.*|\\.(test|spec))\\.(ts|tsx|js)$",
+    "globals": {
+      "window": {}
+    }
+  }
+}

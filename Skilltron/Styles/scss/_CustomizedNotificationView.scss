@@ -1,0 +1,1198 @@
+.custom-notification-ctr {
+  /*
+    Common CSS
+  */
+  $text-grey: #8c8c8c;
+  $text-light-black: #585561;
+  $warning-button-color: #ea8701;
+  $line-border-color: #d8d8d8;
+  $alert-border-color: #da3832;
+  $border-line-style: 1px solid $line-border-color;
+
+  @mixin box-shadow {
+    box-shadow: 0px 1px 3px 0px #0000004d;
+    -webkit-box-shadow: 0px 1px 3px 0px #0000004d;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /*
+    Below CSS is for Customized Notification Settings
+  */
+  .custom-notification-setting {
+    width: 50%;
+    height: 138px;
+    padding-inline: 20px 38px !important;
+
+    /*
+      Below CSS is for Customized Notification Settings component under settings tab
+    */
+    .notification-settings {
+      .notification-settings-header-ctr {
+        @include flex($align-items: center);
+
+        .notification-settings-name {
+          @include fontBoldMedium;
+          @include make-dir-style-attribute(margin-right, margin-left, 6px);
+        }
+
+        .notification-header-tooltip {
+          @include make-dir-style-attribute(margin-right, margin-left, 6px);
+
+          .infoicon-tooltip-icon {
+            width: 22px;
+            height: 22px;
+          }
+
+          .tooltip-bubble {
+            z-index: 200;
+            box-shadow: none;
+            padding: 3px 10px;
+            background-color: $forecolor;
+            @include border-radius(10px);
+
+            &:after {
+              box-shadow: none;
+              background-color: $forecolor;
+            }
+
+            &.tooltip-position-right {
+              top: -24px;
+              width: 348px;
+              padding: 2px 6px;
+              @include make-dir-style-attribute(left, right, calc(100% + 12px));
+
+              &:after {
+                @include make-dir-style-value(top, 34px, 23px);
+              }
+            }
+
+            .tooltip-message {
+              color: $light-forecolor-1;
+              @include fontNormal;
+              @include make-dir-style-value(text-align, left, right);
+            }
+          }
+        }
+
+        .notification-setting-tag {
+          height: 18px;
+          .new-tag-text {
+            color: $light-forecolor-1;
+            @include fontTiny;
+          }
+        }
+
+        .add-notification-btn {
+          margin-inline-start: 15px;
+        }
+      }
+      .add-notification-ctr {
+        // animation: slide-in 0.3s forwards ease-in;
+        .add-notification-desc {
+          color: $forecolor;
+          margin-inline-end: 30px;
+          @include fontSemiboldNormal;
+        }
+        margin-block-end: 12px;
+      }
+    }
+  }
+
+  /*
+    Below CSS is for Snackbar to be shown on notification enable/disable
+  */
+  .custom-notification-snackbar {
+    inline-size: max-content !important;
+    min-width: 450px !important;
+    bottom: 16px !important;
+    left: 30px !important;
+    gap: 10px !important;
+    #messageLabel {
+      @include fontNormal;
+    }
+  }
+
+  /*
+    Below CSS is for Module Reminder Card for custom notification settings
+  */
+  .notification-reminder-card-ctr {
+    // animation: slide-in 0.3s forwards ease-in;
+    margin-block-start: 12px;
+
+    &:last-child {
+      margin-block-end: 12px;
+    }
+
+    .notification-reminder-card {
+      @include flex($justify-content: space-between, $align-items: center);
+      width: 538px;
+      padding: 16px;
+      @include box-shadow;
+      @include fontBoldNormal;
+      @include border-radius(8px);
+
+      &.disabled {
+        @include fontNormal;
+      }
+
+      .reminder-item-name {
+        text-transform: capitalize;
+      }
+
+      .reminder-card-options {
+        @include flex($align-items: center);
+        .toggle-switch-ctr {
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        }
+        .reminder-more-options {
+          padding-top: 2px;
+          position: relative;
+          @include flex($align-items: center);
+
+          .card-ellipsis-icon {
+            cursor: pointer;
+            display: inline-flex;
+          }
+
+          .notification-rule-option {
+            top: -112px;
+            width: 102px;
+            padding: 10px;
+            cursor: pointer;
+            position: absolute;
+            @include box-shadow;
+            @include fontNormal;
+            list-style-type: none;
+            color: $text-light-black;
+            @include border-radius(8px);
+            background: $light-forecolor-1;
+            @include flex($direction: column);
+
+            .rule-option-card {
+              padding: 8px 12px;
+              @include border-radius(6px);
+
+              &:first-child {
+                margin-bottom: 2px;
+              }
+
+              @include hover-and-active("&") {
+                color: $forecolor;
+                background-color: #0000000f;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /*
+    Below CSS is for Notification Modal view
+  */
+  &.custom-notification-overlay-ctr {
+    backdrop-filter: blur(3px);
+    background-color: rgb(0 0 0 / 50%);
+
+    /*
+      Below CSS is for Notification deletion view
+    */
+    .warning-notification-overlay-ctr {
+      width: 430px;
+      overflow: hidden;
+      color: $forecolor;
+      @include border-radius(16px);
+      background: $light-forecolor-1;
+      @include flex($justify-content: space-between, $direction: column);
+
+      .warning-notification-header-ctr {
+        padding: 14px 20px;
+        background: #f3f2f3;
+        @include flex($align-items: center);
+        gap: 10px;
+
+        .app-icon {
+          width: 25px;
+          height: 25px;
+          fill: $warning-button-color;
+          transform: rotate(180deg);
+        }
+        .header-txt {
+          padding-top: 4px;
+          @include fontBoldLarge;
+        }
+      }
+
+      .warning-notification-alert-text {
+        padding: 22px;
+        text-align: start;
+        padding-bottom: 9px;
+        @include fontNormal;
+        color: $text-light-black;
+        @include flex($align-items: center);
+      }
+
+      .warning-notification-footer {
+        padding: 18px;
+        @include flex($justify-content: flex-end, $align-items: center);
+
+        .app-footer-button {
+          min-width: 0;
+          width: 90px;
+          height: 40px;
+          border: none;
+          @include fontNormal;
+          @include border-radius(8px);
+        }
+
+        .cancel-btn {
+          color: $warning-button-color;
+          border: $border-line-style;
+          background: $light-forecolor-1;
+          @include hover-and-active("&") {
+            border-color: $line-border-color;
+            background-color: $light-forecolor-1;
+          }
+        }
+        .proceed-btn {
+          width: 127px;
+          background: $warning-button-color;
+          color: $light-forecolor-1 !important;
+        }
+        .btn-size{
+          width: 82px;
+        }
+      }
+    }
+
+    /*
+      Below CSS is for Notification Configuration view
+    */
+    .notification-configuration-view {
+      width: 900px;
+      padding: 0px;
+      height: 625px;
+      color: $forecolor;
+      @include border-radius(16px);
+      background: $light-forecolor-1;
+      @include flex($justify-content: space-between, $direction: column);
+
+      /*
+        Below CSS is for Notification Configuration view Footer
+      */
+      .notification-footer {
+        padding: 18px;
+        background: white;
+        box-shadow: 0px -2px 8px 0px #00000026;
+        @include border-radius(0 0 16px 16px);
+        @include flex($justify-content: space-between, $align-items: center);
+
+        .notification-footer-info {
+          visibility: hidden;
+          opacity: 0;
+          color: $text-light-black;
+          @include fontSmall;
+          @include flex($justify-content: space-between, $align-items: center);
+
+          .info-icon {
+            width: 24px;
+            height: 24px;
+            fill: #4285f6;
+          }
+
+          .info-text {
+            text-align: start;
+            @include make-dir-style-attribute(
+              padding-left,
+              padding-right,
+              10px
+            );
+            white-space: pre-wrap;
+          }
+        }
+
+        .notification-footer-button {
+          @include flex($align-items: center);
+
+          .app-footer-button {
+            min-width: 0;
+            height: 40px;
+            width: 95px;
+            @include fontBoldNormal;
+            @include border-radius(8px);
+
+            &.cta-disabled {
+              width: 80px;
+              border-width: 1px !important;
+              color: #b7b7b7 !important;
+              cursor: not-allowed;
+            }
+            &.cancel-button {
+              border: $border-line-style;
+              background: $light-forecolor-1 !important;
+              @include themeColor(color, $accent);
+
+              @include hover-and-active("&") {
+                @include themeColor(
+                  background-color,
+                  $accentVeryMildLight,
+                  !important
+                );
+                border-color: $line-border-color;
+              }
+            }
+            &.proceed-next-button {
+              width: 80px;
+              color: $light-forecolor-1 !important;
+              @include themeColor(background-color, $accent);
+            }
+          }
+        }
+      }
+
+      /*
+        Below CSS is for Notification Configuration Container
+      */
+      .configuration-container {
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        padding-bottom: 16px;
+        column-gap: 12px;
+        @include flex($justify-content: space-between);
+
+        /*
+          Below CSS is for Notification Configuration Menu Items on left
+        */
+        .configuration-menu-ctr {
+          width: 210px;
+
+          .configuration-menu {
+            padding: 4px;
+
+            .configuration-menu-item {
+              cursor: pointer;
+
+              &.active-menu {
+                .menu-item {
+                  @include themeColor(border-color, $accent);
+                  @include hover-and-active("&"){
+                    &::before{
+                      @include themeColor(background-color, $accentVeryMildLight, !important);
+                    }
+                  }
+                }
+              }
+
+              &.disabled-menu {
+                opacity: 0.7;
+                cursor: not-allowed;
+              }
+
+              .menu-item {
+                padding: 10px 12px;
+                margin-bottom: 8px;
+                position: relative;
+                z-index: 1;
+                color: $text-light-black;
+                border: $border-line-style;
+                @include border-radius(8px);
+                @include flex($align-items: center);
+                &:after {
+                  content: '';
+                  position: absolute;
+                  bottom: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  background-color: $light-forecolor-1;
+                  @include border-radius(8px);
+                  z-index: -2;
+                }
+                &:before {
+                  content: '';
+                  position: absolute;
+                  bottom: 0;
+                  left: 0;
+                  width: 0%;
+                  height: 100%;
+                  transition: all .2s;
+                  @include border-radius(8px);
+                  z-index: -1;
+                }
+                @include hover-and-active("&"){
+                  &:before {
+                    background-color: #0000000f;
+                    width: 100%;
+                  }
+                }
+
+                &.disabled-menu{
+                  @include no-pointer-events;
+                }
+
+                .app-icon {
+                  width: 18px;
+                  height: 18px;
+                }
+
+                .configuration-menu-name {
+                  @include make-dir-style-attribute(
+                    padding-left,
+                    padding-right,
+                    4px
+                  );
+                }
+              }
+            }
+          }
+        }
+
+        /*
+          Below CSS is for Notification Configuration Panel
+        */
+        .configuration-panel-wrapper {
+          width: 636px;
+          height: 524px;
+          @include flex(
+            $justify-content: space-between,
+            $align-items: flex-start,
+            $direction: column
+          );
+
+          //Common under Config panel//
+          .flex-center {
+            @include flex($align-items: center);
+          }
+
+          .flex-column {
+            @include flex(
+              $justify-content: space-between,
+              $align-items: start,
+              $direction: column
+            );
+          }
+
+          .not-filled {
+            border: 1px solid #da3832 !important;
+            box-shadow: 0 0 0 2px rgba(218, 56, 50, .08), 0 2px 2px -2px rgba(0, 0, 0, .12);
+            transition: all 0.3s;
+          }
+
+          .checkbox-label {
+            font-weight: normal;
+            @include fontNormal;
+          }
+
+          .error-text{
+            color: #da3a34;
+            @include fontSmall;
+            text-align: start;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            margin-inline-start: 2px;
+            margin-block-start: 4px;
+            margin-block-end: 4px;
+            block-size: 18px;
+          }
+
+          .app-footer-button {
+            min-width: 0;
+            width: 78px;
+            height: 34px;
+            background: $light-forecolor-1 !important;
+            min-height: 32px !important;
+            border: $border-line-style;
+            @include fontBoldNormal;
+            @include border-radius(8px);
+            @include themeColor(color, $accent);
+            &.cta-disabled {
+              cursor: not-allowed
+            }
+
+            @include hover-and-active("&") {
+              @include themeColor(
+                background-color,
+                $accentVeryMildLight,
+                !important
+              );
+              border-color: $line-border-color;
+            }
+          }
+
+          .back-to-draft-btn {
+            width: 116px;
+          }
+
+          // Panel Header Css//
+          .config-header {
+            padding: 17px 24px;
+            width: 100%;
+            display: flex;
+            max-height: 56px;
+            color: $text-light-black;
+            background: linear-gradient(
+              90deg,
+              rgb(118 125 131 / 24%) 0%,
+              rgb(222 222 222 / 20%) 100%
+            );
+            @include border-radius(16px 16px 0 0);
+            @include fontBoldMedium;
+
+            .email-header-content {
+              width: 100%;
+              @include flex(space-between, center, row);
+            }
+          }
+
+          //Panel Content CSS
+          .config-content {
+            height: 100%;
+            width: 100%;
+            overflow: auto;
+            padding: 16px 24px;
+            position: relative;
+            background: #f8f8f8;
+            @include border-radius(0px 0px 16px 16px);
+
+            &::-webkit-scrollbar {
+              width: 6px;
+              height: 10px;
+              background: transparent;
+            }
+            &::-webkit-scrollbar-thumb {
+              background: #0000001f;
+              border-radius: 10px;
+            }
+            &::-webkit-scrollbar-track {
+              background:#f8f8f8;
+            }
+
+            /*
+              Below CSS is for Recipeints
+            */
+            .recipient-ctr {
+              width: 100%;
+              .header-label {
+                @include fontBoldNormal;
+                margin-bottom: 14px;
+              }
+
+              .recipient-setting-info{
+                padding: 18px 20px;
+                width: 100%;
+                margin-top: 10px;
+                margin-bottom: 20px;
+              }
+
+              .progress-ctr {
+                width: inherit;
+                margin-bottom: 14px;
+
+                .required-star-icon{
+                  @include fontBoldNormal;
+                  color: #e53935;
+                }
+              }
+
+              .manager-ctr {
+                width: inherit;
+              }
+
+              .recipient-progress-item {
+                padding: 14px 12px;
+                border: $border-line-style;
+                margin-bottom: 4px;
+                @include border-radius(8px);
+                background: $light-forecolor-1;
+                @include make-dir-style-attribute(
+                  margin-right,
+                  margin-left,
+                  14px
+                );
+
+                .recipient-progress-label {
+                  @include make-dir-style-attribute(
+                    padding-right,
+                    padding-left,
+                    32px
+                  );
+                  .app-icon {
+                    width: 32px;
+                    height: 32px;
+                  }
+
+                  .progress-label {
+                    @include fontNormal;
+                    @include make-dir-style-attribute(
+                      padding-left,
+                      padding-right,
+                      10px
+                    );
+                  }
+                }
+              }
+
+              .recipient-manager-ctr{
+                width: inherit;
+                flex-wrap: wrap;
+                row-gap: 24px;
+                column-gap: 18px;
+              }
+            }
+
+            /*
+              Below CSS is for EmailMessage
+            */
+            .email-message-ctr {
+              height: max-content;
+              display: flex;
+              flex-direction: column;
+              text-align: start;
+
+              .email-preview-guide {
+                justify-content: space-between;
+                height: 100%;
+                .email-configure-guide {
+                  @include fontSmall;
+                  min-height: 144px;
+                  text-align: start;
+                  color: $text-grey;
+                  line-height: 1.8;
+                }
+                .preview-button-ctr {
+                  display: flex;
+                  align-self: flex-end;
+                }
+
+                .email-template-strings {
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 8px;
+                  margin-block-end: 8px;
+
+                  .app-button {
+                    min-width: max-content;
+                    height: 40px;
+                    width: 95px;
+                    margin: 0;
+                    @include fontBoldNormal;
+                    @include border-radius(8px);
+                    &.secondary-button {
+                      border: $border-line-style;
+                      background: $light-forecolor-1 !important;
+                      @include themeColor(color, $accent);
+
+                      @include hover-and-active("&") {
+                        @include themeColor(
+                          background-color,
+                          $accentVeryMildLight,
+                          !important
+                        );
+                        border-color: $line-border-color;
+                      }
+                    }
+
+                    .app-icon {
+                      display: inline-block;
+                      inline-size: 12px;
+                      block-size: 12px;
+                      margin-inline-end: 4px;
+                      @include themeColor(fill, $accent);
+                    }
+                  }
+                }
+              }
+
+              .email-message-field{
+                height: max-content;
+                .message-subject{
+                  .message-subject-label{
+                    padding-inline-start: 4px;
+                    color: $forecolor;
+                    @include fontBoldNormal;
+                  }
+                  .required-star-icon{
+                    @include fontBoldNormal;
+                    color: #e53935;
+                  }
+                }
+                .message-text-field{
+                  margin-top:4px;
+                  color: $text-grey;
+                  font-weight: normal !important;
+                  @include fontNormal;
+                  background-color: #fff;
+                  border: 1px solid #d9d9d9;
+                  border-radius: 8px;
+                  box-shadow: none;
+                  box-sizing: border-box;
+                  outline: none;
+                  padding: 8px 12px;
+                  resize: none;
+                  transition: border-color .13s ease-in-out, box-shadow .13s ease-in-out;
+                  width: 100%;
+
+                  &:focus{
+                    @include themeColor(border-color, $accent);
+                    box-shadow: 0 0 0 2px rgba(106, 28, 166, .08), 0 2px 2px -2px rgba(0, 0, 0, .12);
+                  }
+
+                  &.input-field-error{
+                    border: 1px solid #da3832;
+                    box-shadow: 0 0 0 2px rgba(218, 56, 50, .08), 0 2px 2px -2px rgba(0, 0, 0, .12);
+                  }
+                }
+
+                .error-text{
+                  margin-top: 4px;
+                  min-height: 18px;
+                  height: max-content;
+                  @include make-dir-style-attribute(
+                    margin-left,
+                    margin-right,
+                    6px
+                  );
+                }
+              }
+
+              .message-text-area {
+                margin-top: 6px;
+                min-height: 188px;
+                height: max-content;
+                textarea {
+                  color: $text-grey;
+                  @include fontNormal;
+                  min-height: 138px !important;
+                  max-height: 138px !important;
+                  overflow-y: auto !important;
+                  background-color: #ffffff;
+                  border: 1px solid hsl(0, 0%, 85%);
+                  border-radius: 8px;
+                  box-shadow: none;
+                  box-sizing: border-box;
+                  outline: none;
+                  overflow: hidden;
+                  padding: 8px 12px;
+                  resize: none;
+                  transition: border-color 230ms ease-in-out, box-shadow 230ms ease-in-out;
+                  width: 100%;
+
+                  &::-webkit-scrollbar {
+                    width: 6px;
+                    height: 10px;
+                    background: transparent;
+                  }
+                  &::-webkit-scrollbar-thumb {
+                    background: #0000001f;
+                    border-radius: 10px;
+                  }
+                  &::-webkit-scrollbar-track {
+                    background: transparent;
+                  }
+
+                  &:focus {
+                    border-color: var(--accent);
+                    box-shadow: 0 0 0 2px rgb(106 28 166 / 8%),
+                      0 2px 2px -2px rgb(0 0 0 / 12%);
+                  }
+
+                  &::placeholder {
+                    color: rgb(0 0 0 / 30%);
+                  }
+
+                  &.isDisabled {
+                    background-color: hsl(0, 0%, 94%);
+                  }
+
+                  &.maxLength {
+                    padding-bottom: 24px;
+                  }
+
+                  &.withError:focus {
+                    border-color: #da3832;
+                    box-shadow: 0 2px 2px -2px rgb(0 0 0 / 12%), 0 0 0 2px rgb(106 28 166 / 8%);
+                  }
+                }
+
+                &.input-field-error{
+                  textarea{
+                    border: 1px solid #da3832;
+                    box-shadow: 0 0 0 2px rgba(218, 56, 50, .08), 0 2px 2px -2px rgba(0, 0, 0, .12);
+                  }
+
+                  span{
+                    white-space: pre-wrap;
+                  }
+                }
+              }
+            }
+
+            /*
+              Below CSS is for Email Message
+            */
+            .email-preview-ctr {
+              padding: 28px 25px;
+              min-height: 100%;
+              background: $light-forecolor-1;
+              @include flex(
+                $justify-content: flex-start,
+                $align-items: flex-start
+              );
+              margin: 0px 24px;
+              @include border-radius(8px);
+
+              .email-preview-content {
+                text-align: start;
+                color: $text-light-black;
+                height: inherit;
+                width: 100%;
+                overflow-wrap: break-word;
+              }
+            }
+
+            /*
+              Below CSS is for Email Settings
+            */
+            .frequency-settings-ctr {
+              width: 100%;
+
+              .disprz-component-radio-button {
+                label {
+                  font-weight: normal !important;
+                  @include fontNormal;
+                }
+              }
+              .email-frequency-selector {
+                &.event-selector-ctr {
+                  margin-block-end: 12px;
+                  .event-selector-dropdown {
+                    width: 400px;
+                    text-align: start;
+                  }
+                }
+                .email-frequency-selector-header {
+                  @include fontBoldNormal;
+                  margin-bottom: 12px;
+                }
+                .email-frequency-selector-radio-button {
+                  gap: 20px;
+                  @include make-dir-style-attribute(
+                    margin-left,
+                    margin-right,
+                    4px
+                  );
+                }
+              }
+
+              .settings-config-ctr {
+                margin-top: 20px;
+                width: inherit;
+
+                .settings-config-header {
+                  text-align: start;
+                  margin-bottom: 12px;
+                  @include fontBoldNormal;
+                }
+
+                /*
+                  Below CSS is for Trigger type - ONCE
+                */
+                .interval-settings-ctr {
+                  width: 100%;
+                  .settings-ctr{
+                    @include flex($align-items: center);
+                    background: $light-forecolor-1;
+                    @include border-radius(8px);
+                    border: $border-line-style;
+                    padding: 8px 16px;
+                    width: 100%;
+
+                    .interval-counter-ctr {
+                      @include make-dir-style-attribute(
+                        margin-left,
+                        margin-right,
+                        30px
+                      );
+                      .interval-counter-days-label {
+                        @include make-dir-style-attribute(
+                          margin-left,
+                          margin-right,
+                          12px
+                        );
+                      }
+
+                      .disprz-component-counter{
+                        div{
+                          div{
+                            border-color: #d9d9d9 !important;
+                            input{
+                              color: $forecolor !important;
+                            }
+                          }
+                        }
+                      }
+
+                      &.counter-disabled{
+                        div{
+                          div{
+                            input{
+                              color:#8C8C8C !important;
+                            }
+                          }
+                        }
+                      }
+
+                      &.days-error{
+                        .disprz-component-counter{
+                          div{
+                            div{
+                              border-color: #da3a34 !important;
+                              input{
+                                color: #da3a34 !important;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+
+                    .email-interval-dropdown {
+                      width: 245px;
+                      @include make-dir-style-attribute(
+                        margin-left,
+                        margin-right,
+                        18px
+                      );
+                      @include make-dir-style-value(text-align, left, right);
+                    }
+
+                    .flex-center {
+                      gap: 10px;
+                    }
+                  }
+                }
+
+                /*
+                  Below CSS is for Trigger type - Recurring
+                */
+                .recurring-settings-ctr {
+                  position: fixed;
+                  margin-top: 34px;
+                  width: 572px;
+                  .ends-on-note {
+                    color: $text-light-black;
+                    text-align: start;
+                    font-style: italic;
+                    @include fontSmall;
+                    white-space: pre-wrap;
+                  }
+
+                  .recurring-settings {
+                    .recurring-interval-setting-ctr {
+                      margin-bottom: 12px;
+                      height: 110px;
+                      .recurring-interval-radio-header {
+                        margin-bottom: 14px;
+                        gap: 24px;
+                        @include make-dir-style-attribute(
+                          margin-left,
+                          margin-right,
+                          4px
+                        );
+                      }
+                    }
+
+                    .repeat-settings-ctr {
+                      width: 100%;
+                      margin-bottom: 12px;
+                      height: 112px;
+                      .repeat-settings-header {
+                        margin-bottom: 8px;
+                        @include fontBoldNormal;
+                      }
+                      .repeat-settings {
+                        @include flex($align-items: center);
+                        background: $light-forecolor-1;
+                        @include border-radius(8px);
+                        border: $border-line-style;
+                        padding: 8px 16px;
+                        width: 100%;
+
+                        .disprz-component-dropdown {
+                          text-align: start;
+
+                          .period-dropdown {
+                            width: 234px;
+                            @include make-dir-style-attribute(
+                              margin-right,
+                              margin-left,
+                              14px
+                            );
+                          }
+
+                          .period-value-dropdown {
+                            width: 290px;
+
+                            .period-value-menu{
+                              max-height: 230px;
+                              inset: 0px auto auto 0px !important;
+                              margin-bottom:10px;
+                              &::-webkit-scrollbar {
+                                width: 6px;
+                                height: 10px;
+                                background: transparent;
+                              }
+                              &::-webkit-scrollbar-thumb {
+                                background: #0000001f;
+                                margin: 2px 0px;
+                                border-radius: 10px;
+                              }
+                              &::-webkit-scrollbar-track {
+                                background: transparent;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+
+                    .ends-on-checkbox-ctr {
+                      margin-bottom: 32px;
+                      .ends-on-header-label {
+                        margin-bottom: 8px;
+                        @include fontBoldNormal;
+                      }
+                      .ends-on-checkbox {
+                        color:#262626;
+                        @include make-dir-style-attribute(
+                          margin-left,
+                          margin-right,
+                          4px
+                        );
+
+                        div{
+                          background-color: $line-border-color;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    @media (max-height: 670px){
+      .notification-configuration-view{
+        height: 520px;
+
+        .notification-footer{
+          padding: 16px;
+        }
+
+        .configuration-container {
+          .configuration-panel-wrapper{
+            height: 415px;
+
+            .recurring-settings-ctr{
+              position: relative !important;
+              margin-top: 0px !important;
+              width: fit-content !important;
+            }
+          }
+        }
+      }
+    }
+
+    @include media-sm-devices-down{
+      .notification-configuration-view{
+        width: 700px;
+
+        .configuration-container {
+          padding: 15px;
+
+          .configuration-menu-ctr{
+            width: 160px;
+          }
+          .configuration-panel-wrapper{
+            width: 530px;
+
+            .config-content{
+              padding: 16px;
+              .recipient-ctr{
+                .recipient-setting-info{
+                  width: 100%;
+                  padding: 18px 14px;
+
+                  .banner-info-msg{
+                    @include fontSmall;
+                  }
+                }
+              }
+              .frequency-settings-ctr{
+                .settings-config-ctr{
+                  .interval-settings-ctr{
+                    width: 100%;
+                    .settings-ctr{
+                      .interval-counter-ctr {
+                        margin-inline-start: 10px;
+                      }
+
+                      .email-interval-dropdown {
+                        width: 156px;
+                        @include make-dir-style-attribute(
+                          margin-left,
+                          margin-right,
+                          10px
+                        );
+                      }
+
+                      .interval-counter-days-label{
+                        @include fontSmall;
+                      }
+                    }
+                  }
+
+                  .recurring-settings-ctr{
+                    .recurring-settings{
+                      .repeat-settings-ctr{
+                        .repeat-settings{
+                          .period-dropdown{
+                            width: 220px !important;
+                          }
+                          .period-value-dropdown{
+                            width: 188px !important;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            .recurring-settings-ctr{
+              position: relative !important;
+              margin-top: 0px !important;
+              width: fit-content !important;
+            }
+
+          }
+        }
+      }
+    }
+  }
+}

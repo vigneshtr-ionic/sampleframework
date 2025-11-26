@@ -1,0 +1,316 @@
+
+.new-trainer-listing {
+  //Width, height and margin of cards are passed inline in CorporateTrainerProgramItem.js
+  width: 238px;
+  height: 340px;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  margin: 10px 8px;
+  // transition: 0.2s;
+  // position: relative;
+  background: #fff;
+  .img-container {
+    height: 238px;
+    width: 100%;
+    position: relative;
+    border-radius: 5px 5px 0 0;
+    .corp-image-holder {
+      height: 100%;
+      width: 100%;
+      border-radius: 5px 5px 0 0;
+    }
+    .gradient-container {
+      background-image: linear-gradient(-180deg, rgba(0, 0, 0, 0) 3%, rgb(0, 0, 0) 100%);
+      height: 60%;
+      width: 100%;
+      left: 0px;
+      bottom: 0px;
+      opacity: 0.6;
+      position: absolute;
+    }
+    .corp-desc {
+      display: flex;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+
+      color: white;
+      padding: 10px;
+      @include fontBoldNormal;
+      align-items: center;
+      height: 36px;
+
+      .type-tag {
+        visibility: visible;
+        margin: 0;
+        border: none;
+        background: #00bf7c;
+        padding: 3px 15px;
+        max-width: 85%;
+        .tag-text {
+          @include fontSmall;
+          color: white;
+        }
+      }
+    }
+  }
+  .corp-content-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 30px;
+    .corp-content-section {
+      height: 58px;
+
+      &.program-content{
+        height:64px;
+      }
+    }
+
+    .corp-title-container {
+      height: 100%;
+    }
+    .corp-count-container {
+      display: flex;
+      align-items: center;
+      min-height: 20px;
+      padding: 0 5px;
+      .corp-count-text {
+        @include fontSmall;
+        height: 100%;
+      }
+      .badge-icon {
+        margin: 0 5px;
+        height: 19px;
+        width: 19px;
+      }
+    }
+  }
+  .corp-content-section {
+    display: flex;
+    height: 64px;
+    padding: 10px 10px;
+    .corp-title-container {
+      @include fontBoldMedium;
+      margin: 0;
+      @include make-line-clamp(2);
+      word-break: break-word;     
+    }
+    .corp-options-button-container {
+      @include make-dir-style-attribute(margin-left,margin-right,auto);
+      .three-dots-icon {
+        transform: rotate(90deg);
+        cursor: pointer;
+      }
+      .options-list {
+        width: 100px;
+        position: absolute;
+        z-index: 999;
+        @include themeColor(color,$accent);
+        @include make-dir-style-attribute(right,left,0);
+        @include fontBoldNormal;
+        border-radius: 5px;
+        background-color: #ffffff;
+        box-shadow: 1px 1px 1px 1px lightgrey;
+        .option-item {
+          margin: 0;
+          height: 38px;
+          max-width: 100px;
+          border-radius: 10px 10px 0 0;
+          padding: 10px 15px;
+          border: none;
+          @include hover-and-active("&"){
+            cursor: pointer;
+            @include themeColor(background-color,$accent);
+            color:white;
+            border-radius:inherit;
+          }
+        }
+        &.skill-item {
+          width: 165px;
+          .skill-edit-tooltip {
+            width: 100%;
+            border-radius: 5px;
+            .tooltip-bubble {
+              @include make-dir-style-attribute(left, right, 50%);
+              background: $tooltip-dark-gradient;
+              text-align: center;
+              .tooltip-message{
+                color: white;
+              }
+            }
+            .tooltip-position-bottom {
+              &:after {
+                background: $tooltip-dark-gradient;
+              }
+            }
+            .disabled {
+              color: $disable-color;
+              &:hover {
+                background: none;
+                cursor: not-allowed;
+              }
+            }
+          }
+          .option-item {
+            max-width: 165px;
+          }
+        }
+      }    
+      .option-item:not(:first-child) {
+        border-top: 1px solid lightgrey;
+        border-radius: 0;
+      }
+    }
+  }
+  @include hover-and-active("&") {
+    cursor: pointer;
+    box-shadow: 1px 8px 20px grey;
+    -webkit-transition: box-shadow .1s ease-in;
+    transition: box-shadow .1s ease-in;
+  }
+
+  .read-only-overlay {
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    @include make-dir-style-attribute(left, right, 0);
+    color: white;
+    @include fontLarge;
+    font-weight: 800; //Intentional to match airbnb font
+    height: 238px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border-radius: 5px;
+  }
+  &.new-corp-prog-item-container{
+    position: relative;
+    &.read-only-item-container {
+      @include hover-and-active("&"){
+        cursor: default;
+      }
+    }
+  }
+}
+
+.corp-skill-transition-card-container, .corp-module-transition-container {
+  margin: 10px 8px;
+  .module-migration-view{
+            position:fixed;
+            z-index:102;
+            text-align: initial; // To avoid effect of text-center on localized-overlay-container
+            .view-container{
+                width: 500px;
+                margin: 0 auto;
+                border-radius: 10px;
+                background-color: white;
+                color: black;
+                position: relative;
+                padding: 0 10px;
+                height: 450px;
+                display: flex;
+                flex-direction: column;
+
+                .close-popup{
+                    position: absolute;
+                    top: 0;
+                    z-index: 1;
+                    @include make-dir-style-attribute(right,left,0);
+                }
+
+                .journey-planner-header{
+                    display: flex;
+                    align-items: center;
+                    padding: 10px 0 0 10px;
+                    .journey-planner-icon{
+                        width: 60px;
+                        height: 60px;
+                    }
+
+                    .title{
+                        @include fontBoldLarge;
+                    }
+                }
+
+                .notify-options{
+                    padding: 25px 10px;
+                    height: calc(100% - 116px);
+
+                    .batch-option{
+                        display: flex;
+                        align-items: center;
+                        padding: 15px 0;
+                        border-bottom: 1px solid #eef1f2;
+
+                        .invite-preference-description{
+                            display: flex;
+                            align-items: center;
+                            width: calc(100% - 40px);
+
+                            .app-button,.import-btn-container{
+								@include make-dir-style-attribute(margin-left,margin-right,auto);
+                            }
+                        }
+                    }
+                }
+
+                .button-container{
+                    margin: 10px 0;
+                }
+    
+                .data-input-form{
+                    height:70%;
+    
+                    .top-container{
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        &.dropdown-container{
+                            justify-content: flex-start;
+                            display: block;
+                        }
+    
+                        .input-item{
+                            display: flex;
+                            align-items: center;
+
+                            .input-label-item{
+                                margin:0 10px;
+                                @include fontBoldLarge;
+                            }
+                        }
+                    }
+                }
+            }
+            &.local-overlay {
+                &.module-notify-view {
+                    padding: 30px;
+                    .participants-invite-selection {
+                        background-color: $light-forecolor-1;
+                        &.search-widget {  
+                            .widget-title {
+                                color: $textcolor;
+                            }
+                            .widget-scroll-container {
+                                .widget-grid-ctr {
+                                    height: 100% !important;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+  .new-trainer-listing {
+    margin: 0;
+    box-shadow: none;
+    
+    .module-content-data{
+        margin-top:20px;
+        @include fontSmall;
+    }
+  }
+}

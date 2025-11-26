@@ -1,0 +1,45 @@
+.collapsible-text-ctr {
+
+    .action-text {
+        display: inline-block;
+    }
+    
+    .sanitized-text-ctr {
+        // Position relative is essential to calculate the height of the element. Dont remove
+        position: relative;
+    }
+
+    .hide-element {
+        position: absolute;
+        visibility: hidden;
+        width: 100%;
+        left: 0;
+        right: 0;
+    }
+
+    .large-text {
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        line-clamp: var(--maxLinesToShow);
+        -webkit-line-clamp: var(--maxLinesToShow);
+        box-orient: vertical;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &.expanded {
+        .large-text {
+            line-clamp: unset;
+            -webkit-line-clamp: unset;
+            height: max-content;
+        }
+    }
+
+    .action-text {
+        @include fontNormal;
+        margin-top: 3px;
+        cursor: pointer;
+        color:#5D38DF;
+        display: inline-block;
+    }
+}

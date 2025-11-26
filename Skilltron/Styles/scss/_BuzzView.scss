@@ -1,0 +1,3227 @@
+$delete-button-height: 50;
+
+@-webkit-keyframes deletion-animation {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    -webkit-transform: translate3d(100%, 0, 0);
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes deletion-animation {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    -webkit-transform: translate3d(100%, 0, 0);
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.deletion-animation-cls {
+  -webkit-animation-name: deletion-animation;
+  animation-name: deletion-animation;
+  -webkit-animation-timing-function: ease-out;
+  animation-timing-function: ease-out;
+  -webkit-animation-duration: 0.5s;
+  animation-duration: 0.5s;
+}
+
+.round-thumbnail {
+  width: 40px;
+  height: 40px;
+  background-size: cover;
+  border-radius: 50%;
+  border: 1px solid $light-grey;
+  @include make-dir-style-value(float, left, right);
+
+  @include media-sm-devices {
+    width: 30px;
+    height: 30px;
+  }
+
+  @include media-xs-devices {
+    width: 30px;
+    height: 30px;
+  }
+  &.name-thumbnail {
+    border: none;
+  }
+}
+
+.large-thumbnail {
+  width: 80px;
+  height: 80px;
+  @include media-xs-devices {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.small-thumbnail {
+  width: 35px;
+  height: 35px;
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  width: 80px;
+  @include make-dir-style-value(float, left, right);
+}
+
+//// Simple Attachments-list style for BuzzPosts
+
+.buzz-attachments-list {
+  @include occupy-full-width;
+
+  &.attachment-panel {
+    height: initial !important;
+    @include make-dir-style-attribute(border-left, border-right, initial !important);
+
+    .visual-attachment-item-ctr {
+      display: flex;
+      &.buzz-post-level-visual-attachment {
+        .visual-attachment-item.video-type-attachment { // This is done for video element not to render with 0 width
+          width: calc(100% - 50px);
+        }
+      }
+      .visual-attachment-item {
+        @include hover-and-active("&") {
+          cursor: pointer;
+          .clickable-overlay {
+            background-color: rgba(0, 0, 0, 0.3);
+          }
+        }
+        position: relative;
+        .attachment-image {
+          max-width: 100%;
+          max-height: 150px;
+        }
+        .clickable-overlay {
+          position: absolute;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.0);
+        }
+        .attachment-content.attachment-video {
+          height: 200px;
+          .flowplayer.video-activity-element {
+            margin-top: 0;
+            width: 100%;
+            height: calc(100% - 50px);
+          }
+        }
+        .download-attachment-btn, .loading-spinner {
+          position: absolute;
+          bottom: 0;
+          z-index: 2;
+          @include make-dir-style-attribute(right, left, 0);
+        }
+        .download-attachment-btn {
+          .app-icon {
+            fill: white;
+          }
+        }
+        .loading-spinner {
+          margin: 5px
+        }
+      }
+      .enlarged-attachment-viewer {
+        position: fixed;
+        background-color: rgba(0, 0, 0, 0.7) !important;
+        .enlarged-view {
+          height: calc(100% - 100px);
+          .large-attachment-image {
+            height: 100%;
+          }
+        }
+        .close-btn {
+          position: absolute;
+          top: 0;
+          @include make-dir-style-attribute(right, left, 0);
+          .app-icon {
+            fill: white;
+          }
+        }
+      }
+    }
+  }
+  .attachment-item {
+    @include occupy-full-width;
+    padding: 5px 0;
+    & > * {
+      @include make-dir-style-value(float, left, right);
+    }
+    @include hover-and-active("&:not(.not-clickable)") {
+      outline-offset: -2px;
+      outline: solid 1px;
+    }
+    .attachment-file-type-icon {
+      height: 40px;
+      width: 40px;
+    }
+
+    .remove-attachment-btn, .selected-pointer {
+      @include make-dir-style-value(float, right !important, left !important);
+    }
+
+    .attachment-file-name {
+      line-height: 40px;
+      @include overflow-ellipsis;
+      width: calc(100% - #{40}px);
+    }
+    .download-attachment-btn {
+      .app-icon {
+        @include themeColor(fill, $accent);
+      }
+    }
+
+    .download-attachment {
+      .app-icon {
+        fill: $light-forecolor-1;
+      }
+    }
+
+    .selected-pointer {
+      width: 25px;
+      @include make-dir-style-attribute(margin-left, margin-right, -10px);
+      margin-top: 5px;
+    }
+    .loading-spinner {
+      height: 24px;
+      width: 24px;
+      margin: 6px 4px;
+    }
+  }
+}
+
+.mobile-landing-screen {
+  @include media-sm-devices-down {
+    .buzz-home-container {
+      overflow: auto;
+      width: 100%;
+    }
+  }
+}
+
+@mixin apply-no-pointer {
+    &.teams-list-ctr {
+      .filter-options {
+        .filter-content {
+          .skill-list {
+            .filter-option {
+              @include no-pointer-events();
+              .filter-text {
+                @include no-pointer-events();
+              }
+            }
+          }
+        }
+      }
+    }
+    &.skills-list-ctr {
+      .filter-options {
+        .filter-content {
+          .teams-list {
+            .filter-option {
+              @include no-pointer-events();
+              .filter-text {
+                @include no-pointer-events();
+              }
+            }
+          }
+        }
+      }
+    }
+}
+
+
+.full-screen-header {
+  .additional-items-container {
+    .buzz-filter-ctr {
+       @include apply-no-pointer();
+    }
+  }
+}
+
+$buzz-bg-color: #365991;
+$text-dark-2: #3c3c3c;
+.buzz-home-container {
+  .fr-emoticon {
+    &.fr-deletable {
+      &.fr-emoticon-img {
+        background-repeat: no-repeat !important;
+        font-size: inherit;
+        height: 1em;
+        width: 1em;
+        min-height: 20px;
+        min-width: 20px;
+        display: inline-block;
+        margin: -.1em .1em .1em;
+        line-height: 1;
+        vertical-align: middle;
+      }
+    }
+  }
+  .buzz-filter-ctr {
+    @include make-dir-style-value(float, right, left);
+    margin-top: 10px;
+    @include apply-no-pointer();
+  }
+  .landing-page-tab-switcher {
+    @include make-dir-style-value(text-align, left !important, right !important);
+  }
+
+  .linkified {
+    // color:#00e1ef;
+    @include themeColor(color, $accent);
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: auto;
+    white-space: nowrap;
+    @include make-dir-style-value(float, left, right);
+    @include hover-and-active("&") {
+      color: #00cbd8;
+    }
+  }
+  @include make-dir-style-value(float, left, right);
+  @include media-xs-devices {
+    width: 100%;
+  }
+  &.gr-full-width {
+    width: 100%;
+  }
+
+  .new-buzz-post-btn {
+    z-index: 1; // So that it comes on top of container DIV's BG
+    @include media-xs-devices {
+      position: fixed;
+      bottom: 40px;
+    }
+  }
+
+  .comment-thumbnail {
+    border: 3px solid;
+    @include themeColor(border-color, $accentLight, !important);
+    @include make-dir-style-value(float, left, right);
+    border-radius: 50%;
+    padding: 5px;
+    height: 56px;
+
+    @include media-sm-devices {
+      height: 46px;
+    }
+
+    @include media-xs-devices {
+      height: 46px;
+    }
+
+    .round-thumbnail {
+      border: none;
+    }
+    .thumbnail-name {
+      @include fontNormal;
+    }
+  }
+
+  .buzz-feed-list-container {
+    width: 100%;
+    height: 100%;
+    @include media-sm-devices-up {
+      overflow: auto;
+    }
+    background-color: #fff;
+    padding: 0;
+    @include media-xs-devices {
+      padding-top: 20px;
+    }
+    @include media-sm-devices-down {
+      overflow: visible;
+      height: auto;
+      @include make-dir-style-value(float, left, right);
+    }
+    .buzz-item-container {
+      .skill-tag {
+        max-width: 50%;
+        /*margin-right: 15px;*/
+      }
+    }
+
+    .buzz-item-detailed-view {
+      width: 100%;
+      // padding: 45px 0 15px;
+      padding: 55px 0 15px;
+      border-bottom: 2px solid $light-grey;
+      position: relative;
+      @include make-dir-style-value(float, left, right);
+      @include media-xs-devices {
+        padding-top: 10px;
+      }
+      .buzz-item-author > .buzz-posted-by {
+        color: #555 !important;
+      }
+
+      .posted-date {
+        color: grey !important;
+      }
+
+      .unread-icon {
+        @include make-dir-style-value(float, left, right);
+        //height: 115px;
+        height: 80px;
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        width: 15px;
+        fill: $light-forecolor-1;
+        @include media-xs-devices {
+          position: absolute;
+          top: 80px;
+          height: 30px;
+        }
+      }
+
+      .buzz-item-author {
+        width: 80px;
+        @include make-dir-style-value(float, left, right);
+        text-align: center;
+        @include media-xs-devices {
+          width: 75%;
+          padding: 10px 0;
+        }
+
+        .buzz-posted-by {
+          margin: 5px 0 0;
+          text-align: center;
+          width: 100%;
+          word-wrap: break-word;
+          @include fontNormal;
+          @include media-xs-devices {
+            width: calc(100% - 45px);
+            @include make-dir-style-value(float, left, right);
+            @include make-dir-style-value(text-align, left, right);
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+          }
+        }
+      }
+      .buzz-content {
+        //width: calc(100% - 105px);
+        width: calc(100% - 120px);
+        @include make-dir-style-attribute(padding-left, padding-right, 15px);
+        @include make-dir-style-value(float, left, right);
+        @include media-xs-devices {
+          width: calc(100% - 40px);
+          @include make-dir-style-attribute(margin-left, margin-right, 40px);
+          @include make-dir-style-attribute(padding-left, padding-right, 0px !important);
+          margin-top: -10px;
+        }
+        .footer-container {
+          width: 100%;
+          margin: 0;
+        }
+        .feed-text {
+          color: #000 !important;
+          display: flex;
+          flex-flow: wrap;
+          padding: 0;
+          @include make-dir-style-attribute(padding-left, padding-right, 7px);
+          @include media-xs-devices {
+            margin: 0;
+            padding-top: 5px;
+          }
+        }
+        .posted-date {
+          margin: 0;
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+          @include make-dir-style-value(float, none, none);
+          @include media-xs-devices {
+            /*margin: 0;
+            margin-left: 40px;*/
+            margin-top: -21px;
+            /* text-align: left;*/
+          }
+        }
+      }
+    }
+    .load-more-container {
+      @include make-dir-style-value(float, left, right);
+      width: 100%;
+      display: flex;
+      margin: 10px 0;
+      align-items: center;
+      flex-direction: column;
+      .load-more-btn {
+        // background-color: #365991;
+        // color: $light-forecolor-1;
+        @include themeColor(background-color, $accent);
+        color: #fff;
+        @include themeColor(border-color, $accent);
+        .app-icon {
+          //fill: $light-forecolor-1;
+          fill: #fff;
+        }
+        @include hover-and-active("&:not(.not-clickable)") {
+          background-color: #fff;
+          color: $light-forecolor-1 !important;
+          @include themeColor(border-color, $accentLight);
+          @include themeColor(background-color, $accentLight);
+          cursor: pointer;
+          .app-icon {
+            @include themeColor(fill, $accent, !important);
+          }
+        }
+      }
+    }
+
+    .copy-button {
+      display: none;
+    }
+
+    .copied-success {
+      display: none;
+    }
+    &.my-buzz-listing{
+      div{
+        ul:nth-child(1){
+          li:nth-last-child(1){
+            margin-bottom: 50px;
+          }
+        }
+        ul:nth-last-child(1){
+          li{
+            .tooltip-bubble {
+              &.tooltip-position-bottom {
+                @include make-dir-style-attribute(left, right,-10px);
+              }
+              &:after{
+                @include make-dir-style-attribute(left, right,80px);
+              }
+            } 
+          }
+        }
+      }
+    }
+  }
+
+  .buzz-item-container {
+    /*background-color: #FFF;*/
+    @include make-dir-style-value(float, left, right);
+    /* padding: 30px 20px 0;*/
+    /* border-bottom: 2px solid #6d88b5;*/
+
+    @include media-xs-devices {
+      padding: 20px 10px 0;
+    }
+
+    .bottom-line {
+      @include make-dir-style-value(float, left, right);
+      width: 100%;
+      margin: 20px auto 0;
+      padding: 0 10px;
+      background-color: #6d88b5;
+      height: 2px;
+      @include media-xs-devices {
+        margin: 15px auto 0;
+      }
+    }
+
+    .delete-button-container {
+      position: relative;
+      width: 100%;
+      padding: 5px;
+      text-align: center;
+      height: #{$delete-button-height}px;
+      .buzz-alert {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-content: center;
+        width: 100%;
+        height: 100%;
+        .confirmation-text {
+          flex-grow: 1;
+          align-self: center;
+        }
+        .alert-notification-icon {
+          display: none;
+        }
+      }
+
+      .buzz-post-trash-button {
+        // background-color: #365991;
+        @include themeColor(background-color, $accent);
+        color: #fff;
+        // border-color: $light-forecolor-1;
+        @include themeColor(border-color, $accentDark);
+        .app-icon {
+          // fill: $light-forecolor-1;
+          fill: #fff;
+        }
+        @include hover-and-active("&:not(.not-clickable)") {
+          // background-color: $light-forecolor-1;
+          @include themeColor(background-color, $accentLight);
+          color: #fff;
+          @include themeColor(background-color, $accentLight);
+          cursor: pointer;
+          .app-icon {
+            fill: #fff;
+          }
+        }
+      }
+    }
+
+    @include hover-and-active("&:not(.not-clickable)") {
+      background-color: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+
+    .local-overlay {
+      background-color:rgba(56, 52, 52, 0.6);
+      height: initial;
+      .buzz-alert {
+        .alert-notification-icon {
+          fill: white !important;
+          height: 60px;
+          width: 60px;
+          @include media-xs-devices {
+            width: 35px;
+            height: 35px;
+          }
+        }
+      }
+    }
+
+    .buzz-posted-by {
+      @include make-dir-style-value(float, left, right);
+      font-weight: bold;
+      width: calc(100% - 210px);
+      padding: 0;
+      margin: 10px 0 0 10px;
+      @include fontNormal;
+      @include media-xs-devices {
+        @include mobile-fontNormal;
+        width: calc(100% - 140px);
+      }
+    }
+
+    .feed-text {
+      @include make-dir-style-value(float, left, right);
+      //@include overflow-ellipsis;
+      width: calc(100% - 0px);
+      padding: 10px 0 0 10px;
+      //color: #a8d0e8;
+      color: #000;
+      /* @include make-line-clamp(3);*/
+      @include fontSmall;
+
+      @include media-xs-devices {
+        @include mobile-fontLarge;
+        width: 100%;
+        @include make-dir-style-attribute(padding-left, padding-right, 0px);
+        margin: 5px 10px;
+      }
+
+    }
+
+    .posted-date {
+      @include make-dir-style-value(float, left, right);
+      @include fontNormal;
+      @include make-dir-style-value(text-align, right, left);
+      padding: 0;
+      width: 120px;
+      margin: 10px 0;
+      @include media-xs-devices {
+        @include mobile-fontSmall;
+        width: 90px;
+      }
+    }
+    .draft-buttons {
+      position: absolute;
+      bottom: 0;
+      @include make-dir-style-attribute(right, left, 20px);
+      @include make-dir-style-value(text-align, right, left);
+      padding: 0;
+      margin: 0;
+      @include media-xs-devices {
+        margin-top: 35px;
+        top: 0;
+      }
+    }
+
+    .buzz-post-share-button {
+      width: 25px;
+      height: 25px;
+      @include make-dir-style-value(float, right, left);
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      .app-icon {
+        width: 25px;
+        height: 25px;
+      }
+    }
+
+    .buzz-attachments-list { // How attachments look inside Buzz Post listing
+      //@include make-dir-style-value(float, left, right);
+      width: calc(100% - 80px);
+      @include media-xs-devices {
+        // @include make-dir-style-attribute(margin-left, margin-right, 0);
+        width: 100%;
+        padding: 0;
+      }
+
+      .attachment-item { // Over-riding styles - for how attachments should look inside Buzz Feed
+        @include fontSmall;
+        padding: 0 !important;
+        outline-color: transparent;
+        //color: white;
+        @include themeColor(color, $accent);
+        .attachment-file-type-icon {
+          @include themeColor(fill, $accent);
+        }
+        .remove-attachment-btn, .selected-pointer {
+          display: none;
+        }
+      }
+    }
+    &.detailed-view {
+      .buzz-attachments-list { // How attachments look inside Buzz Post Detailed View
+        .selected-pointer {
+          display: initial;
+        }
+      }
+      .shared-with {
+        border-top-color: #fff !important;
+      }
+    }
+
+    .footer-container {
+      @include fontLarge;
+      display: flex;
+      align-items: center;
+      width: calc(100% - 80px);
+      text-transform: uppercase;
+      @include make-dir-style-attribute(margin-left, margin-right, 90px);
+      padding: 25px 5px 0 0;
+      @include make-dir-style-value(float, left, right);
+
+      @include media-xs-devices {
+        @include make-dir-style-attribute(padding-left, padding-right, 0px);
+        @include make-dir-style-attribute(margin-left, margin-right, 0);
+        width: 100%;
+        padding: 15px 0 0;
+      }
+
+      @include media-sm-devices {
+        padding: 15px 0 0;
+      }
+
+      .view-count-text, .recent-viewed-user-pics, .response-highlights {
+        @include make-dir-style-value(float, left, right);
+        .round-thumbnail {
+          @include media-md-devices {
+            width: 35px;
+            height: 35px;
+          }
+        }
+      }
+
+      .view-count {
+        @include fontMammoth;
+        @include themeColor(color, $accent);
+        @include media-md-devices {
+          @include fontHuge;
+        }
+
+        @include media-xs-devices {
+          @include fontBoldHuge;
+        }
+      }
+
+      .view-count-text {
+        width: 50px;
+        color: grey;
+        @include fontNormal;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        align-items: center;
+
+        @include media-md-devices {
+          @include fontSmall;
+        }
+        @include media-xs-devices {
+          @include mobile-fontNormal;
+        }
+      }
+
+      .response-highlights {
+        width: 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+        .response-text {
+          color: grey;
+          @include fontNormal;
+          margin: 0;
+          width: 100%;
+          text-align: center;
+          @include media-md-devices {
+            @include mobile-fontNormal;
+          }
+          @include media-xs-devices {
+            @include mobile-fontNormal;
+          }
+        }
+      }
+
+      .response-buttons {
+        display: none;
+        //display: flex;
+        flex-direction: column;
+        align-items: inherit;
+        @include make-dir-style-attribute(margin-left, margin-right, -10px);
+        /*width: 100%;*/
+        .scalar-display {
+          min-width: 50%;
+          height: 33px;
+
+          &:first-child {
+            .scalar-display-value {
+              @include make-dir-style-attribute(margin-left, margin-right, 2px);
+            }
+          }
+
+          &:nth-child(2) {
+            margin-bottom: 10px;
+          }
+
+          .icon-and-value {
+
+            .scalar-display-value {
+              @include fontNormal;
+              line-height: 45px;
+              width: 10px;
+              color: $light-forecolor-1;
+              @include media-sm-devices-up {
+                line-height: 50px;
+              }
+            }
+          }
+
+          .scalar-display-icon {
+            @include media-sm-devices-up {
+              width: 44px;
+              height: 46px;
+            }
+          }
+        }
+
+        .app-button {
+          border: none;
+          background: transparent;
+          cursor: default;
+          padding: 0;
+          color: #FFF;
+          @include fontSmall;
+
+          .app-icon {
+            width: 24px;
+          }
+          span {
+            width: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+          }
+        }
+        .text-comment {
+          .app-icon {
+            fill: #D3A0FD;
+            @include make-dir-style-attribute(margin-left, margin-right, -3px);
+          }
+        }
+        .video-comment {
+          .app-icon {
+            fill: #FFC542;
+          }
+        }
+      }
+      .artifact-view-btn {
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 40%);
+      }
+      .recent-viewed-user-pics {
+        opacity: 0;
+        width: calc(100% - 150px);
+        display: flex;
+        padding: 2px 10px 0 0;
+        min-height: 1px; // If not given, this does not act like a block element, when its empty
+        align-items: center;
+
+        @include media-md-devices {
+          width: calc(100% - 120px);
+          padding: 2px 10px 0;
+        }
+
+        @include media-sm-devices {
+          width: calc(100% - 120px);
+          padding: 2px 10px 0;
+        }
+
+        @include media-xs-devices {
+          width: calc(100% - 120px);
+          align-items: flex-end;
+        }
+        .round-thumbnail:not(:first-child) {
+          @include make-dir-style-attribute(margin-left, margin-right, -15px);
+        }
+
+        .recent-view-expand {
+          background: transparent;
+          border: none;
+          height: 45px;
+          font-size: 45px;
+          color: #ccc;
+          padding: 0;
+        }
+
+        .round-thumbnail.user-thumbnail-list {
+          border: none;
+        }
+
+        .thumbnail-name {
+          @include fontLarge;
+          @include media-md-devices-down {
+            @include mobile-fontNormal;
+          }
+          @include media-xs-devices {
+            @include fontSmall;
+          }
+        }
+      }
+    }
+  }
+
+  .buzz-detail-container {
+    overflow: hidden;
+    position: initial;
+    padding: 0;
+    @include media-xs-devices {
+      overflow-y: auto;
+    }
+
+    .learner-back {
+      .app-icon {
+        fill: initial !important;
+      }
+      @include hover-and-active("&") {
+        .app-icon {
+          fill: $light-forecolor-1 !important;
+        }
+      }
+    }
+
+    .hierarchy-back-button {
+      .app-icon {
+        fill: #3C3C3C !important;
+      }
+      @include hover-and-active("&") {
+        .app-icon {
+          fill: #fff !important;
+        }
+      }
+    }
+
+    .back-button {
+      position: absolute;
+      z-index: 1;
+    }
+
+    .buzz-detail-topbar {
+      text-align: center;
+      padding: 10px 0;
+      @include fontLarge;
+      // color: $interactive-quiz-question-bg;
+      @include themeColor(background-color, $accent);
+      color: $light-forecolor-1;
+      cursor: pointer;
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+
+      @include media-xs-devices {
+        position: fixed;
+        bottom: 0;
+        z-index: 99;
+        background: #efefef;
+      }
+    }
+
+    .footer-container {
+      padding: 15px 0;
+    }
+
+    .gr-smaller-part {
+      width: 38%;
+      @include media-xs-devices {
+        width: 100%;
+        height: calc(100% - 40px);
+      }
+    }
+
+    .posted-date {
+      @include fontSmall;
+      width: 100%;
+      text-align: center;
+      margin: 0;
+    }
+
+    .gr-larger-part {
+      position: relative;
+
+      @include media-xs-devices {
+        width: 100%;
+      }
+
+      .doc-iframe {
+        height: 100%;
+        border: none;
+      }
+
+      .overlay-close {
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 35px);
+        top: 10px;
+        background-color: #1d656e;
+
+        .app-icon {
+          fill: $light-forecolor-1;
+        }
+      }
+
+    }
+
+    .first-to-respond-container {
+      @include center-content-inside-div;
+      position: relative;
+      .heading-text {
+        // color: #365991;
+        @include themeColor(color, $accentDark, !important);
+        @include fontLarge;
+        padding-bottom: 100px;
+        text-align: center;
+        @include media-xs-devices {
+          padding-bottom: 0;
+        }
+      }
+    }
+
+    .buzz-post-comment-form {
+      margin: 0 15px;
+      width: calc(100% - 80px); // 80px accounts for profile image of curr User shown next to this form
+      display: flex;
+      flex-direction: column;
+      @include media-xs-devices {
+        width: calc(100% - 20px);
+
+        .comment-form-btns {
+          .app-button {
+            margin: 10px auto;
+            float: none;
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          }
+        }
+      }
+      .comment-form-btns {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        text-align: center;
+        display: flex;
+        justify-content: flex-end;
+        .media-comment-contain {
+          display: flex;
+        }
+      }
+    }
+
+    .buzz-item-container.detailed-view { // buzz-item-container on BuzzPostDetail - overridden styles
+      height: 100%;
+      padding: 0;
+      .buzz-item-detailed-view {
+        border: none;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 40px 0;
+        min-height: min-content;
+        height: 100%;
+        .scrollbar-ctr{
+          &>div:first-child{
+            @include make-dir-style-attribute(padding-right,padding-left,15px);
+          }
+        }
+
+        .buzz-item-author {
+          // height: 120px;
+          display: flex;
+          align-items: center;
+          flex-direction: column;
+          @include media-xs-devices {
+            height: 80px;
+          }
+        }
+        .buzz-content {
+          display: flex;
+          flex-direction: column;
+          .buzz-attachments-list {
+            .visual-attachment-item-ctr, .attachment-item {
+              margin-bottom: 15px;
+            }
+          }
+        }
+      }
+
+      &.is-deletable {
+        .buzz-item-detailed-view {
+          height: calc(100% - #{$delete-button-height}px);
+        }
+      }
+      @include media-xs-devices {
+        padding: 10px;
+      }
+
+      .feed-text {
+        width: 100%;
+        padding: 30px 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow: hidden;
+        overflow-y: auto;
+        display: flex;
+        flex-flow: wrap;
+        color: $textcolor !important;
+        @include media-xs-devices {
+          padding: 5px 0;
+          @include mobile-fontLarge;
+        }
+        .linkified {
+          width: auto;
+        }
+      }
+
+      .buzz-posted-by {
+        width: 100%;
+        text-align: center;
+        margin: 0;
+        @include fontNormal;
+        margin-bottom: 2px;
+        @include media-xs-devices {
+          @include mobile-fontNormal;
+        }
+      }
+
+      .buzz-author-udf {
+        color: $dark-grey !important;
+      }
+
+      .round-thumbnail.large-thumbnail {
+        margin-bottom: 10px;
+      }
+
+      .buzz-posted-by, .posted-date {
+        width: 100%;
+        text-align: center;
+        @include fontHuge;
+        @include media-xs-devices {
+          @include fontNormal;
+        }
+      }
+
+      .posted-date {
+        @include fontNormal;
+        @include media-xs-devices {
+          margin-bottom: 5px;
+        }
+      }
+      .buzz-attachments-list {
+        margin-bottom: 10px;
+        width: 100%;
+        padding: 0;
+      }
+      .buzz-attachments-list {
+        @include make-dir-style-attribute(margin-left, margin-right, 0 !important);
+        .attachment-file-name {
+          width: calc(100% - 130px);
+          @include hover-and-active("&") {
+            text-decoration: underline;
+            cursor: pointer;
+          }
+        }
+        .selected-pointer {
+          @include make-dir-style-attribute(margin-left, margin-right, -5px);
+          fill: white;
+        }
+      }
+      .footer-container {
+        padding: 10px 0 0 0;
+        margin: 0;
+        align-items: center;
+        width: 100%;
+        @include make-dir-style-attribute(padding-left, padding-right, initial !important);
+        position: relative;
+        @include media-xs-devices {
+          padding-top: 5px;
+        }
+      }
+      .shared-with {
+        color: $textcolor;
+        text-align: center;
+        border-top: 2px solid;
+        width: 100%;
+        @include themeColor(border-top-color, $accentLight, !important);
+        margin-top: 10px;
+        padding-top: 10px;
+        @include make-dir-style-value(float, left, right);
+        @include fontLarge;
+        @include media-xs-devices {
+          margin-top: 10px;
+          padding-top: 10px;
+        }
+
+        @include media-sm-devices {
+          margin-top: 60px;
+        }
+
+        .user-listing-item {
+          .large-thumbnail {
+            margin-bottom: 0;
+          }
+          .user-details {
+            @include make-dir-style-value(text-align, left, right);
+          }
+        }
+      }
+    }
+
+    .add-close-comment-form {
+      @include make-dir-style-attribute(margin-right, margin-left, 50px);
+    }
+
+    li {
+      list-style: none;
+    }
+
+    .buzz-attachments-list {
+      display: flex;
+      flex-direction: column;
+      width: calc(100% - 80px);
+      @include media-xs-devices {
+        // @include make-dir-style-attribute(margin-left, margin-right, 0);
+        width: 100%;
+        padding: 0;
+      }
+
+      &.comment-attachments-list {
+        .attachment-item {
+          color: $dark-forecolor-1;
+          .attachment-file-type-icon {
+            fill: $dark-forecolor-1;
+          }
+        }
+      }
+
+      .attachment-item { // Over-riding styles - for how attachments should look inside Buzz Feed
+        @include fontSmall;
+        padding: 0 !important;
+        .attachment-file-name {
+          width: calc(100% - 100px);
+        }
+        .app-button {
+          margin: 0;
+        }
+        .remove-attachment-btn, .selected-pointer {
+          &.comment-form-remove-btn {
+            display: block;
+          }
+        }
+      }
+    }
+
+    .comments-list {
+      @include make-dir-style-value(float, left, right);
+      width: 100%;
+      padding-top: 25px;
+      height: calc(100vh - 120px);
+      @include make-dir-style-attribute(margin-left, margin-right, 3px);
+
+      .buzz-posted-by {
+        padding-bottom: 0;
+      }
+
+      &.comments-open {
+        height: calc(100vh - 265px);
+        .buzz-comment-edit-overlay {
+          @include make-dir-style-value(text-align, left !important, right !important);
+          position: fixed;
+          width: 62%;
+          top: 50%;
+          @include prefix-provider("transform", translateY(-15%));
+          @include make-dir-style-attribute(right, left, 0);
+          @include make-dir-style-attribute(left, right, auto);
+          .buzz-post-comment {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            transform: translateY(-30px);
+            max-height: calc(100% - 140px);
+            width: 100%;
+            flex-direction: row;
+            padding: 15px 95px;
+            margin: initial;
+            .buzz-post-comment-form {
+              display: block;
+            }
+            .buzz-attachments-list {
+              max-height: calc(100% - 210px);
+              min-height: 135px;
+              overflow-y: auto;
+              padding: 10px 0;
+              width: 100%;
+            }
+
+            .expanding-textarea {
+              max-height: 90px;
+              textarea {
+                max-height: 90px;
+              }
+            }
+          }
+        }
+      }
+
+      &.cant-comment {
+        height: calc(100vh - 60px);
+        padding: 20px 0;
+      }
+
+      @include media-xs-devices {
+        /* height: auto;*/
+        @include make-dir-style-attribute(margin-left, margin-right, 0);
+
+        .posted-date {
+          width: 70px;
+          @include mobile-fontNormal;
+          @include make-dir-style-value(float, right, left);
+        }
+
+        .posted-name {
+          @include fontNormal;
+          color: $text-dark-2;
+          @include overflow-ellipsis;
+          width: calc(100% - 120px);
+          @include make-dir-style-value(float, left, right);
+          @include media-xs-devices {
+            @include mobile-fontNormal;
+            width: calc(100% - 70px);
+          }
+        }
+
+        .posted-date {
+          width: 120px;
+          @include themeColor(color, $accent);
+          @include make-dir-style-value(float, right, left);
+          @include make-dir-style-value(text-align, right, left);
+          @include fontSmall;
+          @include media-xs-devices {
+            @include mobile-fontTiny;
+            width: 70px;
+          }
+        }
+
+        .feed-text {
+          width: 100%;
+          @include make-dir-style-value(float, left, right);
+          padding-bottom: 10px;
+          @include mobile-fontNormal;
+          display: flex;
+          flex-flow: wrap;
+        }
+      }
+
+      li {
+        @include occupy-full-width;
+        margin-bottom: 15px;
+
+        .buzz-post-comment {
+          flex-direction: column;
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+          width: calc(100% - (100px + 20%));
+          padding-left: 0;
+          padding-right: 0;
+
+          @include media-xs-devices {
+            width: calc(100% - (70px));
+          }
+          .buzz-post-comment-form {
+            margin: 0;
+          }
+          .comment-label {
+            display: none;
+          }
+
+          .buzz-post-comment-form {
+            width: 100%;
+          }
+        }
+
+        .flowplayer {
+          width: 320px;
+          @include make-dir-style-value(float, left, right);
+          position: relative;
+          @include media-xs-devices {
+            width: 190px;
+          }
+          .fp-branding {
+            display: none;
+          }
+        }
+
+        &:last-child {
+          .feed-detail-cover:before {
+            background: transparent;
+          }
+        }
+      }
+
+      .feed-detail-cover {
+        display: flex;
+        flex-direction: column;
+        &:before {
+          content: '';
+          position: absolute;
+          top: 43px;
+          @include make-dir-style-attribute(left, right, 213px);
+          height: calc(100% - 23px);
+          width: 3px;
+          background: $normal-grey;
+          @include media-sm-devices {
+            @include make-dir-style-attribute(left, right, 140px);
+          }
+
+          @include media-xs-devices {
+            @include make-dir-style-attribute(left, right, 150px);
+          }
+
+          @include media-xs-devices {
+            @include make-dir-style-attribute(left, right, 50px);
+            top: 46px;
+            height: calc(100% - 31px);
+          }
+
+          @include media-sm-devices {
+            top: 46px;
+            height: calc(100% - 31px);
+          }
+        }
+
+        .expanding-textarea {
+          min-height: 90px;
+        }
+
+        .reply-list {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          padding: 10px 0 0;
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+
+          &.level-1 {
+            width: calc(100% - (100px + 30%));
+            @include media-sm-devices {
+              width: calc(100% - (100px + 20%));
+            }
+            @include media-xs-devices {
+              width: calc(100% - (90px));
+            }
+
+            .buzz-post-comment {
+              @include media-xs-devices {
+                width: 100%;
+              }
+            }
+          }
+
+          &.level-2, &.level-3 {
+            width: 90%;
+            @include media-xs-devices {
+              width: 100%;
+              .buzz-post-comment {
+                width: 100% !important;
+              }
+            }
+          }
+
+          .loading-spinner {
+            margin: 0 auto;
+            border: 2px solid #fff;
+            border-right-color: #2b93a0;
+          }
+
+          .buzz-posted-by {
+            width: 100%;
+            @include make-dir-style-attribute(margin-left, margin-right, 0);
+
+            &:before {
+              border: none;
+            }
+
+            &:after {
+              border: none;
+            }
+            .posted-name {
+              @include fontNormal;
+              @include overflow-ellipsis;
+              width: calc(100% - 120px);
+              color: $text-dark-2;
+              @include make-dir-style-value(float, left, right);
+              @include media-xs-devices {
+                @include mobile-fontNormal;
+                width: calc(100% - 70px);
+              }
+            }
+
+            .posted-date {
+              width: 120px;
+              @include themeColor(color, $accent);
+              @include make-dir-style-value(float, right, left);
+              @include make-dir-style-value(text-align, right, left);
+              @include fontSmall;
+              @include media-xs-devices {
+                @include mobile-fontTiny;
+                width: 70px;
+              }
+            }
+
+            .feed-text {
+              width: 100%;
+              @include make-dir-style-value(float, left, right);
+              padding: 10px 0;
+              @include media-xs-devices {
+                @include mobile-fontNormal;
+              }
+            }
+          }
+
+          li {
+            display: flex;
+            flex-direction: column;
+            .buzz-post-comment {
+              width: 90%;
+              .app-button {
+                margin: 15px 0 15px 10px;
+                padding: 0 !important;
+                &.add-attachment-btn {
+                  padding: 0 10px !important;
+                  @include make-dir-style-attribute(margin-left, margin-right, 10px !important);
+                }
+              }
+            }
+          }
+
+          .reply-list {
+            display: flex;
+            /*width: 80%;*/
+            padding: 10px 0 0;
+            flex-direction: column;
+            align-items: flex-end;
+            @include make-dir-style-attribute(margin-left, margin-right, auto);
+
+            .buzz-post-comment {
+              width: 90%;
+              @include media-sm-devices {
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
+
+      .feed-detail-content {
+        display: flex;
+        @include make-dir-style-attribute(padding-right, padding-left, 0);
+        .feed-text {
+          @include themeColor(color, $accent);
+          margin: 0;
+          @include make-dir-style-attribute(padding-left, padding-right, 0);
+          padding-bottom: 10px;
+          white-space: pre-wrap;
+          @include fontSmall;
+          display: flex;
+          flex-flow: wrap;
+        }
+
+        .posted-by-contain { // Buzz post comment author and comment date/time info next to a comment inside listing
+          display: flex;
+          margin: 0;
+
+          .posted-by-detail {
+            @include make-dir-style-value(text-align, right, left);
+            padding-top: 5px;
+            padding-bottom: 10px;
+            width: 150px;
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+            color: $text-dark-2;
+            @include media-sm-devices {
+              width: 80px;
+            }
+
+            .posted-name {
+              @include fontMedium;
+              // color: rgba(255, 255, 255, 0.77);
+              /*@include overflow-ellipsis;*/
+              /*width: calc(100% - 120px);*/
+              /*@include make-dir-style-value(float, left, right);*/
+              @include media-xs-devices {
+                @include mobile-fontNormal;
+                /*width: calc(100% - 70px);*/
+              }
+            }
+            .buzz-comment-tag {
+              @include themeColor(background, $accent, !important);
+              @include fontSmall;
+              display: inline-block;
+              color: white;
+              padding: 5px;
+              border-radius: 6px;
+              padding-left: 10px;
+              padding-right: 10px;
+              margin-top: 5px;
+            }
+
+            .posted-date {
+              width: 120px;
+              // color: rgba(255, 255, 255, 0.5);
+              @include make-dir-style-value(float, right, left);
+              @include make-dir-style-value(text-align, right, left);
+              @include fontNormal;
+              @include media-xs-devices {
+                @include mobile-fontTiny;
+                width: 70px;
+              }
+            }
+          }
+        }
+
+        .buzz-posted-by {
+          position: relative;
+          width: calc(100% - 160px);
+          margin-left: 25px;
+          @include make-dir-style-value(float, left, right);
+          color: #FFF;
+          @include fontLarge;
+          padding: 10px;
+          border: 1px solid $text-dark-2;
+          border-radius: 10px;
+
+          @include media-md-devices-up {
+            width: calc(100% - 240px);
+          }
+
+          @include media-xs-devices {
+            width: calc(100% - 65px);
+          }
+
+          .reply-count {
+            @include make-dir-style-value(float, right, left);
+            margin-bottom: 20px;
+            @include fontSmall;
+            // color: rgba(255, 255, 255, 0.48);
+            color: $text-dark-2;
+            cursor: pointer;
+            transition: margin 300ms ease;
+            @include media-xs-devices {
+              @include mobile-fontTiny;
+            }
+          }
+
+          .reply-to-comment-button {
+            position: absolute;
+            @include make-dir-style-attribute(right, left, 0);
+            width: 25px;
+            height: 25px;
+            bottom: 0;
+            .app-icon {
+              // fill: #FFF;
+              @include themeColor(fill, $accentLight);
+              width: 25px;
+              height: 25px;
+            }
+            &.buzz-post-trash-button {
+              @include make-dir-style-attribute(right, left, 36px);
+            }
+            &.buzz-comment-edit-btn {
+              @include make-dir-style-attribute(right, left, 72px);
+            }
+          }
+
+          .feed-text {
+            color: $text-dark-2 !important;
+          }
+
+          &:hover {
+            .reply-to-comment-button {
+              background-color: transparent;
+              @include hover-and-active("&") {
+                color: $light-forecolor-1;
+                .app-icon {
+                  fill: $light-forecolor-1 !important;
+                }
+              }
+            }
+
+            .reply-count {
+              @include make-dir-style-attribute(margin-right, margin-left, 25px);
+              margin-bottom: 20px;
+            }
+          }
+        }
+
+        .buzz-posted-by:before {
+          content: "";
+          position: absolute;
+          border-color: transparent;
+          // border-right-color: #65B4C0;
+          @include make-dir-style-attribute(border-right-color, border-left-color, $normal-grey);
+          border-style: solid;
+          border-width: 10px 0;
+          @include make-dir-style-attribute(border-right-width, border-left-width, 10px);
+          @include make-dir-style-attribute(border-left-width, border-right-width, 0px);
+          @include make-dir-style-attribute(left, right, -11px);
+          bottom: auto;
+          top: 25px;
+          @include make-dir-style-attribute(right, left, auto);
+          @include media-xs-devices {
+            top: 10px;
+          }
+        }
+
+        .buzz-posted-by:after {
+          content: "";
+          position: absolute;
+          border-color: transparent;
+          // border-right-color: #2b93a0;
+          @include make-dir-style-attribute(border-right-color, border-left-color, $light-forecolor-1);
+          border-style: solid;
+          border-top-width: 9px;
+          border-bottom-width: 12px;
+          @include make-dir-style-attribute(border-right-width, border-left-width, 11px);
+          @include make-dir-style-attribute(border-left-width, border-right-width, 2px);
+          @include make-dir-style-attribute(left, right, -11px);
+          bottom: auto;
+          top: 25px;
+          @include make-dir-style-attribute(right, left, auto);
+          @include media-xs-devices {
+            top: 10px;
+          }
+        }
+      }
+      .buzz-attachments-list { // How attachments look inside Buzz Post listing
+        @include make-dir-style-value(float, left, right);
+        width: calc(100% - 80px);
+        @include media-xs-devices {
+          // @include make-dir-style-attribute(margin-left, margin-right, 0);
+          width: 100%;
+          padding: 0;
+        }
+
+        .attachment-item {
+          @include themeColor(color, $accent);
+          .attachment-file-type-icon {
+            @include themeColor(fill, $accent);
+          }
+        }
+
+        &.comment-attachments-list {
+          .attachment-item {
+            @include themeColor(color, $accent);
+            .attachment-file-type-icon {
+              @include themeColor(fill, $accent);
+            }
+          }
+        }
+
+        .attachment-item { // Over-riding styles - for how attachments should look inside Buzz Feed
+          @include fontSmall;
+          padding: 0 !important;
+          outline-color: transparent;
+          @include themeColor(color, $accent);
+          .attachment-file-type-icon {
+            @include themeColor(fill, $accent);
+          }
+          .attachment-file-name {
+            width: calc(100% - 100px);
+          }
+          .app-button {
+            margin: 0;
+          }
+          .remove-attachment-btn, .selected-pointer {
+            display: none;
+            &.comment-form-remove-btn {
+              display: block;
+            }
+          }
+        }
+      }
+
+      .buzzcomment-attachment-content {
+        padding: 0;
+        .buttons-ctr {
+          display: none;
+        }
+        .fp-branding {
+          margin: 0 !important;
+        }
+      }
+
+      .comment-thumbnail {
+        border: none !important;
+      }
+
+    }
+
+    .buzz-post-comment {
+      padding: 15px 95px;
+      display: flex;
+      border-bottom: 1px solid $normal-grey;
+      @include media-xs-devices {
+        padding: 15px 5px;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .posted-name {
+        width: 100%;
+        text-align: center;
+        @include make-dir-style-value(float, left, right);
+        color: $text-dark-2;
+      }
+
+      .feed-detail-content {
+        align-items: flex-start;
+      }
+
+      .feed-detail-content:before {
+        height: calc(100% - 66px);
+      }
+
+      .expanding-textarea {
+        min-height: 90px;
+
+        @include media-xs-devices {
+          min-height: 200px;
+        }
+      }
+      .buzz-posted-by {
+        border: none;
+
+        &:after, &:before {
+          border: none;
+        }
+      }
+
+      .buzz-commentbox-container {
+        padding: 0;
+        // color: #669CCC;
+        @include themeColor(color, $accentLight, !important);
+
+        .comment-label, .media-comment-contain {
+          width: 100%;
+          padding: 0;
+        }
+        .media-comment-contain {
+          margin-bottom: 10px;
+          border-top: 3px solid #bdc1ca;
+          @include make-dir-style-value(float, left, right);
+
+          @include media-xs-devices {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+          }
+
+          .app-button {
+            @include themeColor(background-color, $accent);
+            @include media-xs-devices {
+              margin: 6px 3px 35px;
+              width: 200px;
+            }
+            @include hover-and-active("&") {
+              // background-color: $dark-forecolor-1;
+              @include themeColor(background-color, $accentLight);
+            }
+          }
+        }
+
+        .app-button {
+          margin: 15px 5px;
+          @include make-dir-style-value(float, left, right);
+        }
+      }
+
+      .buzz-post-new-comment {
+        padding: 0;
+
+        textarea {
+          color: black;
+          border: 1px solid #f1f1f1;
+        }
+      }
+
+      .app-button {
+        @include make-dir-style-value(float, right, left);
+        margin: 15px 0 15px 10px;
+        padding: 0 !important;
+        &.add-attachment-btn {
+          padding: 0 10px !important;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px !important);
+        }
+      }
+    }
+
+    // Copy This Button
+    .copy-button {
+      position: absolute;
+      @include fontSmall;
+      height: 20px;
+      line-height: 20px;
+      background-color: #C0C0C0;
+      top: 10px;
+      @include make-dir-style-attribute(right, left, 10px);
+      z-index: 1;
+      display: none;
+      .app-button-label {
+        color: $light-forecolor-1 !important;
+      }
+      &.active {
+        display: block;
+      }
+      @include hover-and-active("&") {
+        @include themeColor(background-color, $accent);
+        .app-button-label {
+          color: #fff !important;
+        }
+      }
+    }
+
+    .copied-success {
+      position: absolute;
+      @include fontSmall;
+      height: 20px;
+      line-height: 20px;
+      color: #fff;
+      @include themeColor(background-color, $accent);
+      top: 10px;
+      @include make-dir-style-attribute(right, left, 10px);
+      z-index: 2;
+      display: none;
+      &.active {
+        display: block;
+      }
+      .app-button-label {
+        padding: 0 10px;
+      }
+    }
+  }
+
+  .attachment-panel {
+    height: 100%;
+    padding: 0;
+    background-color: white;
+    @include make-dir-style-attribute(border-left, border-right, solid 1px $light-grey);
+
+    .attachment-selector { // File selection splash view component
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      .document-selector {
+        margin: initial;
+        height: 100%;
+      }
+      &.empty-data-view-ctr {
+        .app-icon {
+          fill: rgba(0, 0, 0, 0.5);
+        }
+        .summary-text {
+          color: rgba(0, 0, 0, 0.5);
+        }
+      }
+    }
+    .attachment-close-btn {
+      position: absolute;
+      top: 0;
+      z-index: 9;
+      @include make-dir-style-attribute(right, left, 0);
+    }
+    .attachment-content {
+      height: 100%;
+      padding: 0;
+
+      // Customizing Document Viewer inside Buzz' attachment-panel
+      .viewer-heading {
+        .heading-text {
+          text-align: center;
+        }
+        .app-button { // Thumbnails button
+          display: none;
+        }
+      }
+      .page-items-listing-ctr {
+        height: calc(100% - 40px);
+        .page-item {
+          @include media-xs-devices {
+            margin: 10px auto;
+          }
+        }
+      }
+      .flowplayer.video-activity-element {
+        margin-top: 50px; // to bring the flowplayer down from the top
+      }
+      &.include-embed-buttons {
+        .buttons-ctr { // hide all buttons below document.
+          display: none;
+          .app-button {
+            display: none;
+          }
+        }
+      }
+      &.attachment-video {
+        .buttons-ctr { // show full-screen btn.
+          display: block;
+          .fullscreen-btn {
+            display: flex;
+            @include make-dir-style-attribute(right, left, 0);
+            top: 0;
+            width: 36px;
+            justify-content: center;
+            z-index: 1;
+          }
+        }
+      }
+    }
+
+    &.media-record {
+      .attachment-recording-container {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .attachment-recording {
+          .media-inner {
+            width: 440px;
+            .video-element {
+              width: 100%;
+            }
+
+            .recording-overlay {
+              margin-top: 35%;
+              &.error {
+                margin-top: 15%;
+              }
+            }
+
+            .start-record {
+              @include fontLarge;
+              @include media-xs-devices {
+                @include mobile-fontLarge;
+              }
+            }
+
+            .visualizer {
+              width: 100%;
+            }
+          }
+        }
+
+        .upload-button {
+          margin-top: 20px;
+          text-align: center;
+        }
+      }
+    }
+
+    .media-inner {
+      .audio-player-cover {
+        margin: 0;
+        width: 100%;
+      }
+    }
+
+    .audio-player-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 50%;
+      margin: 20% auto;
+      .visualizer {
+        width: 100%;
+      }
+    }
+
+    .add-interactive-question-btn {
+      display: none;
+    }
+
+  }
+
+  /*.flowplayer.is-mouseout {
+    .fp-controls {
+      opacity: 0;
+    }
+  }
+
+  .flowplayer.is-mouseover {
+    .fp-controls, .fp-duration, .fp-remaining, .fp-elapsed, .fp-controls, .fp-volume, .fp-fullscreen {
+      height: 0;
+      opacity: 0;
+    }
+
+    .fp-volumeslider {
+      cursor: default;
+    }
+  }*/
+
+  .flowplayer.is-playing {
+    background-color: transparent;
+  }
+
+  &.from-landing-page {
+    .gr-smaller-part.buzzpost-left-panel {
+      @include make-dir-style-attribute(border-right, border-left, 1px solid $normal-grey);
+      position: relative;
+      .buzz-item-detailed-view {
+        background-color: white;
+        .buzz-item-author {
+          .buzz-posted-by {
+            color: $text-dark-2 !important;
+          }
+        }
+        .scrollbar-ctr{
+          &>div:first-child{
+            @include make-dir-style-attribute(padding-right,padding-left,15px);
+          }
+        }
+        .buzz-content {
+          .posted-date {
+            color: $text-dark-2 !important;
+          }
+          .feed-text {
+            color: $text-dark-2 !important;
+          }
+        }
+        .footer-container {
+          .view-count-text, .view-count-text .view-count {
+            color: $text-dark-2 !important;
+          }
+          .response-highlights {
+            .total-response {
+              color: $text-dark-2 !important;
+            }
+            .response-text {
+              color: $text-dark-2 !important;
+            }
+          }
+        }
+        .shared-with {
+          color: $text-dark-2 !important;
+        }
+      }
+    }
+    .comments-list {
+      .user-thumbnail-list {
+        .feed-detail-cover {
+          .feed-detail-content {
+            .buzz-posted-by {
+              border: 1px solid;
+              border-color: $normal-grey;
+            }
+          }
+        }
+      }
+
+    }
+  }
+  .local-overlay {
+    &.buzz-post-user-addition {
+      padding: 30px;
+      position: fixed;
+    }
+  }
+}
+
+.local-overlay{
+  &.buzz-confirmation-overlay{
+    .buzz-confirmation-popup{
+      margin: auto;
+      padding: 0;
+      .box-content{
+        .message{
+          padding: 0;
+          .msg-content{
+            .msg-header{
+              border-bottom: 1px solid rgba(0, 0, 0, 0.12);;
+              padding: 12px 30px;
+              text-align: initial; 
+              @include fontBoldLarge;
+            }
+            .msg-body{
+              color:#8E8E8E;
+              text-align: initial;
+              @include fontSemiboldMedium;
+              padding: 15px 30px 20px;
+            }
+            .setting-row{
+              color:#8E8E8E;
+              padding :0px 30px 20px;
+              .setting-text{
+                @include fontSemiboldMedium;
+              }
+            }
+          }
+        }
+        .buttons-container{
+          justify-content: flex-end;
+          .app-button{
+            border-radius: 4px;
+          }
+        }
+     }
+    }
+  }
+}
+
+.audio-player-cover {
+  @include themeColor(background-color, $accent);
+  color: white;
+  margin-bottom: 20px;
+  @include media-xs-devices {
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+  }
+  .player-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 10px;
+
+    .app-button, .app-icon {
+      fill: white !important;
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+
+    .seekTip {
+      position: absolute;
+      top: -15px;
+      @include fontSmall;
+      padding: 2px 4px 0 4px;
+      display: none;
+      background-color: rgba(255, 255, 255, 0.22);
+      &.showTip {
+        display: block;
+      }
+      &:after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        @include make-dir-style-attribute(margin-left, margin-right, -5px);
+        border-width: 5px;
+        border-style: solid;
+        border-color: rgba(255, 255, 255, 0.22) transparent transparent transparent;
+      }
+    }
+
+    .progress {
+      height: 4px;
+      width: calc(100% - 120px);
+      margin-bottom: 0;
+      @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      background-color: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      @include media-xs-devices {
+        width: calc(100% - 70px);
+      }
+      .progress-bar-info {
+        background-color: white;
+      }
+    }
+
+    .player-time {
+      @include fontSmall;
+      @include media-xs-devices {
+        @include mobile-fontSmall;
+      }
+    }
+
+  }
+}
+
+.buzz-form-container {
+  padding: 0;
+}
+
+.buzzpost-left-panel {
+  // background-color: #365991;
+  background-color: $light-forecolor-1;
+  @include make-dir-style-attribute(border-right, border-left, 1px solid $normal-grey);
+  @include center-content-inside-div;
+  justify-content: flex-start;
+  align-items: center;
+  overflow: hidden;
+  overflow-y: auto;
+
+  &.gr-smaller-part {
+    @include media-xs-devices {
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 25px;
+    }
+  }
+
+  .buzz-icon-graphic {
+    height: 150px;
+    width: 150px;
+    margin: 40px 0;
+    fill: rgba(115, 20, 173, 0.23);
+  }
+
+  .user-firstname {
+    color: $textcolor;
+    @include fontLarge;
+    margin: 20px 0;
+  }
+
+  // Copy This Button wrapper
+  .buzz-post-content-text {
+    position: relative;
+    li
+    {
+      list-style: inherit;
+    }
+    .feed-text {
+      display: initial !important;
+      .fr-video{
+          iframe{
+            width:100%!important;
+            height:250px!important;
+          }
+        }
+    }
+    .copy-button {
+      .app-button-label {
+        @include themeColor(color, $accent);
+      }
+      @include hover-and-active("&") {
+        .app-button-label {
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+.buzz-post-creation-form-ctr {
+  overflow: hidden;
+  overflow-y: auto;
+  background-color: $very-light-background;
+  padding: 0 40px;
+  justify-content: start;
+    
+  &.attachment-panel-open-mode { // Styles for Creation-Form portion when attachment panel is opened
+    padding: 0 15px;
+    .buzz-post-creation-form {
+      @include media-lg-devices {
+        width: 100%;
+      }
+    }
+  }
+
+  // &.gr-larger-part {
+  @include media-xs-devices {
+    width: 100% !important;
+    height: calc(100% - 130px);
+    overflow: hidden;
+    overflow-y: auto;
+    padding: 5px;
+    display: block;
+    .expanding-textarea {
+      height: 100%;
+    }
+    .buzz-post-creation-form {
+      width: 100%;
+      padding: 5px;
+    }
+  }
+  // }
+
+  .form-heading {
+    @include make-dir-style-value(float, left, right);
+    margin: 0 auto;
+
+    .user-firstname {
+      line-height: 50px;
+      padding: 0 10px;
+      @include make-dir-style-value(float, left, right);
+    }
+  }
+
+  .buzz-post-creation-form {
+
+    /*@include media-lg-devices {
+      width: 62%;
+    }*/
+    @include media-xs-devices {
+      margin-top: 0;
+      height: calc(100% - 52px);
+
+      .input-item {
+        max-height: calc(100% - 20px);
+        overflow: hidden;
+        overflow-y: auto;
+      }
+    }
+    margin-top: 20px;
+    .form-heading {
+      @include fontNormal;
+    }
+    .warning-message-container {
+      margin-top: 10px;
+    }
+    .buzz-attachments-list { // How attachments list should look inside Creation Form
+      margin: 10px 0;
+      .attachment-item {
+        .attachment-file-name {
+          width: calc(100% - #{40 + 36 + 36 + 25}px); // File type icon + Trash button
+          &.attachment-chosen {
+            width: calc(100% - #{40 + 36 + 140 + 25}px); // File type icon + Trash button
+          }
+        }
+        .settings-container {
+          display: flex;
+          width: 150px;
+          .settings-text {
+            line-height: 40px;
+          }
+        }
+        &.selected-attachment {
+          width: calc(100% + 15px); // Overshooting by 15px which bootstrap adds as padding for its grid-column style
+          .attachment-file-name {
+            width: calc(100% - 15px - #{40 + 36 + 36 + 25}px); // File type icon + Trash button
+            &.attachment-chosen {
+              width: calc(100% - 15px - #{40 + 36 + 140 + 25}px); // File type icon + Trash button
+            }
+          }
+        }
+      }
+    }
+    .add-attachment-btn {
+      margin: 10px 0 0;
+    }
+
+    .app-button:not(.icon-only) {
+      & + .app-button:not(.icon-only) {
+        margin: 0 4px;
+      }
+    }
+
+    .share-preferences-ctr {
+      @include make-dir-style-value(float, left, right);
+      display: initial;
+      margin-top: 20px;
+      width: 100%;
+      height: auto;
+      .share-preference-item {
+        justify-content: initial;
+        margin-top: 10px;
+        .share-preference-description {
+          padding: 0 10px 0 0;
+        }
+
+        .program-preference {
+          display: flex;
+          width: 100%;
+          align-items: center;
+        }
+
+        .select-colleague-label {
+          width: calc(100% - 200px);
+          @include media-xs-devices {
+            width: calc(100% - 170px);
+          }
+        }
+
+        .select-colleagues {
+          width: 170px;
+
+          @include media-xs-devices {
+            width: 150px;
+          }
+        }
+
+        .buzz-context-dropdown {
+          width: 230px;
+
+          @include media-xs-devices {
+            width: calc(100% - 30px);
+            @include make-dir-style-value(float, right, left);
+          }
+
+          &.batch-dropdown {
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          }
+
+          .dropdown-items {
+            top: initial;
+            bottom: 100%;
+            max-height: 380px;
+            overflow: hidden;
+            overflow-y: auto;
+            li {
+              margin: 0;
+            }
+
+            @include media-xs-devices {
+              max-height: 280px;
+            }
+          }
+        }
+
+        @include media-xs-devices {
+          &:nth-child(3) {
+            display: block;
+
+            .share-preference-description {
+              padding-top: 8px;
+            }
+          }
+        }
+      }
+
+      .Select-option {
+        .new-team {
+          &.user-context-item {
+            display: flex;
+            align-items: center;
+            @include fontBoldNormal;
+            width: 100%;
+            padding: 0;
+
+          }
+        }
+
+        @include hover-and-active("&") {
+          .new-team {
+            &.user-context-item {
+              .app-icon {
+                fill: $light-forecolor-1 !important;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .attachment-buttons {
+      @include make-dir-style-value(float, right, left);
+    }
+    .buzz-post-creation-form-editor {
+      padding: 0;
+      margin: 20px 0;
+      .fr-toolbar {
+        z-index: 2;
+      }
+
+      &.blog-editor {
+        height: calc(100% - 100px) !important;
+        overflow: hidden;
+        .fr-wrapper {
+          height: auto !important;
+        }
+      }
+
+      &.read-only {
+        cursor: none;
+        pointer-events: none;
+      }
+    }
+  }
+
+  .button-container {
+    // margin-top: initial;
+    margin: 20px 0;
+    @include media-xs-devices {
+      width: 100%;
+      margin: 5px 0 10px;
+      text-align: center;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+    }
+  }
+}
+
+.media-comment-form {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .media-inner {
+    width: 320px;
+    margin: 0 auto;
+    position: relative;
+    @include media-xs-devices {
+      width: 100%;
+    }
+
+    .player-time {
+      display: none;
+    }
+    .start-record {
+      cursor: pointer;
+      color: $light-forecolor-1;
+      padding: 0;
+    }
+  }
+
+  &.audio-player {
+    canvas {
+      width: 320px;
+      @include media-xs-devices {
+        width: 100%;
+      }
+    }
+    .recording-controls-container {
+      background-color: rgba(195, 195, 195, 0.41);
+      bottom: 0;
+      .recording-overlay {
+        margin-top: 15% !important;
+
+        &.start-record {
+          margin-top: 15%;
+          @include media-xs-devices {
+            margin-top: 5%;
+          }
+        }
+      }
+
+      .overlay-transparent {
+        /*position: relative;*/
+        bottom: 0;
+        padding: 15px 0;
+      }
+    }
+    .recordingControl {
+      padding: 0;
+      background-color: #c3c3c3;
+      .pause-record, .re-record {
+        @include make-dir-style-attribute(margin-left, margin-right, auto !important);
+      }
+    }
+  }
+
+  .video-element {
+    width: 320px;
+    display: block;
+    margin: 0 auto;
+    @include media-xs-devices {
+      width: 100%;
+    }
+  }
+  .recording-controls-container {
+    position: absolute;
+    top: 0;
+    bottom: 95px;
+    right: auto;
+    left: auto;
+    width: 100%;
+
+    .overlay-transparent {
+      position: absolute;
+      top: 0;
+      bottom: -95px;
+      left: 0;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.54);
+
+      &.count-3 {
+        background-color: rgba(0, 0, 0, 0.54);
+      }
+
+      &.count-2 {
+        background-color: rgba(0, 0, 0, 0.3);
+      }
+
+      &.count-1 {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .recording-overlay {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 15%;
+      color: #FFF;
+
+      .record-countdown {
+        @include fontMammoth;
+      }
+    }
+  }
+
+  .recordingControl {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    background-color: #ccc;
+    justify-content: center;
+    height: 60px;
+
+    .lblButton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      &:hover {
+        background-color: $light-grey;
+      }
+      &:first-child {
+        @include make-dir-style-attribute(border-right, border-left, 1px solid #fff);
+      }
+    }
+
+    .pause-record, .stop-record {
+      @include make-dir-style-attribute(margin-right, margin-left, 10px);
+    }
+
+    .re-record {
+      @include make-dir-style-attribute(left, right, auto !important);
+    }
+
+    .record-timer {
+      color: $light-forecolor-1;
+      width: 50px;
+      @include make-dir-style-attribute(margin-left, margin-right, 10px);
+      @include make-dir-style-attribute(margin-right, margin-left, auto);
+      @include fontLarge;
+      @include make-dir-style-value(float, left, right);
+      @include media-xs-devices {
+        width: 30px;
+        @include mobile-fontLarge;
+      }
+    }
+
+    .record-blink {
+      height: 16px;
+      width: 16px;
+      background-color: $cancellation-color;
+      border-radius: 50%;
+
+      margin: 0 0 0 10px;
+      @include make-dir-style-value(float, left, right);
+      animation: blink-animation 1s steps(5, start) infinite;
+      -webkit-animation: blink-animation 1s steps(5, start) infinite;
+
+      &.paused {
+        @include prefix-provider(animation-play-state, paused);
+      }
+    }
+  }
+
+  @keyframes blink-animation {
+    to {
+      visibility: hidden;
+    }
+  }
+  @-webkit-keyframes blink-animation {
+    to {
+      visibility: hidden;
+    }
+  }
+}
+
+.skill-tag {
+  position: absolute;
+  @include make-dir-style-attribute(right, left, 0);
+  // color: #f8c255;
+  @include themeColor(color, $accent);
+  top: 15px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  @include themeColor(border-color, $accent);
+  @include make-dir-style-attribute(border-right, border-left, 1px solid);
+  border-radius: 1px 3px 3px 1px;
+  padding: 7px;
+  @include make-dir-style-attribute(padding-right, padding-left, 14px);
+  @include make-dir-style-attribute(padding-left, padding-right, 21px);
+  /*margin-right: 20px;*/
+  @include media-xs-devices {
+    top: 0;
+  }
+
+  .skill-tag-text {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px !important;
+  }
+
+  &:before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    @include make-dir-style-attribute(left, right, -7px);
+    width: 16px;
+    height: 16px;
+    @include make-dir-style-attribute(border-left, border-right, 1px solid);
+    border-bottom: 1px solid;
+    border-radius: 0;
+    @include themeColor(border-color, $accent);
+    @include dir-ltr {
+      @include prefix-provider("transform", scale(1, 1.5) rotate(45deg));
+    }
+    @include dir-rtl {
+      @include prefix-provider("transform", scale(1, 1.5) rotate(-45deg));
+    }
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    @include make-dir-style-attribute(left, right, 1px);
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 4px;
+    border: 1px solid;
+    @include themeColor(border-color, $accent);
+  }
+}
+
+.is-impersonated {
+  .buzz-empty-view {
+    .add-button {
+      display: none;
+    }
+  }
+}
+
+.buzz-empty-view.empty-data-view-ctr {
+  background-color: #fff;
+
+  .app-icon {
+    @include themeColor(fill, $accent);
+  }
+
+  .summary-text {
+    @include themeColor(color, $accent);
+  }
+
+  &.module-buzz-ctr{
+    .summary-text {
+      color:$forecolor;
+      @include fontBoldLarge;
+    }
+  }
+
+  .add-button {
+    background-color: #fff !important;
+    @include themeColor(color, $accent, !important);
+    @include themeColor(border-color, $accent, !important);
+    .app-icon {
+      @include themeColor(fill, $accent, !important);
+    }
+    @include hover-and-active("&:not(.btn-disabled)") {
+      @include themeColor(background-color, $accent, !important);
+      color: white !important;
+      border: solid 1px;
+      .app-icon {
+        fill: #fff !important;
+      }
+      @include themeColor(border-color, $accent);
+    }
+  }
+
+  @include hover-and-active("&:not(.btn-disabled)") {
+    fill: rgba(0, 0, 0, 0.15);
+    color: rgba(0, 0, 0, 0.5);
+  }
+
+}
+
+//Fix for Back Arrow
+.k12 {
+  .buzz-detail-container {
+    .hierarchy-back-button {
+      .app-icon {
+        fill: #fff !important;
+      }
+    }
+  }
+}
+
+.only-buzz-feed {
+  .copy-button {
+    display: none;
+  }
+
+  .copied-success {
+    display: none;
+  }
+  .new-tabs-container {
+    /*.tab-item {
+      margin: 0 !important;
+    }*/
+  }
+}
+
+.Blog {
+  .buzz-post-details, .buzz-post-content-text {
+    position: relative;
+    min-height: 430px !important;
+    .fr-video{
+        iframe{
+          width:100%!important;
+          height:250px!important;
+        }
+      }
+    .title-table {
+      position: absolute;
+      top: 250px;
+      max-height: 96px;
+      line-height: 96px;
+      @include make-line-clamp(1);
+    }
+    .content-table {
+      height: 220px;
+      .first-content {
+        position: absolute;
+        top: 360px;
+        max-height: 50px;
+        @include make-line-clamp(3);
+      }
+      .image-content {
+        position: absolute;
+        top: 0;
+        max-height: 200px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .fr-img-caption {
+          width: 100% !important;
+          .fr-img-wrap {
+
+          }
+        }
+      }
+    }
+
+    .secondary-content-table {
+      display: none;
+    }
+    p:nth-child(n+5) {
+      display: none;
+    }
+
+    p:nth-child(2) * {
+      font-size: 18px !important; /* For Blog title */
+    }
+
+    p:nth-child(3) * {
+      font-size: 12px !important; /* For Blog content */
+    }
+
+    p:first-child {
+      padding: 15px 0;
+      text-align: center;
+      img {
+        width: 100% !important;
+      }
+    }
+  }
+
+  .buzz-post-content-text {
+    min-height: 330px !important;
+    overflow: hidden;
+  }
+
+  .buzz-details, .buzz-content {
+    position: relative;
+    .read-more-btn {
+      border: none;
+      background-color: transparent;
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      bottom: 30px;
+      @include hover-and-active("&") {
+        @include themeColor(color, $accent);
+        background-color: transparent;
+      }
+    }
+  }
+  .buzz-content {
+    .read-more-btn {
+      bottom: -10px;
+    }
+    .first-content {
+      top: 260px !important;
+    }
+  }
+}
+
+.buzz-feed-list-container {
+  table, tbody {
+    display: block;
+  }
+  tbody {
+    tr {
+      display: flex;
+      flex-direction: column;
+      td {
+        width: 100% !important;
+      }
+      .fr-img-wrap {
+        img {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.buzz-detail-alert {
+  @include make-dir-style-value(text-align, left, right);
+  .close-alert-button {
+    z-index: 9;
+  }
+  .buzz-detail-container {
+    overflow: hidden;
+    overflow-y: auto;
+    .buzz-post-content-text {
+      .feed-text {
+        overflow: hidden;
+        overflow-y: auto;
+      }
+    }
+  }
+  .hierarchy-back-button {
+    display: none;
+  }
+  .gr-smaller-part {
+    width: 62% !important;
+    /* height: auto;*/
+    .fr-img-wrap {
+      img {
+        width: 100%;
+      }
+    }
+  }
+  .gr-larger-part {
+    width: 38% !important;
+    .buzz-post-comment {
+      padding: 15px 25px;
+      border-bottom: 1px solid $normal-grey;
+    }
+    .feed-detail-cover {
+      padding: 0;
+      .feed-detail-content {
+        padding: 0;
+        .posted-by-contain {
+          .posted-by-detail {
+            width: 100px;
+          }
+          .comment-thumbnail {
+            height: 46px;
+            .round-thumbnail {
+              width: 30px;
+              height: 30px;
+            }
+          }
+        }
+        .buzz-posted-by {
+          @include make-dir-style-attribute(margin-left, margin-right, 15px);
+          width: calc(100% - 180px);
+        }
+      }
+
+    }
+    .media-comment-contain {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 0 !important;
+      .app-button {
+        border: none;
+        padding: 0;
+        margin: 5px;
+      }
+      .app-button-label {
+        display: none;
+      }
+    }
+
+    .comments-list {
+      height: calc(100vh - 205px);
+      .user-thumbnail-list {
+        padding: 0 10px;
+        .feed-detail-cover {
+          &:before {
+            top: 43px;
+            @include make-dir-style-attribute(left, right, 131px);
+            height: calc(100% - 23px);
+          }
+        }
+      }
+      .level-1 {
+        width: calc(100% - (30px + 30%)) !important;
+      }
+    }
+  }
+
+  .flowplayer {
+    width: 100% !important;
+  }
+
+  .buzz-content {
+    .buzz-post-content-text {
+      .feed-text {
+        display: flex;
+        align-items: center;
+        flex-direction: column !important;
+      }
+    }
+  }
+}
+
+.fr-buttons {
+  #imageReplace-1 {
+    width: 100px;
+    @include fontNormal;
+  }
+  .fa-exchange {
+    &:before {
+      content: "Upload Image";
+    }
+  }
+}
+
+// Buzz action buttons
+.buzzpost-item-action-button-ctr {
+  margin-top: 5px;
+  text-align: center;
+  .app-button {
+    border-radius: 5px;
+  }
+}
+
+//Artifact buzz post item css
+
+.buzz-artifact-ctr {
+  background: #e2e8e9;
+  padding: 5px;
+  border-radius: 5px;
+  margin: 5px;
+  @include fontNormal;
+  height: 7em;
+  display: flex;
+  flex-direction: row;
+
+  .buzz-artifact-thumbnail-ctr {
+    height: 100%;
+    width: 30%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: solid 1px #d6d6d6;
+    border-radius: 3px;
+  }
+
+  .buzz-artifact-info-ctr {
+    height: 100%;
+    width: 70%;
+    @include make-dir-style-attribute(padding-left, padding-right, 5px);
+    position: relative;
+
+    .buzz-artifact-title {
+      @include fontBoldNormal;
+      @include make-line-clamp(1);
+    }
+
+    .buzz-artifact-desc {
+      @include fontSmall;
+      @include make-line-clamp(2);
+      flex-grow: 1;
+    }
+
+    .buzz-artifact-source-img {
+      display: block;
+      max-width: 100%;
+      max-height: 1.5em;
+      position: absolute;
+      bottom: 0;
+    }
+  }
+
+}
+
+.buzz-module-ctr {
+  @include themeColor(background-color, $accent);
+  padding: 5px;
+  border-radius: 5px;
+  margin: 5px;
+  @include fontNormal;
+  height: 5em;
+  display: flex;
+  flex-direction: row;
+
+  .buzz-module-thumbnail-ctr {
+    height: 100%;
+    width: 20%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border: solid 1px #d6d6d6;
+    border-radius: 8px;
+  }
+
+  .buzz-module-info-ctr {
+    height: 100%;
+    width: 70%;
+    @include make-dir-style-attribute(padding-left, padding-right, 5px);
+    display: flex;
+    align-items: center;
+    .buzz-module-title {
+      @include fontBoldNormal;
+      @include make-line-clamp(1);
+      color: white;
+    }
+  }
+
+}

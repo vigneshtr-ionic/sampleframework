@@ -1,0 +1,258 @@
+.live-class-alert-overlay {
+  &.blank-all-alert {
+    background-color: rgba(0, 0, 0, 0.7);
+    .animated-smilies-container {
+      height: 150px;
+      margin: auto;
+
+      @include media-xs-devices {
+        height: 80px;
+      }
+
+      .smiley {
+        width: 200px;
+        height: 100%;
+        position: relative;
+
+        @include media-sm-devices {
+          width: 100px;
+        }
+
+        @include media-md-devices {
+          width: 130px;
+        }
+
+        @include media-xs-devices {
+          width: 50px;
+        }
+
+        @include media-xs-devices-landscape {
+          width: 90px;
+        }
+
+        .app-icon {
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      .left-smiley {
+        @include make-dir-style-value(float, left, right);
+        transform: translate3d(30vw, 0, 0);
+
+        &:after {
+          content: "";
+          position: absolute;
+          top: 65px;
+          border-bottom: 0;
+          border-top: 6px $light-forecolor-1;
+          border-style: dotted;
+          bottom: auto;
+          @include make-dir-style-attribute(right, left, 0);
+          @include make-dir-style-attribute(left, right, 90%);
+          width: 90%;
+
+          @include media-xs-devices {
+            top: 40px;
+            width: 50px;
+            border-top: 5px $light-forecolor-1 dotted;
+          }
+
+          @include media-xs-devices-landscape {
+            left: 100%;
+          }
+        }
+
+        .app-icon {
+          fill: #38ada9;
+        }
+      }
+
+      .dotted {
+        width: calc(100% - 400px);
+        border: 0;
+        border-top: 10px #FFF;
+        border-style: dotted;
+        margin-top: 15%;
+
+        .dot-right {
+          margin: 10px;
+        }
+      }
+
+      .right-smiley {
+        @include make-dir-style-value(float, right, left);
+        transform: translate3d(-29vw, 0, 0);
+
+        &:before {
+          content: "";
+          position: absolute;
+          top: 65px;
+          border-bottom: 0;
+          border-top: 6px $light-forecolor-1;
+          border-style: dotted;
+          bottom: auto;
+          right: 90%;
+          width: 90%;
+
+          @include media-xs-devices {
+            top: 40px;
+            width: 50px;
+            border-top: 5px $light-forecolor-1 dotted;
+          }
+
+          @include media-xs-devices-landscape {
+            right: 100%;
+          }
+        }
+
+        .app-icon {
+          fill: #2a8ae3;
+          transform: rotateY(180deg);
+        }
+      }
+    }
+
+    .user-alert-text {
+      @include fontLarge;
+      font-weight: bold;
+      width: 120px;
+      @include media-xs-devices {
+        @include mobile-fontBoldNormal;
+      }
+      &.note {
+        font-size: 12px;
+        width: inherit;
+        @include media-xs-devices {
+          @include mobile-fontBoldSmall;
+        }
+      }
+    }
+  }
+
+  .close-alert-button {
+    position: absolute;
+    top: 0;
+    @include make-dir-style-attribute(right, left, 0);
+    .app-icon {
+      fill: white;
+    }
+  }
+  .user-alert {
+    .loading-spinner {
+      width: 100px;
+      height: 100px;
+      border: 5px solid white;
+      border-right-color: transparent;
+    }
+    .user-alert-text {
+      margin: 20px auto;
+    }
+  }
+  .join-popup-alert {
+    position: relative;
+    .buttons-container {
+      flex-direction: row-reverse;
+      .submit-btn {
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        @include themeColor(background-color, $accent, !important);
+        @include themeColor(border-color, $accent, !important);
+        @include hover-and-active("&") {
+          @include themeColor(background-color, $accentLight, !important);
+          @include themeColor(border-color, $accentLight, !important);
+        }
+      }
+      .secondary-button {
+        margin: 0;
+      }
+    }
+  }
+}
+.live-class-moderate-alert{
+  .alert-container{
+    .alert-text{
+      padding: 10px;
+    }
+  }
+}
+.animated {
+  @include prefix-provider("animation-duration", 1s);
+  @include prefix-provider("animation-delay", 0s);
+}
+
+@include generate-keyframes(animate-left-smiley) {
+
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(30vw, 0, 0);
+  }
+}
+
+@include generate-keyframes(animate-right-smiley) {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-29vw, 0, 0);
+  }
+}
+
+@include generate-keyframes(animate-instrunction-text) {
+  from {
+    opacity: 0;
+    -webkit-transform: scale3d(.3, .3, .3);
+    transform: scale3d(.3, .3, .3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@include generate-keyframes(blank-all-screen-animation) {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@include generate-keyframes(smiley-screen-opacity) {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+.smiley-screen-opacity {
+  @include prefix-provider("animation", smiley-screen-opacity 1s linear 0s 1);
+}
+
+.open-blank-all-screen {
+  @include prefix-provider("animation", blank-all-screen-animation 1s linear 0s 1);
+}
+
+.animate-instrunction-text {
+  @include prefix-provider("animation", animate-instrunction-text 1s linear 1s 1);
+}
+
+.animate-left-smiley {
+  @include prefix-provider("animation", animate-left-smiley 1s linear 1s 1);
+}
+
+.animate-right-smiley {
+  @include prefix-provider("animation", animate-right-smiley 1s linear 1s 1);
+}

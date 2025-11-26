@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        @font-face {
+            font-family: 'Open San';
+            font-style: italic;
+            font-weight: 400;
+            src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+        }
+
+        body {
+            font-family: 'Verdana','Open Sans','Helvetica Neue', Helvetica, sans-serif;
+        }
+        hr {
+            width: 90%;
+            border-top: 1px solid #ccc;
+            margin: 0 auto;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        td.txt_content {
+            white-space: pre-wrap;
+        }
+
+    </style>
+</head>
+<body style="margin:0px auto;padding:0;color:#444">
+    <table align="center" style="background-color:#eee; font-size: 14px;">
+        <tbody align="center">
+            <tr height="25px"></tr>
+            <tr>
+                <td width="32px;"></td>
+                <td>
+                    <table height="100%" style="min-width:348px;background-color:#fff;" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+
+                            <tr height="20px">
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr align="center">
+                                <td width="32px"></td>
+                                <td>
+                                    <table border="0" cellspacing="0" style="border-collapse: collapse;">
+                                        <tbody>
+                                     
+                                        <tr>
+                                            <td>
+                                                <table align="left" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; padding: 10px;">
+                                                    <tbody>
+                                                    <tr>
+                                                        <td align="left" style="color: #444;" class="txt_content">{{emailHeaderText}}</td>
+                                                    </tr>
+                                                    </tbody>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                    <div style='width: 100%; margin: 0 auto; padding: 2px 0;'>
+                                                        <div style='border: solid 1px #709CD4; border-width: 1px 0; background-color: white;'>
+                                                            <div style='padding: 10px 20px; border-width: 2px 0 0 0;'>
+                                                                <span style='font-size: 15px; margin-bottom: 5px; display: block; font-family: helvetica, tahoma, sans-serif;'><strong>Class Information</strong></span>
+                                                                <table style='border-spacing: 0; font-family: helvetica, tahoma, sans-serif;'>
+                                                                    <tr style='width: 100%'>
+                                                                        <td style='width: 50%; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>Instructor</td>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'><strong>{{firstName}} {{lastName}}</strong></td>
+                                                                    </tr>
+                                                                    <tr style='width: 100%'>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>Lesson</td>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'><strong>{{lessonName}}</strong></td>
+                                                                    </tr>
+                                                                    <tr style='width: 100%'>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>Class Date</td>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'><strong>{{dateOfSession}}</strong></td>
+                                                                    </tr>
+                                                                    <tr style='width: 100%'>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>Duration</td>
+                                                                        <td style='width: 50%;font-size: 13px; font-family: helvetica, tahoma, sans-serif;'><strong>{{durationInMins}} ({{classStartTime}} to {{classEndTime}})</strong></td>
+                                                                    </tr>
+                                                                </table>
+                                                            </div>
+                                                            <div style='padding: 0 20px; border: solid 1px #F3F3F3; border-width: 2px 0 0 0;'>
+                                                                <p>
+                                                                    <span style='display: block; font-size: 15px; font-family: helvetica, tahoma, sans-serif;'><strong>Chat Transcript</strong></span>
+                                                                    {{#if isEmptyMessage}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There were no chat messages in this session.</span>
+                                                                    {{#else}}
+                                                                    {{#if isSingleMessage}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There was 1 chat message in this session. The chat transcript for this class is attached.</span>
+                                                                    {{#else}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There was <strong>{{noOfMessages}}</strong>  chat messages in this session. The chat transcript for this class is attached.</span>
+                                                                    {{/if}}
+                                                                    {{/if}}
+                                                                   
+                                                                </p>
+                                                            </div>
+
+                                                            <div style='padding: 0 20px; border: solid 1px #F3F3F3; border-width: 2px 0 0 0;'>
+                                                                <p>
+                                                                    <span style='display: block; font-size: 15px; font-family: helvetica, tahoma, sans-serif;'><strong>Participant Information</strong></span>
+                                                                    {{#if noParticipant}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There were no participants in this session.</span>
+                                                                    {{#else}}
+                                                                    {{#if singleParticipant}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There was 1 participant in this session. The detailed participation report is attached.</span>
+                                                                    {{#else}}
+                                                                    <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>There was <strong>{{noOfParticipants}}</strong>  participants in this session. The detailed participation report is attached.</span>
+                                                                    {{/if}}
+                                                                    {{/if}}
+                                                                </p>
+                                                            </div>
+                                                            <div style='padding: 0 20px 40px 20px; border: solid 1px #F3F3F3; border-width: 2px 0 0 0;'>
+                                                                <p><span style='display: block; font-size: 15px; font-family: helvetica, tahoma, sans-serif;'><strong>Participation Analytics</strong></span></p>
+                                                                {{#if showAverageParticipationTime}}
+                                                                <span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>The average participation time was <strong>{{avgParticipationTime}} minutes</strong>, distributed as follows:</span>
+                                                                <p style='text-align:center;font-size: 12px;font-family: helvetica, tahoma, sans-serif; margin-top: 20px;'><strong>Participation Distribution By Activity</strong></p>
+                                                                <table style='width: 100%; border-spacing: 0; font-family: helvetica, tahoma, sans-serif;'>
+                                                                    <tr style='height: 50px'>
+                                                                        <td style='width: 45%; text-align: right; font-size: 11px; font-family: helvetica, tahoma, sans-serif;'>Active (> 75% of duration)</td>
+                                                                        <td style='width: 50%; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>
+                                                                            <div style='width: {{activeStyle}}% ; height: 35px ; float: left; background-color: #5498ff ; margin-left: 5% ; margin-right: 2% '></div>
+                                                                            <span style='font-size: 10px; line-height: 35px;'><strong>{{activeParticipants}}</strong></span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr style='height: 50px'>
+                                                                        <td style='width: 45%; text-align: right; font-size: 11px; font-family: helvetica, tahoma, sans-serif;'>Mostly Active (50-75% of duration)</td>
+                                                                        <td style='width: 50%; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>
+                                                                            <div style='width: {{mostlyActiveStyle}}% ; height: 35px ; float: left; background-color: #5498ff ; margin-left: 5% ; margin-right: 2% '></div>
+                                                                            <span style='font-size: 10px; line-height: 35px; margin-top: 20px'><strong>{{mostlyActiveParticipants}}</strong></span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr style='height: 50px'>
+                                                                        <td style='width: 45%; text-align: right; font-size: 11px; font-family: helvetica, tahoma, sans-serif;'>Mostly Inactive (25-50% of duration)</td>
+                                                                        <td style='width: 50%; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>
+                                                                            <div style='width: {{mostlyInActiveStyle}}% ; height: 35px ; float: left; background-color: #5498ff ; margin-left: 5% ; margin-right: 2% '></div>
+                                                                            <span style='font-size: 10px; line-height: 35px; margin-top: 20px'><strong>{{mostlyInActiveParticipants}}</strong></span>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr style='height: 50px'>
+                                                                        <td style='width: 45%; text-align: right; font-size: 11px; font-family: helvetica, tahoma, sans-serif;'>Inactive (< 25% of duration)</td>
+                                                                        <td style='width: 50%; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>
+                                                                            <div style='width: {{inActiveStyle}}% ; height: 35px ; float: left; background-color: #5498ff ; margin-left: 5% ; margin-right: 2% '></div>
+                                                                            <span style='font-size: 10px; line-height: 35px; margin-top: 20px'><strong>{{inActiveParticipants}}</strong></span>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                                {{#else}}
+                                                                <p><span style='display: block; margin-top: 5px; font-size: 13px; font-family: helvetica, tahoma, sans-serif;'>This session was too short to provide meaningful analytics.</span></p>
+                                                                {{/if}}
+                                                            </div>
+                                                            {{#if hasChartClassification}}
+                                                            <div style='padding: 0 20px 40px 20px; border: solid 1px #F3F3F3; border-width: 2px 0 0 0;'>
+                                                                <p><span style='display: block; font-size: 15px; font-family: helvetica, tahoma, sans-serif;'><strong>Chat Messages Distribution</strong></span></p>
+                                                                <p>The distribution of chat messages were as follows - this is based on a machine learning based chat classifier:</p>
+                                                                <div style='text-align:center;'>
+                                                                    <p style='text-align:center;font-size: 12px;font-family: helvetica, tahoma, sans-serif; margin-top: 20px;'><strong>Breakdown of chat messages (100% = {{noOfMessages}} messages)</strong></p>
+                                                                    <img src="{{chatClassificationReportChartUrl}}" width="500" height="500" style="width: 500px; height: 500px;"/>
+                                                                </div>
+                                                            </div>
+                                                            {{/if}}
+                                                        </div>
+                                                    </div>
+                                            </td>
+                                        </tr> 
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+                                                        <tr>
+                                                            <td style="color:#444;"  class="txt_content">{{emailFooterText}}
+                                                            </td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="50px">
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                        <tbody>
+                                                            <tr height=10px;>
+                                                                <td align="{{emailFooterAlignment}}">
+                                                                    <img src="{{emailFooterImageUrl}}" height="67" style="height:67px;object-fit:contain" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px"></tr>
+                                                            <tr height="8px"></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="32px"></td>
+                            </tr>
+
+                            <tr height="20px"></tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td width="32px;"></td>
+            </tr>
+            <tr height="25px"></tr>
+        </tbody>
+    </table>
+</body>
+</html>

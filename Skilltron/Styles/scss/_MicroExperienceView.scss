@@ -1,0 +1,161 @@
+.micro-experience-selection-container {
+  .micro-experience-selection-header-title {
+    display: flex;
+    flex-direction: column;
+    line-height: initial;
+  }
+
+  .micro-experience-selection-inner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100%;
+
+    .micro-experience-selection-title {
+      @include fontBoldMedium;
+      @include themeColor(color, $accent);
+      margin-bottom: 20px;
+    }
+
+    .micro-experience-types-container {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .micro-experience-type-item {
+      width: 280px;
+      height: 365px;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      position: relative;
+      @include make-dir-style-attribute(margin-right, margin-left, 30px);
+      cursor: pointer;
+      background-color: white;
+
+      .selection-indicator {
+        border: 1px solid #BAC7D5;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        top: 10px;
+        @include make-dir-style-attribute(left, right, 20px);
+      }
+      
+      .ojt-beta-tag{
+        position: absolute;        
+        top: 10px;         
+        @include make-dir-style-attribute(right, left, 10px);
+      }
+
+      .micro-experience-type-image {
+        width: 100%;
+        height: 60%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .micro-experience-type-container {
+        height: 40%;
+        padding: 10px 20px;
+
+        .micro-experience-type-title {
+          @include fontBoldNormal;
+          margin-bottom: 10px;
+        }
+
+        .micro-experience-type-desc {
+          @include fontSmall;
+          color: $very-dark-grey;
+        }
+      }
+
+      &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+
+    .active {
+      @include themeColor(border-color, $accent);
+      border: 2px solid;
+
+      .selection-indicator {
+        @include themeColor(border-color, $accent);
+        border: 5px solid;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+.micro-experience-creation-container {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  height: calc(100% - 132px);
+}
+
+.programs-details-input-form .description .expanding-textarea {
+  height: 110px;
+}
+
+.micro-experience-external-page-iframe {
+  border: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  z-index: 20 !important;
+  left: 0px;
+  &.journey-ojt-listing{
+    z-index: 150;
+  }
+}
+
+.micro-experience-item {
+  cursor: pointer;
+  .micro-experience-status-tag {
+    position: absolute;
+    bottom: 10px;
+    @include make-dir-style-attribute(left, right, 10px);
+    color: white;
+    padding: 1px 15px;
+    border-radius: 10px;
+    @include fontSmall;
+    background-color: $themeNeutral-2;
+  }
+
+  .micro-experience-type-tag {
+    margin-left: 10px;
+    height: 24px;
+    @include fontSmall;
+  }
+
+  .clone-overlay {
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    color: white;
+    height: inherit;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    @include fontMedium;
+  }
+
+  &.cloning-in-progress{
+    pointer-events: none;
+  }
+
+}
+
+.ojt-cloning-popup{
+  .popup-header{
+    background: $accentVeryMildLight;
+  }
+}

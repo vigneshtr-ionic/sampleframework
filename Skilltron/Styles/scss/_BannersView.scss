@@ -1,0 +1,321 @@
+@import "./Fonts";
+.banners-container{
+  background-color: #f8f8f8;
+  display: flex;
+  justify-content: center;
+  padding: 37px 0;
+.banner-management-ctr {
+  width: 95%;
+  background-color: #ffffff;
+  padding: 20px 0px 20px 15px;
+  border-radius: 8px;
+  height: 82vh;
+  .scrollbar-track {
+    &.track-horizontal {
+      height: 0 !important;
+    }
+  }
+  .tooltip-content-wrapper{
+    .tooltip-bubble{
+      &.tooltip-position-right{
+        width:400px;
+      }
+    }
+    
+  }
+
+  .banner-height-heading{
+    color:black;
+    @include make-dir-style-attribute(margin-right,margin-left,auto);
+    display: flex;
+    align-items: center;
+    padding: 50px 50px 20px 20px;
+    .heading-text {
+      flex: 1;
+      line-height: 23px;
+      @include fontSemiboldLarge;
+
+    }
+  }
+  .banner-height-display-text{
+    @include make-dir-style-attribute(margin-right,margin-left,auto);
+    padding:20px 20px 0 20px;
+    color:black;
+    @include fontSemiboldNormal;
+    span{
+      @include themeColor('color', $accent);
+    }
+  }
+  .banner-height-slider{
+    margin:20px 20px 0 20px;
+    max-width:60%;
+    color:grey
+  }
+  .banner-height-icon-setting{
+    padding:0 15px 0 0;
+  }
+  .banner-height-buttons{
+    padding:30px 20px 0 20px;
+    display:flex;
+    .cancel-button{
+      background-color: white;
+      border-radius: 4px;
+      @include themeColor('color', $accent);
+    }
+  }
+  .banner-height-overlay{
+    height:100vh;
+    background-color: #FFFFFF;
+    box-shadow: -8px 0px 24.299999237060547px 0px #00000029;
+    left:auto;
+    width:390px;
+    justify-content: flex-start;
+  }
+  .banner-height-ctr{
+    width:330px;
+    align-items: flex-start;
+    gap:8px;
+    padding:10px
+  }
+  .banner-info{
+    
+    .banner-info-msg{
+      @include make-dir-style-attribute(padding-left,padding-right,0px);
+      text-align: left;
+    }
+    .app-icon{
+      overflow: visible;
+    }
+  }
+  .banner-height-image-container {
+    padding: 0 20px 0 20px;
+    position: relative;
+    display:block;
+    overflow: hidden;
+    width: 340px;
+    height:213px
+  }
+  .banner-height-image-container img {
+    object-fit: cover;
+    display:block;
+    position:absolute;
+    width: 100%;
+    z-index:1;
+  }
+  .image-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: grey;
+    z-index: 0;
+  }
+  
+  .update-height-button{
+    padding:20px 0 20px 20px
+  }
+  .text-with-info{
+    display: flex;
+    justify-content:flex-start;
+    padding:20px 50px 0 20px;
+    align-items: flex-end;
+  }
+  .banner-height-tooltip{
+    width: 100%
+  }
+  .banner-height-info-icon{
+    padding:0 10px;
+  }
+  .add-height-button{
+    border-radius: 4px;
+  }
+  .banner-height-input{
+    @include themeColor('border-color', $accent);
+    @include make-dir-style-attribute(margin-left,margin-right,4px);
+    
+  }
+  .banner-height{
+    padding-top:10px;
+  }
+  
+  .heading-ctr {
+    display: flex;
+    align-items: center;
+    padding: 0 50px 0 20px;
+    .add-new-banner-button {
+      border-radius: 4px;
+    }
+    .heading-text {
+      flex: 1;
+      line-height: 23px;
+      @include fontSemiboldLarge;
+
+    }
+  }
+  .banner-listing {
+    padding-right: 50px;
+    .banner-item-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      column-gap: 5px;
+      transition: 0.5s;
+      .reorder-icon {
+        &, .app-icon {
+        width: 16px;
+        height: 20px;
+        }
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      &:hover .collapsed{
+        opacity: 1;
+        visibility: visible;
+        pointer-events: all;
+        background-color: transparent !important;
+      }
+    .banner-item {
+      margin: 10px 0;
+      padding: 15px 20px;
+      background: rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+      cursor: pointer;
+      width: 100%;
+      &:hover {
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3),
+        0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+      }
+      .banner-icons-container {
+        display: flex;
+        column-gap: 30px;
+        .edit-icon, .delete-icon, .expand-collapse-icon {
+          &, .app-icon {
+            width: 23px;
+            height: 23px;
+          }
+          &:hover {
+            background-color: transparent !important;
+          }
+        }
+        .expand-collapse-icon {
+          margin-left: 50px;
+        }
+      }
+
+      .banner-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .banner-item-name {
+        display: flex;
+        align-items: center;
+        @include fontBoldNormal;
+        .banner-edit-btn {
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        }
+        .app-button {
+          height: 28px;
+          width: 28px;
+          .app-icon {
+            height: 28px;
+            width: 28px;
+          }
+        }
+      }
+      .banner-details {
+        max-height: 0;
+        transition: max-height 0.5s;
+        overflow: hidden;
+        &.expand-banner {
+          max-height: 1000px;
+        }
+      .banner-image-web,
+      .banner-image-mobile,
+      .banner-action {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+      }
+      .banner-image-web {
+        .image-style {
+          width: 100%;
+          border-radius: 4px;
+          margin-top: 10px;
+        }
+      }
+      .banner-image-mobile {
+        .image-style {
+          width: calc(100% * (375 / 1600));
+          border-radius: 4px;
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+  }
+  }
+}
+}
+
+.banner-add-form.data-input-form {
+  justify-content: start;
+  overflow: initial;
+
+  .banner-creation-form {
+    .banner-name {
+      width: 50%;
+    }
+    .mobile-image-selector {
+      width: 450px;
+      height: 275px;
+
+      .image-selector-cropper {
+        padding: 0px;
+      }
+    }
+
+    .banner-action-info {
+      @include themeColor(color, $accent);
+      background-color: $light-forecolor-1 !important;
+      border-radius: 5px;
+      @include fontSmall;
+      border: 1px solid;
+      padding: 10px;
+
+      .label-heading {
+        @include fontBoldSmall;
+      }
+
+      .scenario-label {
+        padding-top: 10px;
+      }
+    }
+
+    .input-item {
+      .udf-filters-ctr {
+        .setting-row {
+          display: flex;
+          margin-bottom: 10px;
+          .Select {
+            width: 311px;
+            min-width: 311px;
+          }
+          .udf-field-selector {
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          }
+          .type-selector {
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          }
+          .button-container {
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+  .button-container {
+    margin-top: 0;
+    padding-bottom: 5px;
+  }
+}

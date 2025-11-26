@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html class="disprz" dir="ltr">
+
+<head>
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Disprz">
+
+    <!-- meta no crawl -->
+    <meta name="robots" content="noindex">
+
+    <title>Welcome</title>
+
+    <link href="https://disprzmicrofrontendapp.azureedge.net/fonthandler/font.css" rel='stylesheet' type='text/css'>
+    </link>
+
+    <link rel="stylesheet" href="https://disprzcdn.disprz.com/skilltronassetspublic/appicons/style.css">
+
+    <script defer src="Scripts/App/overrides/Logo_Override.js?v=<%= version %>"></script>
+    <link rel="preload" as="image" id="seasonalLoadingmask"
+        href="https://disprzcdn.disprz.com/skilltronassetspublic/SeasonalLoadingMask/asset.gif">
+
+    <!-- Google tag (gtag.js) -->
+        <!-- Google API client (for gapi.client.*) -->
+    <script src="https://apis.google.com/js/api.js"></script>
+
+    <!-- Google Identity Services (for OAuth token client) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0FHSEKVMZ6"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        const config = {
+            'device_pixel_ratio': window.devicePixelRatio,
+            'browser_window': `${window.innerWidth} x ${window.innerHeight}`,
+            'send_page_view': false
+        }
+
+        if ("<%= isDevelopment %>" === "true") {
+            // Setting it to debug_mode to exclude internal reports.
+            // Setting debug_mode to false will still exclude internal reports.
+            config["debug_mode"] = true;
+        }
+
+        gtag('config', 'G-0FHSEKVMZ6', config);
+    </script>
+    <script type="text/javascript">
+    (function(w,d,u){
+        w.$productFruits=w.$productFruits||[];
+        w.productFruits=w.productFruits||{};w.productFruits.scrV='2';
+        let a=d.getElementsByTagName('head')[0];let r=d.createElement('script');r.async=1;r.src=u;a.appendChild(r);
+    })(window,document,'https://app.productfruits.com/static/script.js');
+</script>
+</head>
+
+<body class="app-body-style">
+
+    <div id="appContent" class="container-fluid"></div>
+    <div id="loadingMask"></div>
+
+    <link rel="stylesheet"
+        href="https://disprzcdn.disprz.com/skilltronassetspublic/appassets/custom_disprz.css?v=<%= version %>">
+</body>
+
+</html>

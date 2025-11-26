@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error - 404</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body, .container {
+            width: 100%;
+            margin: 0;
+            height: 100vh;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .container {
+            background-color: #81aec3;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .character-image {
+            height: 590px;
+            width: 600px;
+            background: url("./Images/404_img.png") no-repeat;
+            background-size: contain;
+        }
+
+        .quotes-image{
+            height: 124px;
+            width: 122px;
+        }
+
+        .quotes-left-image {
+            background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAB8CAYAAACmAKT5AAAACXBIWXMAAAsSAAALEgHS3X78AAADV0lEQVR42u3dwXHiQBSEYYdACIRACITgEAiBEBSCr74pBO57UQJbRQgKQRlopSq2ynbZlAHpve7Hf5i7uz88Go1G8DKO44vDeP/zdzON/TSO02im0V3GMI3x63DJFdWHcpDtNA7TaKfRf/fHXxsFYR/qQzHM/Ak93xqkIvSSfagEOlymnXGpYQ68eB/Z15jmp2vKs0Gv3Ue5QG7QUX1kTEn9moGcoCP7iFxUdBGBHKAz+oj61A6RoZShs/pY+9rTRgdShc7uY82p6ZwVSg1aoY81Qu0ypiZVaJU+SoZSgVbqo2QoBWi1PkqGyoZW7KNkqExo1T6WuGWQC5UFrdzHo8HOiqESoWX7eCRUqxoqA1q9j3tDvSqHioZ26OPeXZ4BaK8+7gnWqYcKhrbo454nLyPQfn2UuHXIgHbr45Zgb4IB+stqt7mccZ7HJui/2aqPWxYcSmHmINvkx45WfTgtOOZAB5GnUnZ9/CbUPjnQfB08Cj1ftuxD/dN7zpyiK/WhfC1qRU9vWvahun8rh+zeh+KnVxXZuo9rwZqEUCfh89jWfVwL1ifcLmyEoa37UHrsthNGtu9DZdHRiL8rZd/HT8EGpuxafShMUwdx5BJ9ZE9TncE7zCX6yJ6mXg2gS/SRuWHfGyCX6SPzYfrRALpMH5kH0DcG0GX6+HoG6qn3s785E1amj6zbCIdFWKk+MjbtB5OvhirVR8bJiZMJdKk+PgZjJ+wzdKk+Pr68HRVsa4Bcro/ohUdv8t9cro/ohUfLQiynj//BTuyGfYIu10f0DtDeBLpcH6ErTKPv0C7XR+Qx1rPR71iU6yPyUVxnAl2yj8i39hsT6JJ9RN5KHLm1yusjMtge6Lw+IjfvdzzMyOsjLJjRrVXJPoB+IuiBwwbhx3uHDGjuoeN3xTqggQYaaKCBBhroSOgG6Nw+gAZ68bf4u+BxEIYO7yPy/HL0aISh47+vG2iggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEG2gu6Kzru/fGUkn38A4UqNuB4P9quAAAAAElFTkSuQmCC) no-repeat;
+            margin-top: 10px;
+            background-size: contain;
+            margin-right: 20px;
+            align-self: flex-start;
+        }
+
+        .quotes-right-image {
+            background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHoAAAB8CAYAAACmAKT5AAAACXBIWXMAAAsSAAALEgHS3X78AAADUElEQVR42u3dwW2DQBCFYUpwCS7BJbgEl5ASKGFL4JqbS+CeCw1EogRKoANHljZSpDiJbWDmzeQ/7C2X9z4blt01aV7f3i9JR7lcLs2jI2sfDdBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAC0IfjUcrDp2yj+aZMpaMGk4WOmsfQAMNNNBAA31HsJMRdBsE+pQVuhhBH4NAF6CBBhpofegeaPs+PIINFsEiIFv24RFsBNq+D49gFpftORC0SR/WoXZGwYYgyGZ9ZF0VG1gV84V+YfnTp4+sz9CFZ2hf6IFnaJ8+rIPNRsEOQaDN+rAMtbc6HxUE2bSPjBOPkYnY9z4sg52Ngp2DQJv2YRls4sCBXx/p7kcRZtwefVgFa5mI+faRbQ86ykTMvI9MC/fX0bGRcbuPVJep64lKLtu3+0izsV7HjoMGt/vIsg0X4v7s2UeWRYEQO1aefWR5VpTfyPDuI8und+Lb/HsfW4U6GH96O3Fk9z6ib6hHuWy79xH9OVH+sq3SxxaXqNk4WBG/ZEv0sfbS3mgc6jr2wkudMn1EnVV+jp5Z9n19RA4lu/es2EfkUBPI9/ex9B7UO4W6jhfBe7JsH0sW5yfHUJPgZoV0H898as+OgaS+zZH6eGRBvnN4JpT8Nkfs46+H/dbpWVBuph29j89fDJQ6eod1WanfPWftoxEPYr4KlrWPSMFK0p0mkz6iBBsTbyma9BEl2AHoZX1ECNYmPyRg0od6sPM/OA1i0odysNHjQH7WPlSDzV4HCrL2oRhs9jzsl7UPtWCuyILQq/WhFMwdWQx61T5UgkkgC0Gv3odCsEnpAH7WPryDDWq/ac7ah2ewInq4L2UfHsEm5VdEZe3DOlin/vqJrH1YBRsCvXE3ZR9bBxuivDvbCNqtj62C9dGAN4Z272PNYFM9ULePCLwBtFQfS4ONNcwhMu6K0LJ9PBJsrn9b6v883mXBfRI6VB9NneIPX0b35Vzzqf6uKCXqD9Ap+/gAK+Ac1qrvIyUAAAAASUVORK5CYII=) no-repeat;
+            margin-top: 10px;
+            background-size: contain;
+            margin-left: 20px;
+            align-self: flex-end;
+        }
+
+        .quotes-ctr{
+            align-self: flex-start;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .quotes{
+            font-size: 40px;
+            color:white;
+            text-transform: uppercase;
+            font-weight:bolder;
+            align-self: center;
+        }
+
+        .quotes-top-ctr{
+            display: flex;
+            height: 30%;
+        }
+
+        .quotes-2{
+            height: 100px;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quotes-3{
+            min-height: 100px;
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color:#99bbcd;
+        }
+
+        .quotes-3 > span{
+            font-size: 200px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .quotes-3 > p{
+            font-size: 72px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        @media (min-width: 1200px) and (max-width: 1440px) {
+            .character-image{
+                height:490px;
+            }
+            .quotes-image{
+                height: 64px;
+                width: 61px;
+            }
+            .quotes{
+                font-size: 30px;
+            }
+
+            .quotes-top-ctr{
+                display: flex;
+                height: 22%;
+            }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1440px) {
+            .character-image{
+                height:490px;
+                width: 460px;
+            }
+            .quotes-image{
+                height: 64px;
+                width: 61px;
+            }
+            .quotes{
+                font-size: 30px;
+            }
+
+            .quotes-top-ctr{
+                display: flex;
+                height: 22%;
+            }
+        }
+        
+        @media (min-width: 1023px) and (max-width: 1199px) {
+            .character-image{
+                height:390px;
+                width:414px;
+            }
+            .quotes-image{
+                height: 64px;
+                width: 61px;
+            }
+            .quotes{
+                font-size: 30px;
+                margin-top:35px;
+            }
+
+            .quotes-top-ctr{
+                display: flex;
+                height: 22%;
+            }
+
+            .quotes-3 > span{
+                font-size: 150px;
+            }
+
+            .quotes-3 > p{
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 948px) and (min-width: 481px){
+            .character-image{
+                position: absolute;
+                height:320px;
+                width:300px;
+            }
+            .quotes-image{
+                height: 120px;
+                width: 122px;
+            }
+            .quotes-ctr{
+                padding:0 50px;
+            }
+            .quotes{
+                font-size: 30px;
+                margin-top:35px;
+            }
+            .quotes-3 > span{
+                font-size: 70px;
+            }
+
+            .quotes-3 > p{
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width:480px) {
+            .character-image{
+                position: absolute;
+                height:150px;
+                width:170px;
+            }
+            .quotes-image{
+                height: 64px;
+                width: 61px;
+            }
+            .quotes-ctr{
+                padding:0 10px;
+            }
+            .quotes{
+                font-size: 20px;
+                margin-top:10px;
+            }
+            .quotes-3 > span{
+                font-size: 50px;
+            }
+
+            .quotes-3 > p{
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 480px) and (max-width:745px) and (orientation: landscape) {
+            .character-image{
+                display: none;
+            }
+            .quotes-ctr{
+                width:100%;
+            }
+            .quotes-top-ctr{
+                display: none;
+            }
+            .quotes.quotes-2{
+                display: none;
+            }
+            .quotes.quotes-3{
+                height: 100%;
+                width: 100%;
+                align-self: center;
+                justify-self: center;
+                margin: 0;
+            }
+            .quotes-3 > span{
+                font-size: 50px;
+            }
+
+            .quotes-3 > p{
+                font-size: 40px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="character-image"></div>
+    <div class="quotes-ctr">
+        <div class="quotes-top-ctr">
+            <div class="quotes-image quotes-left-image"></div>
+            <div class="quotes">
+                As far as we know,<br>
+                this page doesn't exist as of now.
+            </div>
+            <div class="quotes-image quotes-right-image">
+            </div>
+        </div>
+        <div class="quotes quotes-2">
+            You certainly are ahead of your time!
+        </div>
+        <div class="quotes quotes-3">
+            <span>404</span>
+            <p>Page not found</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

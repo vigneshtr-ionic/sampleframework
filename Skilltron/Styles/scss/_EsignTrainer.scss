@@ -1,0 +1,70 @@
+.esign-trainer-ctr{
+    &.esign-setting-ctr{
+        margin:  10px 0;
+        .esign-name-ctr{
+            display: flex;
+            align-items: center;
+            .esign-name{
+                @include fontBoldMedium;
+            }
+            .esign-beta-tag{
+                padding: 2px 5px;
+                @include make-dir-style-attribute(margin-left, margin-right, 6px);
+            }
+        }
+        .esign-description-ctr{
+            display: flex;
+            align-items: center;
+            padding: 0 33px;
+            height: 60px;
+            width: max-content;
+
+            &.not-allowed{
+                cursor: not-allowed;
+            }
+            .drop-down-error-ctr{
+                margin: 12px 5px;
+                margin-bottom: 0;
+                .esign-select{
+                    width: 288px;
+                    &.hide{
+                        display: none;
+                    }
+                    &.error > .Select-control{
+                        border-color: $error-red ;
+                    }
+                    .Select-control{
+                        border-radius: 5px; 
+                        .Select-multi-value-wrapper > .Select-value {
+                            width: 270px;
+                            .Select-value-label{
+                                color: #717171;
+                            } 
+                        } 
+                    }
+                    .Select-menu-outer > .Select-menu >.Select-option > .drop-down-ctr > .text-field{
+                        display: -webkit-box;
+                        line-clamp: 2;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        word-break: break-all;
+                    }
+                }
+                .drop-down-error{
+                    height: 15px;
+                    margin-top: 2px;
+                    .error-text{
+                        color: $error-red;
+                        @include fontModerateSmall;
+                        &.hide{
+                            visibility: hidden;
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}

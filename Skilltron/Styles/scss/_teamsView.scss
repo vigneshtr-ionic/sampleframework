@@ -1,0 +1,743 @@
+.teams-view-ctr {
+  height: calc(100% - 50px);
+  width: 100%;
+
+  .completion-funnel {
+    .completion-funnels {
+      margin: 0 15px;
+    }
+
+    .search-widget {
+      min-height: 510px;
+      .widget-title {
+        display: none;
+      }
+      .header-row, .data-row {
+        .row-item:not(:first-child) {
+          text-align: center;
+        }
+      }
+      .data-row {
+        .row-item {
+          &.manager-record {
+            color: $light-forecolor-1;
+            @include themeColor(background-color, $accent);
+            line-height: 60px;
+            @include fontBoldSmall;
+          }
+        }
+      }
+      .header-row {
+        align-items: center;
+        display: flex;
+        .row-item {
+          line-height: 1;
+        }
+      }
+    }
+  }
+
+  .reportees-competency-analytics {
+    .heading-ctr {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      @include themeColor(color, $accent);
+      padding: 20px 10px;
+      .manager-type-dropdown {
+        display: flex;
+        align-items: center;
+        flex: 1;
+      }
+      .local-search-input {
+        display: flex;
+        align-items: flex-end;
+        .app-icon {
+          @include themeColor(fill, $accent, !important);
+        }
+        .combined-input-box {
+          @include themeColor(border-bottom-color, $accent);
+          @include themeColor(color, $accent);
+        }
+      }
+      .filter-type-dropdown, .padded-text, .heading-text {
+        padding: 0 5px;
+      }
+      .Select-control {
+        background: transparent;
+      }
+    }
+    .reportees-competency-listing {
+      overflow: auto;
+      height: calc(100% - 80px);
+      .show-more-ctr {
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .show-more-button {
+          border: none;
+          align-self: center;
+          line-height: 16px;
+          @include themeColor(color, $accentLight);
+          .app-icon {
+            @include make-dir-style-value(float, right, left);
+            width: 15px;
+            height: 15px;
+            @include themeColor(fill, $accentLight);
+          }
+
+          @include hover-and-active("&") {
+            background-color: $light-forecolor-1;
+            .app-icon {
+              @include themeColor(fill, $accentLight, !important);
+            }
+          }
+        }
+      }
+      .tables-ctr {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 330px !important;
+        & > div:first-child {
+          width: 25%;
+        }
+        .image-ctr {
+          padding: 10px 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 100%;
+          // position: -webkit-sticky;
+          // position: sticky;
+          // top: 0;
+          .empty-module-placeholder {
+            width: 90%;
+            height: 120px;
+            margin: 10px;
+            border-radius: 5px;
+          }
+          .name-thumbnail {
+            @include themeColor(background-color, $accent);
+            height: 100px !important;
+            width: 100px !important;
+            margin: 15px;
+            border-radius: 50% !important;
+            @include prefix-provider(box-shadow, 0px 0px 21px -3px rgba(0, 0, 0, 0.75))
+          }
+          @include fontBoldNormal;
+          @include themeColor(color, $accent);
+          .image {
+            width: 90%;
+            border-radius: 5px;
+            height: auto;
+            // max-width: 300px;
+            margin: 10px;
+            @include prefix-provider(box-shadow, 0px 0px 21px -3px rgba(0, 0, 0, 0.75))
+          }
+        }
+        .table-ctr {
+          width: 75%;
+          // border: 1px solid $themeNeutral-8;
+          height: auto;;
+          padding: 0 !important;
+          .search-widget {
+            height: 100%;
+            // max-height: 300px !important;
+            padding: 20px;
+            .header-row {
+              height: max-content;
+              border: 1px solid $themeNeutral-7;
+              border-bottom-color: transparent !important;
+              border-top-color: $themeNeutral-7 !important;
+            }
+            .header-and-filters-ctr{
+              z-index: 0 !important;
+            }
+            .widget-title {
+              display: none;
+            }
+            .widget-grid {
+              // max-height: 220px;
+              overflow: unset !important;
+              border: 1px solid $themeNeutral-7;
+              .data-row {
+                line-height: 15px !important;
+                display: flex;
+                align-items: center;
+                .competency-selector-ctr {
+                  display: flex;
+                  justify-content: flex-start;
+                  align-items: center;
+                  .competency-selector {
+                    width: calc(100% - 14px);
+                    padding: 10px 0;
+                    &.is-open{
+                      .Select-menu-outer{
+                        position: relative !important;
+                      }
+                    }
+                    &.updated {
+                      .Select-control {
+                        @include themeColor(background-color, $accent, !important);
+                        transition: all 0.2s;
+                      }
+                      .Select-value-label {
+                        // @include themeColor(color, $accent);
+                        color: #fff;
+                        transition: all 0.2s;
+                      }
+                    }
+                    .Select-control {
+                      border-width: 0 0 1px 0;
+                      background-color: #fff;
+                      transition: all 3s ease-in-out;
+                    }
+                    .Select-clear-zone {
+                      display: none;
+                    }
+                    .Select-value-label {
+                      color: #000;
+                      transition: all 3s ease-in-out;
+                    }
+                    .Select-menu-outer {
+                      position: absolute;
+                      overflow: auto;
+                      z-index: 9999 !important;
+                    }
+
+                    .Select-value {
+                      @include make-dir-style-attribute(padding-left, padding-right, 0);
+                    }
+                    .Select-arrow-zone {
+                      width: 15px;
+                    }
+                  }
+                }
+
+              }
+              .progress-circle {
+                position: relative;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 10px;
+              }
+              .barsegment1 {
+                background-color: $themeNeutral-3 !important;
+              }
+              .barsegment2 {
+                background-color: $themeNeutral-2 !important;
+              }
+              .barsegment3 {
+                background-color: $themeNeutral-4 !important;
+              }
+            }
+          }
+        }
+      }
+      .competency-mapping {
+        .competency-name {
+          @include make-line-clamp(3);
+          @include make-dir-style-value(text-align, left, right);
+        }
+        .data-row, .header-row {
+          padding: 0 10px;
+        }
+      }
+    }
+
+    .module-options-container {
+      padding: 5px 0 0;
+      .module-options-dropdown {
+        min-width: 40px;
+        width: 40px;
+        height: 30px;
+        .Select-control {
+          border: none;
+          .Select-multi-value-wrapper {
+            width: 100%;
+            .user-context-item {
+              .app-icon {
+                transform: rotate(90deg);
+              }
+            }
+          }
+        }
+
+        .Select-menu-outer {
+          min-width: 160px;
+          @include make-dir-style-attribute(right, left, 0);
+          .user-context-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+          }
+        }
+      }
+    }
+  }
+  .team-view-tabbar {
+    .tab-item {
+      color: $very-dark-grey;
+      border: none;
+      .app-icon {
+        fill: $very-dark-grey;
+      }
+      .step {
+        @include fontBoldLarge;
+        padding: 5px 0;
+      }
+      &.active-tab {
+        @include themeColor(color, $accentDark, !important);
+        @include themeColor(border-top-color, $accentDark, !important);
+        border-bottom: solid !important;
+      }
+    }
+  }
+  .team-view-below-tabbar {
+    height: calc(100% - 50px);
+    &.journey-reportee-container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 10px 0;
+      overflow: auto;
+    }
+    .reportee-container {
+      display: flex;
+      height: fit-content;
+      padding: 0 5px;
+      flex-wrap: wrap;
+      background-color: $very-light-grey;
+      margin: 5px;
+      .learner-profile-container {
+        height: fit-content;
+        padding: 10px 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        @include fontBoldNormal;
+        .empty-module-placeholder {
+          width: 90%;
+          height: 120px;
+          margin: 10px;
+          border-radius: 5px;
+        }
+        .name-thumbnail {
+          @include themeColor(background-color, $accent);
+          height: 100px !important;
+          width: 100px !important;
+          margin: 15px;
+        }
+        @include fontBoldNormal;
+        @include themeColor(color, $accent);
+        .image {
+          width: 90%;
+          border-radius: 5px;
+          height: auto;
+          // max-width: 300px;
+          margin: 10px;
+          @include prefix-provider(box-shadow, 0px 0px 21px -3px rgba(0, 0, 0, 0.75))
+        }
+
+      }
+      .journey-item {
+        width: 200px !important;
+        height: 220px;
+        margin: 10px 5px;
+        border: solid 1px $themeNeutral-7;
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px;
+        .journey-title {
+          flex: 1;
+          @include make-line-clamp(4);
+        }
+        .journey-status {
+          border-radius: 10px;
+          margin: 6px 0;
+          width: fit-content;
+        }
+      }
+    }
+    .module-options-container {
+      .module-options-dropdown {
+        top: initial;
+        @include make-dir-style-attribute(right, left, initial);
+      }
+    }
+
+  }
+
+  .my-teams-view {
+    padding: 30px 15px;
+    .category-card-container {
+      &.loading-view {
+        .app-icon {
+          fill: $themeNeutral-7 !important;
+        }
+        .progressDisplay-placeholder {
+          @include loading-animation;
+          height: 70px;
+          width: 70px;
+          margin: 0 auto 5px;
+          border-radius: 50%;
+        }
+        .show-loading-placeholder {
+          @include loading-animation;
+        }
+        .progressbar-text {
+          @include loading-animation;
+        }
+      }
+      .card-content {
+        height: 250px;
+        margin: 15px;
+        padding: 15px;
+        border: 1px solid $light-grey;
+        box-shadow: 0 2px 2px 1px $light-grey;
+        border-radius: 10px;
+        cursor: pointer;
+        .card-row {
+          height: 50%;
+          display: flex;
+          align-items: center;
+          .card-item {
+            .app-icon {
+              width: 70px;
+              @include themeColor(fill, $accent);
+              height: 70px;
+              transition: fill 1.5s;
+            }
+            &.skill-card {
+              .app-icon {
+                padding: 5px;
+              }
+            }
+          }
+        }
+        .progress-circle {
+          svg {
+            width: 70px !important;
+            height: 70px !important;
+          }
+        }
+        @include hover-and-active("&") {
+          transition: box-shadow 0.3s ease;
+          box-shadow: 0 2px 20px 3px $shadow-color-1;
+        }
+        &.team-card-content {
+          height: initial;
+        }
+      }
+      .heading {
+        display: flex;
+        height: 50px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        .heading-text {
+          padding: 5px;
+          @include fontBoldNormal;
+        }
+        .sub-heading-text {
+          @include fontTiny;
+          color: $dark-grey;
+        }
+      }
+    }
+
+    .reportee-type-selector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 35px;
+      .heading-text {
+        padding: 0 5px;
+      }
+    }
+  }
+
+  .back-button {
+    border: none;
+    position: absolute;
+    @include make-dir-style-attribute(left, right, 10px);
+    z-index: 99;
+    background-color: transparent;
+    .app-icon {
+      transform: rotate(180deg);
+      width: 12px;
+    }
+    .app-button-label {
+      padding: 0 5px;
+    }
+
+    @include hover-and-active("&") {
+      background-color: transparent !important;
+      color: initial !important;
+      .app-icon {
+        fill: initial !important;
+      }
+    }
+  }
+
+  .batch-analytics-title-ctr {
+    &.managerdrilldown-title {
+      justify-content: initial;
+      @include fontBoldNormal;
+
+      .Select {
+        padding: 0 10px;
+        &.is-focused {
+          .Select-control {
+            box-shadow: none;
+          }
+        }
+      }
+
+      .Select-control {
+        background-color: transparent;
+        height: 30px;
+        border: none;
+        border-bottom: 1px solid;
+        width: 160px;
+        .Select-value {
+          @include make-dir-style-attribute(padding-right, padding-left, 23px);
+          @include themeColor(color, $accent);
+        }
+      }
+      .app-button {
+        @include make-dir-style-attribute(margin-left,margin-right,auto);
+      }
+
+      .manager-types {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+
+  .completion-ratio-analytics {
+    &.overall-completion {
+      .CompletionRatioAnalyticsTable {
+        width: 100% !important;
+        max-height: 600px;
+        .widget-grid {
+          max-height: initial !important;
+          min-height: 300px;
+          .program-name-text {
+            text-decoration: none;
+            cursor: initial;
+            &.clickable {
+              text-decoration: underline;
+              cursor: pointer;
+            }
+          }
+        }
+
+        .header-row {
+          line-height: initial;
+          padding: 5px 0;
+          display: flex;
+          height: auto;
+          align-items: center;
+        }
+
+        .data-row, .header-row {
+          .row-item:not(:first-child) {
+            text-align: center;
+          }
+        }
+
+        .data-row {
+          .row-item {
+            &.level {
+              padding: 0;
+            }
+            &.direct-reportee {
+              line-height: 60px;
+              background-color: $normal-grey;
+            }
+            &.hr-reportee {
+              line-height: 60px;
+              background-color: $dark-grey;
+            }
+          }
+        }
+
+        .header-row {
+          .row-item {
+            word-wrap: inherit;
+          }
+        }
+
+        .completion-funnel-header {
+          padding: 10px 20px 20px;
+          @include fontBoldMedium;
+        }
+        .team-report-content {
+          height: calc(100% - 92px);
+          overflow: hidden;
+          overflow-y: auto;
+          .group-header {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+            @include fontBoldNormal;
+            color: $light-forecolor-1;
+            @include themeColor(background-color, $accentLight);
+            text-align: center;
+          }
+        }
+      }
+    }
+    .reportee-header-container {
+      @include themeColor(background-color, $accent);
+      color: $light-forecolor-1;
+      @include fontBoldNormal;
+      .reportee-header-row {
+        padding: 15px 0;
+        border-bottom: 1px solid $light-forecolor-1;
+        display: flex;
+        align-items: center;
+        .clickable {
+          text-decoration: underline;
+          cursor: pointer;
+        }
+        .row-item {
+          text-align: center;
+        }
+        &.arrow-element {
+          &:after, &:before {
+            bottom: -24px;
+            left: 12px;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+          }
+          &:before {
+            z-index: 1;
+            border-color: rgba(136, 183, 213, 0);
+            border-top-color: $light-forecolor-1;
+            border-width: 12px;
+            margin-left: -12px;
+            transition: border-width 0.3s, border-color 0.3s;
+          }
+
+          &:after {
+            border-color: rgba(194, 225, 245, 0);
+            // border-bottom-color: #c2e1f5;
+            border-top-color: $light-forecolor-1;
+            border-width: 12px;
+            margin-left: -12px;
+            transition: border-width 0.3s, border-color 0.3s;
+          }
+        }
+      }
+    }
+  }
+}
+
+.priority-error-message-container {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  position: absolute;
+  text-align: center;
+  flex: 1;
+  overflow: hidden;
+  overflow-y: auto;
+  z-index: 1;
+  @include themeColor(background-color, $accentTranslucent);
+  color: white;
+  .priority-error-message {
+    display: flex;
+    height: calc(100% - 10px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: inherit;
+  }
+  .invalid-mappings {
+    display: flex;
+    @include make-dir-style-value(text-align, left, right);
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+  }
+}
+
+.team-list {
+  .team-item {
+    .app-button {
+      background-color: $light-forecolor-1 !important;
+      margin: 0 2px;
+    }
+    @include hover-and-active("&") {
+      .app-button {
+        &.cancellation {
+          color: $themeNeutral-3 !important;
+          .app-icon {
+            fill: $themeNeutral-3 !important;
+          }
+        }
+
+        @include hover-and-active("&") {
+          &.secondary-button {
+            background-color: $themeNeutral-3 !important;
+            color: $light-forecolor-1 !important;
+            .app-icon {
+              fill: $light-forecolor-1 !important;
+            }
+          }
+        }
+      }
+
+      .local-overlay {
+        .app-button {
+          &.secondary-button {
+            color: $themeNeutral-3 !important;
+            .app-icon {
+              fill: $themeNeutral-3 !important;
+            }
+          }
+          &.action {
+            color: $themeNeutral-4 !important;
+            .app-icon {
+              fill: $themeNeutral-4 !important;
+            }
+          }
+        }
+        .confirmation-alert {
+          .app-button {
+            &.action {
+              background-color: $correction !important;
+              @include hover-and-active("&") {
+                background-color: $correction-light !important;
+              }
+            }
+            &.secondary-button {
+              background-color: $deletion !important;
+              @include hover-and-active("&") {
+                background-color: $deletion-light !important;
+              }
+            }
+            &.action, &.secondary-button {
+              color: $light-forecolor-1 !important;
+              border: 0 none;
+            }
+          }
+        }
+      }
+    }
+  }
+}

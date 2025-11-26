@@ -1,0 +1,47 @@
+/**
+ * Z-index Configuration
+ * ======================
+ * This module provides a flexible way to manage z-index values for different UI elements.
+ */
+@use "sass:map";
+// Base z-index value for all levels
+$default-base: 1;
+$header-base: 100;
+$modal-base: 500;
+$loader-base: 700;
+
+// Mapper between base and its corresponding key
+$zindex-mapper: (
+  "default": $default-base,
+  "header": $header-base,
+  "modal": $modal-base,
+  "loader": $loader-base
+);
+
+// UI elements z-index stack
+$stack: (
+  "base": 0,
+  "actionable": (
+    "date-picker-menu": 1,
+  ),
+  "fab": (
+    "fab-icon": 1,
+    "feedback-popup": 2,
+    "fab-icon-scroller": -2
+    )
+);
+
+/**
+ * Get z-index value
+ * -----------------
+ * This function retrieves the z-index value for a given element level and stack keys.
+ *
+ * @param {String} $base - Base level of the element
+ * @param {String} $keys... - Stack keys for the element
+ * @return {Number} - The calculated z-index value
+ * @example z-index: get-z-index("modal", "actionable", "date-picker-menu");
+ */
+@function get-z-index($base, $keys...) {
+  $base-value: map.get($zindex-mapper, $base);
+  @return map-deep-get($stack, $keys...) + $base-value;
+}

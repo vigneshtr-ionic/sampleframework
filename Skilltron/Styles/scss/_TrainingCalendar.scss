@@ -1,0 +1,745 @@
+.training-calendar {
+  height: 100%;
+  padding: 15px;
+  position: relative;
+  .item-filter {
+    @include make-dir-style-value(float, right, left);
+    .filter-item-icon {
+      @include make-dir-style-value(float, left, right);
+    }
+  }
+  .dropdown {
+    @include make-dir-style-value(float, left, right);
+    @include make-dir-style-attribute(margin-right, margin-left, 10px);
+    z-index: 1;
+    .app-button {
+      width: 250px;
+      .user-context-item {
+        .item-text {
+          width: calc(100% - 29px);
+          @include make-dir-style-value(float, left, right);
+        }
+      }
+    }
+  }
+  .calendar-view {
+    height: 100%;
+    border-radius: 5px !important;
+    .fc-head-container {
+      border-width: 0px !important;
+    }
+    .fc-day-grid-container {
+      border-radius: 0 0 15px 15px !important;
+      border: 1px solid;
+      @include themeColor(border-color, $accent);
+    }
+    td.fc-widget-content {
+      border-width: 0px !important;
+    }
+    td.fc-day {
+      border: 1px solid !important;
+      @include themeColor(border-color, $accent, !important);
+    }
+    .fc-widget-header {
+      border-right-width: 0 !important;
+      margin-bottom: 10px !important;
+    }
+    .fc-day-header {
+      height: 30px !important;
+      @include themeColor(border-right-color, $accentLight, !important);
+      @include themeColor(border-left-color, $accentLight, !important);
+      // border-left: 1px solid !important;
+      border-style: solid !important;
+      @include make-dir-style-attribute(border-left-width, border-right-width, 1px !important);
+    }
+    .fc-toolbar {
+      margin-bottom: -1px !important;
+      color: #fff;
+      padding: 10px !important;
+      border-radius: 15px 15px 0 0 !important;
+      @include themeColor(background-color, $accent);
+      &:after {
+        display: block;
+        content: '';
+        @include themeColor(background-color, $accentLight);
+        height: 1px;
+        margin-top: 15px !important;
+        width: calc(100% - 30px);
+        margin: 0 auto;
+      }
+    }
+  }
+  &.admin-calendar {
+    padding: 15px 0;
+  }
+  &.hasbreakdown {
+    .training-calendar-container {
+      // 36px is filter bar height for admin
+      // height: calc(100% - 36px);
+      height: 100%;
+    }
+  }
+  .dropdown-container {
+    z-index: 3;
+  }
+  // training calendar list view
+  //.training-module-list {
+  //  height: calc(100% - 36px);
+  //  overflow: auto;
+  //}
+
+  .fc-head {
+    .fc-head-container {
+      color: #fff;
+      @include themeColor(background-color, $accent);
+    }
+  }
+  .local-overlay {
+    @include make-dir-style-value(text-align, left, right);
+    color: initial;
+    .training-module-item-overlay {
+      width: 770px;
+      height: 450px;
+      margin: 150px auto;
+      background-color: #fff;
+      padding: 10px;
+      .training-module-item-details {
+        min-height: 380px;
+        @include occupy-full-width;
+        .skill-poster {
+          width: 480px;
+          height: 360px;
+          position: relative;
+          @include make-dir-style-value(float, left, right);
+          .skill-image {
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+          }
+          .skill-detail {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            z-index: 1;
+            color: white;
+            display: flex;
+            align-items: flex-end;
+            background-position: center;
+            .skill-name {
+              width: 100%;
+              @include fontHuge;
+              text-transform: uppercase;
+              display: inline-block;
+              text-shadow: 1px 1px 0 #000;
+              @include make-dir-style-value(text-align, left, right);
+              padding-left: 10px;
+            }
+          }
+          .gradient-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100px;
+            bottom: 0px;
+            background: -moz-linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 1) 100%); /* ff3.6+ */
+            background: -webkit-gradient(linear, left top, left bottom, color-stop(0%, rgba(0, 0, 0, 0)), color-stop(30%, rgba(0, 0, 0, 0.3)), color-stop(100%, rgba(0, 0, 0, 1))); /* safari4+,chrome */
+            background: -webkit-linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 1) 100%); /* safari5.1+,chrome10+ */
+            background: -o-linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 1) 100%); /* opera 11.10+ */
+            background: -ms-linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 1) 100%); /* ie10+ */
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, rgba(0, 0, 0, 1) 100%); /* w3c */
+            filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffffff', endColorstr='#000000', GradientType=0); /* ie6-9 */
+          }
+        }
+        .module-info-ctr {
+          height: 360px;
+          width: 270px;
+          @include make-dir-style-value(float, left, right);
+          li {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            outline: solid 0;
+            outline-offset: 0;
+          }
+          .module-card-item {
+            .module-type-info {
+              .module-options-dropdown {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+      .training-module-item-footer {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+      }
+      .training-module-item-detail {
+        padding: 10px;
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        .training-module-item-group {
+          width: calc(100% - 60px);
+          .training-module-item-skillname {
+            @include fontLarge;
+            color: orange;
+          }
+          .app-icon.module-type-icon {
+            @include make-dir-style-value(float, left, right);
+          }
+        }
+      }
+      .training-module-item-header {
+        @include fontBoldLarge;
+      }
+      .training-module-item-group {
+        padding-left: 10px;
+      }
+
+    }
+  }
+
+  // training calendar list view end.
+  .training-calendar-container {
+    position: relative;
+    // height: calc(100% - 36px);
+    height: 100%;
+    z-index: 0;
+    //customizing css of fullcalendar to increase the height of header and text alignment
+    .fc {
+      th {
+        height: 50px;
+        border: 0px;
+        vertical-align: middle;
+      }
+      .fc-left {
+        button, h2 {
+          @include make-dir-style-value(float, left, right);
+          margin-left: 10px;
+          margin-right: 10px;
+        }
+      }
+      @include not-touch-devices {
+        .fc-event-container {
+          .training-module-item.live-interaction:hover {
+            background-color: $light-grey;
+          }
+        }
+      }
+      .training-module-item {
+        .training-module-item-title-container
+        {
+          display: flex;
+          @include make-dir-style-value(flex-direction, unset, row-reverse);
+        }
+        .training-module-item-skillname {
+          @include fontTiny;
+          text-transform: uppercase;
+          @include make-dir-style-value(text-align, left, right);
+          @include make-dir-style-attribute(margin-left, margin-right, 2px);
+          color: $very-dark-grey;
+          // height: 25px;
+          line-height: 25px !important;
+          width: calc(100% - 30px) !important;
+          @include overflow-ellipsis;
+        }
+        .training-module-item-reportee-names {
+          @include fontSmall;
+          // text-transform: uppercase;
+          margin-left: 5px;
+          color: $very-dark-grey;
+          // height: 25px;
+          line-height: 25px !important;
+          display: block;
+          width: calc(100% - 5px) !important;
+          .bold {
+            @include fontBoldSmall;
+          }
+        }
+        .module-type-icon {
+          height: 25px !important;
+          &.skill-type-icon {
+            height: 20px !important;
+          }
+        }
+        &.self-paced {
+          @include make-dir-style-attribute(border-left, border-right, 5px solid $overlay-6);
+          .app-icon {
+            fill: $overlay-6 !important;
+          }
+          .training-module-item-title {
+            color: $overlay-6
+          }
+        }
+        &.classroom {
+          @include make-dir-style-attribute(border-left, border-right, 5px solid $overlay-3);
+          .app-icon {
+            fill: $overlay-3 !important;
+          }
+          .training-module-item-title {
+            color: $overlay-3
+          }
+          .role-heading {
+            background-color: $overlay-3;
+            margin: 0 !important;
+            color: $light-forecolor-1;
+            text-align: center !important;
+          }
+        }
+        &.live-interaction {
+          @include make-dir-style-attribute(border-left, border-right, 5px solid $overlay-5);
+          .app-icon {
+            fill: $overlay-5 !important;
+          }
+          .training-module-item-title {
+            color: $overlay-5
+          }
+        }
+        &.mooc {
+          @include make-dir-style-attribute(border-left, border-right, 5px solid #64bbff);
+          .app-icon {
+            fill: #64bbff !important;
+            width: 26px;
+            margin: 0 2px;
+          }
+          .training-module-item-title {
+            color: #64bbff
+          }
+        }
+        &.artifacts{
+          @include make-dir-style-attribute(border-left, border-right, 5px solid #c690d0);
+          .app-icon {
+            fill: #c690d0 !important;
+            height: 22px !important;
+          }
+          .training-module-item-title {
+            color: #c690d0
+          }
+        }
+        &.feedback{
+          @include make-dir-style-attribute(border-left, border-right, 5px solid #7b61ffcc);
+          .app-icon {
+            fill: #7b61ffcc !important;
+            height: 22px !important;
+          }
+          .training-module-item-title {
+            color: #7b61ffcc
+          }
+        }
+        &.survey{
+          @include make-dir-style-attribute(border-left, border-right, 5px solid #e65dc8cc);
+          .app-icon {
+            fill: #e65dc8cc !important;
+            height: 22px !important;
+          }
+          .training-module-item-title {
+            color: #e65dc8cc
+          }
+        }
+        &.ojt{
+          @include make-dir-style-attribute(border-left, border-right, 5px solid #008E44);
+          .element-icon{
+            width: 24px;
+            height: 16px !important;
+            margin: 3px;
+            stroke: #008E44;
+          }
+          .app-icon {
+            fill: #008E44 !important;
+          }
+          .training-module-item-title {
+            color: #008E44
+          }
+        }
+        background-color: $light-grey;
+      }
+
+      .training-module-item {
+        box-sizing: border-box;
+        margin: 1px 0;
+        border-bottom: 1px solid $light-grey;
+        width: 100%;
+        transition: background-color 0.25s;
+        @include themeColor(color, $accent);
+        position: relative;
+        @include hover-and-active("&") {
+          background-color: #fff !important;
+        }
+        .training-module-item-image-container {
+          height: 30px;
+          width: 40px;
+          .training-module-item-image {
+            width: 100%;
+            height: 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+          }
+        }
+
+        .training-module-item-title {
+          width: calc(100% - 6px);
+          @include make-dir-style-value(text-align, unset, right);
+          @include make-dir-style-value(margin-left, 3px, unset);
+          @include overflow-ellipsis;
+          @include fontSmall;
+        }
+        &.locked{
+          opacity: 0.5;
+          cursor: initial;
+          .lock-icon{
+            position: absolute;
+            top: 5px;
+            @include make-dir-style-attribute(right, left, 0px);
+            fill: $forecolor !important;
+          }
+          @include hover-and-active("&"){
+            background-color: #e2e8e9 !important;
+          }
+        }
+      }
+    }
+
+    .training-module-detail-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .training-module-item-title {
+      width: calc(100% - 6px);
+      @include make-dir-style-value(text-align, unset, right);
+      @include overflow-ellipsis;
+    }
+  }
+
+  .module-empty-view {
+    background-color: initial;
+    .summary-text {
+      color: rgba(0, 0, 0, 0.20);
+    }
+    .app-icon {
+      fill: rgba(0, 0, 0, 0.20);
+    }
+  }
+
+  //for hovering effect on the day of calendar
+  /*Allow pointer-events through*/
+  .fc-bg, /*horizontals*/
+  .fc-content-skeleton,
+  .fc-bgevent-skeleton,
+  .fc-event-container, /*day numbers*/
+  .fc-day, /*events container*/
+  .fc-bgevent-skeleton td {
+    pointer-events: none;
+  }
+  .fc-bgevent-skeleton td.fc-bgevent,
+  .fc-event-container .training-module-item {
+    pointer-events: auto;
+  }
+  @include not-touch-devices {
+    .fc-event-container .training-module-item:hover {
+      //background-color : blanchedalmond;
+      cursor: pointer;
+    }
+
+    .fc-content-skeleton:hover .fc-event-container {
+      pointer-events: none;
+    }
+    &.admin-calendar .training-calendar-container .fc-event-container .training-module-item:hover,
+    .training-calendar-container .fc-event-container .training-module-item.live-interaction:hover {
+      cursor: inherit;
+      @include themeColor(color, $accent);
+    }
+
+    /*Turn pointer events back on*/
+    .fc-bgevent-skeleton td.fc-bgevent:hover {
+      color: #fff;
+    }
+    .fc-event-container .training-module-item:hover {
+      background-color: #fff;
+      // .app-icon{
+      //     @include themeColor(fill , $accent);
+      // }
+    }
+    .fc-bgevent {
+      background-color: #fff !important;
+    }
+  }
+  .fc-content-skeleton td {
+    color: $dark-grey;
+  }
+  //changing today's background color.
+  .fc-unthemed .fc-today {
+    background-color: transparent;
+  }
+  .fc-basic-view .fc-day-number {
+    padding: 0 10px;
+  }
+
+  .fc-day-top.hasevent {
+    color: $very-dark-grey;
+  }
+
+  //week view customization
+  .fc-list-heading td {
+    background: transparent;
+  }
+  .fc-list-heading td.fc-widget-header {
+    background: $light-grey;
+    width: 50px;
+    white-space: nowrap;
+  }
+  .fc-left h2 {
+    @include fontLarge;
+    line-height: 30px;
+  }
+  .fc .fc-list-table {
+    table-layout: fixed;
+    height: 100%;
+    .fc-widget-header {
+      .fc-list-heading-main,
+      .fc-list-heading-alt {
+        float: none;
+      }
+      .fc-list-heading-main {
+        text-transform: uppercase;
+      }
+    }
+    .fc-event-container {
+      width: 100%;
+    }
+  }
+  .fc-button {
+    background-color: white !important;
+    background-image: none !important;
+    @include themeColor(border-color, $accent);
+    border: 1px solid;
+    @include prefix-provider(box-shadow, 0px 0px 0px 0px rgba(255, 255, 255, 1));
+    transition: background-color 0.25s, border-color 0.25s, box-shadow 0.35s;
+    .fc-icon {
+      @include themeColor(color, $accent);
+      text-shadow: none !important;
+      transition: color 0.25s;
+    }
+    &:focus {
+      outline-width: 0 !important
+    }
+    @include hover-and-active("&") {
+      @include themeColor(background-color, $accentDark, !important);
+      border-color: #fff !important;
+      @include prefix-provider(box-shadow, 0px 0px 5px 0px rgba(255, 255, 255, 1));
+      .fc-icon {
+        color: #fff !important;
+      }
+    }
+  }
+  .widget-row {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 1;
+    height: 50px;
+    padding: 0 15px;
+    .input-item {
+      min-width: 300px;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      .input-label-item {
+        line-height: 50px;
+        color: #fff;
+        @include fontBoldNormal;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .loading-spinner {
+          margin: 0 10px !important;
+        }
+      }
+      .Select {
+        min-width: 240px;
+        height: fit-content;
+        .Select-control {
+          background: transparent;
+          color: #fff !important;
+          border-width: 0 0 2px 0 !important;
+          border-color: #fff !important;
+        }
+        .Select-value-label {
+          color: #fff !important
+        }
+        .Select-clear-zone {
+          display: none;
+        }
+        .Select-arrow {
+          border-top-color: #fff !important;
+        }
+      }
+    }
+  }
+}
+
+//@include themify(".training-calendar .fc-bgevent-skeleton td.fc-bgevent:hover", "background-color", $accent," !important");
+//@include themify(".training-calendar .training-module-item", "background-color", $accent);
+@include not-touch-devices {
+  @include themify(".training-calendar .fc-event-container .training-module-item:hover", "color", $accent);
+  @include themify(".training-calendar .fc-event-container .training-module-item:hover .app-icon", "fill", $accent);
+  @include themify(".training-calendar.admin-calendar .fc-event-container .training-module-item:hover", "background-color", $accent);
+  //@include themify(".training-calendar .training-calendar-container .fc-event-container .training-module-item.live-interaction:hover", "background-color", $accent);
+}
+
+// Container CSS class for List view
+.all-skill-modules-list-view {
+  &.modules-container { // Customizing the MOdule card view as needed
+    height: calc(100% - 40px);
+    padding: 0;
+    background-color: initial;
+    .panel-header {
+      display: none;
+    }
+    .grouped-modules-container {
+      height: 100%;
+      @include media-xs-devices {
+        padding: 0;
+      }
+      .module-category-item {
+        color: $dark-grey;
+        border-bottom: solid 1px $dark-grey;
+        &.without-dates-category {
+          display: none;
+          & + .modules-list-container {
+            display: none;
+          }
+        }
+      }
+      .modules-list-container {
+        justify-content: flex-start; // Left-aign items
+        .module-card-item {
+          width: calc(50% - 20px); // 10px margin on either side
+          @include media-sm-devices-down {
+            width: calc(100% - 20px); // 10px margin on either side
+          }
+          @include media-xs-devices {
+            margin: 5px 0;
+            width: 100%;
+          }
+          min-height: initial;
+          display: flex;
+          @include hover-and-active("&:not(.not-clickable)") {
+            outline: 1px solid $normal-grey !important;
+          }
+          .module-type-info {
+            width: 50px;
+            @include make-dir-style-value(float, left, right);
+            .module-type-icon {
+              margin: 0 !important; // Same size for all module type icons
+            }
+            .module-type-label, .module-options-dropdown {
+              display: none;
+            }
+          }
+          .module-info {
+            width: calc(100% - 50px);
+            .module-name, .skill-name, .module-description { // All module info to be left-aligned and wrap around
+              height: initial;
+              text-align: initial;
+            }
+            .module-author { // Author name not needed in training calendar list view
+              display: none;
+            }
+            .skill-name { // Skill name needed in training calendar list view
+              display: block;
+            }
+            .module-stats-item {
+              @include make-dir-style-attribute(padding-left, padding-right, 5px);
+              padding-bottom: 5px;
+              & + .module-stats-item { // Hide all stats except first
+                display: none;
+              }
+            }
+          }
+          .local-overlay {
+            color: white;
+            text-align: center;
+          }
+          .module-buttons-container {
+            color: white;
+            .heading-text, .app-button {
+              margin: 5px;
+            }
+          }
+          .module-image {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+}
+
+/*.training-module-list-group {
+  .training-module-list-item:last-child {
+    margin-bottom: 20px;
+  }
+  .category-name {
+    @include fontBoldLarge;
+    margin: 10px 0px 10px 0px;
+    border-bottom: 1px solid $light-grey;
+  }
+
+  .training-module-list-item {
+    width: 100%;
+    margin-bottom: 10px;
+    height: 80px;
+    @include make-dir-style-value(float, left, right);
+    .item-icon,
+    .item-details,
+    .item-duedate {
+      @include make-dir-style-value(float, left, right);
+      height: 100%;
+    }
+    .item-icon {
+      &.self-paced {
+        background: $overlay-6;
+      }
+
+      &.live {
+        background: $overlay-5;
+      }
+      .app-icon {
+        fill: white;
+      }
+      .module-type {
+        color: white;
+      }
+    }
+    .item-details {
+      @include center-content-inside-div;
+      width: calc(100% - 200px);
+      padding-left: 10px;
+      .item-title {
+        @include fontNormal;
+      }
+      .item-skillname {
+        @include fontTiny;
+        text-transform: uppercase;
+      }
+    }
+    .item-icon {
+      width: 80px;
+      text-align: center;
+      .app-icon {
+        width: 35px;
+        height: 35px;
+      }
+    }
+    .item-duedate {
+      @include center-content-inside-div;
+      flex-direction: row;
+      align-items: center;
+      width: 120px;
+
+    }
+  }
+}*/

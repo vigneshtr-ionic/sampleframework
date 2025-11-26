@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="afb1fdd5c68a42e6a3ddd73d9a59578c" Name="Diagram1" ZoomLevel="55">
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Activities" Width="1.5" PointX="12" PointY="34.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Activities_DELETED" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Attachment_Pages" Width="1.5" PointX="9.75" PointY="51.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Attachment_Pages_DELETED" Width="1.5" PointX="5.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Attachments" Width="1.5" PointX="7.5" PointY="53.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Attachments_DELETED" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Audience" Width="1.5" PointX="7.5" PointY="48.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Audience_DELETED" Width="1.5" PointX="7.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Comments" Width="1.5" PointX="16.75" PointY="49.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Comments_DELETED" Width="1.5" PointX="7.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Views" Width="1.5" PointX="10.5" PointY="47.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Views_DELETED" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPosts" Width="1.5" PointX="5.25" PointY="49.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPosts_DELETED" Width="1.5" PointX="2.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Client_Email_Settings" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Client_Email_Settings_DELETED" Width="1.5" PointX="4.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Activity_Types" Width="1.5" PointX="9.75" PointY="36" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Email_Types" Width="1.5" PointX="0.625" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Module_Types" Width="1.5" PointX="8.25" PointY="73.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Quiz_Question_Difficulty_Levels" Width="1.5" PointX="9.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Role_Permissions" Width="1.5" PointX="11" PointY="60.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_User_Contexts" Width="1.5" PointX="9.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Document_Activity_Details" Width="1.5" PointX="8.25" PointY="44.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Document_Activity_Details_DELETED" Width="1.5" PointX="9.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Document_Activity_Pages" Width="1.5" PointX="14.25" PointY="35.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Document_Activity_Pages_DELETED" Width="1.5" PointX="11.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Activity_Analytics" Width="1.5" PointX="5.25" PointY="41.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Activity_Analytics_DELETED" Width="1.5" PointX="11.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Activity_Completion" Width="1.5" PointX="11.25" PointY="43.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Activity_Completion_DELETED" Width="1.5" PointX="6.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Module_Summary" Width="1.5" PointX="8.25" PointY="40.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Module_Summary_DELETED" Width="1.5" PointX="11.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Skill_Analytics" Width="1.5" PointX="7.5" PointY="75.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Skill_Analytics_DELETED" Width="1.5" PointX="11.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Live_Module_Configuration" Width="1.5" PointX="12.75" PointY="75.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Live_Module_Configuration_DELETED" Width="1.5" PointX="13.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Activities_Mapping" Width="1.5" PointX="15.75" PointY="76.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Activities_Mapping_DELETED" Width="1.5" PointX="0.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Audiences" Width="1.5" PointX="12.25" PointY="52.125" IsExpanded="true" />
+		<EntityTypeShape EntityType="Skilltron_ClientModel.Module_Audience_MOOC_Metadata" Width="1.5" PointX="12.25" PointY="52.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Audiences_DELETED" Width="1.5" PointX="2.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Prerequisites" Width="1.5" PointX="12.75" PointY="81.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Prerequisites_deleted" Width="1.5" PointX="13.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Modules" Width="1.5" PointX="10.5" PointY="75.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Modules_DELETED" Width="1.5" PointX="13.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Notifications" Width="1.5" PointX="5.25" PointY="83.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Notifications_DELETED" Width="1.5" PointX="13.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Organisation_Meta_Data_Definitions" Width="1.5" PointX="8" PointY="57.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Organisation_Meta_Data_Definitions_DELETED" Width="1.5" PointX="8.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Organization_Information" Width="1.5" PointX="0.75" PointY="46.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Organization_Information_DELETED" Width="1.5" PointX="15.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Participant_Activity_Engagement_Analytics" Width="1.5" PointX="5.25" PointY="55.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Participant_Activity_Engagement_Analytics_DELETED" Width="1.5" PointX="4.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participant_Answers" Width="1.5" PointX="13.25" PointY="47.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participant_Answers_DELETED" Width="1.5" PointX="15.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participants" Width="1.5" PointX="11.25" PointY="39.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participants_DELETED" Width="1.5" PointX="15.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Question_Objects" Width="1.5" PointX="16.5" PointY="42.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Question_Objects_DELETED" Width="1.5" PointX="10.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quizzes" Width="1.5" PointX="14.25" PointY="41.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quizzes_DELETED" Width="1.5" PointX="15.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skill_Topics" Width="1.5" PointX="7.5" PointY="106.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skill_Topics_DELETED" Width="1.5" PointX="17.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skill_Users_Mapping" Width="1.5" PointX="7.5" PointY="79.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skill_Users_Mapping_DELETED" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skills" Width="1.5" PointX="5.25" PointY="105.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skills_DELETED" Width="1.5" PointX="17.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Meta_Data" Width="1.5" PointX="10.25" PointY="56.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Meta_Data_DELETED" Width="1.5" PointX="17.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Preference" Width="1.5" PointX="5.25" PointY="113.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Preference_DELETED" Width="1.5" PointX="17.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Product_Permissions" Width="1.5" PointX="13.25" PointY="56.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Roles" Width="1.5" PointX="13.25" PointY="60.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Roles_DELETED" Width="1.5" PointX="12.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Sessions" Width="1.5" PointX="5.25" PointY="119" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Sessions_DELETED" Width="1.5" PointX="17.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Users" Width="1.5" PointX="3" PointY="44.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Users_DELETED" Width="1.5" PointX="14.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Activity_Document_Details_Skill_Activities" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Activity_Document_Pages_Activity_Document_Pages" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Activity_Analytics_Activities" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Activity_Completion_Skill_Activities" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOD_Modules_Activities_SKI_Activities" ManuallyRouted="true" >
+          <ConnectorPoint PointX="13.5" PointY="37.282541964777124" />
+          <ConnectorPoint PointX="13.896395052648984" PointY="37.981600224447405" />
+          <ConnectorPoint PointX="13.978604947351016" PointY="38.126580605847295" />
+          <ConnectorPoint PointX="14.026310939165292" PointY="38.210711997979132" />
+          <ConnectorPoint PointX="14.026310939165292" PointY="38.769800216782862" />
+          <ConnectorPoint PointX="14.1875" PointY="39.254212239583325" />
+          <ConnectorPoint PointX="16.4375" PointY="39.254212239583325" />
+          <ConnectorPoint PointX="16.4375" PointY="55.6875" />
+          <ConnectorPoint PointX="16.1875" PointY="55.6875" />
+          <ConnectorPoint PointX="16.1875" PointY="67.3125" />
+          <ConnectorPoint PointX="17.244015915581564" PointY="67.3125" />
+          <ConnectorPoint PointX="17.244015915581564" PointY="76.78125" />
+          <ConnectorPoint PointX="16.5" PointY="76.78125" />
+          <ConnectorPoint PointX="16.5" PointY="76.875" />
+        </AssociationConnector>
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Participant_Activity_Engagement_Analytics_Skill_Activities" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_QUI_Quizzes_SKI_Activities" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_SKI_Activities_GLM_Activity_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Attachment_Pages_BuzzPost_Attachments" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Attachment_Pages_BuzzPosts" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Attachments_BuzzPosts" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Audience_BuzzPosts" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Audience_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Comments_BuzzPost_Views" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Comments_BuzzPosts" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Views_BuzzPosts" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Views_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPosts_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Client_Email_Settings_Constants_Email_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOD_Modules_GLM_Module_Types" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Product_Permissions_Constants_Role_Permissions" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_USR_Roles_GLM_Role_Permissions" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Activity_Document_Details_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Activity_Analytics_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Activity_Completion_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Module_Summary_Modules" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Module_Summary_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Skill_Analytics_Learner_Skill_Analytics" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Skill_Analytics_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Live_Module_Configuration_Modules" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOD_Modules_Activities_MOD_Modules" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOD_Audience_MOD_Modules" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Audiences_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Audience_MOOC_Metadata_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Prerequisites_Modules" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOD_Modules_SKI_Skills" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Modules_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Notifications_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_USR_User_Meta_Data_ORG_Meta_Data_Definitions" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Users_Organization_Information" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Participant_Activity_Engagement_Analytics_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_QUI_Participants_Answers_QUI_Quizzes" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Quiz_Participant_Answers_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Quiz_Participants_Quiz_Participants" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Quiz_Participants_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_QUI_Question_Objects_QUI_Quizzes" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Quizzes_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_SKI_Topics_SKI_Skills" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_SKI_Skill_Users_SKI_Skills" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Skill_Users_Mapping_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Skills_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Meta_Data_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Preference_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Product_Permissions_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Sessions_Users" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Product_Permissions_DELETED" Width="1.5" PointX="17.375" PointY="18.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Programs" Width="1.5" PointX="5.25" PointY="37.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Programs_DELETED" Width="1.5" PointX="3.375" PointY="19.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Programs_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Question_Collection" Width="1.5" PointX="14" PointY="63.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Question_Collection_DELETED" Width="1.5" PointX="9.375" PointY="19.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Question_User_Responses" Width="1.5" PointX="16.25" PointY="55.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Question_User_Responses_DELETED" Width="1.5" PointX="19.375" PointY="18.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Question_Context_Types" Width="1.5" PointX="20.375" PointY="0.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Question_User_Responses_Question_Collection" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Question_User_Responses_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Restricted_Devices" Width="1.5" PointX="5.25" PointY="59" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Restricted_Devices_DELETED" Width="1.5" PointX="20.375" PointY="3.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Restricted_Devices_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batches" Width="1.5" PointX="20.125" PointY="53.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batches_DELETED" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batches_User_Mapping" Width="1.5" PointX="25.375" PointY="47" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batches_User_Mapping_DELETED" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Classes" Width="1.5" PointX="5.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Classes_DELETED" Width="1.5" PointX="20.75" PointY="7.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Course_User_Mapping" Width="1.5" PointX="19.125" PointY="45.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Course_User_Mapping_DELETED" Width="1.5" PointX="20.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Courses" Width="1.5" PointX="14.875" PointY="51.375" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Courses_DELETED" Width="1.5" PointX="11.75" PointY="20.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Execution_DELETED" Width="1.5" PointX="20.75" PointY="13.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Plans" Width="1.5" PointX="22.375" PointY="49" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Plans_DELETED" Width="1.5" PointX="0.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Sharing" Width="1.5" PointX="22.375" PointY="53.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Sharing_DELETED" Width="1.5" PointX="21.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Topics" Width="1.5" PointX="22.375" PointY="45" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Topics_DELETED" Width="1.5" PointX="17.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lessons" Width="1.5" PointX="20.125" PointY="49.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lessons_DELETED" Width="1.5" PointX="19.75" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Topic_Objectives" Width="1.5" PointX="24.625" PointY="43.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Topic_Objectives_DELETED" Width="1.5" PointX="21.75" PointY="20.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batches_Courses" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batches_User_Mapping_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batches_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Sharing_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batches_User_Mapping_Courses" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batches_User_Mapping_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Course_User_Mapping_Course_User_Mapping" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Course_User_Mapping_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Courses_Programs" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Courses_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lessons_Courses" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Plans_Lesson_Topics" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Plans_Lessons" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Sharing_Lessons" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Topics_Lessons" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Topics_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Topic_Objectives_Lesson_Topics" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lessons_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Class_Participation" Width="1.5" PointX="5.25" PointY="45.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Class_Participation_DELETED" Width="1.5" PointX="22.375" PointY="0.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Learner_Class_Participation_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Inclass_Execution" Width="1.5" PointX="27.375" PointY="51.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Inclass_Execution_DELETED" Width="1.5" PointX="22.375" PointY="3.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Inclass_Execution_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Inclass_Execution_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Lesson_Execution" Width="1.5" PointX="24.625" PointY="51.125" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Execution_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Lesson_Execution_Lesson_Plans" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Assignment_Participants_DELETED" Width="1.5" PointX="8.375" PointY="22.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Assignments_DELETED" Width="1.5" PointX="14.375" PointY="22.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Assignment_Participants" Width="1.5" PointX="19.5" PointY="41.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Assignments" Width="1.5" PointX="17.25" PointY="38.625" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Assignments_Activities" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Assignment_Participants_Assignments" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Assignment_Participants_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Assignments_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Application_Settings" Width="1.5" PointX="3.375" PointY="23.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.File_Attachment_Pages" Width="1.5" PointX="25.625" PointY="7.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.File_Attachments" Width="1.5" PointX="23.375" PointY="7" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Attachment_Context_Types" Width="1.5" PointX="5.375" PointY="23.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_File_Attachment_Pages_File_Attachments" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.File_Attachment_Pages_DELETED" Width="1.5" PointX="23.375" PointY="10.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.File_Attachments_DELETED" Width="1.5" PointX="23.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Personalisation_Batches" Width="1.5" PointX="27.625" PointY="54.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Personalisation_Batches_DELETED" Width="1.5" PointX="22.375" PointY="23.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Personalised_Topics" Width="1.5" PointX="27.625" PointY="47.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Personalised_Topics_DELETED" Width="1.5" PointX="24.375" PointY="0.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Personalisation_Batches_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Personalised_Topics_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Personalisation_Batches_Lesson_Plans" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Personalised_Topics_Lesson_Topics" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Personalisation_Batches_Lesson_Topics" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_File_Attachments_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Student_Parent_Mapping" Width="1.5" PointX="5.25" PointY="63" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Student_Parent_Mapping_DELETED" Width="1.5" PointX="24.375" PointY="3.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Student_Parent_Mapping_ParentUsers" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Student_Parent_Mapping_StudentUsers" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Device_Notification_Register" Width="1.5" PointX="5.25" PointY="34.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Device_Notification_Register_DELETED" Width="1.5" PointX="10.375" PointY="24.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Device_Notification_Register_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Content_Download_Log" Width="1.5" PointX="5.25" PointY="66.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Content_Download_Log_DELETED" Width="1.5" PointX="24.375" PointY="17.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Content_Download_Log_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Batches" Width="1.5" PointX="25.375" PointY="55.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Batches_DELETED" Width="1.5" PointX="24.375" PointY="20.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Batches_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Batches_BuzzPosts" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_BuzzPost_Batches_Courses" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Activity_Pages" Width="1.5" PointX="24.375" PointY="24" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Activity_Pages_DELETED" Width="1.5" PointX="25.375" PointY="10.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Page_Items" Width="1.5" PointX="26.625" PointY="24" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_FlashCard_Page_Items_FlashCard_Activity_Pages" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Page_Items_DELETED" Width="1.5" PointX="25.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Topic_Resources" Width="1.5" PointX="24.625" PointY="39.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Topic_Resources_DELETED" Width="1.5" PointX="16.375" PointY="25.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Topic_Resources_Lesson_Topics" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.MOOC_Course_Catalog" Width="1.5" PointX="29" PointY="18" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.MOOC_Partners" Width="1.5" PointX="26.75" PointY="18.625" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_MOOC_Course_Catalog_MOOC_Partners" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Team_Members" Width="1.5" PointX="7.5" PointY="60.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Team_Members_DELETED" Width="1.5" PointX="26.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Teams" Width="1.5" PointX="5.25" PointY="72.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Teams_DELETED" Width="1.5" PointX="3.375" PointY="26.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Team_Members_Teams" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Team_Members_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Teams_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Activity_View_Log" Width="1.5" PointX="20.625" PointY="37.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Activity_View_Log_DELETED" Width="1.5" PointX="26.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Leaderboard" Width="1.5" PointX="5.625" PointY="76.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Leaderboard_DELETED" Width="1.5" PointX="0.75" PointY="26.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Activity_View_Log_Activities" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Activity_View_Log_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Leaderboard_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Role_Skills_Mapping" Width="1.5" PointX="29.625" PointY="60" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Role_Skills_Mapping_DELETED" Width="1.5" PointX="5.375" PointY="26.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Roles" Width="1.5" PointX="27.375" PointY="12.375" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Roles_DELETED" Width="1.5" PointX="7.375" PointY="26.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Business_Role_Mapping" Width="1.5" PointX="29.625" PointY="12.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Business_Role_Mapping_DELETED" Width="1.5" PointX="12.375" PointY="26.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Business_Role_Skills_Mapping_Business_Roles" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Business_Role_Skills_Mapping_Skills" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Business_Role_Mapping_Business_Roles" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Role_User_Defined_Field_Associations" Width="1.5" PointX="29.625" PointY="35.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Business_Role_User_Defined_Field_Associations_DELETED" Width="1.5" PointX="20.375" PointY="27.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Defined_Fields_List_Master" Width="1.5" PointX="27.375" PointY="35.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Defined_Fields_List_Master_DELETED" Width="1.5" PointX="22.375" PointY="27.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Business_Role_User_Defined_Field_Associations_Business_Roles" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Business_Role_User_Defined_Field_Associations_Organisation_Meta_Data_Definitions" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Business_Role_User_Defined_Field_Associations_User_Defined_Fields_List_Master" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Competency_Levels" Width="1.5" PointX="24.375" PointY="27.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Competency_Levels_DELETED" Width="1.5" PointX="26.375" PointY="27.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.UDFS_Mapping_Field_Value_Associations" Width="1.5" PointX="30.625" PointY="46.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.UDFS_Mapping_Field_Value_Associations_DELETED" Width="1.5" PointX="28.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.UDFS_Mapping_Skill_Associations" Width="1.5" PointX="30.625" PointY="76.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.UDFS_Mapping_Skill_Associations_DELETED" Width="1.5" PointX="28.375" PointY="6.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Defined_Fields_Skills_Mapping" Width="1.5" PointX="28.375" PointY="44.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Defined_Fields_Skills_Mapping_DELETED" Width="1.5" PointX="28.375" PointY="9.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_UDFS_Mapping_Field_Value_Associations_Organisation_Meta_Data_Definitions" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_UDFS_Mapping_Skill_Associations_Skills" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_UDFS_Mapping_Field_Value_Associations_User_Defined_Fields_List_Master" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_UDFS_Mapping_Field_Value_Associations_User_Defined_Fields_Skills_Mapping" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_UDFS_Mapping_Skill_Associations_User_Defined_Fields_Skills_Mapping" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Batches" Width="1.5" PointX="22.75" PointY="57.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Batches_DELETED" Width="1.5" PointX="9.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Components" Width="1.5" PointX="19.75" PointY="63.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Components_DELETED" Width="1.5" PointX="14.75" PointY="28.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Custom_Component_Definitions" Width="2.125" PointX="19.75" PointY="67" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Custom_Component_Definitions_DELETED" Width="1.5" PointX="28.75" PointY="27.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Custom_Component_Student_Scores" Width="1.5" PointX="19.75" PointY="59" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBook_Custom_Component_Student_Scores_DELETED" Width="1.5" PointX="0.75" PointY="29.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBooks" Width="1.5" PointX="17.5" PointY="60.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.GradeBooks_DELETED" Width="1.5" PointX="11.75" PointY="29.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Batches_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBooks_Courses" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Batches_GradeBooks" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Components_GradeBooks" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Custom_Component_Definitions_GradeBooks" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Custom_Component_Student_Scores_GradeBooks" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_GradeBook_Custom_Component_Student_Scores_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Collection" Width="1.5" PointX="30.375" PointY="2.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Collection_DELETED" Width="1.5" PointX="17.375" PointY="29.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Responses" Width="1.5" PointX="32.625" PointY="28.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Responses_DELETED" Width="1.5" PointX="29.375" PointY="22.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Sharing" Width="1.5" PointX="32.625" PointY="2.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Feedback_Sharing_DELETED" Width="1.5" PointX="30.375" PointY="6.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Feedback_Responses_Feedback_Collection" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Feedback_Sharing_Feedback_Collection" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Feedback_Responses_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Manager_Type_Definitions" Width="1.5" PointX="6" PointY="69.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Managers" Width="1.5" PointX="8.25" PointY="64.125" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Managers_DELETED" Width="1.5" PointX="19.375" PointY="30.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Managers_Manager_Type_Definitions" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Managers_Manager" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Managers_User" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Program_Categories" Width="1.5" PointX="27.375" PointY="15.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Tag_Mapping" Width="1.5" PointX="15.75" PointY="80.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Tag_Mapping_DELETED" Width="1.5" PointX="21.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Tags" Width="1.5" PointX="13.5" PointY="84.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Tags_DELETED" Width="1.5" PointX="23.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_User_Defined_Field_Associations" Width="1.5" PointX="30.625" PointY="56.375" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_User_Defined_Field_Associations_DELETED" Width="1.5" PointX="25.375" PointY="30.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Tag_Mapping_Module_Tags" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Tag_Mapping_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_User_Defined_Field_Associations_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_User_Defined_Field_Associations_Organisation_Meta_Data_Definitions" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_User_Defined_Field_Associations_User_Defined_Fields_List_Master" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_Modules" Width="1.5" PointX="33.625" PointY="48.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_Modules_DELETED" Width="1.5" PointX="7.375" PointY="31.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_User_Module_Sequencing" Width="1.5" PointX="35.875" PointY="36.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_User_Module_Sequencing_DELETED" Width="1.5" PointX="31.375" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_Users" Width="1.5" PointX="33.625" PointY="36.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_Users_DELETED" Width="1.5" PointX="31.375" PointY="25.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_Modules_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_User_Module_Sequencing_Journey_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_User_Module_Sequencing_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_Users_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Batch_Instructors" Width="1.5" PointX="15" PointY="67.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Batch_Instructors_DELETED" Width="1.5" PointX="29.375" PointY="31.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Batches" Width="1.5" PointX="12.75" PointY="87.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Batches_DELETED" Width="1.5" PointX="32.375" PointY="6.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Batch_Instructors_Module_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Batch_Instructors_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Batch_Instructors_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Batches_Modules" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Admin_User_Data_Access_Restrictions" Width="1.5" PointX="30.625" PointY="50.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Admin_User_Data_Access_Restrictions_DELETED" Width="1.5" PointX="32.375" PointY="10.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Admin_User_Data_Access_Restrictions_Organisation_Meta_Data_Definitions" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Admin_User_Data_Access_Restrictions_User_Defined_Fields_List_Master" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Admin_User_Data_Access_Restrictions_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Leaderboard_Log" Width="1.5" PointX="5.25" PointY="87.5" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Leaderboard_Log_DELETED" Width="1.5" PointX="32.375" PointY="13.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Leaderboard_Log_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Certificate_Designs" Width="1.5" PointX="32.375" PointY="32.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.BuzzPost_Types" Width="1.5" PointX="0.75" PointY="33.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Modules_View" Width="1.5" PointX="16.125" PointY="33" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participant_Answers_Past_Attempts" Width="1.5" PointX="33.375" PointY="17.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participant_Answers_Past_Attempts_DELETED" Width="1.5" PointX="18.375" PointY="33.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participants_Past_Attempts" Width="1.5" PointX="20.375" PointY="33.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Quiz_Participants_Past_Attempts_DELETED" Width="1.5" PointX="33.375" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.QuizScore_View" Width="1.5" PointX="22.375" PointY="33.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Trainers_View" Width="1.5" PointX="24.375" PointY="33.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Skill_Master_Modules_Accessibility_View" Width="1.5" PointX="33.375" PointY="25.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Password_Log" Width="1.5" PointX="5.25" PointY="91.875" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Password_Log_Deleted" Width="1.5" PointX="34.375" PointY="6.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Password_Log_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Certificate_Designs_DELETED" Width="1.5" PointX="34.375" PointY="9.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Remedial_Courses" Width="1.5" PointX="34.375" PointY="12.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Remedial_Courses_DELETED" Width="1.5" PointX="34.375" PointY="32.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Remedial_Courses" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Remedial_Courses_Remedial" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Analytics_By_User_Card_View" Width="1.5" PointX="35.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Analytics_By_User_View" Width="1.5" PointX="35.375" PointY="15.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.FlashCard_Analytics_By_Card_View" Width="1.5" PointX="35.375" PointY="19.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batch_Sessions" Width="1.5" PointX="35.75" PointY="22.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Batch_Sessions_DELETED" Width="1.5" PointX="35.75" PointY="26.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Nomination_Invitees" Width="1.5" PointX="0.75" PointY="36.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Batch_Sessions_Module_Batches" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Nomination_Invitees_Modules" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Module_Nomination_Invitees_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Nomination_Invitees_Deleted" Width="1.5" PointX="36.375" PointY="4.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Budget_Breakup_History" Width="1.5" PointX="37.375" PointY="17.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Budget_Breakup_History_DELETED" Width="1.5" PointX="38.375" PointY="21.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Transactions" Width="1.5" PointX="5.25" PointY="126.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Transactions_DELETED" Width="1.5" PointX="38.375" PointY="25.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_User_Allocations" Width="1.5" PointX="5.25" PointY="123.625" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_User_Allocations_DELETED" Width="1.5" PointX="38.375" PointY="4.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Wallet_Transactions_Users" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Wallet_User_Allocations_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Classroom_Module_Users" Width="1.5" PointX="3.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Budget_Breakup" Width="1.5" PointX="36.375" PointY="7.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Wallet_Budget_Breakup_DELETED" Width="1.5" PointX="36.375" PointY="11.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Leaderboard_View" Width="1.5" PointX="36.375" PointY="30.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Artifact_Audiences" Width="1.5" PointX="38.375" PointY="7.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Artifact_Analytics" Width="1.5" PointX="37.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Artifact_Audiences_DELETED" Width="1.5" PointX="38.375" PointY="12.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Artifact_Analytics_DELETED" Width="1.5" PointX="38.375" PointY="29.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Certificates" Width="1.5" PointX="5.25" PointY="95.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Certificates_DELETED" Width="1.5" PointX="38.375" PointY="12.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Certificates_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Artifacts" Width="1.5" PointX="29.375" PointY="38.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Artifacts_DELETED" Width="1.5" PointX="38.375" PointY="32.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Password_Reset_Link_Audit_Log" Width="1.5" PointX="5.25" PointY="100.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Password_Reset_Link_Audit_Log_Deleted" Width="1.5" PointX="38.375" PointY="36.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Password_Reset_Link_Audit_Log_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.sysdiagrams" Width="1.5" PointX="39.75" PointY="17.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Journeys" Width="1.5" PointX="31.375" PointY="42.375" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learner_Journeys_DELETED" Width="1.5" PointX="39.375" PointY="0.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_Modules_Learner_Journeys" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_User_Module_Sequencing_Learner_Journeys" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Journey_Users_Learner_Journeys" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Leaderboard_Point_Definitions" Width="1.5" PointX="24.375" PointY="36.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learning_Context_User_Mapping" Width="1.5" PointX="40.375" PointY="4.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Learning_Context_User_Mapping_DELETED" Width="1.5" PointX="40.375" PointY="7.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Entity_User_Defined_Field_Associations" Width="1.5" PointX="0.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Entity_User_Defined_Field_Associations_DELETED" Width="1.5" PointX="2.75" PointY="40.75" />
+		<EntityTypeShape EntityType="Skilltron_ClientModel.Assignment_Rubrics" Width="1.5" PointX="5.25" PointY="131.25" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Assignment_Rubrics_DELETED" Width="1.5" PointX="0.75" PointY="40.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Language" Width="1.5" PointX="29.375" PointY="15.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Password_History" Width="1.5" PointX="5.25" PointY="134.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.User_Password_History_Deleted" Width="1.5" PointX="40.375" PointY="10.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_User_Password_History_Users" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Journey_Mandatory_Learning" Width="1.5" PointX="40.375" PointY="13.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Constants_Artifact_Providers" Width="1.5" PointX="40.375" PointY="20.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Attribute_Definitions" Width="1.5" PointX="40.625" PointY="23.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Attribute_Values" Width="1.5" PointX="13" PointY="78.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK__Module_At__Modul__62D13251" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Attribute_Definitions_DELETED" Width="1.5" PointX="40.375" PointY="26.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Module_Attribute_Values_DELETED" Width="1.5" PointX="40.375" PointY="29.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK__Module_At__Attri__688A0BA7" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Chat_Attachment_Pages" Width="1.5" PointX="42.625" PointY="33" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Chat_Attachments" Width="1.5" PointX="40.375" PointY="33" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Chat_Attachment_Pages_Chat_Attachments" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Content_Providers_Modules_View" Width="1.5" PointX="40.375" PointY="32.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.MoocProviders_Users_View" Width="1.5" PointX="40.375" PointY="35.75" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Activities_Archive" Width="1.5" PointX="51.375" PointY="3.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK__Modules__Parent___4FB2A58E" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Session_Instructors" Width="1.5" PointX="38" PointY="41" />
+        <EntityTypeShape EntityType="Skilltron_ClientModel.Session_Instructors_DELETED" Width="1.5" PointX="7.375" PointY="15.75" />
+        <AssociationConnector Association="Skilltron_ClientModel.FK_Session_Instructors_Batch_Sessions" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

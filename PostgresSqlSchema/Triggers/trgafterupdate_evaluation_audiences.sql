@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterupdate_evaluation_audiences AFTER UPDATE ON public.evaluation_audiences REFERENCING OLD TABLE AS deleted NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION trgafterupdate_evaluation_audiences();

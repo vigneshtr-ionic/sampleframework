@@ -1,0 +1,930 @@
+.completion-ratio-analytics {
+  overflow: auto !important;
+  height: 100%;
+  .loading-mask {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    z-index: 1;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.8);
+    @include fontSmall;
+  }
+  .completion-ration-by-udfs-ctr .completion-tables {
+    position: relative;
+  }
+  .completionFunnel-view .dialogbox, .completion-ratio-by-udf-table-ctr .dialogbox {
+    width: 500px;
+  }
+  .sticky-tabs-dashboard-view {
+    &.completionFunnel-view {
+
+    }
+    .completion-funnel-header {
+      position: sticky;
+      top: 0px;
+      z-index: 2;
+    }
+    .overall-progressCircle-ctr {
+      position: sticky;
+      top: 114px;
+      z-index: 1;
+    }
+  }
+  .tab-analytics-ctr {
+    height: calc(100% - 50px) !important;
+    overflow: auto;
+  }
+  .row-item {
+    word-wrap: break-word;
+  }
+  ul.widget-grid {
+    li.data-row:nth-child(even) {
+      background-color: #fafafa !important
+    }
+    li.data-row:nth-child(odd) {
+      background-color: #FFF !important
+    }
+  }
+  .completion-funnels {
+    // margin: 40px 15px;
+    border: 1px solid $themeNeutral-8;
+    &.module-analytics-circles-view-ctr {
+      height: calc(100% - 80px) !important;
+    }
+    .export-btn-ctr {
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: $themeNeutral-8;
+    }
+    .circles-ctr {
+      display: flex;
+      justify-content: center;
+      // height: calc(100% - 100px);
+      align-items: center;
+    }
+    .overall-progressCircle-ctr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+      height: calc(100% - 40px);
+      margin-top: 40px;
+      min-width: 250px;
+      width: 30%;
+      @include make-dir-style-attribute(border-right, border-left, 1px solid #efefef);
+    }
+    .moduleType-circle-ctr {
+      padding: 10px 5px;
+      width: 160px !important;
+    }
+    .progressCircle-ctr {
+      max-width: calc(100% - 250px);
+      width: 70%;
+      overflow: auto;
+      // height: 100%;
+      padding: 20px 0;
+      .circles-by-module-type {
+        display: flex;
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap;
+        min-height: 240px !important;
+        width: calc(100% - 40px);
+        .module-type {
+          @include themeColor(color, $accent);
+          @include fontBoldSmall;
+          padding: 10px 0;
+          border-bottom: 1px solid $themeNeutral-8;
+          @include make-dir-style-value(text-align, left !important, right !important) ;
+          width: 100%;
+          margin: 10px 20px;
+        }
+        .module-circles {
+          display: flex;
+          align-items: flex-start !important;
+          flex-direction: row;
+          justify-content: flex-start !important;
+          flex-wrap: wrap;
+        }
+      }
+      // div:first-child{
+      //   display: flex;
+      //   flex-direction: column;
+      //   justify-content: flex-start;
+      //   align-items: flex-start;
+      // }
+      .progressbar-text {
+        @include fontBoldLarge;
+        transition: font-size 0.20s;
+        @include themeColor(color, $accent, !important) ;
+      }
+      .percent-ctr {
+        transform: scale3d(1, 1, 1);
+        transition: transform 0.35s;
+        display: flex;
+        @include fontSmall;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-direction: column;
+        width: 130px;
+        .circle-Label {
+          @include fontBoldNormal;
+          display: block;
+          text-transform: uppercase;
+        }
+        @include hover-and-active("&") {
+          // .progressbar-text{
+          // font-size: 24px;
+          // }
+          transform: scale3d(1.1, 1.1, 1.1)
+        }
+        .underline {
+          text-decoration: underline;
+          color: #2D92C0;
+        }
+      }
+    }
+    .mooc-aggregator-breakdown-container {
+      background-color: rgba(255, 255, 255, 1);
+      width: 80%;
+      height: 80%;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      .header-ctr {
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.02) 100%);
+        height: 56px;
+        .header-text {
+          padding: 16px 20px;
+          text-align: start;
+          color: #000;
+          @include fontModerateNormal;
+        }
+      }
+      .module-circle-analytics {
+        margin: 20px 0;
+        .module-circles {
+          width: 100%;
+          max-width: 100% !important;
+          height: calc(100% - 56px);
+          display: flex;
+          align-items: flex-start !important;
+          flex-direction: row;
+          justify-content: flex-start !important;
+          flex-wrap: wrap;
+          .percent-ctr {
+            transform: scale3d(1, 1, 1);
+            transition: transform 0.35s;
+            display: flex;
+            font-size: 12px;
+            align-items: center !important;
+            justify-content: center !important;
+            flex-direction: column;
+            width: 130px;
+            color: black;
+          }
+        }
+      }
+      .close-icon-button {
+        width: 34px;
+        height: 34px;
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 0px;
+        @include make-dir-style-attribute(right, left, -40px);
+        background-color: rgba(255, 255, 255, 1);
+        border-radius: 100%;
+        .app-icon {
+          width: 24px;
+          height: 24px;
+          fill: rgba(0, 0, 0, 0.7);
+        }
+        @include hover-and-active("&") {
+          background-color: rgba(255, 255, 255, 1) !important;
+          .app-icon {
+            fill: rgba(0, 0, 0, 0.7) !important;
+          }
+        }
+      }
+    }
+    .column {
+      display: flex;
+      flex-direction: column;
+      padding: 0px !important;
+      .column-cell {
+        height: 120px;
+        justify-content: center !important;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        border: 1px solid $themeNeutral-8;
+        .funnel-ctr {
+          height: 90%;
+          width: calc(0.90 * 120px);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transform: scale3d(1, 1, 1);
+          transition: transform 0.35s, background-color 0.25s, font-size 0.20s,;
+          color: #fff;
+          cursor: pointer;
+          @include fontBoldNormal;
+          &.funnel-ctr-less {
+            background-color: transparent;
+            color: $themeNeutral-6;
+          }
+          &.non-selectable {
+            cursor: default !important;
+            color: $themeNeutral-7;
+            .funnel-circle {
+              background-color: $themeNeutral-7 !important;
+            }
+            @include hover-and-active("&") {
+              background-color: transparent !important;
+              transform: scale3d(1, 1, 1) !important;
+              font-size: 14px !important;
+              color: $themeNeutral-7 !important;
+            }
+          }
+          // @include themeColor(background-color, $accentTranslucent);
+          background-color: $themeNeutral-7;
+          .funnel-circle-value {
+            padding: 5px;
+          }
+          .funnel-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            min-width: 5%;
+            min-height: 5%;
+            @include themeColor(background-color, $accent);
+            transition: background-color 0.25s;
+          }
+          .circle-with-label-inside {
+            transform: scale3d(1, 1, 1);
+            transition: transform 0.25s
+          }
+          @include hover-and-active("&") {
+            .circle-with-label-inside {
+              transform: scale3d(0.9, 0.9, 0.9)
+            }
+            transform: scale3d(1.05, 1.05, 1.05);
+            color: #fff !important;
+            @include themeColor(background-color, $accentTranslucent);
+            font-size: 22px;
+            .funnel-circle {
+              @include themeColor(background-color, $accentDark);
+            }
+          }
+        }
+      }
+    }
+    .completion-funnel-header {
+      padding: 32px;
+      @include themeColor(color, $accent);
+      background-color: $themeNeutral-8;
+      @include fontBoldNormal;
+      &.analytics-by-udf-header {
+        display: flex !important;
+        align-items: center !important;
+      }
+      &.no-padding {
+        padding: 0;
+      }
+      .completion-analytics-date-wrapper {
+        width: 160px;
+      }
+      .completion-analytics-summary {
+        @include fontNormal;
+        display: block;
+        color: $themeNeutral-6;
+      }
+      .udf-fields-dropdown {
+        display: inline-block;
+        position: absolute;
+        width: 240px;
+      }
+      .Select-control {
+        background: transparent;
+        width: auto;
+      }
+    }
+    .completion-report-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 0;
+      margin: 0 20px;
+      .funnel-breakdowns {
+        position: relative;
+        @include make-dir-style-attribute(padding-left, padding-right, 25px);
+        @include make-dir-style-attribute(margin-right, margin-left, 20px);
+        &:before {
+          content: "";
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          @include make-dir-style-attribute(left, right, 0);
+          top: 7px;
+        }
+        .app-button {
+          text-decoration: underline;
+        }
+        &.not-started {
+          .app-button {
+            color: $themeNeutral-3;
+          }
+          &:before {
+            background-color: $themeNeutral-3;
+          }
+        }
+        &.in-progress {
+          .app-button {
+            color: $themeNeutral-2;
+          }
+          &:before {
+            background-color: $themeNeutral-2;
+          }
+        }
+        &.completed {
+          .app-button {
+            color: $themeNeutral-4;
+          }
+          &:before {
+            background-color: $themeNeutral-4;
+          }
+        }
+        &:last-child {
+          @include make-dir-style-attribute(margin-right, margin-left, 0px);
+        }
+      }
+    }
+    .completion-funnel-heading {
+      border: 1px solid $themeNeutral-8;
+      .funnel-breakdowns{
+          height: 58px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        .download-icon{
+          position: absolute;
+          right: 0;
+          .app-icon{
+            fill:white;
+          }
+        }
+      }
+      .col-md-2 {
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $themeNeutral-6;
+      }
+      .percent-0-25 {
+        background-color: $themeNeutral-3;
+        color: #fff;
+      }
+      .percent-25-50 {
+        background-color: $themeNeutral-2;
+        color: #fff;
+      }
+      .percent-50-75 {
+        background-color: $analytics-7;
+        color: #fff;
+      }
+      .percent-75-99 {
+        background-color: $themeNeutral-4;
+        color: #fff;
+      }
+      .completed {
+        background-color: $themeNeutral-6;
+        color: #fff;
+      }
+    }
+    .search-widget {
+      &.completion-funnel-container {
+        position: relative;
+        .widget-title {
+          display: none;
+        }
+        .widget-grid {
+          .data-row {
+            padding: 15px 0;
+            .learner-progress {
+              display: flex;
+              height: 14px;
+              border-radius: 10px;
+              overflow: hidden;
+              span {
+                height: 100%;
+                display: block;
+                &.not-started {
+                  background-color: $themeNeutral-3;
+                }
+                &.in-progress {
+                  background-color: $themeNeutral-2;
+                }
+                &.completed {
+                  background-color: $themeNeutral-4;
+                }
+                @include hover-and-active("&") {
+                  cursor: pointer;
+                }
+              }
+            }
+          }
+        }
+        .widget-grid-ctr {
+          height: 100% !important;
+        }
+        .underline {
+          text-decoration: underline;
+          color: #2D92C0;
+        }
+      }
+      &.aggregator-container {
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        top: 0;
+        background: white;
+        position: absolute;
+
+        .empty-content {
+          top: 50%;
+          position: relative;
+        }
+      }
+    }
+    .tables-ctr {
+      position: relative;
+    }
+  }
+  .completionFunnel-view {
+    .align-left {
+      @include make-dir-style-value(text-align, left !important, right !important) ;
+    }
+    .completion-funnel {
+      &.completion-ratio-by-udf {
+        width: 300% !important;
+        transform: translateX(0%);
+        transition: transform 0.5s;
+        display: flex;
+        overflow: hidden;
+        height: 100%;
+        .completion-ratio-by-udf-table-ctr {
+          width: 33.33% !important;
+          height: 100%;
+          .col-xs-12 {
+            min-height: 200px;
+          }
+          .batch-analytics-title-ctr {
+            margin-top: 0;
+          }
+          .completion-ratio-by-program {
+            width: 100%;
+            height: 100%;
+            position: relative;
+          }
+        }
+        &.drilldown-view-state-1 {
+          @include prefix-provider(transform, translateX(-33.33%) !important);
+          @include dir-rtl {
+            @include prefix-provider(transform, translateX(33.33%) !important);
+          }
+        }
+        &.drilldown-view-state-2 {
+          @include prefix-provider(transform, translateX(-66.66%) !important);
+          @include dir-rtl {
+            @include prefix-provider(transform, translateX(66.66%) !important);
+          }
+        }
+      }
+      width: 200% !important;
+      transform: translateX(0%);
+      transition: transform 0.5s;
+      display: flex;
+      overflow: hidden;
+      .completion-ratio-analytics-by-programs{
+        .multi-buttons-ctr{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          width: 850px;
+		  &.right-btn {
+			justify-content: flex-end;
+		  }
+          .session-analytics-export-btn{
+            .app-button-label{
+              white-space: nowrap;
+              display: inline-block;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+          }
+        }
+      }
+      .funnel-drilldown-view {
+        width: 50%;
+        &.completion-ratio-analytics-by-programs{
+          .heading-ctr{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .session-analytics-title{
+              width: 100% !important;
+            }
+            .heading-text-ctr{
+              display: flex;
+              max-width: calc(100% - 550px);
+              align-items: center;
+            }
+          }
+        }
+        &:not(.completion-tables) {
+
+        }
+        //max-height: 680px !important;
+        .widget-scroll-container {
+          height: 100% !important;
+        }
+        .data-row {
+          display: flex;
+          align-items: center;
+          padding: 0;
+          .row-item {
+            word-wrap: break-word;
+            height: 100%;
+            line-height: 18px;
+          }
+        }
+        .session-analytics-title {
+          width: calc(100% - 240px) !important;
+          @include overflow-ellipsis;
+          @include make-dir-style-attribute(margin-right, margin-left, auto);
+          @include fontBoldNormal;
+          text-transform: capitalize;
+        }
+        .col-xs-12 {
+          height: 100%
+        }
+        .search-widget {
+          .widget-title {
+            position: absolute;
+            bottom: 0px;
+            padding: 0 !important;
+            transform: translate(20px, 40px);
+            height: fit-content !important;
+          }
+          .widget-grid-ctr {
+            height: 100% !important;
+          }
+          .buttons-ctr {
+            background-color: $themeNeutral-8;
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 10px;
+            align-items: center;
+            border-width: 0 !important;
+            .use-btn, .cancel-btn {
+              display: none;
+            }
+          }
+          .header-row {
+            border-color: $themeNeutral-8 !important;
+          }
+          height: calc(100% - 120px);
+          width: calc(100% - 40px);
+          padding: 0 !important;
+          border: 1px solid $themeNeutral-8;
+          margin: 0 auto;
+          float: none;
+        }
+      }
+      .module-analytics {
+        height: 100%;
+        position: relative;
+        background-color: transparent;
+        .search-widget {
+          .numbered-pagination-ctr {
+            width: 100%;
+            align-items: center;
+            .paginator-ctr, .pagination-count-ctr {
+              margin-top: 0;
+            }
+          }
+        }
+      }
+      .admin-feedback {
+        .completion-funnel-header {
+          padding: 5px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    }
+    overflow: hidden;
+    height: 100%;
+    .funnel-table-ctr {
+      width: 50% !important;
+      height: calc(100vh - 150px);
+      @include make-dir-style-attribute(margin-right, margin-left, 0px);
+      .tables-ctr {
+        height: calc(100% - 120px);
+        max-width: 90%; /* To avoid collapse with main scollbar */
+        margin: auto;
+        .funnel-values {
+          height: calc(100% - 50px) !important;
+          overflow: auto;
+        }
+      }
+    }
+    .funnel-view {
+      transform: translateX(0%);
+    }
+    .funnel-drilldown {
+      @include prefix-provider(transform, translateX(-50%));
+      @include dir-rtl {
+        @include prefix-provider(transform, translateX(50%));
+      }
+    }
+  }
+  .completion-ratio-header-export-btn {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    @include hover-and-active("&") {
+      @include themeColor(border-color, $accentLight);
+    }
+  }
+
+  .CompletionRatioAnalyticsTable {
+    display: flex;
+    flex-direction: column;
+    max-height: 666px;
+    // width: 100%;
+    width: calc(50% - 30px) !important;
+    // .completion-funnel-header{
+    //   border: 1px solid;
+    //   @include themeColor(border-color, $accent);
+    //   border-bottom-width: 0px;
+    // }
+    .search-widget {
+      width: 100%;
+      padding: 0 !important;
+      // border: 1px solid;
+      max-height: 600px;
+      // @include themeColor(border-color, $accent);
+      // border-top-width: 0px;
+      .header-row {
+        border-top-color: $themeNeutral-8 !important;
+        border-bottom-color: $themeNeutral-7 !important;
+        @include fontNormal;
+      }
+      .data-row {
+        display: flex;
+        align-items: center;
+      }
+      .widget-title {
+        display: none;
+      }
+      .widget-grid-ctr {
+        height: 100%;
+      }
+      .widget-grid {
+        max-height: 500px;
+        overflow: auto;
+        .program-name-text {
+          // @include fontBoldNormal;
+          @include themeColor(color, $accent);
+          text-decoration: underline;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+  .search-widget {
+    .progress-circle {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 5px 0;
+    }
+    .text-left {
+      width: 100%;
+      padding: 0 5px;
+    }
+  }
+  .completion-ratio-empty-dashboard, .empty-data-view-ctr {
+    height: calc(100% - 50px);
+  }
+  .bottomToast-loadMore-container{
+    display: flex;
+    align-items: center;
+  }
+  .completion-ratio-tooltip{
+    display: inline-block;
+    @include make-dir-style-attribute(margin-left, margin-right, 8px);
+
+    .tooltip-bubble {
+      width: 200px;
+    }
+  }
+  .input-label-item {
+    .date-type-selector {
+      &.is-disabled {
+        .Select-control {
+          background: hsl(0deg, 0%, 94%);
+          cursor: not-allowed
+        }
+      }
+    }
+  }
+}
+
+.teams-view-ctr {
+  .completion-ratio-analytics {
+  }
+  .CompletionRatioAnalyticsTable {
+    max-height: 646px;
+    .completion-funnel-header {
+      padding: 35px 20px 20px;
+    }
+    .widget-grid {
+      max-height: 473px !important;
+    }
+  }
+}
+
+.completion-analytics {
+  .completion-analytics-view {
+    .user-search-control {
+      width: auto;
+      display: flex;
+      align-items: center;
+      color: $textcolor;
+      .search-form-wrapper {
+        display: none;
+      }
+      input {
+        border: 1px solid #ccc;
+        height: #{$app-button-height}px !important;
+        border-radius: 5px;
+        padding: 0 10px !important;
+        @include fontSmall;
+        min-height: #{$app-button-height}px !important;
+      }
+      .Select {
+        min-height: #{$app-button-height}px !important;
+        .Select-control {
+          border-radius: 5px;
+          width: 100% !important;
+          .Select-input {
+            input {
+              border: 0 none;
+              min-height: #{$app-button-height - 2}px !important;
+            }
+          }
+        }
+      }
+      .input-label-item {
+        color: $textcolor;
+      }
+    }
+    .search-widget {
+      .rendering-rows-ctr {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8);
+        z-index: 5;
+      }
+    }
+    .exclude-default-filters {
+      .user-search-control {
+        .default-filters:not(.completion-time-period,.show-hidden-filter) {
+          display: none !important;
+        }
+      }
+    }
+    .exclude-default-filters .export-options-container, .btn-ctr .export-options-container {
+        padding: 0 20px;
+        border-radius: #{$app-button-height / 2}px;
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        color: $light-forecolor-1;
+        @include hover-and-active("&") {
+          cursor: pointer;
+          @include themeColor(background-color, $accentLight);
+        }
+        &.read-only {
+          color: $disable-color !important;
+          border: 1px solid $disable-color !important;
+          background-color: transparent !important;
+          .export-group-item {
+            .Select-arrow-zone {
+              .Select-arrow {
+                border-color: $disable-color transparent transparent;
+              }
+            }
+          }
+        }
+        .export-group-item {
+          display: flex;
+          align-items: center;
+          min-height: #{$app-button-height}px;
+          @include fontNormal;
+          .Select-arrow-zone {
+            @include make-dir-style-attribute(padding-left, padding-right, 10px);
+            .Select-arrow {
+              border-color: $light-forecolor-1 transparent transparent;
+            }
+          }
+        }
+        &.is-open {
+          .export-group-item {
+            .Select-arrow-zone {
+              padding-bottom: 5px;
+              .Select-arrow {
+                border-top-color: $light-forecolor-1;
+              }
+            }
+          }
+          .options-list {
+            width: 200px;
+            .option-item {
+              &:first-child {
+                border-radius: 5px 5px 0 0;
+              }
+              &:last-child {
+                border-radius: 0 0 5px 5px;
+              }
+            }
+          }
+          .options-list.download-report {
+            .option-item {
+              .option-label {
+                display: inline-block;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                vertical-align: middle;
+              } 
+            }
+          }
+        }
+      }
+
+      .btn-ctr .export-options-container.is-open{
+        .options-list{
+          width: 220px;
+        }
+        .options-list.download-report{
+          width: 245px;
+        }
+        .options-list.search-upload{
+          width: 245px;
+        }
+      }
+    
+  }
+  .completion-funnel-search-header {
+    display: flex;
+    justify-content: space-between;
+    box-shadow: 0px 15px 18px -16px #adadad;
+    margin-bottom: 5px;
+    @include make-dir-style-attribute(margin-left, margin-right, 14px);
+  }
+}
+
+// Completion Ratio Report by learner tab
+.input-group.import-btn-container.import-via-excel-btn.drop-down {
+  margin: unset;
+  display: flex;
+  gap: 14px;
+  .import-btn {
+    padding-left: unset !important;
+    padding-right: unset !important;
+  }
+  .input-group-addon{
+    top: -3px !important;
+  }
+  .Select-arrow-zone.completion-ratio{
+    @include make-dir-style-attribute(padding-left, padding-right, 14px);
+  }
+}

@@ -1,0 +1,2 @@
+ALTER TABLE Organisation_Roles ALTER COLUMN Leadership_List_Item_Id INT NULL
+GO

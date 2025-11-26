@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterdelete_evaluation_audiences AFTER DELETE ON public.evaluation_audiences REFERENCING OLD TABLE AS deleted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgafterdelete_evaluation_audiences();

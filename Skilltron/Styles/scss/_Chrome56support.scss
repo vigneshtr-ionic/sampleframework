@@ -1,0 +1,27 @@
+.chrome-56-support{
+  .corporate-learner-landing-page{
+    .my-journey-view-container{
+      display: flex !important;
+      align-items: stretch;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      .widget-container{
+        width: calc(50% - 20px);
+        margin: 10px;
+        &.my-recommendations-widget, &.naspers-learning-widget, &.my-learning-partners-widget, &.my-trending-widget{
+          width: calc(100% - 20px) !important;
+          min-height: 530px !important;
+        }
+        &.my-leaderboard-widget, &.my-skills-widget{
+          min-height: 412px !important;
+        }
+        &.my-learning-analytics-widget, &.my-pending-courses-widget{
+          min-height: 412px !important;
+        }
+        &.my-development-plan-widget, &.my-publicvibe-widget-view{
+          min-height: 352px !important;
+        }
+      }
+    }
+  }
+}

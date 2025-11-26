@@ -1,0 +1,25 @@
+.admin-notifications-view{
+    .notifications-tab{
+        @include make-dir-style-value(text-align, left, right);
+        .tab-item{
+            .tab-item-text{
+                cursor: pointer;
+            }
+        }
+        .tab-item.active-tab{
+            .tab-item-text{
+                    ::after{
+                        @include themeColor(background-color, $accent);
+                }
+            }
+        }
+    }
+    .tab-content{
+        height: calc(100% - 50px);
+        .empty-data-view{
+            svg{
+                display: none;
+            }
+        }
+    }
+}

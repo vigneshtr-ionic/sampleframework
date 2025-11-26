@@ -1,0 +1,158 @@
+/* do use themes and rtl and put variables separatly */
+
+.dropdown-component {
+    position: relative;
+    box-sizing: border-box;
+
+    /*
+        CSS for dropdown button component
+    */
+    .dropdown-button-ctr {
+        width: 160px;
+        height: 40px;
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #d8d8d8;
+        background-color: $light-forecolor-1;
+
+        .select-placeholder {
+            text-align: start;
+            max-width: 110px;
+            font-size: 14px;
+            color: #7e7e7e;
+            @include overflow-ellipsis();
+        }
+
+        .arrow-zone {
+            width: 12px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            .arrow {
+                border-color: #585561;
+                border-style: solid;
+                padding: 3px;
+                border-radius: 2px;
+                border-width: 0px 3px 3px 0px;
+                display: inline-block;
+                transform: rotate(45deg);
+                transition: transform 0.3s;
+                margin-bottom: 3px;
+            }
+        }
+
+        &.dropdown-opened {
+            @include themeColor(border-color, $accent);
+            .arrow-zone {
+                .arrow {
+                    transform: rotate(225deg);
+                    margin-bottom: 0;
+                    margin-top: 6px;
+                    @include themeColor(border-color, $accent);
+                }
+            }
+        }
+    }
+
+    &.disable-dropdown {
+        cursor: not-allowed;
+        .dropdown-button-ctr{
+            background-color: #eaeaea;
+            @include no-pointer-events();
+            .arrow-zone {
+                .arrow {
+                    border-color: #c8c8c8;
+                }
+            }
+        }
+    }
+
+    /* 
+        CSS for dropdown menu component
+    */
+
+    .dropdown-menu-outer-ctr {
+        position: absolute;
+        top: 48px;
+        z-index: 100;
+        opacity: 1; 
+        padding: 8px;
+        border-radius: 8px;
+        background-color: $light-forecolor-1;
+        @include make-dir-style-attribute(left, right, 0px);
+        box-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.3),
+            0 2px 6px 2px rgba(0, 0, 0, 0.15);
+
+
+        .dropdown-menu-ctr {
+            .dropdown-menu {
+                padding: 0;
+                margin: 0;
+                list-style-type: none;
+                width: 160px;
+                height: auto;
+                overflow: auto;
+                max-height: 215px;
+                scrollbar-width: none;
+
+                &::-webkit-scrollbar {
+                    display: none;
+                }
+
+                .dropdown-item {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    padding: 10px 12px;
+                    width: inherit;
+                    margin-bottom: 4px;
+                    cursor: pointer;
+                    transition: 0.3s;
+                    color: #000000e6;
+                    border-radius: 6px;
+                    background-color: $light-forecolor-1;
+
+                    .dropdown-item-label {
+                        display: block;
+                        position: relative;
+                        z-index: 5;
+                        width: 100%;
+                        text-align: start;
+                        @include overflow-ellipsis();
+                    }
+
+                    &:last-child {
+                        margin-bottom: 0px;
+                    }
+
+                    @include hover-and-active("&"){
+                        background-color: #0000000f;
+                    }
+
+                    &.is-selected {
+                        color: #000000e6;
+                        @include fontBoldNormal;
+                        @include themeColor(background-color, $accentVeryMildLight);
+                        @include hover-and-active("&"){
+                            @include themeColor(background-color, $accentVeryMildLight,!important);
+                        }
+                    }                
+
+                    &.is-disabled {
+                        opacity: 0.5;
+                        cursor: not-allowed;
+                        @include hover-and-active("&"){
+                            background-color: transparent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

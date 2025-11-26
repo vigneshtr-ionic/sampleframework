@@ -1,0 +1,248 @@
+.language-selection-popup-ctr {
+    width: 1048px !important;
+    max-width: 100% !important;
+    .language-selection-popup {
+        padding: 15px 20px;
+        .alert-container {
+            padding: 15px;
+            @include make-dir-style-attribute("padding-right", "padding-left", "50px");
+            max-width: max-content;
+            border-radius: 8px;
+            color: $light-forecolor-1;
+            margin-bottom: 15px;
+            background: #2B2B2B;
+            display: flex;
+            align-items: center;
+            div {
+                @include fontNormal;
+            }
+            svg {
+                width: 22px;
+                height: 22px;
+                fill: $accent;
+                margin-right: 10px;
+            }
+        }
+    }
+    .language-selection-ctr {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        .translation-ctr {
+            width: 49%;
+            .selection-heading {
+                color: $forecolor;
+                @include fontBoldMedium;
+                margin-bottom: 7px;
+                display: flex;
+                align-items: center;
+                .black-tooltip {
+                    .tooltip-bubble {
+                        background:  $forecolor;
+                        color: $light-forecolor-1;
+                        .tooltip-message {
+                            color: $light-forecolor-1;
+                        }
+                        &::after {
+                            background: $forecolor;
+                        }
+                    }
+                }
+                svg {
+                    height: 18px;
+                    width: 18px;
+                    top: 3px;
+                    position: relative;
+                    @include make-dir-style-attribute("margin-left", "margin-right", "8px");
+                }
+            }
+            .language-selection-box {
+                background: $light-forecolor-1;
+                box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+                border-radius: 4px;
+                padding: 15px 20px;
+                height: calc(100vh - 320px);
+                .no-language-found {
+                    padding: 20px;
+                    text-align: center;
+                    @include fontNormal;
+                }
+                &.available-language-ctr {
+                    @include make-dir-style-attribute("padding-right", "padding-left", "15px !important");
+                    > div > div:first-child {
+                        margin-right: -19px !important;
+                        padding-right: 40px !important;
+                    }
+                }
+                .translate-select, .available-language-select {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 30px;
+                    &.max-scroll {
+                        .Select-multi-value-wrapper {
+                            max-height: 300px;
+                        }
+                    }
+                    &.hide-item {
+                        display: none;
+                    }
+                    p {
+                        color: $forecolor;
+                        @include fontBoldMedium;
+                        width: 130px;
+                        min-width: 130px;
+                        margin-bottom: 0;
+                        @include make-dir-style-value("text-align", "left", "right");
+                    }
+                    .Select {
+                        width: 100%;
+                        &.Select--single {
+                            .Select-control {    
+                                .Select-multi-value-wrapper {
+                                    .Select-value .Select-value-label {
+                                        line-height: 43px !important;
+                                        color: $forecolor !important;
+                                    }
+                                }
+                            }    
+                        }
+                        .Select-control {
+                            border-radius: 6px !important;
+                            height: 44px !important;
+                            .Select-input {
+                                height: 42px !important;
+                            }
+                            .Select-placeholder, .Select-value-label {
+                                line-height: 43px !important;
+                            }
+                            .Select-multi-value-wrapper {
+                                .Select-value {
+                                    .Select-value-label {
+                                        line-height: unset !important;
+                                        color: $light-forecolor-1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            .language-selection-box {
+                .available-language-select {
+                    margin-bottom: 15px !important;
+                    p {
+                        width: 160px;
+                        min-width: 160px;
+                        @include fontNormal;
+                    }
+                    .select-play-icon {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        @include make-dir-style-attribute("margin-left", "margin-right", "10px");
+                        &:hover, &:active {
+                            background: transparent !important;
+                        }
+                        svg {
+                            height: 23px;
+                            width: 23px;
+                        }
+                    }
+                }
+                .searchbox-ctr {
+                    position: sticky;
+                    top: 0;
+                    background: #fff;
+                    z-index: 9;
+                    padding-bottom: 15px;
+                    input {
+                        height: 40px;
+                        border: 1px solid rgba(0, 0, 0, 0.24);
+                        border-radius: 4px;
+                        padding: 10px;
+                        width: 100%;
+                        @include make-dir-style-attribute("padding-left", "padding-right", "40px");
+                        width: calc(100% - 33px);
+                        &:focus {
+                            @include themeColor("border-color", $accent);
+                        }
+                    }
+                    svg {
+                        position: absolute;
+                        @include make-dir-style-attribute("left", "right", "10px");
+                        top: -3px;
+                        bottom: 0;
+                        margin: auto;
+                    }
+                }
+            }
+        }
+    }
+}
+.language-selection-modal{
+    height: 80%;
+    .modal-body{
+      color: $forecolor;
+      height: calc(100% - 110px);
+      overflow-y: hidden;
+      .search-container{
+        width: calc(100% - 16px);
+        margin: 6px 8px 6px 8px;
+        position: relative;
+        @include flex($align-items:center);
+        .app-icon{
+          position: absolute;
+          height: 16px;
+          width: 16px;
+          fill:#000000;
+          opacity: 65%;
+          @include make-dir-style-attribute(left, right, 20px);
+        }
+        input{
+          flex-grow: 1;
+          height: 36px;
+          padding: 8px;
+          margin: 10px;
+          @include make-dir-style-attribute(padding-left, padding-right, 36px);
+          border: 1px solid rgba(0, 0, 0, 0.24);
+          border-radius: 4px;
+        }
+      }
+      
+      .scroll-container{
+        height: calc(100% - 70px);
+        padding-bottom: 5px;
+        .grid-container{
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          grid-gap: 10px;
+          padding: 0 10px;
+          @include make-dir-style-attribute(padding-left, padding-right, 20px);
+          @include make-dir-style-attribute(margin-right, margin-left, 15px);
+          .grid{
+            padding: 13px;
+            background: #F8F8F8;
+            border-radius: 4px;
+            cursor: pointer;
+            @include flex();
+            .checkbox-row{
+                height: 20px;
+                aspect-ratio: 1/1;
+                margin-right: 5px;
+            }
+            p{
+              margin-bottom: 0px;
+            }
+            &.selected{
+              background-color: rgba(106, 28, 166, 0.06);
+            }
+          }
+        }
+      }
+    }
+    .progress-popup-footer{
+      border-top: 1px solid $dark-grey;
+      background-color: $light-forecolor-1;
+      border-radius: 0px 0px 8px 8px;
+    }
+  }

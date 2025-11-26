@@ -1,0 +1,1717 @@
+$input-manipulation-button-width: 32;
+.app-content-container:not(.k12) {
+  .user-admin-tasks-selector {
+    .parent-import {
+      display: none;
+    }
+  }
+  .admin-view-container {
+    &.user-profile-view {
+      height: calc(100vh - 64px);
+    }
+
+    .view-types-listing {
+      background-color: $light-forecolor-1;
+      .toggle-sidenav-collapse:before {
+        @include prefix-provider("transform", skewY(-20deg) rotate(225deg));
+        @include make-dir-style-attribute(left, right, 12px);
+        top: -5px;
+        @include dir-rtl {
+          top: -2px;
+          @include prefix-provider("transform", skewY(-20deg) rotate(50deg));
+        }
+      }
+      .toggle-sidenav-collapse:after {
+        @include prefix-provider(
+          "transform",
+          skewY(-20deg) translateY(2px) rotate(225deg)
+        );
+        @include make-dir-style-attribute(left, right, 0);
+        top: -5px;
+        bottom: 5px;
+        @include dir-rtl {
+          @include prefix-provider("transform", skewY(-20deg) rotate(50deg));
+        }
+      }
+      .toggle-sidenav-collapse {
+        cursor: pointer;
+        width: 30px;
+        height: 60px;
+        @include make-dir-style-attribute(left, right, 321px);
+        @include themeColor(background-color, $accent);
+        @include make-dir-style-attribute(
+          border-top-right-radius,
+          border-top-left-radius,
+          5px
+        );
+        @include make-dir-style-attribute(
+          border-bottom-right-radius,
+          border-bottom-left-radius,
+          5px
+        );
+        position: absolute;
+        bottom: -10px;
+        -webkit-transition: all linear 250ms;
+        transition: all linear 250ms;
+        @include prefix-provider("transform", skewY(20deg));
+        &:before,
+        &:after {
+          content: "";
+          position: absolute;
+          width: 10px;
+          height: 10px;
+          border: solid 2px white;
+          border-color: white white transparent transparent;
+          @include prefix-provider("transform", skewY(-20deg) rotate(45deg));
+          top: 5px;
+          bottom: 5px;
+          @include make-dir-style-attribute(left, right, -16px);
+          @include make-dir-style-attribute(right, left, 0);
+          margin: auto;
+        }
+        &:after {
+          @include make-dir-style-attribute(left, right, -4px);
+          @include prefix-provider(
+            "transform",
+            skewY(-20deg) translateY(-2px) rotate(45deg)
+          );
+        }
+        z-index: 101;
+      }
+    }
+    .detailed-view {
+      .bulk-deactivate-list {
+        height: 100%;
+        .bulk-deactivate-title {
+          text-align: center;
+          margin: 25px 0;
+        }
+        .search-widget {
+          .widget-title {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+  .add-new-reportee-overlay {
+    .bg-overlay {
+      height: 100%;
+      width: 100%;
+      top: 0px;
+      @include make-dir-style-attribute(left, right, 0px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      position: fixed;
+    }
+    .user-search-widget-ctr {
+      box-shadow: none;
+      background-color: white;
+      color: black;
+      width: 90%;
+      height: 90%;
+    }
+    .Select-placeholder {
+      @include make-dir-style-value(text-align, left, right);
+    }
+  }
+}
+
+.user-profile-form-container {
+  @include make-dir-style-value(float, left, right);
+  width: 100%;
+  height: 100%;
+  .data-input-form {
+    display: block;
+    height: initial;
+    overflow-y: hidden;
+    .input-item {
+      .username-field {
+        display: flex;
+        align-items: flex-end;
+        column-gap: 3px;
+        .required-field {
+          flex-grow: 1;
+        }
+        .edit-username {
+          height: 30px;
+          width: 30px;
+          margin: 3px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          bottom: 0px;
+          right: 0px;
+        }
+        .tooltip-bubble {
+          width: 200px;
+        }
+        .generate-btn {
+          min-width: 75px;
+          width: 75px;
+          @include border-radius(7px);
+          &.with-alert {
+            margin-bottom: 28px;
+          }
+        }
+      }
+    }
+    .profile-info-and-image-upload {
+      .half-width {
+        .input-item:last-child {
+          .menu-outer-top {
+            .Select-menu-outer {
+              bottom: 35px !important;
+              border-bottom-right-radius: 0px !important;
+              border-bottom-left-radius: 0px !important;
+              border-top-right-radius: 4px !important;
+              border-top-left-radius: 4px !important;
+              top: initial !important;
+            }
+          }
+        }
+        .Select {
+          .Select-menu-outer {
+            .Select-menu {
+              .ReactVirtualized__Grid {
+                max-height: 200px;
+                height: auto !important;
+              }
+            }
+          }
+        }
+        .Select-value-label {
+          color: $forecolor;
+        }
+      }
+      .profile-headline {
+        position: relative;
+        width: 100%;
+        .input-item {
+          margin-top: 0;
+          padding-right: 50px !important;
+        }
+      }
+      .text-counter {
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 2%);
+        padding-top: 9px;
+        color: #c4c4c4;
+      }
+      .profile-description {
+        @include make-dir-style-attribute(
+          margin-left,
+          margin-right,
+          0 !important
+        );
+        resize: none;
+        position: relative;
+        width: 100%;
+        ::placeholder {
+          color: #aaa;
+        }
+        .text-counter {
+          top: 75%;
+        }
+        .input-item {
+          margin-top: 0;
+          border-bottom: 25px !important;
+          border-style: solid !important;
+          border-color: transparent !important;
+          outline: 1px solid #c4c4c4;
+          overflow-y: hidden;
+          height: 130px;
+        }
+      }
+      .profile-headline-label,
+      .profile-description-label {
+        margin-bottom: 0;
+      }
+      .label-with-icon {
+        display: flex;
+        align-items: center;
+        column-gap: 4px;
+        margin-bottom: 5px;
+        .profile-tooltip,
+        .info-icon {
+          width: 22px;
+          height: 22px;
+        }
+      }
+      .profile-tooltip {
+        .tooltip-bubble {
+          @include make-dir-style-attribute(left, right, 135.5px);
+          min-width: 290px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(
+              0deg,
+              rgba(255, 255, 255, 0.12),
+              rgba(255, 255, 255, 0.12)
+            ),
+            #121212;
+          border-radius: 8px;
+          &.tooltip-position-bottom {
+            top: 30px;
+
+            &:after {
+              background: linear-gradient(
+                  0deg,
+                  rgba(255, 255, 255, 0.12),
+                  rgba(255, 255, 255, 0.12)
+                ),
+                #121212;
+            }
+          }
+
+          .tooltip-message {
+            color: $light-forecolor-1;
+            @include fontNormal;
+            @include make-dir-style-value(text-align, left, right);
+            text-transform: none;
+          }
+          &::after {
+            @include make-dir-style-attribute(right, left, 82%);
+          }
+          .tooltip-content-wrapper .tooltip-position-bottom:after {
+            @include make-dir-style-attribute(left, right, 50%);
+          }
+          @include media-md-devices {
+            @include make-dir-style-attribute(left, right, 126px);
+            min-width: 270px;
+          }
+          @include media-sm-devices {
+            @include make-dir-style-attribute(left, right, 89px);
+            min-width: 200px;
+            &::after {
+              @include make-dir-style-attribute(right, left, 72%);
+            }
+          }
+        }
+      }
+
+      .visual-style-container{
+        display: flex;
+        margin: 10px 0px 0px;
+        position: relative;
+        .style-value-container{
+          display: flex;
+          width: 85%;
+          justify-content: space-between;
+          padding-right: 20px;
+          .container-label{
+            @include fontBoldNormal;
+            line-height: 20px;
+            text-align: center;
+            color: #424242;
+          }
+          .value{
+            @include fontModerateNormal;
+            line-height: 20px;
+            @include themeColor(color, $accent);
+
+          }
+        }
+      }
+
+      .container-cta{
+        position: absolute;
+        left: 85%;
+        .edit-cta{
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          cursor: pointer;
+          >div{
+            color : #2D92C0
+          }
+        }
+      }
+
+      .v2-profile-img-section{
+        border: 1px solid #D5D5D5;
+        height: 91px;
+        border-radius: 8px;
+        background: white;
+        padding: 24px;
+        margin: 0px 0px 10px;
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .profile-img-details{
+          display: flex;
+          gap: 10px;
+          align-items: center;
+          width: 85%;
+
+          .profile-img{
+            width: 62px;
+            height: 62px;
+            background: #EAF4F9;
+            border-radius: 33px;
+            display: flex;
+            align-items: flex-end;
+
+            img{
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: inherit;
+
+
+            }
+
+            &.no-avatar{
+                img{
+                  height: 86%;
+                  clip-path: circle(46%);
+                  object-fit: contain;
+                }
+            }
+          }
+
+          .profile-img-title{
+            @include fontBoldNormal;
+          }
+        }
+
+        .container-cta{
+          flex: none
+        }
+        .value {
+          position: absolute;
+          right: 90px;
+          @include fontModerateNormal;
+          line-height: 20px;
+          @include themeColor(color, $accent);
+        }
+      }
+      .style-img {
+        width: 62px;
+        height: 62px;
+        background: #EAF4F9;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: inherit;
+        }
+      }
+    }
+  }
+
+  .user-form-button-container {
+    @include make-dir-style-value(float, left, right);
+    background-color: transparent;
+    padding: 10px 0;
+  }
+
+  .hide-element {
+    display: none;
+  }
+
+  .password {
+    position: relative;
+    .password-field {
+      .edit-password {
+        height: 30px;
+        width: 30px;
+        margin: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  .username-field {
+    position: relative;
+  }
+
+  .edit-button {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    bottom: 5px;
+    @include make-dir-style-attribute(right, left, 5px);
+    .app-icon {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+  .password-change-view {
+    position: fixed;
+    height: 100%;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    top: 0;
+    width: 100%;
+    &.admin-change-view {
+      @include make-dir-style-attribute(left, right, 0);
+    }
+    .password-change-form {
+      width: 350px;
+      max-width: 350px;
+      height: initial;
+      background-color: $light-forecolor-1;
+      display: flex;
+      align-items: center;
+      border-radius: 15px;
+      .form-heading {
+        width: 100%;
+        text-align: center;
+        @include themeColor(background-color, $accent);
+        @include themeColor(background-color, $accent);
+        margin: 0;
+        padding: 12px 15px;
+        color: $light-forecolor-1 !important;
+        @include fontBoldMedium;
+      }
+      .button-container {
+        margin: 0;
+        width: 100%;
+      }
+
+      .form-section {
+        padding: 15px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        .warning-text {
+          color: $cancellation-color;
+          margin-bottom: 10px;
+        }
+      }
+      .required-field {
+        width: 100%;
+      }
+    }
+  }
+  .username-change-view {
+    position: fixed;
+    height: 100%;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.2);
+    top: 0;
+    width: 100%;
+    &.admin-change-view {
+      @include make-dir-style-attribute(left, right, 0);
+    }
+    .username-change-form {
+      width: 350px;
+      max-width: 350px;
+      height: initial;
+      background-color: $light-forecolor-1;
+      display: flex;
+      align-items: center;
+      border-radius: 15px;
+      .form-heading {
+        width: 100%;
+        text-align: center;
+        @include themeColor(background-color, $accent);
+        @include themeColor(background-color, $accent);
+        margin: 0;
+        padding: 12px 15px;
+        color: $light-forecolor-1 !important;
+        @include fontBoldMedium;
+      }
+      .button-container {
+        margin: 0;
+        width: 100%;
+      }
+
+      .form-section {
+        padding: 15px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        .warning-text {
+          color: $cancellation-color;
+          margin-bottom: 10px;
+        }
+        .email-warning-text {
+          @include fontTiny;
+        }
+      }
+      .required-field {
+        width: 100%;
+      }
+
+      .new-username-field {
+        .new-username-field-input {
+          position: relative;
+          .loading-spinner {
+            position: absolute;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            margin: 5px;
+          }
+        }
+      }
+    }
+  }
+
+  .toast-container {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    background-color: rgba(43, 43, 43, 1);
+    color: #fff;
+    border-radius: 6px;
+    padding: 14px;
+    .toast-message {
+      padding: 0;
+    }
+    .close-btn-text {
+      display: flex;
+      align-self: flex-end;
+      @include fontNormal;
+      color: #52c8ff;
+      cursor: pointer;
+    }
+  }
+  .pii-message-add-user {
+    margin: 10px 68px;
+  }
+  .add-user-container {
+    height: calc(100% - 110px) !important;
+  }
+
+  .user-profile-header {
+    display: flex;
+    justify-content: space-between;
+    .download-personal-info {
+      background-color: transparent;
+      @include themeColor("color", $accent);
+      border: transparent;
+      &:hover {
+        background-color: transparent;
+      }
+      svg {
+        display: block;
+      }
+    }
+  }
+}
+
+.user-profile-form {
+  .input-manipulation-button {
+    height: #{$input-manipulation-button-width}px;
+    .app-icon {
+      width: #{$input-manipulation-button-width}px;
+      height: #{$input-manipulation-button-width}px;
+    }
+  }
+  .parent-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .impersonate {
+      margin-top: 45px;
+      display: block !important;
+      .impersonate-btn-container {
+        display: flex;
+        gap: 5px;
+      }
+    }
+    .tooltip-content-wrapper {
+      @include make-dir-style-attribute(margin-right, margin-left, 80px);
+    }
+    .tooltip-bubble {
+      width: 200px;
+    }
+  }
+
+  .new-password-field {
+    @include media-sm-devices-up {
+      @include make-dir-style-attribute(margin-right, margin-left, 10px);
+    }
+    @include media-xs-devices {
+      margin-bottom: 10px;
+    }
+  }
+  .confirm-password-field {
+    @include media-sm-devices-up {
+      @include make-dir-style-attribute(margin-right, margin-left, 5px);
+    }
+  }
+  .password-field {
+    @include make-dir-style-value(float, left, right);
+    width: calc(100% - #{$input-manipulation-button-width}px - 5px);
+  }
+  .new-password-field,
+  .confirm-password-field {
+    @include media-sm-devices-up {
+      width: calc(50% - #{$input-manipulation-button-width / 2}px - 10px);
+    }
+    @include media-xs-devices {
+      width: calc(100% - #{$input-manipulation-button-width}px - 5px);
+    }
+  }
+
+  .setting-row {
+    &.udf-option {
+      .Select-control {
+        .Select-placeholder,
+        .Select-value {
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+      }
+    }
+  }
+}
+
+.import-permission-container {
+  display: flex;
+  flex-direction: column;
+  .import-permission-view {
+    width: 60%;
+    margin: auto;
+    .form-heading {
+      .required-field-icon {
+        width: 8px;
+        height: 20px;
+        @include make-dir-style-attribute(margin-right, margin-left, 3px);
+      }
+    }
+  }
+  .permission-container {
+    @include make-dir-style-value(float, left, right);
+    .required-field {
+      display: flex;
+      align-items: center;
+      .app-icon {
+        width: 15px;
+        height: 10px;
+      }
+    }
+
+    .email-type-preference-item {
+      display: block;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+    }
+  }
+}
+
+.parents-section-container {
+  @include occupy-full-width;
+  .parents-section-list {
+    display: flex;
+    flex-wrap: wrap;
+    .email-type-preference-item {
+      outline: none;
+      width: calc(50% - 4px);
+      margin: 2px;
+      background-color: $very-light-grey;
+      .parent-full-name {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        .app-icon {
+          width: 16px;
+          height: 16px;
+          margin: 0px 4px;
+        }
+      }
+      .reportee-thumbnail {
+        height: 30px;
+        width: 30px;
+        margin: 2px 10px;
+        .thumbnail-name {
+          @include fontNormal;
+          @include themeColor(background-color, $accent);
+        }
+        .thumbnail-image {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+  .new-parent-addition-section {
+    @include occupy-full-width;
+    .selection-from-existing {
+      display: flex;
+      padding: 10px;
+      .app-button {
+        &.cta-button {
+          @include fontSemiboldNormal;
+        }
+      }
+      .parent-selector {
+        flex: 1;
+      }
+      .reportee-selector {
+        flex: 1;
+        .Select-menu-outer {
+          bottom: 35px !important;
+          top: auto !important;
+          border-bottom-right-radius: 0px !important;
+          border-bottom-left-radius: 0px !important;
+          border-top-right-radius: 4px !important;
+          border-top-left-radius: 4px !important;
+        }
+      }
+    }
+    .or-label {
+      text-align: center;
+      margin: 10px 0 0;
+    }
+    .add-new-parent-label,
+    .add-new-parent-form-ctr {
+      @include occupy-full-width;
+    }
+    .add-new-parent-label {
+      text-decoration: underline;
+    }
+    .add-new-parent-form-ctr {
+      display: flex;
+      align-items: center;
+      background-color: $very-light-grey;
+      padding: 10px;
+      .add-new-parent-form {
+        flex: 1;
+      }
+    }
+  }
+}
+
+.user-profile-manager-info {
+  .email-type-preference-item {
+    width: calc(33% - 4px) !important;
+  }
+}
+
+.manager-info-section {
+  .manager-list {
+    display: flex;
+    align-items: center;
+    .manager-type {
+      width: 250px;
+    }
+    .email-type-preference-item {
+      width: 70%;
+    }
+    .user-profile-manager-info {
+      .email-type-preference-item {
+        width: 40% !important;
+      }
+    }
+  }
+  .manager-info-heading {
+    float: none !important;
+  }
+  .tooltip-info {
+    border: 1px solid $very-light-grey;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    .app-icon {
+      width: 16px;
+      height: 16px;
+      margin: 0px 4px;
+    }
+  }
+}
+
+.user-profile-form.admin {
+  .invalid-user .app-icon {
+    fill: $cancellation-color;
+  }
+  .image-selector-ctr {
+    height: 250px;
+  }
+
+  .small-heading {
+    @include fontNormal;
+  }
+
+  .profile-document-container {
+    .profile-doc-form {
+      .disabled-element {
+        pointer-events: none;
+      }
+    }
+
+    .role-item {
+      @include make-dir-style-value(float, left, right);
+      @include make-dir-style-attribute(padding-left, padding-right, 15px);
+      @include make-dir-style-attribute(
+        border-left,
+        border-right,
+        solid 1px #e2e8e9
+      );
+    }
+  }
+
+  .permission-heading {
+    display: flex;
+    justify-content: space-between;
+    .mandatory-field-info {
+      @include fontSmall;
+      color: $forecolor;
+      .required-field-icon {
+        width: 8px;
+        height: 8px;
+        vertical-align: text-top;
+      }
+    }
+  }
+  .permission-container {
+    display: flex;
+    .user-role-section {
+      width: 100%;
+      .user-roles {
+        margin-bottom: 15px;
+        .user-role-type {
+          width: 100%;
+          display: flex;
+          height: 45px;
+          align-items: center;
+          padding: 0 20px;
+          border-radius: 4px;
+          background: linear-gradient(
+              0deg,
+              rgba(0, 0, 0, 0.06),
+              rgba(0, 0, 0, 0.06)
+            ),
+            linear-gradient(0deg, #ffffff, #ffffff);
+          @include fontBoldNormal;
+          cursor: pointer;
+        }
+        .skillmaster-permission,
+        .admin-types-list {
+          background-color: $light-forecolor-1;
+          padding: 20px 40px;
+          .skillmaster-permission-type {
+            display: flex;
+            height: 40px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+            align-items: center;
+            padding: 0 10px;
+            .permission-type-select {
+              cursor: pointer;
+              display: flex;
+              &.disabled {
+                opacity: 0.5;
+                cursor: default;
+              }
+            }
+          }
+          .other-admin-permission {
+            @include make-dir-style-attribute(
+              padding-left,
+              padding-right,
+              10px
+            );
+            display: flex;
+            height: 40px;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+          }
+          .billing-checkbox {
+            @include make-dir-style-attribute(
+              padding-left,
+              padding-right,
+              10px
+            );
+            display: flex;
+            height: 40px;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+            .view-billing-tooltip {
+              @include make-dir-style-attribute(
+                padding-left,
+                padding-right,
+                5px
+              );
+            }
+          }
+          .admin-type {
+            display: flex;
+            @include make-dir-style-attribute(
+              padding-left,
+              padding-right,
+              40px
+            );
+            &:last-child {
+              border-bottom: none;
+            }
+          }
+          .other-journeys-permission {
+            .other-journeys-permission-heading {
+              padding: 10px;
+              @include fontBoldNormal;
+              display: flex;
+              .permission-heading {
+                cursor: pointer;
+                display: flex;
+              }
+            }
+            .permission-types {
+              @include make-dir-style-attribute(
+                padding-left,
+                padding-right,
+                30px
+              );
+            }
+            .skillmaster-permission-type {
+              border-bottom: none;
+              height: 35px;
+            }
+          }
+          .all-manage-user {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.24);
+            .manage-user {
+              display: flex;
+              @include make-dir-style-attribute(
+                padding-left,
+                padding-right,
+                10px
+              );
+              height: 40px;
+              align-items: center;
+              font-weight: bold;
+            }
+            .manage-user-sub-perimission {
+              display: flex;
+              @include make-dir-style-attribute(
+                padding-left,
+                padding-right,
+                40px
+              );
+              height: 40px;
+              align-items: center;
+            }
+          }
+          .admininstration-scope {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            border-bottom: none;
+            padding: 0 10px;
+          }
+          .adminstation-scope-desc {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+          }
+          .admin-radio-options {
+            &.disabled {
+              pointer-events: none;
+              cursor: not-allowed;
+              color: #c5c5c5 !important;
+            }
+          }
+          .adminstation-scope-info {
+            @include make-dir-style-attribute(margin-right, margin-left, 6px);
+
+            .infoicon-tooltip-icon {
+              width: 22px;
+              height: 22px;
+            }
+
+            .tooltip-bubble {
+              z-index: 200;
+              box-shadow: none;
+              padding: 3px 10px;
+              background-color: $forecolor;
+              @include border-radius(10px);
+
+              &:after {
+                box-shadow: none;
+                background-color: $forecolor;
+              }
+
+              &.tooltip-position-right {
+                top: -24px;
+                width: 348px;
+                padding: 2px 6px;
+                @include make-dir-style-attribute(left, right, calc(100% + 12px));
+
+                &:after {
+                  @include make-dir-style-value(top, 34px, 23px);
+                }
+              }
+
+              .tooltip-message {
+                color: $light-forecolor-1;
+                width: 300px;
+                @include fontNormal;
+                @include make-dir-style-value(text-align, left, right);
+              }
+            }
+          }
+        }
+        &.checked {
+          .user-role-type {
+            border-bottom-right-radius: 0px;
+            border-bottom-left-radius: 0px;
+          }
+          .skillmaster-permission,
+          .admin-types-list {
+            border-bottom-right-radius: 4px;
+            border-bottom-left-radius: 4px;
+          }
+        }
+      }
+      .udf-filters-ctr {
+        .udf-option {
+          padding-bottom: 10px;
+        }
+      }
+      .button-container {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    .role-item {
+      padding: 0;
+      @include make-dir-style-value(float, left, right);
+      border-right: solid 1px #e2e8e9;
+
+      .required-field {
+        width: 100%;
+        display: flex;
+      }
+
+      &:not(:first-child) {
+        @include make-dir-style-attribute(padding-left, padding-right, 25px);
+        border: none;
+      }
+
+      &:after {
+        content: "";
+        width: 1px;
+        background-color: #ccc;
+        position: absolute;
+        right: 0;
+      }
+
+      .email-type-preference-item {
+        display: block;
+        background: transparent;
+        outline: none;
+        margin-bottom: 10px;
+        &.admin-permission {
+          display: none;
+        }
+      }
+      & > li {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+      }
+      .permission-item {
+        @include make-dir-style-value(float, left, right);
+        width: 50%;
+
+        li {
+          width: 95%;
+          outline: none;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+
+          .share-preference-description {
+            width: 60%;
+            margin-top: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .profile-link-display {
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+    position: relative;
+    min-height: 45px;
+
+    .local-overlay {
+      background-color: rgba(66, 69, 169, 0.7);
+      .confirmation-text {
+        margin: 0;
+      }
+
+      .app-button {
+        padding: 0 5px;
+      }
+    }
+
+    .profile-link-label {
+      cursor: pointer;
+      width: calc(100% - 36px);
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .user-status {
+    &.disabled {
+      .Select-control {
+        background-color: #c5c5c5 !important;
+        border-bottom-width: 0px;
+      }
+    }
+    .Select-control {
+      @include themeColor(background-color, $accent);
+      .Select-value-label {
+        color: $light-forecolor-1 !important;
+      }
+      .Select-arrow {
+        border-color: $light-forecolor-1 transparent transparent;
+      }
+    }
+  }
+
+  .user-license-udf {
+    .udf-disabled-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      padding: 6px;
+      height: 36px;
+      .udf-field-value {
+        display: flex;
+        flex: 1;
+        color: gray;
+        @include fontNormal;
+      }
+      .file-icon {
+        @include themeColor(stroke, $accent, !important);
+        padding: 4px;
+      }
+      .tooltip-bubble {
+        width: 250px;
+        position: fixed;
+        background-color: rgba(18, 18, 18, 1);
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.04),
+          0px 4px 32px rgba(0, 0, 0, 0.16);
+        border-radius: 8px;
+
+        &:after {
+          width: 12px;
+          height: 12px;
+          top: 100%;
+          @include make-dir-style-attribute(left, right, 30px);
+          background: rgba(18, 18, 18, 1);
+          box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.04);
+          @include prefix-provider("transform-origin", center center);
+          @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+          @include dir-rtl {
+            @include prefix-provider(
+              "transform",
+              rotate(45deg) translateX(65%)
+            );
+          }
+        }
+
+        .tooltip-message {
+          @include fontNormal;
+          color: #ffffff;
+        }
+      }
+    }
+  }
+
+  .profile-input {
+    .input-item {
+      width: calc(100% - 36px);
+    }
+    .app-button {
+      margin: 10px 0;
+      height: 35px;
+    }
+    & + .loading-spinner {
+      margin: 4px;
+      height: 26px;
+      width: 26px;
+    }
+  }
+}
+.success-popup {
+  .corp-user-confirm-box {
+    padding: 20px;
+    .popup-success-msg {
+      .upload-msg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .success-tick-icon-cls {
+          margin: 0 10px;
+        }
+        .upload-txt {
+          @include fontSemiboldMedium;
+          color: #63b85c;
+        }
+      }
+      .popup-txt {
+        margin: 20px 0 10px;
+      }
+    }
+    .app-button {
+      &.action {
+        @include themeColor(background-color, $accent, !important);
+        @include hover-and-active("&:not(.btn-disabled)") {
+          @include themeColor(background-color, $accentLight, !important);
+        }
+      }
+    }
+  }
+}
+.impersonate-tooltip {
+  list-style-type: disc;
+  padding: 0px 8px;
+  li {
+    word-wrap: break-word;
+  }
+}
+.impersonate-confirmation-alert {
+  width: 600px;
+}
+.impersonate-list-container {
+  padding: 5px 20px;
+  text-align: justify;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: flex-start;
+  .header {
+    align-self: center;
+  }
+  .impersonate-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 98%;
+    text-align: justify;
+  }
+}
+.impersonate-message {
+  text-align: left;
+  word-spacing: 2px;
+}
+.impersonate-message,
+.impersonate-message2 {
+  @include fontNormal;
+  padding-top: 15px;
+  padding-bottom: 5px;
+}
+.impersonate-message2 {
+  width: 91%;
+  @include make-dir-style-value(text-align, left, right);
+}
+.impersonate-confirmation-msg {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 5px;
+  @include make-dir-style-attribute(margin-right, margin-left, 20px);
+  @include fontNormal;
+  .bullet-point {
+    &::before {
+      content: "•";
+      color: black;
+    }
+  }
+}
+.user-admin-tasks-selector {
+  @include center-content-inside-div;
+  .kioskTask-title {
+    @include fontBoldLarge;
+  }
+  &.kiosk-admin-task {
+    height: auto;
+    min-height: 100%;
+    padding: 35px 0 15px;
+    width: 620px;
+    margin: auto;
+  }
+  .kioskTask-list-set {
+    .list-item {
+      outline: none;
+      border: 1px solid $light-grey;
+      border-radius: 5px;
+
+      .task-type-icon {
+        width: 28px !important;
+
+        @include make-dir-style-attribute(margin-left, margin-right, 15px !important);
+        @include make-dir-style-attribute(margin-right, margin-left, 25px !important);
+
+        &.manager-mapping-icon {
+          margin: 7px 0;
+        }
+      }
+
+      .task-type-description {
+        @include fontSemiboldNormal;
+      }
+
+      @include hover-and-active("&") {
+        box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .bulk-import {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      .bulk-import-progress-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .excel-link-icon {
+        display: flex;
+        align-items: center;
+      }
+      .open-in-new-tab {
+        @include make-dir-style-attribute(margin-left, margin-right, 4px);
+        width: 14px;
+        height: 14px;
+        cursor: pointer;
+      }
+      .icon-description-container {
+        display: flex;
+        align-items: center;
+        &.disabled {
+          opacity: 0.5;
+        }
+      }
+
+      &.disabled {
+        pointer-events: none;
+        cursor: not-allowed;
+      }
+      .bulk-process-tooltip {
+        .tooltip-bubble {
+          top: 45px;
+          @include make-dir-style-attribute(left, right, 25px);
+          width: 200px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: linear-gradient(
+              0deg,
+              rgba(255, 255, 255, 0.12),
+              rgba(255, 255, 255, 0.12)
+            ),
+            #121212;
+          border-radius: 8px;
+          &.tooltip-position-bottom {
+            right: 30px;
+
+            &:after {
+              background: linear-gradient(
+                  0deg,
+                  rgba(255, 255, 255, 0.12),
+                  rgba(255, 255, 255, 0.12)
+                ),
+                #121212;
+            }
+          }
+
+          .tooltip-message {
+            color: $light-forecolor-1;
+            @include fontNormal;
+            @include make-dir-style-value(text-align, left, right);
+            text-transform: none;
+          }
+        }
+      }
+
+      .user-import-icon {
+        &.in-progress,
+        &.complete,
+        &.failed {
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          width: 37px;
+          height: 37px;
+        }
+        pointer-events: auto;
+
+        &.in-progress {
+          animation: swirl 1s linear infinite;
+        }
+      }
+    }
+  }
+
+  /* Swirling animation */
+  @keyframes swirl {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  ul {
+    padding: 0; // If not Edge, assuming some 40px on the left
+    li {
+      width: 100%;
+      padding: 10px;
+      margin-top: 20px;
+      @include make-dir-style-value(float, left, right);
+      .task-type-icon {
+        width: 50px;
+        height: 50px;
+        @include make-dir-style-value(float, left, right);
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      }
+      .task-type-description {
+        line-height: 50px;
+        @include make-dir-style-value(float, left, right);
+        .single-line {
+          display: block;
+          line-height: 25px;
+        }
+        .excel-text {
+          display: flex;
+          align-items: center;
+          .note-icon-cls {
+            width: 17px;
+            height: 17px;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+          }
+        }
+        .small-text {
+          @include fontSmall;
+
+          &.additional-msg {
+            @include make-dir-style-attribute(margin-left, margin-right, 20px);
+            @include fontSemiboldSmall;
+            line-height: 15px;
+          }
+        }
+      }
+      .file-selection-error {
+        @include make-dir-style-value(float, left, right);
+        color: $cancellation-color;
+        @include fontSmall;
+        margin-top: 5px;
+        .user-warning {
+          @include make-dir-style-value(float, left, right);
+          fill: $cancellation-color;
+          width: 22px;
+          height: 22px;
+          margin: 0 10px;
+        }
+        .error-text {
+          @include make-dir-style-value(float, left, right);
+          line-height: 22px;
+        }
+      }
+    }
+  }
+  .filter-option-overlay {
+    position: fixed;
+    .filter-option-popup {
+      background-color: $light-forecolor-1;
+      color: $forecolor;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      .filter-heading {
+        height: 45px;
+        display: flex;
+        border-bottom: 1px solid $normal-grey;
+        margin: 0 10px;
+        padding: 0 15px;
+        align-items: center;
+        @include fontSemiboldNormal;
+      }
+      .check-box-container {
+        margin: 20px 25px;
+        .checkbox-row {
+          margin-top: 10px;
+        }
+      }
+      .action-btn {
+        margin: 15px;
+      }
+    }
+  }
+}
+
+.parsed-users-list {
+  height: 100%;
+  .widget-grid-ctr {
+    overflow-x: auto;
+    .header-row,
+    .search-and-filter-row {
+      display: flex;
+      width: initial;
+    }
+    .widget-grid {
+      width: initial;
+      overflow: initial;
+      overflow-y: auto;
+      overflow-x: hidden;
+      .data-row {
+        width: initial;
+        display: flex;
+
+        &.block-display {
+          display: block;
+          background-color: rgba(255, 165, 0, 0.2);
+        }
+        .columns {
+          display: flex;
+          @include make-dir-style-value(float, left, right);
+        }
+        .not-selectable-reason {
+          @include make-dir-style-value(float, left, right);
+          display: flex;
+          align-items: center;
+          width: 100%;
+          .not-selectable-icon {
+            @include make-dir-style-value(float, left, right);
+            @include make-dir-style-attribute(margin-left, margin-right, 8px);
+            fill: $cancellation-color;
+          }
+          .not-selectable-reason-text {
+            color: $cancellation-color;
+            @include fontSmall;
+          }
+        }
+      }
+    }
+    .checkbox-item {
+      width: 60px;
+      .checkbox-row {
+        @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      }
+    }
+    .row-item:nth-last-child(2) {
+      width: 150px;
+    }
+    .raw-column-data {
+      @include make-dir-style-value(float, left, right);
+      //width: 120px;
+    }
+  }
+  &.search-widget {
+    .widget-grid-ctr {
+      height: 100% !important;
+      .header-and-filters-ctr {
+        .header-row {
+          padding-bottom: 0;
+          .row-item {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .toast-container {
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    background-color: rgba(43, 43, 43, 1);
+    color: #fff;
+    border-radius: 6px;
+    padding: 14px;
+    .toast-message {
+      padding: 0;
+    }
+    .close-btn-text {
+      display: flex;
+      align-self: flex-end;
+      @include fontNormal;
+      color: #52c8ff;
+      cursor: pointer;
+    }
+  }
+}
+.parsed-manager-list {
+  .block-display {
+    display: flex !important;
+  }
+}
+
+.user-admin-section {
+  .user-search-widget-ctr {
+    .button-container {
+      .import-btn-container {
+        &.bulk-deactivate-btn {
+          display: inline-flex;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          .input-group-addon {
+            .app-icon {
+              fill: $light-forecolor-1;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.pii-download-content {
+  width: 700px;
+  @include fontMedium;
+  .title {
+    @include fontBoldMammoth;
+    text-align: center;
+  }
+  .sub-title {
+    @include fontBoldLarge;
+    margin-top: 10px;
+    margin-bottom: 5px;
+  }
+  table {
+    border-spacing: 0 16px;
+    border-collapse: separate;
+    .title-column {
+      width: 150px;
+    }
+  }
+  .profile-image {
+    height: 200px;
+    width: 270px;
+  }
+  hr {
+    margin: 0;
+  }
+  .profile-label {
+    margin: 16px 0;
+  }
+}
+
+.small-text-segment{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

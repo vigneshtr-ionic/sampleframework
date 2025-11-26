@@ -1,0 +1,75 @@
+# Node.js with React
+# Build a Node.js project that uses React.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- release
+
+pool:
+  vmImage: 'windows-2019'
+  demands:
+  - msbuild
+  - visualstudio
+
+#Your build pipeline references an undefined variable named ‘Parameters.solution’. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab. See https://go.microsoft.com/fwlink/?linkid=865972
+#Your build pipeline references the ‘BuildPlatform’ variable, which you’ve selected to be settable at queue time. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab, and then select the option to make it settable at queue time. See https://go.microsoft.com/fwlink/?linkid=865971
+#Your build pipeline references the ‘BuildConfiguration’ variable, which you’ve selected to be settable at queue time. Create or edit the build pipeline for this YAML file, define the variable on the Variables tab, and then select the option to make it settable at queue time. See https://go.microsoft.com/fwlink/?linkid=865971
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '14.x'
+  displayName: 'Install Node.js'
+- checkout: self
+  persistCredentials: true
+
+- task: NuGetToolInstaller@0
+  displayName: 'Use NuGet 4.4.1'
+  inputs:
+    versionSpec: 4.4.1
+
+- script: |
+    call npm install 
+  workingDirectory: $(Build.SourcesDirectory)/Skilltron
+  displayName: 'npm install'
+    
+- script: |
+    call git config --global user.email "devops@disprz.com"
+    call git config --global user.name "Disprz Devops"
+    FOR /F "delims=" %%i IN ('node -e "console.log(require('./package.json').version)"') DO set buildVer=%%i
+    call echo "##vso[task.setvariable variable=buildVersion]%buildVer%"
+    call git checkout $(Build.SourceBranchName)
+    call git tag v%buildVer%
+    call git push origin --tags
+    call npm version patch --no-git-tag-version
+    FOR /F "delims=" %%i IN ('node -e "console.log(require('./package.json').version)"') DO set bumpedVer=%%i
+    call git add package.json
+    call git status
+    call git commit -m "[ci skip] Bumped version %bumpedVer%"
+    call git push origin $(Build.SourceBranchName)
+    
+    call npm run build -- --env SERVER_URL=https://qawaf.disprz.com/ VERSION=%buildVer%
+  workingDirectory: $(Build.SourcesDirectory)/Skilltron
+  displayName: 'Npm Build and Tagging'
+
+- task: NuGetCommand@2
+  displayName: 'NuGet restore'
+  inputs:
+    restoreSolution: $(Build.SourcesDirectory)/Skilltron.sln
+    feedsToUse: config
+    nugetConfigPath: $(Build.SourcesDirectory)/Nuget.config
+    externalFeedCredentials: DisprzFeatureTracker1.1.7
+
+- task: VSBuild@1
+  displayName: 'Build solution '
+  inputs:
+    solution: $(Build.SourcesDirectory)/Skilltron/PresentationLayer.csproj
+    msbuildArgs: /p:DeployOnBuild=true /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:DesktopBuildPackageLocation="$(build.artifactstagingdirectory)\DisprzWebApp.zip" /p:DeployIisAppPath="Default Web Site"
+- task: PublishSymbols@2
+  displayName: Publish symbols path
+  inputs:
+    SearchPattern: '**\bin\**\*.pdb'
+    PublishSymbols: false
+- task: PublishBuildArtifacts@1
+  displayName: Publish Artifact

@@ -1,0 +1,40 @@
+﻿INSERT INTO
+    module_audiences (
+        Module_Id,
+        User_Id,
+        Completion_Due_Date,
+        Published_On,
+        Is_Complete,
+        Completed_On,
+        Updated_On,
+        Is_Replay_Accessible,
+        Participant_Duration,
+        Participation_Log,
+        Audience_Metadata,
+        Completion_Percentage,
+        Cumulative_Time_Spent,
+        Enrollment_Type,
+        Started_On,
+        Last_Accessed_On,
+        Average_Score
+    )
+VALUES
+(
+        @Module_ID,
+        @User_Id,
+        @Completion_Due_Date,
+        @Published_On,
+        @Is_Complete,
+        @Completed_On,
+        @Updated_On,
+        @Is_Replay_Accessible,
+        @Participant_Duration,
+        @Participation_Log,
+        @Audience_Metadata,
+        @Completion_Percentage,
+        @Cumulative_Time_Spent,
+        @Enrollment_Type,
+        @Started_On,
+        @Last_Accessed_On,
+        @Average_Score
+    )

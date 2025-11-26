@@ -1,0 +1,2 @@
+Update Constants_Email_Types set Template_File_Path = 'https://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/TemplateFiles/SelfPacedModuleCompletionReminder.html' where Email_Type_Id = 48
+GO

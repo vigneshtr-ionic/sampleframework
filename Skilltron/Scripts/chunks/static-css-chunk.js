@@ -1,0 +1,11 @@
+require("../../Styles/normalize.min.css");
+require("../../Styles/react-range-slider.min.css");
+require("../../Styles/rome.min.css");
+require("../../Styles/cropper.min.css");
+require("../../Styles/react-select.min.css");
+require("../../flowplayer.commercial-7.0.3/skin/skin.css");
+require("../../Styles/fullcalendar.min.css");
+require("../../Styles/animate.min.css");
+require("../../Styles/froala_style.min.css");
+require("../../Styles/froala_editor.pkgd.min.css");
+require("../../Styles/font-awesome.min.css");

@@ -1,0 +1,269 @@
+@font-face {
+  font-family: "Tajawal-Regular";
+  src: url('../../Fonts/Tajawal-Regular.ttf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal-Bold";
+  src: url('../../Fonts/Tajawal-ExtraBold.ttf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal-Semibold";
+  src: url('../../Fonts/Tajawal-Bold.ttf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tajawal-Medium";
+  src: url('../../Fonts/Tajawal-Medium.ttf') format('opentype');
+  font-display: swap;
+}
+
+$font-family-regular: "Custom-Regular";
+$font-family-bold: "Custom-Bold";
+$font-family-moderate: "Custom-Medium";
+$font-family-semi-bold: "Custom-SemiBold";
+
+$ar-font-family-regular: "Tajawal-Regular";
+$ar-font-family-bold: "Tajawal-Bold";
+$ar-font-family-moderate: "Tajawal-Medium";
+$ar-font-family-semi-bold: "Tajawal-Semibold";
+
+/*#region Font for Desktops*/
+
+/*#region Font Styles - Regular*/
+
+@mixin fontTiny {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 10px;
+}
+
+@mixin fontNormal {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 14px;
+}
+
+@mixin fontSmall {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 12px;
+}
+
+@mixin fontMedium {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 16px;
+}
+
+@mixin fontLarge {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 18px;
+}
+
+@mixin fontHuge {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 24px;
+}
+
+@mixin fontMammoth {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 30px;
+}
+
+/*#endregion Font Styles - Regular*/
+
+/*#region Font Styles - Bold*/
+
+@mixin fontBoldTiny {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 10px;
+}
+
+@mixin fontBoldSmall {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 12px;
+}
+
+@mixin fontBoldNormal {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 14px;
+}
+
+@mixin fontBoldMedium {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 16px;
+}
+
+@mixin fontBoldLarge {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 18px;
+}
+
+@mixin fontBoldHuge {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 24px;
+}
+
+@mixin fontBoldMammoth {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 30px;
+}
+
+/*#endregion Font Styles - Bold*/
+
+/*#region Font Styles - Semibold*/
+
+@mixin fontSemiboldTiny {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 10px;
+}
+
+@mixin fontSemiboldSmall {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 12px;
+}
+
+@mixin fontSemiboldNormal {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 14px;
+}
+
+@mixin fontSemiboldMedium {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 16px;
+}
+
+@mixin fontSemiboldLarge {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 18px;
+}
+
+@mixin fontSemiboldHuge {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 24px;
+}
+
+@mixin fontSemiboldMammoth {
+  @include assign-font-family($font-family-semi-bold, $ar-font-family-semi-bold);
+  font-size: 30px;
+}
+
+/*#endregion Font Styles - Semibold*/
+
+/*#region Font Styles - Moderate*/
+
+@mixin fontModerateTiny {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 10px;
+}
+
+@mixin fontModerateSmall {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 12px;
+}
+
+@mixin fontModerateNormal {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 14px;
+}
+
+@mixin fontModerateMedium {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 16px;
+}
+
+@mixin fontModerateLarge {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 18px;
+}
+
+@mixin fontModerateHuge {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 24px;
+}
+
+@mixin fontModerateMammoth {
+  @include assign-font-family($font-family-moderate, $ar-font-family-moderate);
+  font-size: 30px;
+}
+
+/*#endregion Font Styles - Moderate*/
+
+/*#endregion Font for Desktops*/
+
+/*#region Font for Mobiles*/
+
+/*#region Font Styles - Regular*/
+
+@mixin mobile-fontTiny {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+  font-size: 9px;
+}
+
+@mixin mobile-fontSmall {
+  @include fontTiny;
+}
+
+@mixin mobile-fontNormal {
+  @include fontSmall;
+}
+
+@mixin mobile-fontMedium {
+  @include fontNormal;
+}
+
+@mixin mobile-fontLarge {
+  @include fontNormal;
+}
+
+@mixin mobile-fontHuge {
+  @include fontLarge;
+}
+
+@mixin mobile-fontMammoth {
+  @include fontHuge;
+}
+
+/*#endregion Font Styles - Regular*/
+
+/*#region Font Styles - Bold*/
+
+@mixin mobile-fontBoldTiny {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+  font-size: 8px;
+}
+
+@mixin mobile-fontBoldSmall {
+  @include fontBoldTiny;
+}
+
+@mixin mobile-fontBoldNormal {
+  @include fontBoldSmall;
+}
+
+@mixin mobile-fontBoldMedium {
+  @include fontBoldNormal;
+}
+
+@mixin mobile-fontBoldLarge {
+  @include fontBoldNormal;
+}
+
+@mixin mobile-fontBoldHuge {
+  @include fontBoldLarge;
+}
+
+/*#endregion Font Styles - Bold*/
+
+/*#endregion Font for Mobiles*/
+
+/*Others*/
+
+@mixin fontRegularWeight {
+  @include assign-font-family($font-family-regular, $ar-font-family-regular);
+}
+
+@mixin fontBoldWeight {
+  @include assign-font-family($font-family-bold, $ar-font-family-bold);
+}

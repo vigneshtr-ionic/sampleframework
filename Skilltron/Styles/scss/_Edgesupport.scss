@@ -1,0 +1,11 @@
+.edge-support{
+  .pending-course-item {
+    .tags-container {
+      .tag-container {
+        &.skill-name {
+          margin: 5px 0 !important;
+        }
+      }
+    }
+  }
+}

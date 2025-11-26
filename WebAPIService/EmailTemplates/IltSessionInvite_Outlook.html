@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+      <title>Template Design</title>
+      <meta name="viewport" content="user-scalable=no,width=device-width, initial-scale=1" />
+      <style type="text/css">
+         @font-face {
+         font-family: 'Open San';
+         font-style: italic;
+         font-weight: 400;
+         src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+         }
+         body {
+         font-family: 'Verdana', 'Open Sans', 'Helvetica Neue', Helvetica, sans-serif;
+         }
+         hr {
+         width: 95%;
+         margin: 0;
+         border-top: 1px solid #ccc;
+         }
+         td {
+         font-size: 14px;
+         }
+         td.txt_content {
+         white-space: pre-wrap;
+         }
+      </style>
+   </head>
+   <body style="margin:0px auto; padding:0px;" bgcolor="#eeeeee">
+      <table align="center">
+<tbody align="center">
+{{emailHeaderText}}
+<br />
+<br/>
+{{#if moduleDescription}}
+<b>About this {{moduleTerminology}}</b>
+<br/>
+{{moduleDescription}}			
+{{/if}}
+{{#if startDateAndTime}}
+<br/>
+Below are the details of your Session:
+<br/>
+<b>Date:</b> 
+<br/>{{startDateAndTime}} ({{clientTimeZone}})
+{{#if endDateAndTime}}
+<br/>
+to 
+<br/>{{endDateAndTime}} ({{clientTimeZone}}){{/if}}
+{{#if venue}}<br/>
+<br/><b>Venue (Place or Conference Link):</b>
+<br/>{{venue}}{{/if}}
+<br/>
+{{#if locationName}}<br/>
+<b>Geolocation:</b> {{locationName}} : {{locationUrl}}</br>
+{{#else}}
+<b>Geolocation:</b> Geolocation not provided
+{{/if}}<br/>
+{{/if}}
+
+<br/>
+{{emailFooterText}}
+	   
+          </tbody>  
+      </table>
+   </body>
+</html>

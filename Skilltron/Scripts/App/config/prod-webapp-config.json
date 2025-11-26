@@ -1,0 +1,6 @@
+﻿{
+  "configuration": {
+    "server": "https://skilltronapi.learntron.net/",
+    "version": "2.1.7"
+  }
+}

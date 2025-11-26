@@ -1,0 +1,1 @@
+Alter table Artifact_Audiences_DELETED Add Reviewed_On datetime null

@@ -1,0 +1,7 @@
+IF OBJECT_ID('UK_Users_User_Name', 'UQ') IS NULL 
+BEGIN
+	ALTER TABLE Users
+	ADD CONSTRAINT UK_Users_User_Name UNIQUE (User_Name)
+END
+
+GO

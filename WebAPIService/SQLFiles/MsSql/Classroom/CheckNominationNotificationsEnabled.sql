@@ -1,0 +1,22 @@
+DECLARE @CLASSROOM_MODULE_NOMINATION_NOTIFICATION INT = 34;
+DECLARE @CLASSROOM_MODULE_NOMINATED_NOTIFICATION INT = 35;
+DECLARE @CLASSROOM_MODULE_OPEN_SPOT_AVAILABLE_FOR_NOMINATED_NOTIFICATION INT = 36;
+DECLARE @CLASSROOM_NOMINATION_PUBLISHED INT = 36;
+
+SELECT 
+    CASE 
+        WHEN EXISTS (
+            SELECT 1
+            FROM Client_Email_Settings 
+            WHERE Email_Type_Id IN (@CLASSROOM_MODULE_NOMINATION_NOTIFICATION, 
+                                     @CLASSROOM_MODULE_NOMINATED_NOTIFICATION, 
+                                     @CLASSROOM_MODULE_OPEN_SPOT_AVAILABLE_FOR_NOMINATED_NOTIFICATION)
+            AND Is_Enabled = 1
+        ) OR EXISTS (
+            SELECT 1
+            FROM Constants_Notification_Types 
+            WHERE Notification_Type_Id IN (@CLASSROOM_NOMINATION_PUBLISHED)
+            AND is_Enabled = 1
+        ) THEN 1
+        ELSE 0
+    END AS NotificationEnabled;

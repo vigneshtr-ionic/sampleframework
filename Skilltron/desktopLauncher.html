@@ -1,0 +1,28 @@
+<html>
+<head>
+    <title>Loading...</title>
+</head>
+<body>
+....
+</body>
+<script>
+    function onLoad() {
+        var q = getParameterByName("q");
+        localStorage.setItem("userDeviceId", q);
+        localStorage.setItem("userDeviceType", "desktop");
+        location.href = "https://" + location.host;
+    }
+
+    function getParameterByName(name) {
+        var url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    window.onload=onLoad;
+</script>
+</html>

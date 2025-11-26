@@ -1,0 +1,126 @@
+$toastMargin: 30px;
+
+.toast-container {
+  padding: 8px 16px;
+  position: fixed;
+  z-index: 100000;
+  max-width: 600px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  @include make-dir-style-attribute(padding-right, padding-left, 50px !important);
+
+  &.bottom-right {
+    bottom: $toastMargin;
+    right: $toastMargin;
+  }
+
+  &.bottom-left {
+    bottom: $toastMargin;
+    left: $toastMargin;
+  }
+
+  &.top-left {
+    top: $toastMargin;
+    left: $toastMargin;
+  }
+
+  &.top-right {
+    top: $toastMargin;
+    right: $toastMargin;
+  }
+
+  &.top-center {
+    top: $toastMargin;
+    left: calc(50% - 200px);
+  }
+
+  &.bottom-center {
+    bottom: $toastMargin;
+    left: calc(50% - 200px);
+  }
+
+  &.success {
+    background-color: rgba(176, 227, 200, 1);
+    border: 1.5px solid #3ab876;
+  }
+
+  &.warning {
+    background-color: rgba(251, 219, 157, 1);
+    border: 1.5px solid #f6a609;
+  }
+
+  &.fail {
+    background-color: rgba(240, 175, 173, 1);
+    border: 1.5px solid #da3832;
+  }
+
+  &.info {
+    background-color: rgba(195, 215, 252, 1);
+    border: 1px solid #699bf7;
+  }
+
+  &.neutral {
+    background-color: black;
+    color: white;
+    border: 1px solid white;
+  }
+
+  .icon-controller {
+    width: 22px;
+    height: 22px;
+  }
+
+  .toast-header-close {
+    position: absolute;
+    right: 2px;
+    top: 14px;
+  }
+
+  .toast-header {
+    display: flex;
+    align-items: center;
+
+    .toast-header-title {
+      @include fontBoldNormal;
+      padding-bottom: 2px;
+      margin-left: 10px;
+      display: flex;
+      flex-grow: 1;
+    }
+
+    .hide-title-icon {
+      transform: scale(0.8);
+    }
+
+    .hide-title-message {
+      padding-left: 8px !important;
+    }
+  }
+
+  .toast-message {
+    padding-left: 32px;
+    text-wrap: pretty;
+  }
+
+  .toast-close-icon{
+    position: absolute;
+    @include make-dir-style-attribute(right, left, -4px);
+    top: -1px;
+    bottom: 0;
+    padding-top: 3px;
+    cursor: pointer;
+    svg{
+      fill: $textcolor;
+      transform: scale(.8);
+      opacity: .8;
+    }
+  }
+
+  .toast-action-btn {
+    text-decoration: underline;
+    @include make-dir-style-attribute(padding-left, padding-right, 32px);
+    @include hover-and-active("&") {
+      cursor: pointer;
+    }
+  }
+}

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ServiceDefinition name="ApiCloudProject" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceDefinition" schemaVersion="2015-04.2.6">
+  <WebRole name="WebAPIService" vmsize="Standard_E8_v3">
+    <Sites>
+      <Site name="Web">
+        <Bindings>
+          <Binding name="Endpoint1" endpointName="Endpoint1" />
+          <Binding name="Endpoint2" endpointName="Endpoint2" />
+        </Bindings>
+      </Site>
+    </Sites>
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" />
+      <Setting name="APPINSIGHTS_INSTRUMENTATIONKEY" />
+    </ConfigurationSettings>
+    <Endpoints>
+      <InputEndpoint name="Endpoint1" protocol="http" port="80" />
+      <InputEndpoint name="Endpoint2" protocol="https" port="443" certificate="Learntron" />
+    </Endpoints>
+    <Startup>
+      <Task commandLine="Startup\iisconfigchanges.cmd" executionContext="elevated" taskType="foreground" />
+    </Startup>
+    <Certificates>
+      <Certificate name="Learntron" storeLocation="LocalMachine" storeName="My" />
+    </Certificates>
+    <Imports>
+      <Import moduleName="RemoteAccess" />
+      <Import moduleName="RemoteForwarder" />
+    </Imports>
+    <LocalResources>
+      <LocalStorage name="CustomTempPath" cleanOnRoleRecycle="true" sizeInMB="5000" />
+      <LocalStorage name="NETFXInstall" sizeInMB="1024" cleanOnRoleRecycle="true" />
+    </LocalResources>
+  </WebRole>
+</ServiceDefinition>

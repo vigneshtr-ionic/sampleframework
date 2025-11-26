@@ -1,0 +1,2 @@
+Update Constants_Email_Types set Email_Header_Text = N'Dear {{learnerFirstName}} {{learnerLastName}}<br/><br/>A new {{moduleTypeName}} ''{{classroomModuleName}}'' has been published under {{skillName}}.<br/><br/>Click <a href="{{classroomModuleUrl}}">here</a> to know more and enroll.' where Email_Type_Id = 31
+Go

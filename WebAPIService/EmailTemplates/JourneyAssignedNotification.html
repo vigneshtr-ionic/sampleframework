@@ -1,0 +1,221 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        @font-face {
+            font-family: 'Open San';
+            font-style: italic;
+            font-weight: 400;
+            src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+        }
+
+        body {
+            font-family: 'Verdana','Open Sans','Helvetica Neue', Helvetica, sans-serif;
+        }
+
+        hr {
+            width: 90%;
+            border-top: 1px solid #ccc;
+            margin: 0 auto;
+        }
+
+        td {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body style="margin:0px auto;padding:0;color:#444">
+    <table align="center" style="background-color:#FAFAFA; font-size: 14px;">
+        <tbody align="center">
+            <tr height="25px"></tr>
+            <tr>
+                <td width="32px;"></td>
+                <td>
+                    <table height="100%" style="min-width:348px;background-color:#fff;" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+
+                            <tr height="20px">
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr align="center">
+                                <td width="32px"></td>
+                                <td>
+                                    <table border="0" cellspacing="0" style="border-collapse: collapse;">
+                                        <tbody>
+
+                                            <tr>
+                                                <td>
+                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" style="max-width:600px; padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+															<td align="left" style="color:#444;">
+                                                            <td align="left" style="color:#444;" class="txt_content">
+                                                                {{emailHeaderText}},
+                                                                {{#if isSelfenrolled}}
+                                                                <br /><br /><br />You have self-enrolled to a {{journeyTerminology}}. This journey will help you gain new knowledge and skills.
+                                                                {{#else}}
+                                                                <br /><br /><br />A {{journeyTerminology}} has been assigned to you.</b> It consists of handpicked Elements focused on your next learning goal and your career path.
+                                                                {{/if}}
+                                                                <br /><br />Please find below the details of the {{journeyTerminology}}.
+                                                                <br /><br /><b>{{journeyTerminology}} Name:</b> {{journeyName}}
+                                                                <br />
+                                                                <b>{{journeyTerminology}} Description :</b> {{journeyDescription}}
+                                                                <br />
+                                                                <br />
+                                                                <br />
+                                                                {{#if isAllAtOnce}}
+                                                                This {{journeyTerminology}} is spread across {{journeyDuration}} days and all the Elements will be assigned to you, at the beginning of your {{journeyTerminology}}.
+                                                                {{#else}}
+                                                                {{#if isRigid}}
+                                                                This {{journeyTerminology}} is spread across {{journeyDuration}} days and has a rigid flow, which means you can only access a Element in the {{journeyTerminology}} after you finish the one before. The Elements will appear disabled on your journey. They will be assigned to you as you click on them and you will get notifications and emails for the same.
+                                                                {{#else}}
+                                                                {{#if isDrip}}
+                                                                This {{journeyTerminology}} is spread across {{journeyDuration}} days and the Elements are assigned to you in accordance with a learning calender. You will receive notifications and emails as and when the Elements are assigned to you.
+                                                                {{#else}}
+                                                                This {{journeyTerminology}} is spread across {{journeyDuration}} days and has a flexible flow, which means you can only access a Elements in the {{journeyTerminology}} anytime you want to learn. They will be assigned to you as you click on them and you will get notifications and emails for the same.
+                                                                {{/if}}
+                                                                {{/if}}
+                                                                {{/if}}
+                                                                <br /><br /><br />Below is the list of Elements that are a part of the {{journeyTerminology}}
+                                                            </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                                <td>
+                                                                    <table width="100%" cellspacing="0" cellpadding="10px" style="max-width: 600px; margin: 0 auto; border-collapse: collapse">
+                                                                        <thead>
+                                                                            <tr style="background-color:#2f96ea; color: #fff; font-weight: bold;">
+                                                                                {{#if isDrip}}
+                                                                                <td style="padding: 10px; min-width: 90px;">Date</td>
+                                                                                {{/if}}
+                                                                                <td style="padding: 10px; min-width: 100px;">Element Name</td>
+                                                                                <td style="padding: 10px; min-width: 90px;">{{skillTerminology}} Name</td>
+                                                                                <td style="padding: 10px; min-width: 90px;">Element Type</td>
+
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            {{#each moduleList}}
+                                                                            <tr style="border-bottom: 1px solid #ddd;">
+                                                                                {{#if isDrip}}
+                                                                                <td style="padding: 10px;">
+                                                                                    {{date}}
+                                                                                </td>
+                                                                                {{/if}}
+                                                                                <td style="padding: 10px;">
+                                                                                    {{selfpacedModuleName}}
+                                                                                </td>
+                                                                                <td style="padding: 10px;">
+                                                                                    {{skillName}}
+                                                                                </td>
+                                                                                <td style="padding: 10px;">
+                                                                                    {{courseTypeName}}
+                                                                                </td>
+
+                                                                            </tr>
+                                                                            {{/each}}
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                            </tr>
+                                            <tr height="12px"></tr>
+                                            <tr>
+                                                <td style="text-align: center;">
+                                                     <a class="button" style="padding: 9px 17px;
+                                                     margin: 0;
+                                                     border-radius: 25px;
+                                                     text-decoration: none;
+                                                     background: #83b4c9;
+                                                     background-color:#83b4c9;
+                                                     color: white;" href="{{journeyUrl}}">Go to {{journeyTerminology}}</a> 
+                                                </td>
+                                            </tr>
+                                            <tr height="12px"></tr>
+											<tr>
+                                                <td style="width:100%">
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="color:#444;width:100%;white-space:normal;" class="txt_content">
+                                                                    {{#if isDrip}}
+                                                                    Ensure that you complete these Elements as and when they are assigned to you.
+                                                                    {{#else}}
+                                                                    Please make sure you complete these Elements in time, completing Elements also gets you more points and brings you up on the leaderboard.
+                                                                    {{/if}}
+                                                                    <br />
+                                                                    <br />
+                                                                    {{emailFooterText}}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="color:#444;" class="txt_content">
+                                                                														
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="50px">
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                        <tbody>
+                                                            <tr height=10px;>
+                                                                <td align="{{emailFooterAlignment}}">
+                                                                    <img src="{{emailFooterImageUrl}}" height="67" style="height:67px;object-fit:contain" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px"></tr>
+                                                            <tr height="8px"></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="32px"></td>
+                            </tr>
+
+                            <tr height="20px"></tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td width="32px;"></td>
+            </tr>
+            <tr height="25px"></tr>
+        </tbody>
+    </table>
+</body>
+</html>

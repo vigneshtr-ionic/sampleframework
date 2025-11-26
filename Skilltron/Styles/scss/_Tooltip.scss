@@ -1,0 +1,124 @@
+$tooltip-arrow-width: 12px;
+$tooltip-shadow-color: #c3c3c3;
+.tooltip-content-wrapper{
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    cursor: pointer;
+    .tooltip-bubble{
+        max-width: 400px;
+        min-width: 150px;
+        position: absolute;
+        background: #fff;
+        box-shadow:  0 0 10px 0 $tooltip-shadow-color;
+        border-radius: 5px;
+        z-index: 10;
+        cursor: default;
+        &:after{
+            content: '';
+            position: absolute;
+        }
+        .tooltip-message{
+            color: rgb(98, 113, 122);
+            @include fontSmall;
+            padding: 10px;
+            text-wrap: pretty;
+        }
+    }
+
+    .tooltip-position-top{
+        bottom: calc(100% + (#{calc($tooltip-arrow-width / 2)}));
+        @include make-dir-style-attribute(left, right, 70%);
+        @include prefix-provider("transform", translateX(-50%));
+        @include dir-rtl {
+            @include prefix-provider("transform", translateX(50%));
+        }
+        &:after{
+            width: 12px;
+            height: 12px;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin: auto;
+            background: white;
+            @include make-dir-style-value(box-shadow, 3px 3px 8px -2px $tooltip-shadow-color, -3px 3px 8px -2px $tooltip-shadow-color);
+            @include prefix-provider("transform-origin", center center);
+            @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+            @include dir-rtl {
+                @include prefix-provider("transform", rotate(-45deg) translateX(65%));
+            }
+        }
+    }
+
+    .tooltip-position-right{
+        @include make-dir-style-attribute(left, right, calc(100% + (#{calc($tooltip-arrow-width / 2)})));
+        top: 0;
+        &:after{
+            width: 12px;
+            height: 12px;
+            top: 15px;
+            @include make-dir-style-attribute(left, right, 0);
+            background: white;
+            @include make-dir-style-value(box-shadow, -3px 3px 8px -2px $tooltip-shadow-color, 3px -3px 8px -2px $tooltip-shadow-color);
+            @include prefix-provider("transform-origin", "center center");
+            @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+            @include dir-rtl {
+                @include prefix-provider("transform", rotate(45deg) translateX(65%));
+            }
+        }
+    }
+
+    .tooltip-position-bottom{
+        top: calc(100% + (#{calc($tooltip-arrow-width / 2)}));
+        @include make-dir-style-attribute(left, right, 70%);
+        @include prefix-provider("transform", translateX(-50%));
+        @include dir-rtl {
+            @include prefix-provider("transform", translateX(50%));
+        }
+        &:after{
+            width: 12px;
+            height: 12px;
+            @include make-dir-style-value(top, 0, -10px);
+            left: 0;
+            right: 0;
+            margin: auto;
+            background: white;
+            box-shadow: -3px -3px 8px -2px $tooltip-shadow-color;
+            @include prefix-provider("transform-origin", "center center");
+            @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+            @include dir-rtl {
+                @include prefix-provider("transform", rotate(45deg) translateX(65%));
+            }
+        }
+    }
+
+    .tooltip-position-left{
+        right: calc(100% + (#{calc($tooltip-arrow-width / 2)}));
+        top: 0;
+        &:after{
+            width: 12px;
+            height: 12px;
+            top: 15px;
+            right: -10px;
+            background: white;
+            box-shadow: 3px -3px 8px -2px $tooltip-shadow-color;
+            @include prefix-provider("transform-origin", "center center");
+            @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+            @include dir-rtl {
+                @include prefix-provider("transform", rotate(45deg) translateX(65%));
+            }
+        }
+    }
+
+    &.tooltip-dark{
+        .tooltip-bubble{
+            background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+            .tooltip-message{
+                color: white;
+            }
+            &:after{
+                background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+            }
+        }
+    }
+}

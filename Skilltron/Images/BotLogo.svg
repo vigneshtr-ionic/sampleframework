@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#linear-gradient-12);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13, .cls-14, .cls-15, .cls-16, .cls-17, .cls-18 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-3 {
+        fill: #f2f3f2;
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-15);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-11);
+      }
+
+      .cls-7 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-13);
+      }
+
+      .cls-9 {
+        fill: url(#linear-gradient-16);
+      }
+
+      .cls-10 {
+        fill: url(#linear-gradient-14);
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-12 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-13 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-14 {
+        fill: url(#linear-gradient-9);
+      }
+
+      .cls-15 {
+        fill: #5d38df;
+      }
+
+      .cls-16 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-17 {
+        fill: url(#linear-gradient-10);
+      }
+
+      .cls-18 {
+        fill: url(#linear-gradient-4);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="723.42" y1="192.2" x2="723.42" y2="151.03" gradientTransform="translate(-2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9e9f4"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="723.42" y1="187.59" x2="723.42" y2="155.64" gradientTransform="translate(331.23 -461.27) rotate(45)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#229ba5"/>
+      <stop offset="1" stop-color="#39cbd7"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="771.42" x2="771.42" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="771.42" x2="771.42" gradientTransform="translate(345.29 -495.21) rotate(45)" xlink:href="#linear-gradient-2"/>
+    <linearGradient id="linear-gradient-5" x1="821.42" x2="821.42" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="821.42" x2="821.42" gradientTransform="translate(359.94 -530.57) rotate(45)" xlink:href="#linear-gradient-2"/>
+    <linearGradient id="linear-gradient-7" x1="871.42" x2="871.42" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-8" x1="871.42" x2="871.42" gradientTransform="translate(374.58 -565.92) rotate(45)" xlink:href="#linear-gradient-2"/>
+    <linearGradient id="linear-gradient-9" x1="-524.54" y1="-671.57" x2="-409.41" y2="-671.57" gradientTransform="translate(1197.91 -145.22) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9e9f4"/>
+      <stop offset=".19" stop-color="#f1f1f8"/>
+      <stop offset=".55" stop-color="#fbfbfd"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-10" x1="-522.8" y1="-670.95" x2="-407.67" y2="-670.95" gradientTransform="translate(734.91 1195.56)" xlink:href="#linear-gradient-9"/>
+    <linearGradient id="linear-gradient-11" x1="500.31" y1="341.37" x2="500.31" y2="725.53" gradientTransform="translate(1000.62 1052.26) rotate(180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#fbfbfd"/>
+      <stop offset=".81" stop-color="#f1f1f8"/>
+      <stop offset="1" stop-color="#e9e9f4"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-12" x1="500.31" y1="553.1" x2="500.31" y2="802.15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".43" stop-color="#fbfbfd"/>
+      <stop offset=".83" stop-color="#f0f0f7"/>
+      <stop offset="1" stop-color="#e9e9f4"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-13" x1="499.69" y1="414.15" x2="499.69" y2="642.65" gradientTransform="translate(1000) rotate(-180) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b49eef"/>
+      <stop offset="1" stop-color="#4527d8"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-14" x1="438.47" y1="533.2" x2="438.47" y2="467.05" gradientTransform="translate(1000) rotate(-180) scale(1 -1)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-15" x1="-1520.77" y1="533.2" x2="-1520.77" y2="467.05" gradientTransform="translate(1953.12)" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-16" x1="503.06" y1="605.77" x2="503.06" y2="561.23" gradientTransform="translate(1000) rotate(-180) scale(1 -1)" xlink:href="#linear-gradient"/>
+  </defs>
+  <path class="cls-3" d="M795.5,59.59c-90.3,0-163.5,50.37-163.5,112.5,0,38.81,28.56,73.02,72,93.25v49.08l36.49-36.36c17.19,4.23,35.7,6.53,55.01,6.53,90.3,0,163.5-50.37,163.5-112.5s-73.2-112.5-163.5-112.5Z"/>
+  <g id="Robot" >
+    <g id="Body">
+      <g>
+        <path class="cls-2" d="M721.42,192.2c11.35,0,20.58-9.23,20.58-20.58s-9.23-20.58-20.58-20.58-20.58,9.23-20.58,20.58,9.23,20.58,20.58,20.58Z"/>
+        <circle class="cls-11" cx="721.42" cy="171.62" r="15.97" transform="translate(89.95 560.38) rotate(-45)"/>
+      </g>
+    </g>
+    <g id="Body-2" data-name="Body">
+      <g>
+        <path class="cls-13" d="M769.42,192.2c11.35,0,20.58-9.23,20.58-20.58s-9.23-20.58-20.58-20.58-20.58,9.23-20.58,20.58,9.23,20.58,20.58,20.58Z"/>
+        <circle class="cls-18" cx="769.42" cy="171.62" r="15.97" transform="translate(104.01 594.33) rotate(-45)"/>
+      </g>
+    </g>
+    <g id="Body-3" data-name="Body">
+      <g>
+        <path class="cls-7" d="M819.42,192.2c11.35,0,20.58-9.23,20.58-20.58s-9.23-20.58-20.58-20.58-20.58,9.23-20.58,20.58,9.23,20.58,20.58,20.58Z"/>
+        <circle class="cls-4" cx="819.42" cy="171.62" r="15.97" transform="translate(118.65 629.68) rotate(-45)"/>
+      </g>
+    </g>
+    <g id="Body-4" data-name="Body">
+      <g>
+        <path class="cls-12" d="M869.42,192.2c11.35,0,20.58-9.23,20.58-20.58s-9.23-20.58-20.58-20.58-20.58,9.23-20.58,20.58,9.23,20.58,20.58,20.58Z"/>
+        <circle class="cls-16" cx="869.42" cy="171.62" r="15.97" transform="translate(133.3 665.04) rotate(-45)"/>
+      </g>
+    </g>
+    <g id="Head">
+      <rect class="cls-14" x="673.38" y="482.49" width="115.13" height="87.71" rx="33.42" ry="33.42" transform="translate(204.59 1257.29) rotate(-90)"/>
+      <rect class="cls-17" x="212.11" y="480.76" width="115.13" height="87.71" rx="33.42" ry="33.42" transform="translate(-254.93 794.29) rotate(-90)"/>
+      <rect class="cls-6" x="259.51" y="332.26" width="481.59" height="387.74" rx="147.74" ry="147.74" transform="translate(1000.62 1052.26) rotate(-180)"/>
+      <path class="cls-1" d="M335.14,536.84c0-2.36.07-4.71.19-7.04,3.69,67.58,60.11,121.72,128.57,121.72h72.81c35.41,0,67.6-14.49,90.93-37.82,21.78-21.78,35.85-51.27,37.63-83.89.13,2.33.19,4.68.19,7.04,0,35.41-14.49,67.6-37.83,90.93-23.33,23.34-55.53,37.82-90.93,37.82h-72.81c-70.82,0-128.76-57.94-128.76-128.76Z"/>
+      <path class="cls-8" d="M335.34,519.3c3.69-67.58,60.11-121.72,128.57-121.72h72.81c35.41,0,67.6,14.49,90.93,37.82,21.78,21.78,35.85,51.27,37.63,83.89.13,2.33.19,4.68.19,7.04,0,70.82-57.94,128.76-128.76,128.76h-72.81c-35.41,0-67.6-14.49-90.93-37.82-23.34-23.34-37.83-55.53-37.83-90.93,0-2.36.07-4.71.19-7.04Z"/>
+      <path class="cls-15" d="M335.14,512.26c0,2.36.07,4.71.19,7.04,3.69-67.58,60.11-121.72,128.57-121.72h72.81c35.41,0,67.6,14.49,90.93,37.82,21.78,21.78,35.85,51.27,37.63,83.89.13-2.33.19-4.68.19-7.04,0-35.41-14.49-67.6-37.83-90.93-23.33-23.34-55.53-37.82-90.93-37.82h-72.81c-70.82,0-128.76,57.94-128.76,128.76Z"/>
+      <ellipse class="cls-10" cx="561.53" cy="500.12" rx="20.84" ry="33.08"/>
+      <ellipse class="cls-5" cx="432.35" cy="500.12" rx="20.84" ry="33.08"/>
+      <path class="cls-9" d="M457.21,561.23c-2.69,0-4.82,2.33-4.52,5,2.49,22.24,21.35,39.53,44.26,39.53s41.77-17.29,44.26-39.53c.3-2.67-1.83-5-4.52-5h-79.47Z"/>
+    </g>
+  </g>
+</svg>

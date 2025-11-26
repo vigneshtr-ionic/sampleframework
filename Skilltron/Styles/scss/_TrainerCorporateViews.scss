@@ -1,0 +1,1135 @@
+.vertical-tab-container {
+  width: 100%;
+  height: 100%;
+  padding: 25px 16px;
+  margin: 0 auto;
+
+  .vertical-tab-list {
+    max-width: 250px;
+    margin: 0 auto;
+    @include fontBoldNormal;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    .vertical-tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      word-break: break-word;
+      flex: 1;
+      gap: min(10px, 100% - 20px);
+      color: #8C8C8C;
+
+      .vertical-tab-label {
+        @include overflow-ellipsis;
+        width: calc(100% - 30px);
+        line-height: 1;
+        @include fontBoldNormal;
+      }
+
+      &.active {
+        @include themeColor(background-color, $accentVeryMildLight);
+        color: black;
+
+        .vertical-tab-icon {
+          fill: var(--accent) !important;
+          color: var(--accent) !important;
+
+          path {
+            fill: var(--accent) !important;
+          }
+        }
+      }
+
+      .vertical-tab-icon {
+        height: 20px;
+        width: 20px;
+        fill: #4D4D4D !important;
+
+        path {
+          fill: #4D4D4D !important;
+        }
+      }
+
+      &.vertical-tab-icon-only {
+        padding: 10px;
+        border-radius: 50%;
+      }
+
+      .sidebar-beta-tag {
+          display: flex;
+          align-items: center;
+          width: 42px;
+      }
+
+      @include hover-and-active("&:not(.active)") {
+        background-color: #F0F0F0;
+        .vertical-tab-label {
+          color: darken(#8C8C8C, 20%);
+        }
+        .vertical-tab-icon {
+          fill: var(--accent) !important;
+        }
+      }
+
+      &:has(.sidebar-beta-tag) {
+        .vertical-tab-label {
+          width: calc(100% - 64px);
+        }
+      }
+    }
+
+    .micro-experiences {
+      .micro-experience-icon {
+        width: 24px !important;
+        height: 16px !important;
+        stroke: #4D4D4D !important;
+
+        &.active {
+          stroke: var(--accent) !important;
+        }
+      }
+
+      @include hover-and-active("&") {
+        .micro-experience-icon {
+          stroke: var(--accent) !important;
+        }
+      }
+    }
+  }
+}
+
+.Skill-detail-sidebar {
+  .new-corp-skill-item-container {
+    margin: 10px auto;
+  }
+}
+
+.Skill-detail-sidebar {
+  .new-corp-skill-item-container {
+    margin: 10px auto;
+  }
+}
+
+.corp-trainer-tabbed-view {
+  &.programs {
+    .sidebar-container {
+      min-width: 86px;
+
+      .sidebar-content-holder {
+        opacity: 1;
+      }
+
+      &.open {
+        min-width: 254px;
+        @include prefix-provider("transform", unset);
+
+        .vertical-tab-container {
+          .vertical-tab-item-wrapper {
+            .tooltip-content-wrapper {
+              .tooltip-bubble {
+                display: none;
+              }
+            }
+
+            .vertical-tab-item {
+              .vertical-tab-label {
+                display: block;
+              }
+              .sidebar-beta-tag {
+                display: block;
+              }
+            }
+          }
+        }
+      }
+
+      .vertical-tab-container {
+        .vertical-tab-item-wrapper {
+          .tooltip-content-wrapper {
+            width: 100%;
+
+            .tooltip-bubble {
+              min-width: max-content;
+              max-width: max-content;
+              display: var(--tooltip-display, 'none');
+              position: fixed;
+              top: var(--tooltip-top-pos, 0);
+              @include make-dir-style-attribute(left, right, var(--tooltip-left-pos, 0));
+              background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+              border-radius: 8px;
+              box-shadow: none;
+
+              .tooltip-message {
+                color: white;
+              }
+
+              &::after {
+                top: 50%;
+                background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+                box-shadow: none;
+              }
+            }
+          }
+
+          .vertical-tab-item {
+            .vertical-tab-label {
+              display: none;
+            }
+            .sidebar-beta-tag {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .buzz-empty-view {
+    background: transparent;
+    background-color: transparent;
+
+    &.empty-buzz-ctr {
+      background: transparent;
+      background-color: transparent;
+    }
+  }
+
+  .buzz-view-container {
+    background: transparent;
+    background-color: transparent;
+
+    .my-buzz-posts-view {
+      background: transparent;
+      background-color: transparent;
+
+      .buzz-feed-list-container {
+        background: transparent;
+        background-color: transparent;
+        padding-bottom: 90px;
+      }
+    }
+  }
+
+  &.skill-details {
+    .vertical-tab-item {
+      width: 270px !important;
+    }
+  }
+}
+
+.corp-trainer-skill-builder {
+  height: 100%;
+  width: 100%;
+
+  .external-page-frame {
+    height: 100%;
+    width: 100%;
+    margin-top: -10px;
+    border: none;
+    @include make-dir-style-attribute(margin-left, margin-right, -5px);
+  }
+}
+
+.corp-trainer-search-form {
+  display: flex;
+  align-items: center;
+  margin: 0 5px;
+  height: 36px;
+  border-radius: 5px;
+  position: absolute;
+
+  &.no-collapse {
+    position: static;
+  }
+
+  @include make-dir-style-attribute(left, right, 0px);
+  z-index: 1;
+  @include make-dir-style-attribute(margin-right, margin-left, 10px);
+
+  .loading-container {
+    background: white;
+    border: 1px solid;
+    @include themeColor(border-color, $accent);
+    height: 36px;
+    display: flex;
+    align-items: center;
+    width: 35px;
+    justify-content: center;
+    border-radius: 5px;
+
+    &.loading-search-expand {
+      @include make-dir-style-attribute(border-left, border-right, 0);
+      @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 0px);
+      @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 0px);
+    }
+
+    .loading-spinner {
+      margin: 0 5px;
+      height: 20px;
+      width: 20px;
+    }
+  }
+
+  .combined-input-box {
+    height: 100%;
+    width: 0;
+    border: 1px solid;
+    @include make-dir-style-value(border-radius, 5px 0 0 5px, 0 5px 5px 0);
+    @include themeColor(border-color, $accent);
+    @include prefix-provider("transition-property", all);
+    @include prefix-provider("transition-duration", 500ms);
+    @include fontNormal;
+    visibility: hidden;
+
+    &.search-enable {
+      width: 250px;
+      padding: 8px 10px;
+      visibility: visible;
+    }
+  }
+
+  .search-button {
+    position: relative;
+    height: 36px;
+
+    .search-enable-trigger {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    @include hover-and-active("&") {
+      .search-icon {
+        background: #f5f4f4;
+      }
+    }
+  }
+
+  .app-button {
+    &.search-icon {
+      width: 15%;
+      height: 100%;
+      background-color: white;
+      @include make-dir-style-value(border-radius, 0px 5px 5px 0px, 5px 0 0 5px);
+      @include make-dir-style-attribute(margin-left, margin-right, 0 !important);
+      border: 1px solid;
+      @include themeColor(border-color, $accent);
+      @include make-dir-style-attribute(border-left, border-right, 0);
+      padding: 0px 10px;
+      width: 35px;
+      @include prefix-provider("transition-property", border);
+      @include prefix-provider("transition-duration", 500ms);
+
+      &.search-icon-alone {
+        @include make-dir-style-attribute(border-left, border-right, 1px solid);
+        @include themeColor(border-color, $accent);
+        border-radius: 5px !important;
+      }
+
+      .app-icon {
+        width: 15px;
+        height: 15px;
+      }
+    }
+
+    &.clear-icon {
+      background-color: initial;
+      padding: 0;
+      width: initial;
+      @include make-dir-style-attribute(margin-left, margin-right, 0);
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 40px);
+
+      .app-icon {
+        height: 30px;
+        width: 30px;
+      }
+    }
+  }
+
+}
+
+.search-results-message {
+  padding: 10px 5px;
+  @include fontNormal;
+
+  &.align-left {
+    @include make-dir-style-attribute(margin-left, margin-right, 310px);
+  }
+
+  .bold-content {
+    @include fontBoldNormal;
+  }
+
+  .clear-search {
+    border-bottom: 1px solid;
+    @include hover-and-active("&") {
+      cursor: pointer;
+    }
+    @include make-dir-style-attribute(margin-left, margin-right, 8px);
+  }
+}
+
+.corp-trainer-sidebar-card {
+  width: 233px;
+  min-height: 300px;
+  box-shadow: 0 0 7.4px 0.6px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  border: solid 1px #d7d7d7;
+  color: $textcolor;
+
+  .img-container {
+    width: 100%;
+    height: 175px;
+    border-radius: 5px;
+
+    .slick-image {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px 5px 0 0;
+      object-fit: cover;
+    }
+  }
+
+  .corp-content-container {
+    padding: 10px;
+
+    .corp-name-and-course-count-container {
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .corp-name {
+        @include fontBoldMedium;
+        max-height: 100%;
+        @include make-line-clamp(2);
+        word-break: break-word;
+      }
+    }
+
+    .corp-tag-container {
+      padding: 10px 0;
+    }
+
+    .description-container {
+      @include fit-content(max-height);
+
+      .description-text {
+        height: 100%;
+        word-break: break-all;
+      }
+
+      .read-more {
+        @include themeColor(color, $accent);
+        cursor: pointer;
+      }
+
+    }
+  }
+
+  &.trainer-program-card {
+    .img-container {
+      height: 231px;
+    }
+  }
+}
+
+//General styles for trainer dropdown
+.trainer-dropdown {
+  &.is-disabled {
+    opacity: 0.5;
+  }
+
+  .Select-menu-outer {
+    z-index: 500;
+    box-shadow: 0px 1px 2px 1px lightgrey;
+    max-height: initial;
+
+    .Select-menu {
+      min-height: inherit;
+      max-height: inherit;
+
+      .Select-option {
+        &.is-focused {
+          color: #fff;
+          @include themeColor(background-color, $accent);
+        }
+      }
+    }
+  }
+}
+
+.bulk-create-tooltip {
+  .tooltip-bubble {
+    min-width: 250px;
+    max-width: 350px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+    border-radius: 8px;
+
+    &.tooltip-position-bottom {
+      top: 50px;
+      @include make-dir-style-attribute(left, right, 62px);
+
+      &:after {
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+      }
+    }
+
+    .tooltip-message {
+      color: $light-forecolor-1;
+      @include fontNormal;
+      @include make-dir-style-value(text-align, left, right);
+      text-transform: none;
+    }
+  }
+}
+
+.trainer-bulk-create {
+  margin-right: 10px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+  border: 1px solid #D8D8D8;
+  background: #FFFFFF !important;
+
+  .app-button-label {
+    @include fontBoldNormal;
+  }
+
+  .bulk-create-beta-tag {
+    height: 20px;
+    padding: 0 6px;
+    @include make-dir-style-attribute(margin-right, margin-left, 12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @include fontSmall;
+  }
+}
+
+//Activity Selection Screens here
+.selfpaced-activity-selection {
+  height: 100%;
+  width: 100%;
+  z-index: 999;
+  background-color: #f7f7f7;
+
+  .top-bar {
+    height: 60px;
+    padding: 10px;
+    box-shadow: 1px 1px 1px 1px lightgrey;
+  }
+
+  .activity-selection-container {
+    padding-bottom: 15px;
+    height: calc(100% - 60px);
+
+    .activity-selection-message {
+      @include themeColor(color, $accent);
+      @include fontMedium;
+      height: 5%;
+    }
+
+    .activity-selection-options-container {
+      height: 100%;
+
+      .activity-type-listing {
+        height: 90%;
+        position: relative;
+        padding-bottom: 25px;
+
+        .selfpaced-activity-card {
+          height: 240px;
+          min-width: 230px;
+          max-width: 230px;
+
+          .description-container {
+            padding: 10px;
+
+            .activity-desc {
+              @include make-dir-style-value(text-align, left, right);
+              padding: 10px;
+            }
+          }
+
+          .icon-container {
+            height: 80px;
+            align-items: flex-end;
+
+            .activity-icon {
+              height: 50px;
+              width: 50px;
+              fill: none;
+            }
+          }
+        }
+      }
+
+      .activity-selection-options {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        height: 100%;
+
+        .radio-element {
+          display: flex;
+          flex-wrap: wrap;
+          width: 100%;
+          height: 50%;
+
+          .radio-label {
+            @include fontMedium;
+            @include themeColor(color, $accent);
+          }
+
+          .radio-additional-content {
+            width: 100%;
+            height: 100%;
+            align-self: flex-start;
+            padding: 10px 0;
+          }
+        }
+      }
+
+      .single-activity-module-list{
+        .selfpaced-activity-card{
+          &.active{
+            .activity-beta-tag{
+              @include make-dir-style-attribute(right, left, 30px);
+              transition: all 0.7 ease-in;
+            }
+
+          }
+        }
+      }
+    }
+
+    .create-combo-button {
+      @include make-dir-style-value(float, right, left);
+      @include make-dir-style-attribute(margin-right, margin-left, 30px);
+      margin-top: -50px;
+      position: relative;
+    }
+  }
+
+}
+
+.activity-listing-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  outline: 0;
+  padding-top: 25px;
+  margin: 0px auto;
+
+  &.select-activity {
+    width: 1000px;
+  }
+}
+
+.selfpaced-activity-card {
+  position: relative;
+  height: 250px;
+  width: 146px;
+  border-radius: 5px;
+  box-shadow: 0 0 20.2px 1.8px rgba(0, 0, 0, 0.03);
+  border: solid 1px #e1e1e1;
+  margin: 5px;
+  background-color: #ffffff;
+  @include hover-and-active("&") {
+    box-shadow: 0px 11px 20.2px 1.8px rgba(96, 102, 216, 0.2);
+    cursor: pointer;
+  }
+
+  &.active {
+    border: 2px solid;
+    @include themeColor(border-color, $accent);
+    position: relative;
+
+    .tick {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      -ms-transform: rotate(45deg); /* IE 9 */
+      -webkit-transform: rotate(45deg); /* Chrome, Safari, Opera */
+      transform: rotate(45deg);
+      position: absolute;
+      top: 5px;
+      @include make-dir-style-attribute(right, left, 5px);
+
+      .tick-circle {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        background-color: #fff;
+        border-radius: 11px;
+        left: 0; //rtl not necessary here
+        top: 0;
+        border: 2px solid;
+        @include themeColor(border-color, $accent);
+      }
+
+      .tick-stem {
+        position: absolute;
+        width: 3px;
+        height: 9px;
+        @include themeColor(background-color, $accent);
+        left: 11px; //rtl not necessary here
+        top: 6px;
+      }
+
+      .tick-kick {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        @include themeColor(background-color, $accent);
+        left: 8px; //rtl not necessary here
+        top: 12px;
+      }
+    }
+
+  }
+
+  .icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 75px;
+    border-radius: 5px 5px 0 0;
+
+    .activity-icon {
+      fill: none !important;
+    }
+  }
+
+  .description-container {
+    padding: 0 5px;
+    height: 167px;
+    border-radius: 0 0 5px 5px;
+
+    .activity-title {
+      @include fontBoldSmall;
+      padding: 5px 3px;
+      text-align: center;
+    }
+
+    .activity-desc {
+      font-size: 12px;
+      padding: 5px;
+    }
+  }
+
+  .activity-beta-tag{
+      position: absolute;
+      top: 7px;
+      @include make-dir-style-attribute(right, left, 7px);
+  }
+
+}
+
+.combo-cards-listing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .combo-activity-card {
+    height: 240px;
+    min-width: 230px;
+    max-width: 230px;
+    border-radius: 5px;
+    box-shadow: 0 0 20.2px 1.8px rgba(0, 0, 0, 0.03);
+    border: solid 1px #e1e1e1;
+    background-color: #ffffff;
+    margin: 5px;
+
+    &.active {
+      border: 2px solid;
+      @include themeColor(border-color, $accent);
+    }
+
+    .ordered-activity-container {
+      height: 200px;
+    }
+
+    .order-activity-description {
+      height: 37px;
+      text-align: center;
+      background: #f7f7f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 0 5px 5px;
+      @include fontSmall;
+    }
+
+    @include hover-and-active("&") {
+      box-shadow: 0px 11px 20.2px 1.8px rgba(96, 102, 216, 0.2);
+      cursor: pointer;
+    }
+
+    .activity-combo {
+      padding-top: 12px;
+    }
+  }
+}
+
+.combo-activity-selection-container {
+  width: 1225px;
+  @media (max-width: 1280px) {
+    width: 95%;
+  }
+  height: 750px;
+  background: white;
+  border-radius: 5px;
+  color: black;
+  padding: 50px;
+  pointer-events: initial;
+  @media (max-height: 750px) {
+    height: 580px;
+  }
+  @include make-dir-style-value(text-align, left, right);
+
+  &.single-selection {
+    width: 796px;
+
+    .cards-listing, .cards-listing-and-droppable-container {
+      width: 100% !important;
+    }
+  }
+
+  .content-title-section {
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .app-button {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .content-title {
+      @include themeColor(color, $accent);
+      @include fontMedium;
+      @include make-dir-style-value(text-align, left, right);
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      flex: 1;
+    }
+
+    .close-icon {
+      justify-self: flex-end;
+      fill: red;
+      width: 28px;
+      height: 28px;
+    }
+  }
+
+  .content-container {
+    height: calc(100% - 86px); // Accounting for 50px Padding + 36px Content Title Section
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+
+    .cards-listing-and-droppable-container {
+      display: flex;
+      height: 100%;
+      width: 1080px;
+
+      .cards-listing {
+        display: flex;
+        flex-wrap: wrap;
+        width: 60%;
+
+        .selfpaced-activity-card {
+          @include hover-and-active("&") {
+            cursor: grab; //draggable
+          }
+        }
+      }
+
+      .droppable-container {
+        width: 38%;
+        border: 1px dashed;
+        @include themeColor(border-color, $accent);
+        border-radius: 5px;
+        margin: 5px 0;
+        height: 540px;
+
+        .droppable-area-no-content {
+          display: flex;
+          align-items: center;
+          height: 100%;
+          justify-content: center;
+
+          .message {
+            @include fontBoldNormal;
+          }
+        }
+
+        .selected-activities {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+
+          .activity-combo {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px 0;
+
+            .activity-item {
+              .activity-order-num {
+                width: 25px;
+              }
+
+              @include hover-and-active("&") {
+                .remove-activity-btn {
+                  @include make-dir-style-attribute(margin-left, margin-right, 20px);
+
+                  .activity-remove-icon {
+                    display: inline-block !important;
+                  }
+                }
+              }
+
+              .activity-remove-icon {
+                width: 20px;
+                height: 20px;
+                fill: red;
+              }
+
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .buttons-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.activity-combo {
+  height: 100%;
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    @include make-dir-style-attribute(padding-left, padding-right, 10px);
+
+    .activity-icon-container {
+      position: relative;
+      @include themeColor(background-color, $accent);
+      padding: 2px;
+      border-radius: 50%;
+      margin: 0 5px;
+      min-width: 40px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .combo-activity-icon {
+        fill: white;
+        position: relative;
+        height: 25px;
+        width: 25px;
+      }
+
+    }
+
+    .combo-activity-label {
+      @include fontSmall;
+    }
+  }
+
+  .activity-item:not(:last-child) {
+    .activity-icon-container::after {
+      content: '';
+      height: 22px;
+      position: absolute;
+      top: 100%;
+      left: 50%; //rtl not necessary here
+      width: 2px;
+      @include themeColor(background, $accent);
+      animation: joinItems 0.5s 1;
+      animation-timing-function: linear;
+
+    }
+
+    @keyframes joinItems {
+      0% {
+        height: 7px;
+      }
+
+      50% {
+        height: 14px;
+      }
+
+      100% {
+        height: 22px;
+      }
+    }
+  }
+}
+
+.recommend-activity-combo {
+  height: 100%;
+  padding-top: 35px;
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    @include make-dir-style-attribute(padding-left, padding-right, 15px);
+
+    &:nth-child(even) {
+      @include make-dir-style-attribute(padding-right, padding-left, 20px);
+
+      .activity-icon-container {
+        @include make-dir-style-attribute(margin-left, margin-right, auto);
+      }
+
+      .plus-icon {
+        display: none;
+      }
+    }
+
+    .activity-icon-container {
+      position: relative;
+      padding: 2px;
+      min-width: 40px;
+      width: 90px;
+      height: 70px;
+
+      .combo-activity-icon {
+        fill: white;
+        position: relative;
+      }
+    }
+
+    .plus-icon {
+      @include fontBoldMedium;
+      margin: 10px;
+    }
+
+    .combo-activity-label {
+      @include fontSmall;
+      padding-bottom: 5px;
+    }
+  }
+}
+
+.corp-trainer-skills-iframe-container {
+  height: 100%;
+  width: 100%;
+  position: relative;
+
+  .corp-trainer-skills-container {
+    height: 100%;
+    width: 100%;
+    border: none;
+  }
+
+  &.iframe-fixed {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    z-index: 500;
+  }
+
+  .loading-mask {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    @include center-content-inside-div;
+    align-items: center;
+    // background-color: #fff;
+    gap: 18px;
+    z-index: 10;
+
+    &.show {
+      display: flex !important;
+    }
+
+    .loader {
+      width: 80px;
+      height: 80px;
+      border: 10px solid var(--#{$accentVeryMildLight});
+      @include make-dir-style-attribute(border-left, border-right, 10px solid var(--#{$accent}));
+      border-radius: 50%;
+      animation-name: rotate-forever;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+      @include prefix-provider(animation-duration, 1.1s);
+    }
+
+    @keyframes spin {
+      0% {
+        @include prefix-provider(transform, rotate(360deg));
+      }
+      100% {
+        @include prefix-provider(transform, rotate(0deg));
+      }
+    }
+
+    .message {
+      @include fontLarge;
+    }
+  }
+
+}
+
+.corp-trainer-skills-iframe-container.content-collection {
+  .external-page-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  &.full-screen {
+    .external-page-frame {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 5;
+    }
+  }
+}
+
+.corp-trainer-skills-iframe-container.trainer-report {
+  position: relative;
+  isolation: isolate;
+  .external-page-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 2;
+  }
+
+  .loading-mask {
+    z-index: 1;
+  }
+}

@@ -1,0 +1,123 @@
+.corporate-learner-dashboard-page {
+  .dashboard-banner-view {
+    display: flex;
+    align-items: center;
+    height: auto;
+    position: relative;
+    .carrousel.banner-carousal-ctr {
+      height: 100%;
+      margin: 0 40px;
+      width: calc(100% - 80px);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.25);
+      .banner-item {
+        border-radius: 20px;
+        .image-overlay {
+          border-radius: 20px;
+        }
+        .banner-image {
+          border-radius: 20px;
+          width: 100%;
+          height: 100%;
+        }
+      }
+      .slidesNavigation {
+        background-image: none;
+        bottom: 0px;
+        .indicator {
+          width: 10px;
+          height: 10px;
+          background-color: rgba(255, 255, 255, 0.5);
+          border-radius: 50%;
+          margin: 0 5px;
+          cursor: pointer;
+
+          &.active {
+            background-color: rgba(255, 255, 255, 1);
+          }
+        }
+      }
+    }
+    .navigator {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      width: 40px;
+      margin: auto;
+      background-color: #1b1825;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .navigatior-icon-block {
+        position: absolute;
+        background-color: #d8d8d8;
+        padding: 12px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        height: 40px;
+        width: 40px;
+        cursor: pointer;
+        &.left {
+          @include make-dir-style-attribute(left, right, -18px);
+        }
+        &.right {
+          @include make-dir-style-attribute(right, left, -18px);
+        }
+
+        @include hover-and-active("&") {
+          @include themeColor(background-color, $accent);
+          .banner-navigator {
+            stroke: #fff;
+          }
+        }
+      }
+      .banner-navigator {
+        stroke: #7d7d7d;
+        height: 10px;
+        &.left {
+          @include make-dir-style-value(
+            transform,
+            rotate(0deg),
+            rotate(180deg)
+          );
+        }
+        &.right {
+          @include make-dir-style-value(
+            transform,
+            rotate(180deg),
+            rotate(0deg)
+          );
+          transform: rotate(180deg);
+        }
+      }
+      &.left-banner-navigator {
+        @include make-dir-style-attribute(
+          border-top-left-radius,
+          border-top-right-radius,
+          20px
+        );
+        @include make-dir-style-attribute(
+          border-bottom-left-radius,
+          border-bottom-right-radius,
+          20px
+        );
+      }
+      &.right-banner-navigator {
+        @include make-dir-style-attribute(
+          border-top-right-radius,
+          border-top-left-radius,
+          20px
+        );
+        @include make-dir-style-attribute(
+          border-bottom-right-radius,
+          border-bottom-left-radius,
+          20px
+        );
+        @include make-dir-style-attribute(right, left, 0px);
+      }
+    }
+  }
+}

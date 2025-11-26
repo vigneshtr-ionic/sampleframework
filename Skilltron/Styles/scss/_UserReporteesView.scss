@@ -1,0 +1,83 @@
+.user-reportee-overlay{
+    height: 90%;
+    width: 40%;
+    max-width: 650px;
+    background-color: #fff;
+    color: #000;
+    border-radius: 5px;
+    position: relative;
+
+    .close-icon{
+        cursor: pointer;
+        position: absolute;
+        @include make-dir-style-attribute(right,left,-35px);
+        background-color: #fff;
+        border-radius: 50%;
+        z-index: 2;
+        .app-icon{
+            fill: #000;
+            padding: 2px;
+            height: 23px;
+            width: 28px;
+        }
+    }
+
+    .header-content{
+        height: 70px;
+        padding: 20px;
+        background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,.02));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @include fontBoldMedium;
+        border-radius: 5px;
+        position: fixed;
+        width: inherit;
+    }
+
+    .widget-content{
+        height: calc(100% - 110px);
+        margin-top: 10px;
+        &.loading{
+            height: calc(100% - 10px);
+        }
+        .widget-container{
+            .widget-title{
+                visibility: hidden;
+            }
+            .widget-grid-ctr{
+                height: 100% !important;
+                .header-and-filters-ctr, .widget-grid{
+                    width: 90% !important;
+                    .row-item{
+                        padding: 5px 10px;
+                        &.remove-width{
+                            min-width: unset !important;
+                            max-width: unset !important;
+                            width: calc(100% - 200px) !important;
+                        }
+                    }
+                }
+                .header-and-filters-ctr
+                {
+                    .header-row{
+                        padding: 0;
+                        border-radius: 5px 5px 0 0;
+                        .row-item{
+                            height: 100%;
+                            padding: 10px;
+                            margin: 0;
+                            @include themeColor(background-color, $accentVeryMildLight);  
+                            &:first-child{
+                                border-top-left-radius: 5px
+                            }
+                            &:last-child{
+                                border-top-right-radius: 5px
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

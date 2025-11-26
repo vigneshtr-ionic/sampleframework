@@ -1,0 +1,28 @@
+CREATE TABLE content_creator_aggregations (
+    user_id INT,
+    followers_count INT,
+    modules_count INT,
+    average_rating FLOAT,
+    module_last_published_on TIMESTAMP,
+    created_on TIMESTAMP,
+    updated_on TIMESTAMP,
+    db_pointer VARCHAR(100),
+    PRIMARY KEY (user_id, dbPointer)
+);
+GO
+
+SELECT create_distributed_table('content_creator_aggregations', 'db_pointer')
+GO
+
+CREATE TABLE user_followers (
+    user_id INT,
+    follower_id INT,
+    created_on TIMESTAMP,
+    updated_on TIMESTAMP,
+    db_pointer VARCHAR(100),
+    PRIMARY KEY (user_id, follower_id, db_pointer)
+);
+GO
+
+SELECT create_distributed_table('user_followers', 'db_pointer')
+GO

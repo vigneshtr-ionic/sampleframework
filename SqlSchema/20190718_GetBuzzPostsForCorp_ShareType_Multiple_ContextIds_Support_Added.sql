@@ -1,0 +1,333 @@
+/****** Object:  StoredProcedure [dbo].[GetBuzzPostsForCorp]    Script Date: 18-07-2019 10:11:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE OR ALTER PROCEDURE [dbo].[GetBuzzPostsForCorp]
+	@userId INT,
+	@programId INT,
+	@latestBuzzId INT,
+	@buzzPostType INT,
+	@offset INT,
+	@rowCount INT,
+	@totalBuzzCount INT = 0 OUTPUT,
+	@returnData BIT = 1,
+	@contextIds NVARCHAR(MAX),
+	@shareType INT
+
+AS
+BEGIN
+
+IF((@contextIds IS NOT NULL AND @contextIds != '') AND (ISNULL(@shareType,0) = 0))
+ THROW 50001,'Share type cannot be 0, when context IDs are passed',1
+
+declare @inludeAllShareTypes BIT = 0;
+
+IF(@shareType IS NULL)
+ SET @inludeAllShareTypes = 1;
+
+DECLARE @tblContextIdsCount INT = 0;
+DECLARE @tblContextIds table(Context_Id int);
+if (@contextIds IS NOT NULL and LEN(@contextIds) > 0)
+BEGIN
+	insert into @tblContextIds SELECT Item FROM UTIL_SplitString(@contextIds,',');
+	select @tblContextIdsCount = COUNT(*) FROM @tblContextIds;
+END
+
+IF OBJECT_ID('tempdb..#tblProgramIds') IS NOT NULL
+    DROP TABLE #tblProgramIds
+
+IF OBJECT_ID('tempdb..#tblBuzzPosts') IS NOT NULL
+    DROP TABLE #tblBuzzPosts
+
+	
+CREATE TABLE #tblProgramIds
+(
+Program_Id INT
+)
+
+CREATE TABLE #tblBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+CREATE TABLE #tblProgramBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+CREATE TABLE #tblSkillBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+
+CREATE TABLE #tblDirectProgramBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+
+CREATE TABLE #tblTeamBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+
+CREATE TABLE #tblOpenBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+CREATE TABLE #tblDirectBuzzPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+CREATE TABLE #tblDraftPosts
+(
+BuzzPost_Id INT,
+Updated_On DATETIME,
+contextName NVARCHAR(300)
+)
+
+
+
+
+IF @programId IS NOT NULL
+	insert into #tblProgramIds
+	select @programId as Program_Id;
+ELSE
+	insert into #tblProgramIds
+	select  DISTINCT Program_Id from Skill_Users_Mapping
+	inner join Skills on Skill_Users_Mapping.Skill_Id = Skills.Skill_Id
+	where User_Id = @userId;
+
+
+--insert into #tblBuzzPosts
+
+/* Program Level BuzzPosts */
+IF @inludeAllShareTypes = 1 OR @shareType = 1
+
+Insert into #tblProgramBuzzPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+(
+	select top 1 Program_Name from Programs where Program_Id = BuzzPosts.Buzz_Context_Id
+)  as contextName
+from BuzzPosts
+where BuzzPost_Share_Type = 1 and 
+(
+	(@tblContextIdsCount = 0 AND Buzz_Context_Id in (select Program_Id from #tblProgramIds)) 
+	OR 
+	Buzz_Context_Id IN (SELECT Context_Id from @tblContextIds)
+)
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+/* Skill Level BuzzPosts */
+IF @inludeAllShareTypes = 1 OR @shareType = 3
+
+Insert into #tblSkillBuzzPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+Skill_Name as contextName
+from BuzzPosts
+inner join Skill_Users_Mapping on BuzzPosts.Buzz_Context_Id = Skill_Users_Mapping.Skill_ID and BuzzPost_Share_Type = 3
+inner join Skills on Skill_Users_Mapping.Skill_Id = Skills.Skill_Id
+where BuzzPost_Share_Type = 3 and Skill_Users_Mapping.User_Id = @userId and  
+(
+	(@tblContextIdsCount = 0 AND Buzz_Context_Id in (select Program_Id from #tblProgramIds)) 
+	OR 
+	Buzz_Context_Id IN (SELECT Context_Id from @tblContextIds)
+)
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+/* Direct Posts to specific Users inside a program */
+IF @inludeAllShareTypes = 1 OR @shareType = 2
+
+Insert into #tblDirectProgramBuzzPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+null as contextName
+from BuzzPosts
+inner join BuzzPost_Audience on BuzzPosts.BuzzPost_Id = BuzzPost_Audience.BuzzPost_Id
+where BuzzPost_Share_Type = 2 and (BuzzPost_Audience.User_Id = @userId or
+BuzzPosts.Created_By = @userId)
+and (BuzzPost_Type != 1 or Buzz_Context_Id in (select Program_Id from #tblProgramIds))
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+/* Team Level BuzzPosts */
+IF @inludeAllShareTypes = 1 OR @shareType = 4
+
+Insert into #tblTeamBuzzPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+Team_Name as contextName
+from BuzzPosts
+inner join Team_Members on BuzzPosts.Buzz_Context_Id = Team_Members.Team_Id and BuzzPost_Share_Type = 4
+inner join Teams on Team_Members.Team_Id = Teams.Team_Id
+where BuzzPost_Share_Type =  4 and 
+(
+	@tblContextIdsCount = 0
+	OR 
+	Teams.Team_Id IN (SELECT Context_Id from @tblContextIds)
+)
+and Member_Id = @userId and Member_Status = 2 
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+/* Open to all system users - Type BuzzPosts */
+IF @inludeAllShareTypes = 1 OR @shareType = 5
+
+Insert into #tblSkillBuzzPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+null as contextName
+from BuzzPosts
+where BuzzPost_Share_Type = 5 
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+/* Specific system Users - BuzzPosts */
+IF @inludeAllShareTypes = 1 OR @shareType = 6
+
+Insert into #tblSkillBuzzPosts 
+
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+null as contextName
+from BuzzPosts
+inner join BuzzPost_Audience on BuzzPosts.BuzzPost_Id = BuzzPost_Audience.BuzzPost_Id
+where BuzzPost_Share_Type = 6 and (BuzzPost_Audience.User_Id = @userId or
+(BuzzPosts.Created_By = @userId and BuzzPost_MetaData not like '%journey%'))
+and Status = 2 and BuzzPost_Type = @buzzPostType and BuzzPosts.BuzzPost_Id > ISNULL(@latestBuzzId,0)
+
+
+/* Draft Buzz created by the current user */
+Insert into #tblDraftPosts
+select 
+BuzzPosts.BuzzPost_Id,
+BuzzPosts.Updated_On,
+null as contextName
+from BuzzPosts
+where (@inludeAllShareTypes = 1 OR BuzzPosts.BuzzPost_Share_Type = @shareType)  AND
+(
+	@tblContextIdsCount = 0 
+	OR 
+	(BuzzPosts.Buzz_Context_Id IN (SELECT Context_Id from @tblContextIds))
+)
+AND BuzzPosts.Created_By = @userId and Status = 1
+
+/* Results Table */
+INSERT INTO #tblBuzzPosts
+  Select * from #tblProgramBuzzPosts
+union
+  Select * from #tblSkillBuzzPosts
+union
+  Select * from #tblDirectBuzzPosts
+union 
+  Select * from #tblDirectProgramBuzzPosts
+union
+  Select * from #tblTeamBuzzPosts
+union 
+  Select * from #tblOpenBuzzPosts
+union
+  Select * from #tblDraftPosts
+
+
+
+SET @totalBuzzCount = (select COUNT(1) from #tblBuzzPosts)
+
+
+select 
+BuzzPosts.BuzzPost_Id as buzzPostId,
+BuzzPost_Content as buzzPostContent,
+Buzz_Context_Id as buzzPostContextId,
+BuzzPost_Share_Type as buzzPostShareType,
+Buzz_Context_Type as buzzPostContextType,
+BuzzPost_Type as buzzPostType,
+BuzzPost_MetaData as buzzPostMetaData,
+BuzzPosts.Created_On createdOn,
+BuzzPosts.Updated_On as updatedOn,
+Created_By as createdBy,
+Status as status,
+View_Count as viewCount,
+Audio_Reply_Count as audioReplyCount,
+Video_Reply_Count as videoReplyCount,
+Text_Reply_Count as textReplyCount,
+( 
+	select 
+	BuzzPost_Id as buzzPostId,
+	Attachment_Id as attachmentId,
+	Attachment_MetaData as attachmentMetaData,
+	File_Extn as fileExtension,
+	Orginal_File_Url as fileUrl,
+	Is_Downloadable as isDownloadable
+	from BuzzPost_Attachments
+	where BuzzPost_Id = BuzzPosts.BuzzPost_Id
+	FOR JSON PATH
+) as attachmentsJson,
+cast((
+	case when not exists
+	(
+		select View_Id from BuzzPost_Views where BuzzPost_Id = BuzzPosts.BuzzPost_Id
+	) then 0
+	when not exists
+	(
+		select Comment_Id from BuzzPost_Comments where BuzzPost_Id = BuzzPosts.BuzzPost_Id
+	) then 0
+	when not exists
+	(
+		select View_Id from BuzzPost_Views where BuzzPost_Id = BuzzPosts.BuzzPost_Id and User_Id = @userId
+	) and
+	exists
+	(
+		select Comment_Id from BuzzPost_Comments where BuzzPost_Id = BuzzPosts.BuzzPost_Id 
+	)
+	then 1
+	when
+	(select top 1 Viewed_On from BuzzPost_Views where BuzzPost_Id = BuzzPosts.BuzzPost_Id  and User_Id = @userId order by Viewed_On desc)
+	<
+	(select top 1 Commented_On from BuzzPost_Comments where BuzzPost_Id = BuzzPosts.BuzzPost_Id  order by Commented_On desc)
+	then 1
+	else 0
+	end
+
+) as bit) as isUnRead,
+(First_Name + ' ' + Last_Name) as authorName,
+Profile_Pic as authorProfileImage,
+contextName,
+(
+	select Role_Name from Business_Roles
+	where Role_Id in
+	(
+		select Role_Id from User_Business_Role_Mapping where User_Id = Users.User_Id
+	)
+) as businessRoleName
+from #tblBuzzPosts
+inner join BuzzPosts  on #tblBuzzPosts.BuzzPost_Id = BuzzPosts.BuzzPost_Id
+inner join Users on BuzzPosts.Created_By = Users.User_Id
+where @returnData = 1
+order by BuzzPosts.Updated_On desc
+OFFSET @offset ROWS FETCH NEXT @rowCount ROWS ONLY
+
+END
+

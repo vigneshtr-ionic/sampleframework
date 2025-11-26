@@ -1,0 +1,192 @@
+$sort-width: 250px;
+
+.sort-container {
+  width: $sort-width;
+  height: 36px;
+
+  .sort-button {
+    display: flex;
+    align-items: center;
+    @include themeColor(background, $accent);
+    color: white;
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    cursor: pointer;
+
+    .sort-text {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .app-icon {
+      width: 15px;
+      height: 12px;
+    }
+
+    .sort-button-arrow {
+      fill: white;
+      rotate: 90deg;
+
+      &.active {
+        transform: rotateZ(180deg);
+      }
+    }
+
+    .sort-icon {
+      cursor: initial;
+      width: 20px;
+      height: 20px;
+      fill: white !important;
+      @include make-dir-style-attribute(margin-left, margin-right, 10px);
+    }
+
+    .sort-text {
+      @include fontNormal;
+      color: white;
+      flex: 1;
+    }
+
+    .arrow-container {
+      width: 40px;
+
+      .arrow-icon {
+        border-color: #fff transparent transparent;
+      }
+    }
+  }
+
+  .sort-menu-scroll-container {
+    position: absolute !important;
+    z-index: 100 !important;
+    max-height: 0;
+    width: $sort-width - 4px !important;
+    height: 0;
+    overflow: hidden;
+    margin: 4px 2px 2px;
+
+    &.active {
+      background: #FFFFFF;
+      border-radius: 4px;
+      transition: height 0.3s ease;
+      box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  .sort-menu-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+
+    &.active {
+      height: auto;
+      overflow: hidden;
+    }
+
+    .sort-option-with-order-option-item-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: $sort-width;
+      flex-grow: 0;
+
+      .sort-option-with-order-option-item {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        gap: 10px;
+        padding: 12px 12px;
+        background: linear-gradient(90deg, var(--accentVeryMildLight) 0%, var(--accentGradientRight) 100%);
+      }
+    }
+
+    .sort-option-item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 12px 20px;
+      gap: 10px;
+      width: $sort-width;
+      height: 44px;
+      cursor: pointer;
+      position: relative;
+      color: black;
+
+      &:hover::before {
+        transform: scaleX(1);
+      }
+
+      &:before {
+        background-color: rgba(0, 0, 0, .06);
+        content: "";
+        height: 44px;
+        left: 0;
+        position: absolute;
+        top: 0;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 230ms ease-in-out;
+        width: $sort-width;
+        z-index: 1;
+      }
+    }
+
+    .sort-option-label {
+      display: flex;
+      flex: 1;
+      @include fontNormal;
+      max-width: calc(100% - 40px);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .order-option-label {
+      @include fontBoldNormal;
+    }
+
+    .order-option-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      position: relative;
+    }
+
+    .order-option-item {
+      .label {
+        @include fontNormal;
+      }
+    }
+
+    .checkbox-row {
+      align-items: center;
+      justify-content: center;
+
+      .checkbox-btn {
+        width: 17px;
+        height: 17px;
+        border-radius: 17px;
+        margin: 0 !important;
+
+        .checkbox-highlight {
+          width: 9px;
+          height: 9px;
+          border-radius: 9px;
+        }
+
+        &.active {
+          @include themeColor(border-color, $accent, !important);
+
+          .checkbox-highlight {
+            @include themeColor(background-color, $accent, !important);
+          }
+        }
+      }
+    }
+  }
+}

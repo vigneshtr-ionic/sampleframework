@@ -1,0 +1,107 @@
+
+.scroller-ctr {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.1);
+  @include make-dir-style-attribute(right, left, 0);
+  bottom: 0;
+  z-index: 1;
+  &:hover {
+    cursor: pointer;
+  }
+  &.vertical {
+    top: 0;
+    width: 10px;
+    height: 100%;
+    .scroller {
+      width: 100%;
+    }
+  }
+  &.horizontal {
+    left: 0;
+    width: 100%;
+    height: 10px;
+    .scroller {
+      height: 100%;
+    }
+  }
+  .scroller {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  }
+}
+
+.no-browser-scroll {
+  overflow: hidden !important;
+}
+
+
+/* Styles for react-custom-scrollbars customized */
+.scrollbar-track{
+  &.track-horizontal{
+    position: absolute;
+    height: 10px !important;
+    right: 2px;
+    bottom: 2px;
+    left: 2px;
+    z-index:1;
+  }
+  &.track-vertical{
+    position: absolute;
+    width: 10px !important;
+    @include make-dir-style-attribute(right, left, 2px);
+    bottom: 2px;
+    top: 2px;
+    z-index:1;
+  }
+}
+
+.scrollbar-thumb{
+  background:rgba(0,0,0,0.5);
+  border-radius:5px;
+  z-index: 2;
+
+    &.thumb-horizontal {
+      &.show-border {
+        border:1px solid #fff;
+      }
+    }
+    &.thumb-vertical {
+      &.show-border {
+        border:1px solid #fff;
+      }
+    }
+}
+
+.scrollbar-track.track-horizontal{
+  @include dir-rtl {
+    pointer-events: none !important;
+    bottom: 0;
+  }
+}
+
+.rtl-scrollbar {
+  @include dir-rtl {
+    margin-right: 0 !important;
+    margin-left: -17px !important;
+    margin-bottom: 0 !important;
+    &::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: transparent;
+        border-radius: .5em;
+    }
+    &::-webkit-scrollbar-track {
+        background: linear-gradient(90deg,#434343,#434343 1px,none 0,none);
+        background: transparent;
+    }
+  }
+}
+
+

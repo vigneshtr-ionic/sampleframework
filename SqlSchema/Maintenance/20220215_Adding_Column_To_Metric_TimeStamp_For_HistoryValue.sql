@@ -1,0 +1,9 @@
+GO
+IF EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'Metrics_TimeStamps')
+BEGIN
+IF COL_LENGTH('Metrics_TimeStamps', 'Target') IS NULL
+BEGIN
+  ALTER TABLE Metrics_TimeStamps ADD [Target]  decimal(18,2)
+END
+END
+GO

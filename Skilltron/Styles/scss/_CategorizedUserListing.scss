@@ -1,0 +1,259 @@
+.user-listing {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  .user-listing-item {
+    width: 50%;
+    @include media-sm-devices-down {
+      width: 100%;
+    }
+    padding: 10px 5px;
+    display: flex;
+    position: relative;
+    &.selectable {
+      cursor: pointer;
+      transition: background-color 300ms ease;
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.4)
+      }
+    }
+    &.no-hover{
+      pointer-events: none;
+    }
+    &:hover {
+      .user-delete-btn, .move-icon, .user-move-btn, .user-batch-move-btn {
+        display: block;
+        .app-icon {
+          fill: #fff;
+        }
+        @include hover-and-active("&") {
+          background-color: white;
+          .app-icon {
+            fill: rgb(29, 102, 111);
+          }
+        }
+      }
+    }
+    .user-delete-btn, .move-icon, .user-move-btn, .user-batch-move-btn {
+      display: none;
+      position: absolute;
+      bottom: 0;
+      @include make-dir-style-attribute(right, left, 0);
+    }
+    .move-icon {
+      @include make-dir-style-attribute(right, left, 35px);
+    }
+    .user-move-btn {
+      @include make-dir-style-attribute(right, left, 35px);
+    }
+
+    .user-batch-move-btn {
+      top: 0;
+    }
+
+    .user-details {
+      align-self: center;
+      @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      width: calc(100% - 60px);
+      .user-name {
+        @include overflow-ellipsis;
+      }
+      .user-metadata {
+        @include fontSmall;
+        color: $light-grey;
+      }
+      .user-role {
+        @include fontTiny;
+        color: $light-grey;
+      }
+    }
+  }
+
+  .inactive-user{
+    opacity: 0.5;
+  }
+
+  .large-thumbnail {
+    height: 60px;
+    width: 60px;
+  }
+}
+
+.thumbnail-name {
+  @include center-content-inside-div;
+  align-items: center;
+  width: 100%;
+  @include fontHuge;
+  text-transform: uppercase;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  @include media-xs-devices {
+    @include fontNormal;
+  }
+}
+
+.user-thumbnail.thumbnail-name {
+  @include fontNormal;
+  margin: 0px;
+}
+
+.user-thumbnail-list:nth-child(8n+1) {
+  .thumbnail-name {
+    background-color: #D9166F;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+2) {
+  .thumbnail-name {
+    background-color: #7E883F;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+3) {
+  .thumbnail-name {
+    background-color: #1995AD;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+4) {
+  .thumbnail-name {
+    background-color: #7C51A1;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+5) {
+  .thumbnail-name {
+    background-color: #A25A20;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+6) {
+  .thumbnail-name {
+    background-color: #005B94;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+7) {
+  .thumbnail-name {
+    background-color: #F15B67;
+  }
+}
+
+.user-thumbnail-list:nth-child(8n+8) {
+  .thumbnail-name {
+    background-color: #4CB5F5;
+  }
+}
+
+.recent-viewed-user-pics {
+  .user-thumbnail-list:nth-child(8n+1) {
+    .thumbnail-name {
+      background-color: #D9166F;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+2) {
+    .thumbnail-name {
+      background-color: #7E883F;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+3) {
+    .thumbnail-name {
+      background-color: #1995AD;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+4) {
+    .thumbnail-name {
+      background-color: #7C51A1;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+5) {
+    .thumbnail-name {
+      background-color: #A25A20;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+6) {
+    .thumbnail-name {
+      background-color: #005B94;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+7) {
+    .thumbnail-name {
+      background-color: #F15B67;
+    }
+  }
+
+  .user-thumbnail-list:nth-child(8n+8) {
+    .thumbnail-name {
+      background-color: #4CB5F5;
+    }
+  }
+}
+
+.categorized-user-listing {
+  height: 100%;
+  overflow: auto;
+  .category-item {
+    @include occupy-full-width;
+    border-bottom: solid 1px rgba(255, 255, 255, 0.2);
+    padding: 2px 0;
+    @include hover-and-active("&:not(.not-clickable)") {
+      background-color: rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    .item-handle {
+      @include make-dir-style-value(float, left, right);
+      height: #{$app-button-height}px;
+      @include media-xs-devices {
+        height: #{$app-button-height-xs}px;
+      }
+      fill: white;
+      @include prefix-provider("transform", rotate(0deg));
+      @include prefix-provider("transition", transform 300ms ease);
+      &.expanded {
+        @include prefix-provider("transform", rotate(90deg));
+      }
+    }
+    .item-text {
+      @include make-dir-style-value(float, left, right);
+      line-height: #{$app-button-height}px;
+      text-transform: uppercase;
+      @include media-xs-devices {
+        line-height: #{$app-button-height-xs}px;
+      }
+    }
+    .loading-spinner{
+      margin: 0 !important;
+      position: absolute;
+      right: 60px;
+      border-color: white;
+      border-right-color: transparent;
+    }
+    .category-add-user {
+      width: 36px;
+      .app-icon {
+        fill: white;
+        width: 30px;
+        height: 30px;
+        margin: 3px;
+      }
+      @include hover-and-active("&") {
+        background-color: white !important;
+        .app-icon {
+          // fill: rgb(29, 102, 111);
+          fill: #4C4C4C !important;
+        }
+      }
+    }
+    & + .user-listing {
+      @include occupy-full-width;
+      border-bottom: solid 1px rgba(255, 255, 255, 0.2);
+    }
+  }
+}

@@ -1,0 +1,284 @@
+// THEME NEUTRAL-COLORS
+
+$very-dark-grey: #57676c;
+$dark-grey: #adb8b8;
+$normal-grey: #d8dedf;
+$light-grey: #e2e8e9;
+$very-light-grey: #eef1f2;
+$bg-grey: #eaeceb;
+$mild-grey: #d8d8d8;
+$very-mild-grey: #d9d9d9;
+$mild-white: #F3F2F3;
+
+// $action-color: #33a356;
+$action-color: #00b37d;
+$cancellation-color: #c92434;
+$warning-color: #f2ca30;
+$action-hover-color: #faa359;
+$cancellation-hover-color: #ffe0ff;
+$disable-color: #b7b7b7;
+$border-light-color: #c4c4c4;
+$border-dark-color: #3c3c3c;
+
+$lesson-planning-color-forecolor: #6e6ed4;
+
+$lesson-planning-color-light: #999;
+$lesson-planning-color-dark: #a3a1d1;
+
+$lesson-planning-color-hover: #d7d3eb;
+$lesson-planning-color-light-bg: #dad7e9;
+$lesson-planning-color-more-light-bg: #f5f4f9;
+
+$lesson-planning-color-medium-bg: #d6d2eb;
+$lesson-planning-color-dark-bg: #c3bddf;
+
+$lesson-planning-color-text: #6e6eb4;
+
+$border-color-1: #ccc;
+$border-color-2: #858585;
+$border-color-3: #2C5CC5;
+
+$background-color-1: #e5e5e5;
+$background-color-2: #85858533;
+$background-color-3: #D4E2FF;
+
+$text-color-1: #585561;
+$text-color-2: #858585;
+$text-color-3: #2C5CC5;
+//new theme color variables start
+
+$themeNeutral-1: #f8cf1c;
+$themeNeutral-2: #ff900f;
+$themeNeutral-3: #c92434;
+$themeNeutral-4: #00b37d;
+
+$themeNeutral-5: #000000;
+$themeNeutral-6: #62717a;
+$themeNeutral-7: #cbd0d3;
+$themeNeutral-8: #efefef;
+$themeNeutral-9: #f8f8f8;
+$themeNeutral-10: #ee7815;
+
+$analytics-1: #9d608a;
+$analytics-2: #f7bd69;
+$analytics-3: #0095c0;
+$analytics-4: #475ea2;
+
+$analytics-5: #ef8a60;
+$analytics-6: #00aa74;
+$analytics-7: #9fe042;
+$analytics-8: #a388da;
+$analytics-9: #d5d6c8;
+
+// new color schemes END
+
+// NEW COLORS, AS PART OF UI REVAMP
+$dark-background-1: rgb(55, 94, 151);
+$dark-background-2: rgb(49, 169, 184);
+$dark-background-3: rgb(169, 73, 115);
+$dark-background-4: rgb(105, 83, 112);
+$dark-background-5: rgb(103, 115, 119);
+$dark-background-5: rgb(103, 115, 119);
+
+$overlay-1: $analytics-8;
+$overlay-2: $analytics-3;
+$overlay-3: $analytics-6;
+$overlay-4: $analytics-2;
+$overlay-5: $analytics-4;
+$overlay-6: $analytics-1;
+
+$program-overlay-colors: #e6b222 #f15b67 #30c8ca #86ab41 #0094da #7c51a1 #e07e27 #7087c6;
+
+$overlay-1-transparent: rgba(201, 160, 190, 0.5);
+$overlay-2-transparent: rgba(90, 133, 168, 0.5);
+$overlay-3-transparent: rgba(124, 81, 161, 0.5);
+$overlay-4-transparent: rgba(219, 170, 155, 0.5);
+$overlay-5-transparent: rgba(124, 81, 161, 0.5);
+$overlay-6-transparent: rgba(241, 91, 103, 0.5);
+
+$light-forecolor-1: white;
+$light-background: #ebebeb;
+$very-light-background: #f7f7f7;
+$success: #00BF84;
+
+$dark-forecolor-1: #2f96ea;
+// NEW COLORS END HERE
+
+$forecolor: black;
+$textcolor: #424242;
+$textlightcolor: #888888;
+$disabletextcolor: #aeaeae;
+$required-icon-color: #f60d23;
+$correction: #00bf7c;
+$deletion: #ed1c24;
+$warning: #EA8701;
+$deletion-light: #ff4f57;
+$correction-light: #33f2af;
+$dark-gradient-shadow: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 28%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+$light-gradient-shadow: linear-gradient(0deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 28%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 255) 100%);
+$tooltip-dark-gradient: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+$button-gradient: linear-gradient(30deg, rgba(0, 163, 255, 1), rgba(255, 0, 199, 1));
+$dark-red: #C92434;
+$error-red: #DA3832;
+$light-white: #ECF8F2;
+$light-green: #3AB876;
+$light-black: #202223;
+$template-counter-bg: #f2effc;
+$mapping-bg: #BBE9E4;
+$template-list-bg: #FFDFC0;
+$certificate-content-bg: #F2A6A666;
+$layout-bg: #E7CCF3;
+$upload-bg: #3AB8764D;
+$expiry-available-box-color: #D9EFE8;
+$expiry-available-font-color: #3AB876;
+// THEME-BASED COLOR SETS (that constitute a theme)
+// All the color values should make use of the variables defined below
+$accent: 'accent';
+$accentDark: 'accentDark';
+$accentLight: 'accentLight';
+$accentMildLight: 'accentMildLight';
+$accentVeryMildLight: 'accentVeryMildLight';
+$accentVeryLight: 'accentVeryLight';
+$gradientaccent12: 'gradientaccent12';
+$accentTranslucent: 'accentTranslucent';
+$accentGradientRight: 'accentGradientRight';
+
+// Theme color sets definitions
+$disprz: ('accent': #0072bc  );
+// $disprz: ('accent': #842263 ); // Magenta from brandh
+$jazz: ('accent': #a94973 );
+$hamstech: ('accent': #e9743f );
+$naspers: ('accent': #0c6db2 );
+$mahindra: ('accent': #304268 );
+$aakash: ('accent': #0095d1 );
+$imarticus: ('accent': #035642 );
+$iems: ('accent': #656565 );
+$pomegranate: ('accent': #ee3432 );
+$angelbroking: ('accent': #0072bc );
+$bajaj: ('accent': #0077BD );
+$leaderonomics: ('accent': #0066b3 );
+$wellness: ('accent' : #ffcb05);
+$kotak: ('accent' : #ed1c23);
+$mashreq: ('accent' : #f3993e);
+$petronas: ('accent' : #00a19c);
+$motilal: ('accent' : #ffa600);
+$pwc: ('accent' : #d04a02);
+$greenply: ('accent' : #cede9f);
+$shivalikCoOper: ('accent' : #003366);
+$everest: ('accent' : #cf0000);
+$cleanJuice: ('accent' : #abc937);
+$rocheAcademy: ('accent' : #0066cc);
+$airtel: ('accent' : #FF0000);
+$bigbasket: ('accent' : #A0CD4A);
+$apollo: ('accent' : #F15A22);
+$barclayss: ('accent' : #FF9E19);
+$bajajAuto: ('accent' : #2F756D);
+$rupeek: ('accent':#ff5922);
+$kimberlyClark:('accent':#10069F);
+$digigurukool:('accent':#e1000b);
+$redington: ('accent':#006938);
+$gulfBusinessMac: ('accent': #645cc0);
+$kbzmsAcademy:('accent': #ffd300);
+$asyad: ('accent': #702082);
+$talabat: ('accent': #ff5a00);
+$isuzuMotors: ('accent': #d81e05);
+$fwdInsurance: ('accent': #e87722);
+$pidilite: ('accent': #00be6e);
+$zeta: ('accent': #47289F);
+$mediaCorp: ('accent': #410577);
+$theGlassHouse: ('accent': #2C3236);
+$nova: ('accent': #2269F6);
+$radix: ('accent': #0147F2);
+$hdfcLife: ('accent': #0067ac);
+$alfardan: ('accent': #903a8d);
+$dentex: ('accent': #0E6D84);
+$karam: ('accent': #cc2c15);
+$ey: ('accent': #2E2E38);
+$iocl: ('accent': #f37021);
+$dhabct: ('accent': #8cc43b);
+
+// Defining the theme collection (<key = theme class name>: <value = theme color set variable>)
+$themes: (
+        'disprz': $disprz,
+        'jazz': $jazz,
+        'hamstech': $hamstech,
+        'mahindra': $mahindra,
+        'naspers': $naspers, /*,'naspers1': $naspers1,'naspers2': $naspers2 */
+        'aakash': $aakash,
+        'imarticus': $imarticus,
+        'iems': $iems,
+        'pomegranate': $pomegranate,
+        'angelbroking': $angelbroking,
+        'bajaj': $bajaj,
+        'leaderonomics': $leaderonomics,
+        'wellness': $wellness,
+        'kotak': $kotak,
+        'mashreq': $mashreq,
+        'petronas': $petronas,
+        'motilal': $motilal,
+        'pwc': $pwc,
+        'greenply': $greenply,
+        'shivalikCoOper': $shivalikCoOper,
+        'everest': $everest,
+        'cleanJuice': $cleanJuice,
+        'rocheAcademy': $rocheAcademy,
+        'airtel': $airtel,
+        'bigbasket': $bigbasket,
+        'apollo': $apollo,
+        'barclayss': $barclayss,
+        'bajajAuto': $bajajAuto,
+        'rupeek': $rupeek,
+        'kimberlyClark':$kimberlyClark,
+        'digigurukool':$digigurukool,
+        'redington': $redington,
+        'gulfBusinessMac': $gulfBusinessMac,
+        'kbzmsAcademy': $kbzmsAcademy,
+        'asyad': $asyad,
+        'talabat': $talabat,
+        'isuzuMotors': $isuzuMotors,
+        'fwdInsurance': $fwdInsurance,
+        'pidilite': $pidilite,
+        'zeta': $zeta,
+        'mediaCorp': $mediaCorp,
+        'theGlassHouse': $theGlassHouse,
+        'nova': $nova,
+        'radix': $radix,
+        'hdfcLife': $hdfcLife,
+        'alfardan': $alfardan,
+        'dentex' : $dentex,
+        'karam' :$karam,
+        'ey' :$ey,
+        'iocl' :$iocl,
+        'dhabct' : $dhabct
+);
+
+// Datastructure for autogenerating theme based classes
+$themificationDataStructure: () !default;
+
+// Mixin that complies themes from $theme variables and populates the theme scss for all themes.
+@mixin themeColor($styleAttribute , $colorVariant, $prefix:() ) {
+  /* Start - IE11 fallback code*/
+  $colorValue: map-get($disprz, "accent");
+  #{$styleAttribute}: $colorValue $prefix;
+  /* End - IE11 fallback code*/
+
+  $colorValue: var(--#{$colorVariant});
+  #{$styleAttribute}: $colorValue $prefix;
+}
+
+// Mixin that adds the class selector and its property to collection that needs themification
+// Call this mixin whereever the color of the class selector will change for every themes
+@mixin themify($classSelector, $property, $colorVariable, $cssValueSuffix:"", $cssValuePrefix:"") {
+
+  /* Start - IE11 fallback code*/
+  $colorValue: map-get($disprz, "accent");
+  #{$classSelector} {
+    #{$property} : #{unquote($cssValuePrefix) + $colorValue + unquote($cssValueSuffix)};
+  }
+  /* End - IE11 fallback code*/
+
+  $colorValue: var(--#{$colorVariable});
+  #{$classSelector} {
+    #{$property} : #{unquote($cssValuePrefix) + $colorValue + unquote($cssValueSuffix)};
+  }
+}

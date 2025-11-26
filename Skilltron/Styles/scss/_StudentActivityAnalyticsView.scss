@@ -1,0 +1,36 @@
+    .student-activity-grid-ctr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 15px;
+      height: 100%;
+      .live-analytics-export-btn{
+        margin:5px;
+      }
+      .student-activity-grid-header {
+        @include themeColor(background-color, $accent);
+        height: 40px;
+        color:white;
+        .back-btn {
+          margin-top: 7px;
+          cursor: pointer;
+          color:inherit;
+        }
+      }
+
+      .student-activity-grid-title {
+        width: calc(100% - 70px);
+        margin-top: 5px;
+        @include fontLarge;
+      }
+      .search-widget {
+        .widget-title {
+          height:50px;
+        }
+        .widget-grid-ctr {
+          .widget-grid {
+            height: calc(100% - 60px) !important;
+          }
+        }
+      }
+    }

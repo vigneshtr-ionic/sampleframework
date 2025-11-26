@@ -1,0 +1,1 @@
+CREATE TRIGGER after_update AFTER UPDATE ON public.application_settings FOR EACH ROW EXECUTE FUNCTION trgafterupdateapplication_settings();

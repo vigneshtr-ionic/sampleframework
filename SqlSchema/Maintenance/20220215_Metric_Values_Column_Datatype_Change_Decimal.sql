@@ -1,0 +1,13 @@
+GO
+IF EXISTS (SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME = N'Metrics_Value')
+BEGIN
+IF COL_LENGTH('Metrics_Value', 'Metric_Target') IS NOT NULL
+BEGIN
+  ALTER TABLE Metrics_Value ALTER COLUMN Metric_Target decimal(18,2)
+END
+IF COL_LENGTH('Metrics_Value', 'Metric_Value') IS NOT NULL
+BEGIN
+ALTER TABLE Metrics_Value ALTER COLUMN Metric_Value decimal(18,2)
+END
+END
+GO

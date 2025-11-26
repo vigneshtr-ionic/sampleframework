@@ -1,0 +1,24 @@
+@include generate-keyframes("blink-animation") {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.timer-ctr {
+  @include fontHuge;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: initial;
+  height: 58px;
+  min-width: 70px;
+  color: white;
+  background-color: $action-color;
+  &.blink {
+    background: $cancellation-color;
+    @include prefix-provider("animation", blink-animation 1s steps(10, start) infinite);
+  }
+}

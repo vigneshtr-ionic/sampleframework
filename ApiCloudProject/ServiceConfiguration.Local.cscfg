@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="ApiCloudProject" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="4" osVersion="*" schemaVersion="2015-04.2.6">
+  <Role name="WebAPIService">
+    <Instances count="1" />
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.Enabled" value="true" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="Disprz" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="MIIBnQYJKoZIhvcNAQcDoIIBjjCCAYoCAQAxggFOMIIBSgIBADAyMB4xHDAaBgNVBAMME1dpbmRvd3MgQXp1cmUgVG9vbHMCECa1ERXT5MeRRNtogh07DqswDQYJKoZIhvcNAQEBBQAEggEAPzG3lhBcuEipG4GOPJOZlq3XP8BMulA0F3jHlRfKUTUmUmwoy4TCdIZb/0X46S5TZIzGnD3a5Hyr7ujk45Y4ZLaJthOFZgKPXT0Ws1oX6PzTV+sDcBVv9WlJyTKnEJfvya11fH3WQFXietGGZvtqrsX5w+6+wOXPwUUa0Xh1Nb2Toc1v5zz6CZEzhglPoFZsaCvJQ6p1io7b85hGX2f1OGSSjDQTRM65cXDpCtTko6pgfrPumKb9ZajI5vzKTYkSRAxZ7rGp7OSYk1kj1mn6o+HofdLEAzLLUSXho39TWxu6JYOHUOlLTJFLwE5ENk4nNU7fWAIUPqG4FdVxzO8hyDAzBgkqhkiG9w0BBwEwFAYIKoZIhvcNAwcECFOM7Gk9nuFvgBCQr2AD0KweKkZZTjc+WWcX" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="2020-12-31T23:59:59.0000000+05:30" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteForwarder.Enabled" value="true" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.Diagnostics.ConnectionString" value="UseDevelopmentStorage=true" />
+      <Setting name="APPINSIGHTS_INSTRUMENTATIONKEY" value="eb5e2158-5a43-4099-808f-2b095c32ad51" />
+    </ConfigurationSettings>
+    <Certificates>
+      <Certificate name="Learntron" thumbprint="A30EC235EC125F2551A31FDF1B011735EE476BF5" thumbprintAlgorithm="sha1" />
+      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="AFB00EC2DB42702052506F332029F8ADAD1E714C" thumbprintAlgorithm="sha1" />
+    </Certificates>
+  </Role>
+</ServiceConfiguration>

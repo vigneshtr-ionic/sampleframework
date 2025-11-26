@@ -1,0 +1,3 @@
+ALTER TABLE Content_Provider_Permissions
+ADD CONSTRAINT Default_ContentProviderPermissions_Id
+DEFAULT NEWSEQUENTIALID() FOR Id;

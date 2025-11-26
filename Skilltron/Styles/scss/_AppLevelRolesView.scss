@@ -1,0 +1,193 @@
+$input-manipulation-button-width: 32;
+
+.app-roles-section {
+  height: 100%;
+  .create-role-btn {
+    margin-top: 15px;
+  }
+}
+
+.app-level-roles-config-form {
+  justify-content: flex-start;
+  .input-manipulation-button {
+    height: #{$input-manipulation-button-width}px;
+    .app-icon {
+      width: #{$input-manipulation-button-width}px;
+      height: #{$input-manipulation-button-width}px;
+    }
+  }
+}
+
+.app-level-roles-list-selector {
+  ul {
+    padding: 0; // If not Edge, assuming some 40px on the left
+    li {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      @include make-dir-style-value(float, left, right);
+      /*.task-type-icon {
+        width: 50px;
+        height: 50px;
+        @include make-dir-style-value(float, left, right);
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      }
+      .task-type-description {
+        line-height: 50px;
+        @include make-dir-style-value(float, left, right);
+        .single-line {
+          display: block;
+          line-height: 25px;
+        }
+        .small-text {
+          color: $action-color;
+          @include fontSmall;
+        }
+      }
+      .file-selection-error {
+        @include make-dir-style-value(float, left, right);
+        color: $cancellation-color;
+        @include fontSmall;
+        margin-top: 5px;
+        .user-warning {
+          @include make-dir-style-value(float, left, right);
+          fill: $cancellation-color;
+          width: 22px;
+          height: 22px;
+          margin: 0 10px;
+        }
+        .error-text {
+          @include make-dir-style-value(float, left, right);
+          line-height: 22px;
+        }
+      }*/
+    }
+  }
+}
+
+.app-level-role-list {
+  .app-level-role-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-flow: row wrap;
+    .permission-level {
+      width: 100%;
+      padding-left: 41px;
+    }
+    .buzz-permission-level {
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+      padding-bottom: 10px;
+    }
+    .buzz-permission-dropdown {
+      min-width: 300px;
+      @include make-dir-style-value(float, left, right);
+      &.dropdown {
+        .Select-control {
+          border-radius: 0px;
+        }
+      }
+      &.Select--multi {
+        // max-width: 50%;
+        .Select-control {
+          border: 1px solid #2f96ea;
+        }
+        .Select-clear {
+          color: #2f96ea;
+        }
+        .Select-arrow {
+          border-color: #2f96ea transparent transparent;
+        }
+      }
+    }
+    .enabled-status {
+      @include make-dir-style-value(float, left, right);
+    }
+    .app-level-role-description {
+      @include make-dir-style-value(float, left, right);
+      width: calc(100% - (36px + 140px));
+      padding: 0 5px;
+      display: flex;
+      gap: 8px;
+    }
+  }
+}
+
+.user-search-filter-configuration {
+  justify-content: flex-start;
+  .orgnaization-meta-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-flow: row wrap;
+  }
+}
+
+.admin-view-container{
+  .detailed-view{
+    .app-level-roles-config-form{
+      .app-level-role-list{
+        margin-top:20px;
+          .category-name{
+            @include fontBoldLarge;
+          }
+
+          .sub-categorized-permissions{
+            margin:10px 0;
+
+            .sub-category{
+              display:flex;
+              flex-direction: column;
+              margin:5px 0;
+
+              .sub-category-header{
+                @include fontBoldNormal;
+              }
+
+              .sub-category-items{
+                margin:10px;
+
+                .app-level-role-item{
+                  margin:5px 0;
+                  outline:none;
+
+                  @include hover-and-active("&"){
+                    outline:none !important;
+                  }
+
+                  .app-button.icon-only{
+                    @include hover-and-active("&"){
+                      background-color:rgba(0,0,170,0.08);
+                      @include themeColor(fill, $accent);
+                    }
+
+                    .app-icon{
+                      @include themeColor(fill, $accent, !important);
+                    }
+                  }
+                }
+              }
+            }
+          }
+      }
+    }
+    
+  }
+  .search-widget {
+    &.user-admin-section {
+      .widget-grid-ctr {
+        .widget-grid {
+          .app-tooltip {
+            @include make-dir-style-attribute(left, right, 35px);
+            @include make-dir-style-attribute(right, left, auto);
+          }
+        }
+        &.no-bottom-buttons {
+          height: calc(100% - 80px - 55px) !important;
+        }
+      }
+    }
+  }
+}

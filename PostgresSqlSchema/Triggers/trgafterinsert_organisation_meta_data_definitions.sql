@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterinsert_organisation_meta_data_definitions AFTER INSERT ON public.organisation_meta_data_definitions REFERENCING NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgafterinsert_organisation_meta_data_definitions();

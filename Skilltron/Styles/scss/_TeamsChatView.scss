@@ -1,0 +1,887 @@
+.teams-view {
+
+  &.create-teams-form {
+    display: flex;
+    justify-content: center;
+    .teams-form-ctr {
+      justify-content: flex-start;
+      .input-item {
+        .team-description-input {
+          .expanding-textarea {
+            min-height: 100px;
+            border: solid 1px $light-grey;
+          }
+        }
+      }
+      .team-creation-form {
+        height: calc(100% - 60px);
+        overflow: hidden;
+        overflow-y: auto;
+      }
+    }
+  }
+
+  &.team-listing {
+    height: calc(100% - 56px) !important;
+    .team-row {
+      @include occupy-full-width;
+	    height:100%;
+      background-color:$light-forecolor-1;
+      .teams-header-ctr {
+        position: absolute;
+        top: 10px;
+        @include make-dir-style-attribute(right,left,50px);
+        display: flex;
+        .team-search {
+          display: flex;
+          align-items: center;
+          margin: 0 5px;
+          width: 250px;
+          height: 36px;
+          border-radius: 5px;
+          position: relative;
+          @include make-dir-style-attribute(margin-right,margin-left,10px);
+
+          .combined-input-box {
+            visibility: visible;
+          }
+          .loading-container {
+            border-color:$normal-grey !important;
+            border: 1px solid;
+            @include make-dir-style-attribute(border-left, border-right, none);
+            height: 36px;
+            display: flex;
+            align-items: center;
+            width: 35px;
+            justify-content: center;
+            border-radius: 0 5px 5px 0;
+            background: $light-forecolor-1;
+            .loading-spinner {
+              margin: 0 5px;
+              height: 20px;
+              width: 20px;
+            }
+          }
+
+          .combined-input-box {
+            height: 100%;
+            min-width: 85%;
+            padding: 8px 10px;
+            border-radius: 5px 0 0 5px;
+            border: solid 1px;
+            @include fontNormal;
+            border-color:$normal-grey !important;
+          }
+
+          .app-button {
+            &.search-icon {
+              width: 15%;
+              height: 100%;
+              background-color: $light-forecolor-1;
+              border-color:$normal-grey !important;
+              border-radius: 0px 5px 5px 0px;
+              @include make-dir-style-attribute(margin-left,margin-right,0 !important);
+              border: solid 1px #dedede;
+              @include make-dir-style-attribute(border-left,border-right,0);
+              padding: 0px 10px;
+              width: 35px;
+              @include hover-and-active("&") {
+                @include themeColor(background-color,$accent,!important);
+              }
+
+              .app-icon {
+                width: 15px;
+                height: 15px;
+              }
+            }
+            &.clear-icon{
+              background-color:initial;
+              padding:0;
+              width:initial;
+              @include make-dir-style-attribute(margin-left,margin-right,0);
+              position:absolute;
+              @include make-dir-style-attribute(right,left,40px);
+
+              .app-icon{
+                height:30px;
+                width:30px;
+              }
+            }
+          }
+
+        }
+        .create-team-tooltip-ctr {
+          &.increase-zindex {
+            z-index: 6;
+            .add-team-button {
+              box-shadow: 0px 0px 12px #FFFFFF;
+            }
+          }
+          &.hide-tooltip .tooltip-bubble {
+            display: none;
+          }
+          .tooltip-bubble {
+            width: 400px;
+            max-width: 400px;
+            padding: 0;
+            top: calc(100% + (30px / 2));
+            box-shadow: 0px 40px 55px -11px rgba(0,0,0,.12);
+            @include prefix-provider("transform", unset);
+            @include make-dir-style-attribute(left, right, unset);
+            @include make-dir-style-attribute(right, left, 40px);
+            &:after {
+              @include make-dir-style-attribute(right, left, 15px);
+              @include make-dir-style-attribute(left, right, unset);
+              background: #F5E4FC;
+            }
+            .tooltip-message {
+              padding: 0;
+            }
+          }
+          .create-team-coachmark {
+            .coachmark-header {
+              height: 150px;
+              .poster-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                -o-object-fit: center;
+                -o-object-position: center;
+              }
+              .close-button {
+                background: rgba(0,0,0,.6);
+                box-shadow: 0px 40px 55px -11px rgba(0,0,0,.12);
+                border-radius: 21px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                @include make-dir-style-attribute(right, left, -38px);
+                .app-icon {
+                  width: 12px;
+                  height: 12px;
+                  fill: #fff;
+                }
+              }
+            }
+            .coachmark-body {
+              text-transform: none;
+              padding: 20px 20px 0;
+              .heading {
+                @include fontBoldLarge;
+                @include themeColor(color, $accent);
+                margin: 0 0 8px;
+              }
+              .description {
+                @include fontNormal;
+                color: $forecolor;
+              }
+            }
+            .coachmark-footer {
+              padding: 10px 15px 15px;
+              @include make-dir-style-value("text-align", right, left);
+              .app-button {
+                border-radius: 8px;
+                padding: 3px 15px !important;
+                min-height: 40px;
+                min-width: 84px;
+              }
+            }
+          }
+        }
+      }
+      .search-filter-facets-container {
+        height: 100%;
+        @include make-dir-style-attribute(border-right, border-left, 1px solid $light-grey);
+        @include make-dir-style-attribute(paddding-left,paddding-right,0);
+        .filter-heading {
+          display:none;
+        }
+        .filter-option {
+          display: none;
+        }
+        .selectable-filter {
+          display:flex;
+        }
+        .filter-name{
+          padding: 10px;
+          @include fontBoldNormal;
+        }
+      }
+      .module-search-results-container {
+        height: 100%;
+      }
+    }
+    overflow: auto;
+    .create-team-coachmark-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 5;
+    }
+    .panel-header .panel-header-text {
+      height: 45px !important;
+    }
+    .back-button {
+      border: 0px;
+      height: 26px;
+      background-color: transparent !important;
+      padding: 0 !important;
+      margin: 0 30px;
+      @include hover-and-active('&') {
+        @include themeColor(color, $accentLight);
+        .app-icon {
+          @include themeColor(fill, $accentLight, !important);
+        }
+      }
+      .app-icon {
+        height: 15px;
+        margin-top: 10px;
+        transform: rotate(180deg);
+      }
+    }
+    .empty-teams {
+      height: 50%;
+      padding: 0 200px;
+      min-height: 310px;
+      .summary-text {
+        color: #57676c;
+        @include fontBoldSmall;
+      }
+      .app-icon {
+        fill: #57676c !important;
+        height: 90px;
+      }
+      &.single-view {
+        height: calc(100% - 65px);
+      }
+    }
+    .panel-header {
+      background-color: #fff !important;
+      .panel-header-text {
+        display: flex;
+        align-items: center;
+        border-bottom: solid 1px $normal-grey;
+        .panel-heading-text {
+          flex: 1;
+          .team-heading {
+            @include fontBoldMedium;
+          }
+        }
+      }
+      .add-team-button {
+        @include themeColor(background-color, $accent);
+        border-width: 0;
+        // position: absolute;
+        box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.12);
+        color: #fff;
+        padding: 0 15px;
+        // transform: translateY(calc(-100% - 10px));
+        @include fontBoldNormal;
+        // @include make-dir-style-attribute(right, left, 0);
+
+      }
+    }
+    .team-panel-ctr {
+      height: 100% !important;
+      .team-listing-container {
+        background-color: #fff !important;
+        .team-list {
+          & > div:first-child {
+            max-width: initial;
+            display: flex;
+            justify-content: flex-start;
+            flex-direction: row;
+            flex-wrap: wrap !important;
+            overflow: auto;
+            .team-item {
+              width: 250px !important;
+              height: 310px !important;
+              justify-content: flex-start;
+              border: solid 1px $very-light-grey;
+              flex-shrink: 0;
+              top: 0;
+              position: relative;
+              margin: 10px 10px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              background-color: white;
+              @include hover-and-active("&"){
+                box-shadow: -1px 2px 10px 0px lightgrey;
+              }
+              .team-title {
+                @include fontBoldMedium;
+                @include make-line-clamp(1);
+                margin: 0 5px;
+              }
+
+              .team-description {
+                @include fontSmall;
+                @include make-line-clamp(2);
+                margin: 5px;
+              }
+              .team-image {
+                width: 100%;
+                height: 190px;
+                object-fit: cover;
+              }
+              .join-now-overlay {
+                justify-content: center;
+                position: absolute;
+                top: 0;
+                color: white;
+                height: 190px;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.65);
+                display: flex;
+                align-items: center;
+                flex-direction: column;
+                .overlay-content {
+                  .app-button {
+                    @include themeColor(background-color,$accent,!important);
+                  }
+                }
+              }
+              .team-disable-overlay{
+                .positive-button{
+                  @include themeColor(background-color,$accent,!important);
+                  @include hover-and-active("&") {
+                    @include themeColor(background-color,$accentLight,!important);
+                  }
+                }
+              }
+              .tag-container {
+                position: absolute;
+                @include make-dir-style-attribute(right, left, 5px);
+                margin: 10px 0;
+                max-width: 100%;
+                background-color: $action-color;
+                border: none;
+                .tag-text {
+                  color: $light-forecolor-1;
+                }
+              }
+              .team-member-holder {
+                position: absolute;
+                background: #fff;
+                width: 100%;
+                bottom: 0;
+                @include make-dir-style-attribute(left, right, 0);
+                text-align: center;
+                height: 120px;
+              }
+              .team-member-info {
+                width: 100%;
+                margin: 5px 0;
+                padding:0 5px;
+                overflow: hidden;
+                .member-icon {
+                }
+                
+                .button-container {
+                  @include make-dir-style-value(float, right,left );
+                  
+                }
+
+                .member-count-container{
+                  display:flex;
+                  align-items:center;
+                  @include make-dir-style-value(float, left,right);
+                }
+                .team-member-count {
+                  @include fontMedium;
+                  display:inline-block;
+                  margin: 0 5px;
+                }
+              }
+              
+              &.disable-team {
+                color: $text-grey-1;
+                border-color: $light-grey;
+                .team-image-div {
+                  opacity: 0.6;
+                }
+
+                .ribbon-text {
+                  @include make-dir-style-attribute(left, right, -23px);
+                  top: 18px;
+                  width: 108px;
+                  @include fontNormal;
+                }
+              }
+            }
+
+          }
+        }
+      }
+    }
+  }
+
+  &.view-team {
+		height:100%;
+		background: $light-forecolor-1;
+      .bread-crumb {
+		    background-color: #f0f0f0;
+        .source{
+          height: 30px;
+          .input-item{
+            display: flex;
+            position: relative;
+            margin: 0px!important;
+            height: 100%;
+            .required-field-icon{
+              width: 8px;
+              height: 8px;
+              vertical-align: top;
+            }
+          }
+          &.non-editable{
+            height: unset !important;
+          }
+        }
+        .expanding-textarea{
+          background-color: transparent;
+          max-width:100%;
+        }
+        .pencil-button-icon{
+          .app-icon{
+            fill:black!important;
+          }
+          @include hover-and-active("&") {
+            background-color:  transparent!important;
+            .app-icon{
+              fill:black!important;
+            }
+          }
+        }
+    }
+    .team-listing-ctr {
+      height: calc(100% - 80px);
+      .team-user-listing,.user-import-selection{
+        height: calc(100% - 50px) !important;
+        &.import-users{
+          position: relative;
+        }
+      }
+      .team-listing-wrapper {
+        height: calc(100% - 50px);
+        &.buzz-view{
+            height:90%!important;
+        }
+        .buzz-view-container{
+          width:750px;
+          margin:10px auto;
+        }
+        .search-widget{
+          .widget-title{
+            display: none;
+          }
+          .widget-grid-ctr {
+            .widget-grid {
+              padding: 0px !important;
+            }
+            .header-row{
+              .more-button-hdr-ctr{
+                width: 30px;;
+              }
+            }
+          }
+          .rendering-rows-ctr {
+            position: absolute;
+            width: 100%;
+            z-index: 2;
+            background-color: #fff;
+            opacity:0.7;
+          }
+        }
+        .empty-user-list{
+          .summary-text {
+            color: #57676c;
+            @include fontBoldSmall;
+          }
+        }
+        .empty-data-view-ctr {
+          height: calc(100% - 36px);
+        }
+      }
+      .requested-member-container {
+        height: calc(100% - 35px);
+        .invitation-header{
+          @include fontBoldNormal;
+          margin:5px 0px;
+        }
+        .teams-user-list {
+          .user-with-action {
+            width: 33%;
+            align-items: center;
+            .user-listing-item {
+              width: calc(100% - 36px - 36px);
+            }
+          }
+        }
+      }
+      .teams-user-list {
+        .user-listing-item {
+          width: 33%;
+          height: 80px;
+          .user-metadata, .user-role {
+            color: black;
+          }
+          .user-delete-btn {
+            .app-icon {
+              fill: $cancellation-color;
+            }
+            @include hover-and-active("&") {
+              background-color: $cancellation-color;
+              .app-icon {
+                fill: white;
+              }
+            }
+          }
+          @include hover-and-active("&") {
+            background-color: $light-background;
+          }
+        }
+      }
+      .team-user-invite-ctr {
+        display: flex;
+        flex-direction: row;
+        margin: 12px 0;
+        position: relative;
+        .members-search-bar{
+          flex:50%;
+          border:1px solid $dark-grey;
+          border-radius: 5px;
+          display: flex;
+          position: relative;
+          box-sizing: border-box;
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          @include make-dir-style-attribute(padding-left, padding-right, 5px);
+          input{
+            width:90%;
+            border:none;
+            height:25px;
+            margin:4px 0px;
+          }
+          .search-members{
+            position: absolute;
+            top:10px;
+            cursor: pointer;
+            @include make-dir-style-attribute(right, left, 0px);
+            .app-icon{
+              fill:$dark-grey;
+            }
+          }
+          .clear-search{
+            position:absolute;
+            top:10px;
+            cursor:pointer;
+            @include make-dir-style-attribute(right,left,40px);
+            .app-icon{
+                height:15px;
+                width:10px;
+                fill:$very-dark-grey;
+            }
+          }
+        }
+        .button-container {
+          .team-expandable-button-container {
+            height: auto;
+            position: relative;
+            cursor: pointer;
+
+            .setting-overlay {
+              background-color: rgba(0, 0, 0, 0.5) !important;
+            }
+
+            .three-dots-icon {
+              transform: rotate(90deg);
+            }
+
+            .options-container {
+              position: absolute;
+              @include make-dir-style-attribute(margin-left, margin-right, -140px);
+              top: 35px;
+              z-index: 101;
+
+              .list-group-item {
+                width: 170px;
+                text-align: left;
+                padding: 10px !important;
+                @include fontSemiboldNormal;
+
+                @include hover-and-active("&") {
+                  @include themeColor(background-color, $accent, !important);
+                  color: $light-forecolor-1;
+                }
+
+                &.read-only {
+                  color: $disabletextcolor !important;
+                  cursor: default !important;
+                  pointer-events: none;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .teams-scroll-ctr{
+        height: calc(100% - 65px) !important;
+      }
+
+      .add-user-bg {
+        width: 500px;
+        border-radius: 5px;
+        background-color: $light-forecolor-1;
+        margin : 0 auto;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        color: black;
+        padding: 40px 30px 30px 30px;
+        .heading {
+          margin-bottom: 10px;
+          display: flex;
+          align-items: center;
+          @include make-dir-style-value(text-align, left, right);
+          @include fontBoldNormal;
+          .app-icon {
+            width: 90px;
+            fill: $cancellation-color;
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          }
+        }
+        .buttons-ctr {
+          display: flex;
+          width: 100%;
+          justify-content: center;
+          .app-button {
+            width: 86px;
+            height: 36px;
+          }
+        }
+      }
+
+      .user-listing-container {
+        .search-container {
+          width: 100%;
+          height: 35px;
+          display: flex;
+          flex-direction: row;
+          .user-listing-search-input {
+            flex: 1;
+            @include fontMedium;
+            border: solid 1px $border-light-color;
+            padding: 5px;
+            border-radius: 5px;
+          }
+          .clear-search {
+            position: absolute;
+            @include make-dir-style-attribute(right, left, 20px);
+            cursor: pointer;
+          }
+        }
+      }
+
+      .import-btn-container{
+        @include make-dir-style-attribute(margin-right,margin-left,10px);
+      }
+
+      .reload-btn {
+        @include make-dir-style-attribute(margin-left,margin-right,10px);
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        .app-icon {
+          width: 25px;
+          height: 25px;
+        }
+
+        &.disabled {
+          cursor: not-allowed;
+        }
+      }
+
+      .user-import-selection {
+        height: 100%;
+        box-shadow : 0px 15px 48px -16px #adadad;
+        .header-ctr{
+          display: flex;
+          .header {
+            position: absolute;
+            top: 30px;
+            @include fontBoldMedium;
+            @include make-dir-style-attribute(left,right,30px);
+          }
+          .toast-container{
+            max-width: 500px;
+            position: absolute;
+            top: 12px !important;
+            @include fontBoldNormal;
+            &.warning{
+              background-color: #fff9eb!important;
+            }
+          }
+        }
+      }
+      .search-widget {
+        height: calc(100% - 140px);
+        .widget-grid-ctr {
+          height: 100% !important;
+        }
+        .widget-title {
+          visibility: hidden;
+        }
+      }
+    }
+
+    .teams-form-ctr {
+		  height: calc(100% - 80px);
+      justify-content: flex-start;
+      @include make-dir-style-attribute(border-right, border-left, solid 1px $dark-grey);
+      .team-card-container{
+        width: 70%;
+        display:flex;
+        flex-direction: column;
+        margin:20px auto;
+        height: auto;
+        box-shadow: 0 0 7.4px 0.6px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        border: solid 1px #d7d7d7;
+        color: $textcolor;
+        .input-item{
+          margin:0px!important;
+        }
+        .team-members-count{
+          padding: 15px 10px 10px;
+          .member-text{
+            @include make-dir-style-attribute(padding-left,padding-right,5px);
+          }
+        }
+        .team-description{
+          padding-left: 10px;
+          .pencil-button-icon{
+            .app-icon{
+              fill:black;
+            }
+            @include hover-and-active("&") {
+              background-color:  transparent!important;
+              .app-icon{
+                fill:black!important;
+              }
+            }
+          }
+        }
+        .team-buttons{
+            .button-container{
+                .app-button{
+                    width:90%;
+                }
+            }
+        }
+        .input-item {
+          display: flex;
+          flex-shrink: 0;
+          position: relative;
+          .image-selector-ctr {
+            flex: 1;
+          }
+          &.team-name-input {
+            .expanding-textarea {
+              width: calc(100% - 36px);
+            }
+
+            &.bold-team-name {
+              @include fontBoldNormal;
+            }
+          }
+          &.editable-expanding-textarea {
+            .edit-image-button-container {
+              margin: 0 5px;
+              display: flex;
+              position:absolute;
+              @include make-dir-style-attribute(right,left,-65px);
+            }
+            .done-button-icon {
+              .app-icon {
+                fill: $action-color;
+              }
+            }
+            .close-button-icon {
+              .app-icon {
+                fill: $cancellation-color;
+              }
+            }
+          }
+          .team-description-input {
+            .expanding-textarea { 
+              min-height: 100px;
+              border: solid 1px $light-grey;
+            }
+          }
+          .team-image {
+            width: 100%;
+            height: 175px;
+            border-radius: 5px;
+            .slick-image {
+              width: 100%;
+              height: 100%;
+              border-radius: 5px 5px 0 0;
+              object-fit: cover;
+            }
+          }
+          .edit-button{
+            position: absolute;
+            @include make-dir-style-attribute(right,left,15px);
+            top:15px;
+            .app-icon{
+              fill:black;
+              border-radius: 50%;
+              background-color: white;
+            }
+            @include hover-and-active("&") {
+               .app-icon{
+                background-color: white!important;
+                fill:black!important; 
+               }
+            }
+          }
+        }
+        .input-label-item {
+          @include fontBoldNormal;
+          flex-shrink: 0;
+          &:first-child {
+            margin-top: 15px;
+          }
+        }
+
+        .button-container {
+          .request-status-message {
+            @include fontBoldMedium;
+            margin: 10px 0;
+          }
+          .app-button {
+            margin: 5px 10px;
+          }
+        }
+      }
+    }
+  }
+  .leave-team-alert{
+    margin:0 auto;
+  }
+  &.user-groups-view{
+    overflow: hidden !important;
+  }
+}
+.team-beta-tag{
+  @include make-dir-style-attribute(margin-left,margin-right,5px);
+}

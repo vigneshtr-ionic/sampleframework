@@ -1,0 +1,2 @@
+update  Constants_Email_Types set Email_Placeholders = 'trainerName,journeyName,journeyDescription,learnerName,isAllAtOnce,journeyDuration,modulesTerminology,isRigid,moduleTerminology,moduleList,name,skillName,moduleType,skillTerminology,journeyTerminology,journeyUrl' where Email_Type_Id = 52
+GO

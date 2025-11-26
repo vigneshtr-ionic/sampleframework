@@ -1,0 +1,38 @@
+.starRating {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px auto;
+
+  .cursor-default{
+    cursor: pointer;
+  }
+
+  .star {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: 3.8px;
+    border: none;
+    outline: none;
+
+    svg {
+      transition: all 0.2s ease;
+    }
+
+    &:active {
+      svg {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  .starColor {
+    fill: #feaf39;
+  }
+  
+  .defaultColor {
+    fill: #d8d8d8;
+  }
+}

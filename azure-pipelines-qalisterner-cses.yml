@@ -1,0 +1,95 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- none
+
+variables:
+  solution: '**\CS-ES-QAListener.sln'
+
+pool:
+  #name: QA-Pools
+  vmImage: windows-latest
+
+steps:
+  - checkout: self
+
+
+  - task: NuGetCommand@2
+    displayName: 'NuGet restore Solution'
+    inputs:
+      restoreSolution: '**\CS-ES-QAListener.sln'
+      feedsToUse: config
+      nugetConfigPath: Nuget.config
+      externalFeedCredentials: 'DisprzFeatureTracker_New'
+  
+  
+  - task: VSBuild@1
+    displayName: "Build Solution"
+    inputs:
+      solution: '**\CS-ES-QAListener.sln'
+      msbuildArgs: '/t:Publish /p:DeployOnBuild=true /p:AutomatedBuild=True  /p:TargetProfile=Cloud /p:PublishDir=%SYSTEM_DEFAULTWORKINGDIRECTORY%/Debug/publish'
+      configuration: 'QA_NonInteractive'
+
+  - task: CopyFiles@2
+    displayName: "Copy Files"
+    inputs:
+      SourceFolder: 'CS-ES-QAListerner/%SYSTEM_DEFAULTWORKINGDIRECTORY%/Debug/publish'
+      Contents: '**'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+  - task: CopyFiles@2
+    displayName: "Copy CSdef"
+    inputs:
+      SourceFolder: 'CS-ES-QAListerner'
+      Contents: '*.csdef'
+      TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+  
+  
+  - task: AzureFileCopy@5
+    inputs:
+      SourcePath: '$(Build.ArtifactStagingDirectory)\*'        # you can set $(Build.ArtifactsStagingDirectory) as Build part for output of the MSBuild.
+      azureSubscription: 'QA-Monolith-Deployments'                                     # the name of service connector
+      Destination: 'AzureBlob'
+      storage: $(stg_account)                                    # variable stg_account
+      ContainerName: $(stg_container)                            # variable stg_container
+      BlobPrefix: $(stg_prefix)                                  # variable stg prefix is $[format('{0:yyyyMMddHHmm}', pipeline.startTime)]
+      AdditionalArgumentsForBlobCopy: '--recursive'              # recursively copy the files in this directory
+  
+# Generate temp SAS token for 5 mins
+
+  - task: AzurePowerShell@5
+    inputs:
+      azureSubscription: 'QAListener'
+
+      ScriptType: 'InlineScript'
+      Inline: |
+        $account_name = ${env:STG_ACCOUNT}
+                $account_key = ${env:STG_KEY}
+                $context = New-AzStorageContext -StorageAccountName $account_name -StorageAccountKey $account_key
+                $sas = New-AzStorageAccountSASToken -Service Blob -ResourceType Service,Container,Object -Permission "rl" -ExpiryTime (Get-Date).AddMinutes(5) -Context $context
+                $cspkg = ${env:URL_CSPKG} +'?'+ $sas
+                $cscfg = ${env:URL_CSCFG} + '?' + $sas
+                Write-Host $cspkg
+                Write-Host $cscfg
+                Write-Host ("##vso[task.setvariable variable=cspkg]$cspkg")             # output $cspkg in PowerShell to global variable cspkg
+                Write-Host ("##vso[task.setvariable variable=cscfg]$cscfg")             # output $cscfg in PowerShell to global variable cscfg
+      azurePowerShellVersion: 'LatestVersion'
+
+#Azure Resource Manager template deployment
+  - task: AzureResourceManagerTemplateDeployment@3                               
+    inputs:
+      deploymentScope: 'Resource Group'                                           # resource group level deployment
+      azureResourceManagerConnection: 'QAListener'                                         # the name of service connector
+      subscriptionId: '78acaca4-00d0-4059-8edd-a22ac9a5a6f2'                                                         # subscription id of the service connector
+      action: 'Create Or Update Resource Group'
+      resourceGroupName: 'QA-Listener'                                                                               
+      location: 'Central India'
+      templateLocation: 'URL of the file'
+      csmFileLink: 'https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/DevOps/Template/CS-ES-QA-Listener.template.json'
+      csmParametersFileLink: 'https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/DevOps/Template/QA-Listener.parameter.json'
+      overrideParameters: '-packageSasUri $(cspkg) -configurationSasUri $(cscfg) -cloudServiceName cses-qa-listener -deploymentLabel deploy$(stg_prefix)' # overwrite some parameters of template.
+      deploymentMode: 'Incremental'

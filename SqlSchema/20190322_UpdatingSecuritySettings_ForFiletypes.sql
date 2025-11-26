@@ -1,0 +1,1 @@
+update Application_Settings set Setting_Value = JSON_MODIFY(Setting_Value,'$.allowedFileTypes',JSON_QUERY('{"Buzz":[],"Activity":[],"UserProfile":[],"Flash":[],"Assignment":[],"Import":[]}')) where Setting_Id = 41

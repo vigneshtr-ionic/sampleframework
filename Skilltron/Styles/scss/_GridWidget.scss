@@ -1,0 +1,103 @@
+@include themify(".grid-widget .header-row", "border-top-color", $accent, " !important");
+@include themify(".grid-widget .header-row", "border-bottom-color", $accent, " !important");
+@include themify(".grid-widget .header-row .row-item", "color", $accent);
+
+$grid-header-row-height: 40;
+.grid-widget {
+  .header-row {
+    border-bottom: solid 1px;
+    line-height: 25px;
+    width: 100%;
+    @include center-content-inside-div;
+    height: initial;
+    min-height: #{$grid-header-row-height}px;
+    flex-direction: row;
+    align-items: center;
+    @include make-dir-style-value(float, left, right);
+    @include prefix-provider(user-select, none);
+    .header-text {
+      @include make-dir-style-value(float, left, right);
+      line-height: 25px;
+      padding-top: 5px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .row-item {
+      &.text-center {
+        .header-text {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: row;
+          width: 100%;
+        }
+      }
+    }
+    .sortable-header-text {
+      @include make-dir-style-value(float, left, right);
+      @include make-dir-style-attribute(padding-right, padding-left, 10px);
+    }
+    .sortable-icon {
+      @include make-dir-style-value(float, left, right);
+      height: 25px;
+    }
+    .sort-asc-disabled,
+    .sort-desc,
+    .sort-asc {
+      width: 25px;
+      height: 25px;
+    }
+
+    .sort-asc-disabled {
+      fill: $dark-grey;
+      opacity: 0.5;
+    }
+    .sort-asc-disabled,
+    .sort-asc {
+      transform: rotate(90deg);
+    }
+    .sort-desc {
+      transform: rotate(-90deg);
+    }
+  }
+  .header-row {
+    border-top: solid 1px;
+  }
+  .row-item {
+    padding: 0 5px;
+  }
+  .widget-grid-ctr {
+    height: 100%;
+  }
+  .widget-grid {
+    padding: 0; // If not Edge, assuming some 40px on the left
+    height: calc(100% - #{$grid-header-row-height}px);
+    width: 100%;
+    position: relative;
+    overflow: auto;
+    @include make-dir-style-value(float, left, right);
+
+    .data-row {
+      @include make-dir-style-value(float, left, right);
+      @include make-dir-style-value(text-align, left, right);
+      width: 100%;
+      min-height: #{$grid-header-row-height}px;
+      line-height: 30px;
+      border-bottom: solid 1px $light-grey;
+      .row-item {
+        &.clickable-item {
+          // color: $dark-forecolor-1 !important;
+          @include themeColor(color, $accentLight);
+          cursor: pointer;
+          text-decoration: underline;
+          @include hover-and-active("&") {
+            @include themeColor(color, $accentLight);
+          }
+        }
+        &.greyout {
+          color: $dark-grey;
+        }
+      }
+    }
+  }
+}

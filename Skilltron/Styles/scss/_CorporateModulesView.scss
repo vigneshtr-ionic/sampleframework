@@ -1,0 +1,936 @@
+.modules-container.items-under-skill{
+    background-color:rgba(0,0,0,0.03);
+}
+
+.search-results-content{
+    .modules-section{
+        .new-corp-module-item-container.non-clickable{
+            cursor:auto !important;
+        }
+    }
+}
+
+.corp-panel-header{
+    .moderate-btn-container{
+        margin-right: 10px;
+    }
+}
+
+.corp-skill-panel-container{
+    .corp-panel-header{
+        .moderate-btn-container{
+            margin:0 5px;
+        }
+    }
+    .modules-list{
+        display: flex;
+        justify-content: left;
+        flex-wrap: wrap;
+        flex-basis: 100%;
+        width: 100%;
+        padding-bottom: 85px;
+        align-items: center;
+    }
+}
+
+.local-overlay {
+    &.module-journey-map-overlay{
+        position: fixed;
+        .module-journey-map-popup{
+            margin: auto;
+            padding: 0px;
+            width: 430px;
+            .box-content{
+                .message{
+                    padding: 0px;
+                    @include make-dir-style-value(text-align, left, right);
+                    color: rgba(0, 0, 0, 0.65);
+                    .journey-list-msg{
+                        .popup-header{
+                            padding: 12px 16px;
+                            background: linear-gradient(to left, rgba(255,0,0,0), var(--accentMildLight));
+                        }
+                        .popup-content{
+                            @include fontNormal;
+                            padding: 20px 16px 5px;
+                            .end-msg{
+                                padding-top: 15px;
+                            }
+                            .download-link{
+                                text-decoration: underline;
+                                cursor: pointer;
+                                @include themeColor(color, $accent);
+                                &.disabled{
+                                    cursor: initial;
+                                    color: rgba(0, 0, 0, 0.65);
+                                }
+                            }
+                            .message-list{
+                                .message-item{
+                                    margin: 5px;
+                                }
+                                .message-confirmation{
+                                    margin: 15px 5px 5px;
+                                }
+                            }
+                            .ojt-status-contect{
+                                margin-top: 15px;
+                                display: flex;
+                                align-items: center;
+                                .ojt-status{
+                                    display: flex;
+                                    align-items: center;
+                                    @include make-dir-style-attribute(margin-left, margin-right, 5px);
+                                    .info-icon{
+                                        width: 20px;
+                                        height: 15px;
+                                        @include make-dir-style-attribute(margin-right, margin-left, 3px);
+                                    }
+                                    .status-indicator{
+                                        width: 7px;
+                                        height: 7px;
+                                        border-radius: 10px;
+                                        @include make-dir-style-attribute(margin-right, margin-left, 3px);
+                                        &.not-started{
+                                            background-color: #7F7F7F;
+                                        }
+                                        &.in-progress{
+                                            background-color: #F6A609;
+                                        }
+                                        &.observation{
+                                            background-color: #42C1B6;
+                                        }
+                                        &.concluded{
+                                            background-color: #98CE50;
+                                        }
+                                        &.ready-reattempt{
+                                            background-color: #A241A0;
+                                        }
+                                        &.await-reattempt{
+                                            background-color: #DA3832;
+                                        }
+                                        &.completed{
+                                            background-color: #3AB876
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } 
+                }
+                .buttons-container{
+                    justify-content: end;
+                    .submit-btn, .cancel-btn{
+                        border-radius: 4px;
+                    }
+                }
+            }
+        }
+    }
+}
+.new-corp-module-item-container{
+    width:236px;
+    height:310px;
+    padding: 10px;
+    position:relative;
+    background-color:white;
+    margin:5px 8px;
+    // height:180px;
+    color:$textcolor;
+    &.active-module{
+        border:2px solid;
+        @include themeColor(border-color,$accent);
+    }
+    &.active-module::after{
+        content: " ";
+        width: 0;
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 45%);
+        bottom: -13px;
+        border-top: 12px solid;
+        border-right: 12px solid transparent;
+        border-left: 12px solid transparent;
+        @include themeColor(border-top-color,$accent);
+    }
+    .module-desc{
+        margin:5px;
+
+        .module-title-container{
+            @include fontBoldMedium;
+            @include make-line-clamp(2);
+            width:90%;
+            @include make-dir-style-value(text-align, left, right);
+        }
+
+       .module-author-name{
+            @include make-line-clamp(2);
+            word-break: break-all;
+        }
+
+        .module-description{
+            max-height:64px;
+            padding:5px 0;
+            @include make-line-clamp(3);
+            &.mooc-desc{
+                height:160px;
+                @include make-line-clamp(8);
+            }
+        }
+        .module-content-data{
+            margin-top:10px;
+        }
+
+        .eq-height-div{
+            height:38px;
+        }
+
+        .module-type-container{
+            display:flex;
+            align-items: center;
+            @include fontNormal;
+            .type-icon{
+                fill: darkgrey;
+                // margin-right: 5px;
+                @include make-dir-style-attribute(margin-right,margin-left,5px);
+                width:25px;
+                height:25px;
+            }
+
+            .type-icon.icon-class-room{
+                width:20px;
+                height:20px;
+            }
+        }
+
+        .activity-data{
+            color:darkgrey;
+            padding:3px;
+            height:160px;
+            @include fontSmall;
+
+
+        }
+        .activity-data-sub{
+            display:flex;
+            align-items:center;
+            padding:5px 0;
+
+            .activity-icon{
+                height:15px;
+                width:15px;
+                @include make-dir-style-attribute(margin-right,margin-left,10px);
+            }
+        }
+
+        .tags-container{
+            height:30px;
+            text-transform: capitalize;
+           .type-tag{
+            display:flex;
+               margin:5px 0;
+           }
+        }
+    }
+    .expansion-icon-container{
+        display: flex;
+        align-items: center;
+        background: rgba(0,0,0,0.03);
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        @include make-dir-style-attribute(left,right,0);
+        border-radius: 0 0 5px 5px;
+        justify-content: center;
+    }
+    @include hover-and-active("&"){
+        // height:340px;
+        transition: height 0.25s linear;
+    }
+
+}
+
+.new-corp-module-item-container-with-image{
+    position:relative;
+    background-color:white;
+    width:238px;
+    height:310px;
+    margin:5px 8px;
+    &.active-module{
+        border:2px solid;
+        @include themeColor(border-color,$accent);
+    }
+    &.active-module::after{
+        content: " ";
+        width: 0;
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 45%);
+        bottom: -13px;
+        border-top: 12px solid;
+        border-right: 12px solid transparent;
+        border-left: 12px solid transparent;
+        @include themeColor(border-top-color,$accent);
+    }
+
+    .retiring-tag {
+        position: absolute;
+        z-index: 2;
+        @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 4px);
+        @include make-dir-style-attribute(border-bottom-right-radius, border-bottom-left-radius,10px);
+        background-color: #F6A609;
+        top: 0;
+        @include make-dir-style-attribute(left, right, 0px);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 6px;
+        @include fontTiny;
+        color: white;
+        box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, 0.2);
+        
+    
+        .retired-icon {
+          width: 14px;
+          height: 14px;
+        }
+        
+        &.retired {
+          background-color: #DA3832;
+        }
+    
+      }
+
+    .img-container{
+        height:177px;
+        width:100%;
+        position:relative;
+
+        .module-state{
+            position:absolute;
+            bottom:10px;
+            @include make-dir-style-attribute(left,right,10px);
+            color:white;
+
+            padding: 1px 15px;
+            border-radius: 10px;
+            @include fontSmall;
+            &.draft {
+                background-color:$themeNeutral-2;
+            }
+            &.concluded {
+                background-color:$action-color;
+            }
+        }
+        .go1-module { // Copying same CSS as .new-corp-module-item-item .artifact-info
+            position: absolute;
+            background: $light-gradient-shadow; // Since Logo is dark, Applying Light Gradient Shadow
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            z-index: 1;
+            @include make-dir-style-attribute(padding-left, padding-right, 8px);
+            padding-bottom: 8px;
+            .go1-logo {
+                width: 44px;
+                height: 30px;
+                background-image: url(https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/ModuleCourseTypes/go1_logo.svg);
+                background-size: cover;
+            }
+            &.logo-on-top {
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 28%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+                .module-mooc-image {
+                    position: absolute;
+                    right: 10px;
+                    top: 10px;
+                    max-height: 20px;
+                }
+            }
+        }
+    }
+
+    .module-content{
+        padding:10px;
+        height: 133px;
+        display:flex;
+        flex-direction: column;
+        position: relative;
+        .module-title-container{
+            min-height:45px;
+            height:45px;
+            @include make-dir-style-value(text-align, left, right);
+        }
+
+        .activity-data-sub{
+            display:flex;
+            align-items:center;
+            padding:5px 5px;
+            @include fontSmall;
+            @include make-dir-style-attribute(margin-right,margin-left,auto);
+            .activity-icon{
+                height:20px;
+                width:20px;
+                // margin-right: 3px;
+                min-height: 20px;
+                min-width: 20px;
+                @include make-dir-style-attribute(margin-right,margin-left,3px);
+            }
+            &.due-date{
+                @include fontBoldTiny;
+                .item-content{
+                    @include make-dir-style-attribute(margin-left,margin-right,5px);
+
+                }
+            }
+        }
+        .module-type-container{
+            height:35px;
+            align-self:baseline;
+            display:flex;
+            align-items: center;
+            width:100%;
+            .module-type{
+                @include fontSmall;
+                max-width: 90%;
+            }
+        }
+        .activity-name-match {
+            @include make-line-clamp(2);
+            .name-label {
+                @include fontBoldSmall;
+            }
+            .name-text {
+                @include fontSmall;
+                word-break: break-word;
+            }
+        }
+        .module-mooc-image {
+            align-self: flex-end;
+            max-height: 40px;
+            max-width: 100%;
+        }
+
+        .tags-container{
+            align-self: baseline;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            margin-top:10px;
+            text-transform: capitalize;
+            max-width:100%;
+        }
+
+        .options-button-container{
+            @include make-dir-style-attribute(margin-left,margin-right,initial);
+            position: absolute;
+            bottom:5px;
+            right: 5px;
+        }
+        .due-date-module-icon-container {
+            display: flex;
+            width: 100%;
+        }
+    }
+    .read-only-overlay{
+        height:177px;
+        border-radius:5px 5px 0 0;
+    }
+}
+
+//Below css for enabling transition when hovered
+  .corp-card-transition-container, .corp-module-transition-container, .corp-journey-transition-container{
+      //transition: 0.5s linear;
+      //position: relative;
+      width:238px;
+      height:310px; // Update the height in getListItemParams() in ListWithFilterHelper.js if this is changed
+      .flip-card-inner{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+        -moz-backface-visibility: hidden;
+      }
+
+      @include hover-and-active("&"){
+          .flip-card-inner{
+            transform: rotateY(-180deg);
+            transition: transform 0.5s cubic-bezier(0,0,0.3,1);
+            transition-delay:0.5s;
+            will-change:transform;
+          }
+      }
+
+      .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .flip-card-front{
+          z-index:2;
+      }
+
+      .flip-card-back{
+        transform: rotateY(180deg);
+        z-index:1;
+        transition: transform 0s;
+        will-change:transform;
+		.button-container {
+			position:absolute;
+			@include make-dir-style-attribute(right,left,0px);
+			bottom:0px;
+		}
+      }
+    .corp-module-d-none{
+        display: none;
+    }
+
+    .options-button-container{
+		@include make-dir-style-value(text-align,right,left);
+        position: absolute;
+		@include make-dir-style-attribute(left,right,200px);
+        top: 12px;
+        height:50px;
+        cursor: pointer;
+        .three-dots-icon{
+            transform:rotate(90deg);
+        }
+    }
+
+    .options-button-container:focus{
+        outline:none;
+    }
+
+    .options-list {
+        width:100px;
+        position: absolute;
+        z-index: 999;
+		@include make-dir-style-attribute(right,left,0);
+        @include fontBoldNormal;
+        @include themeColor(color,$accent);
+        border-radius: 5px;
+        background-color: #ffffff;
+        box-shadow: 0px 0px 10px 4px rgba(0,0,0,0.4) !important;
+        @include make-dir-style-value(text-align,left,right);
+        .option-item {
+            margin: 0;
+            height: 38px;
+            max-width: 100px;
+            border-radius: 5px 5px 0 0;
+            padding: 10px 15px;
+            border: 0;
+            @include hover-and-active("&"){
+                cursor: pointer;
+                @include themeColor(background-color,$accent);
+                color:white;
+            }
+            &.disabled {
+                color: $disable-color !important;
+                background-color: transparent !important;
+            }
+        }
+    }
+    .option-item:not(:first-child) {
+        border-top: 1px solid lightgrey;
+        border-radius:0;
+    }
+
+    &.corp-skill-transition-card-container{
+        .flip-card-inner{
+            .flip-card-back{
+                padding:5px;
+            }
+        }
+    }
+
+  }
+  .corp-card-transition-container {
+      &.skill-card {
+          .flip-card-inner {
+              border: 1px solid;
+              @include themeColor(border-color, $accent);
+              border-top-left-radius: 5px;
+              border-top-right-radius: 5px;
+          }
+      }
+  }
+
+
+
+  .corp-module-transition-container,.corp-card-transition-container:focus{
+    outline:none;
+}
+
+  .new-corp-modules-listing,.modules-list{
+    .corp-module-card-container{
+        position: relative;
+        .module-migration-view{
+            position:fixed;
+            z-index:102;
+            text-align: initial; // To avoid effect of text-center on localized-overlay-container
+            .view-container{
+                width: 500px;
+                margin: 0 auto;
+                border-radius: 10px;
+                background-color: white;
+                color: black;
+                position: relative;
+                padding: 0 10px;
+                height: 450px;
+                display: flex;
+                flex-direction: column;
+
+                .close-popup{
+                    position: absolute;
+                    top: 0;
+                    z-index: 1;
+                    @include make-dir-style-attribute(right,left,0);
+                }
+
+                .journey-planner-header{
+                    display: flex;
+                    align-items: center;
+                    padding: 10px 0 0 10px;
+                    .journey-planner-icon{
+                        width: 60px;
+                        height: 60px;
+                    }
+
+                    .title{
+                        @include fontBoldLarge;
+                    }
+                }
+                .class-room-wrapper{
+                     .migration-warning {
+                        display: flex;
+                        column-gap: 12px;
+                        background: #fdf1f5;
+                        padding: 10px;
+                        border-radius: 8px;
+                        align-items: center;
+                        svg {
+                            width: 40px;
+                            height: 40px;
+                        }
+                        }
+                }
+
+                .notify-options{
+                    padding: 25px 10px;
+                    height: calc(100% - 116px);
+
+                    .batch-option{
+                        display: flex;
+                        align-items: center;
+                        padding: 15px 0;
+                        border-bottom: 1px solid #eef1f2;
+
+                        .invite-preference-description{
+                            display: flex;
+                            align-items: center;
+                            width: calc(100% - 40px);
+
+                            .app-button,.import-btn-container{
+								@include make-dir-style-attribute(margin-left,margin-right,auto);
+                            }
+                        }
+                    }
+                }
+
+                .button-container{
+                    margin: 10px 0;
+                }
+
+                .data-input-form{
+                    height:70%;
+
+                    .top-container{
+                        flex: 1;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        &.dropdown-container{
+                            justify-content: flex-start;
+                            display: block;
+                        }
+
+                        .input-item{
+                            display: flex;
+                            align-items: center;
+
+                            .input-label-item{
+                                margin:0 10px;
+                                @include fontBoldLarge;
+                            }
+                        }
+                    }
+                }
+            }
+            &.local-overlay {
+                &.module-notify-view {
+                    padding: 30px;
+                    .participants-invite-selection {
+                        background-color: $light-forecolor-1;
+                        &.search-widget {
+                            .widget-title {
+                                color: $textcolor;
+                            }
+                            .widget-scroll-container {
+                                .widget-grid-ctr {
+                                    height: 100% !important;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .copied-transient-message{
+            top: 290px;
+            position: absolute;
+            @include make-dir-style-attribute(left,right,30px);
+            @include fontBoldNormal;
+        }
+
+    }
+
+  }
+
+.local-overlay {
+    .corp-user-confirm-box {
+        &.default-confirm-box {
+            .buttons-container {
+                .app-button {
+                    &.deletion-button {
+                        background-color: #7314ad !important;
+                        @include themeColor(background-color, $accent, !important);
+                        @include themeColor(border-color, $accent, !important);
+                        @include hover-and-active("&") {
+                            @include themeColor(background-color, $accentLight, !important);
+                            @include themeColor(border-color, $accentLight, !important);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/*
+    Below css is for disabling hover effect on module card item
+*/
+.corp-module-transition-container{
+    @include hover-and-active("&"){
+        .disable-card-transition{
+            transform:none;
+            transition: none;
+            will-change: auto;
+        }
+    }
+}
+
+ //For module expanded view
+// .corp-module-descriptive-view{
+//     width:98%;
+//     height:300px;
+//     border-radius:5px;
+//     box-shadow: 0 0 7.4px 0.6px rgba(0, 0, 0, 0.08);
+//     background:#fff;
+//     margin:10px 8px;
+
+//     .left-card-content{
+//         margin-top:10px;
+//         @include make-dir-style-attribute(padding-left,padding-right,0);
+//         .img-options-container{
+//             .img-container{
+//                 height:50%;
+//                 .slick-image{
+//                     width:100%;
+//                     height:auto;
+//                     border-radius:5px;
+//                 }
+//             }
+
+
+//             .options-list{
+//                 height:50%;
+//                 width:100%;
+//                 padding-top:25px;
+//                 .desc-option-item{
+//                     .icon-with-label{
+//                         display:flex;
+//                         align-items: center;
+//                         height:35px;
+//                         padding:2px 10px;
+//                         cursor: pointer;
+
+//                         .app-icon{
+//                             height:25px;
+//                             width:25px;
+//                             @include make-dir-style-attribute(margin-right,margin-left,10px);
+//                         }
+
+//                         @include hover-and-active("&"){
+//                             @include themeColor(background,$accent);
+//                             border-radius:15px;
+//                             color:white;
+//                             .app-icon{
+//                                 fill:white;
+//                             }
+//                         }
+//                     }
+
+//                     &.disabled{
+//                         pointer-events: none;
+//                         opacity:0.5;
+//                     }
+//                 }
+//             }
+//         }
+//         .module-details-container{
+//             .module-name{
+//                 @include fontBoldNormal;
+//                 @include make-line-clamp(2);
+//             }
+//             .module-description{
+//                 height:115px;
+//                 @include make-line-clamp(6);
+//             }
+//             .module-type{
+//                 @include fit-content(max-width);
+//                 height:24px;
+//                 .tag-text{
+//                     @include fontNormal;
+//                 }
+//                 margin:10px 0;
+//             }
+//             .module-detail-icon-text{
+//                 display:flex;
+//                 align-items:center;
+//                 height:30px;
+//                 margin:5px 0;
+//                 .app-icon{
+//                     width:20px;
+//                     height:20px;
+//                     @include make-dir-style-attribute(margin-right,margin-left,5px);
+//                 }
+//             }
+//         }
+//     }
+//     .right-card-content{
+//         margin-top:10px;
+//         .module-tabs{
+//             display: flex;
+//             align-items: center;
+//             justify-content: space-between;
+
+//             .module-tab{
+//                 @include themeColor(color,$textcolor);
+//                 @include fontBoldNormal;
+//                 opacity:0.5;
+//                 cursor: pointer;
+//                 &.active{
+//                     opacity:1;
+//                 }
+//             }
+//         }
+//         .module-tab-content{
+//             margin:20px 0;
+//             height:210px;
+//             .activity-progress{
+//                 display: flex;
+//                 align-items: center;
+//                 justify-content: space-between;
+
+//                 .activity-info{
+//                     display:flex;
+//                     align-items: center;
+//                     width:40%;
+//                     .app-icon{
+//                         @include make-dir-style-attribute(margin-right,margin-left,5px);
+//                     }
+
+//                 }
+
+//                 .activity-progress-bar{
+//                     width:56%;
+//                     @include make-dir-style-attribute(padding-right,padding-left,4%);
+//                     .progress-line{
+//                         svg{
+//                             height:10px;
+//                             border-radius:10px;
+//                         }
+//                         .progressbar-text{
+//                             display:none;
+//                         }
+//                     }
+//                 }
+//             }
+
+//             .remedial-cards-listing{
+//                 display:flex;
+//                 flex-wrap:nowrap;
+//                 align-items: center;
+//                 .remedial-card{
+//                     width: 157px;
+//                     height: 190px;
+//                     box-shadow: 0 0 7.4px 0.6px rgba(0, 0, 0, 0.08);
+//                     border-radius: 5px;
+//                     margin: 5px;
+
+//                     .img-container{
+//                         width:157px;
+//                         height:100px;
+//                         .slick-image{
+//                             width:100%;
+//                             height:100%;
+//                         }
+//                     }
+//                     .remedial-content-container{
+//                         padding:0 5px;
+//                         .module-name{
+//                             @include fontBoldSmall;
+//                             @include overflow-ellipsis;
+//                         }
+//                         .remedial-tag{
+//                             height:15px;
+//                             margin:2px 0;
+//                             @include fit-content(max-width);
+//                             @include fontSmall;
+//                         }
+//                         .due-date{
+//                             @include fontBoldTiny;
+//                             margin:5px 0;
+//                             .icon-with-label{
+//                                 display:flex;
+//                                 align-items: center;
+//                                 .app-icon{
+//                                     width:10px;
+//                                     height:10px;
+//                                     @include make-dir-style-attribute(margin-right,margin-left,3px);
+//                                 }
+//                             }
+//                         }
+//                     }
+
+//                 }
+//             }
+//         }
+//     }
+//     .right-end-content{
+//         margin-top:10px;
+//         @include make-dir-style-value(text-align,right,left);
+//         .desc-close-icon{
+//             cursor: pointer;
+//             fill:red;
+//         }
+//     }
+
+// }

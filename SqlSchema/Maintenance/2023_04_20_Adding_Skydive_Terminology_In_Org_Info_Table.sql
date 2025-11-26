@@ -1,0 +1,2 @@
+EXEC UTIL_CheckAndAddNewTerminology @TermIdentifier = 'term_ojt', @TermConfig = '{"itemIdentifier": "term_ojt","itemName": "Skydive","singularForm": "Skydive","pluralForm": "Skydives","examples": ["On-The-Job-Training"]}'
+GO

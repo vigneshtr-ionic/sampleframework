@@ -1,0 +1,46 @@
+.search-container-ctr {
+      width: 300px;
+      @include make-dir-style-attribute(margin-right, margin-left, 16px);
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 6px;
+      .search-form {
+        .search-container {
+          padding: 8px 14px;
+          display: flex;
+          align-items: center;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          .search-icon {
+            width: 20px;
+            height: 20px;
+            fill: rgba(0, 0, 0, 0.4);
+          }
+          .search-input {
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+            background-color: transparent;
+            color: #333;
+            border: none;
+            outline: 0;
+            padding: 0;
+          }
+          .clear-search {
+            width: 22px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1px;
+            cursor: pointer;
+            svg {
+              width: 10px;
+              height: 10px;
+              fill: rgba(0, 0, 0, 0.4)
+            }
+            @include hover-and-active("&") {
+              background-color: #ccc;
+              border-radius: 50%;
+            }
+          }
+        }
+      }
+    }

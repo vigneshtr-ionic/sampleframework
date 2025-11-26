@@ -1,0 +1,1 @@
+CREATE NONCLUSTERED INDEX [nci_wi_Notifications_225F0A15528F977AFD2CDA4FB187D9E9] ON [dbo].[Notifications] ([User_Id]) INCLUDE ([Dismissed_On], [Entity_Id], [Event_Data], [Event_Type], [Global_Row_id], [Is_Dismissed], [Updated_On]) WITH (ONLINE = ON)

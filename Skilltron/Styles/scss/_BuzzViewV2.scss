@@ -1,0 +1,32 @@
+.dashboard-right-pane.my-buzz-widget.new-buzz-widget {
+    .all-buzz-container {
+        height: 90% !important;
+        .buzz-view-container{
+            width: 100% !important;
+            background-color: white !important;
+            .buzz-home-container.my-buzz-posts-view {
+                background-color: white !important;
+            }
+            .buzz-feed-list-container {
+                column-count: unset !important;
+                --webkit-column-count: unset !important;
+                height: calc(100% - 50px) !important;
+            }
+            .buzzpost-feeds-listing {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                gap: 15px;
+                overflow-y: auto;
+                height: 100%;
+                background-image: url("../../Images/LearnerLanding/BuzzPostBgImg.svg");
+                .buzzpost-feed-dashboard {
+                    width: 387px !important;
+                    .buzz-row-item {
+                        border-radius: 16px;
+                    }
+                }
+            }
+        }
+    } 
+}

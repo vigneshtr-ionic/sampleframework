@@ -1,0 +1,597 @@
+.learner-landing-my-skills-fetching-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.learner-landing-my-skills-fetching-message .center-message {
+    position: relative;
+}
+
+.my-new-skill-item-ctr {
+    display: flex;
+}
+
+.my-new-skill-item-ctr .description-ctr {
+    height: 100% !important;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    width: 250px !important;
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .description-ctr {
+    padding-right: 15px;
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .description-ctr {
+    padding-left: 15px;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    transition: all 0.25s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 10px 0 10px;
+    margin-bottom: 12px;
+}
+
+html.disprz .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #9abdd0;
+}
+
+html.jazz .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #34c8c6;
+}
+
+html.hamstech .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #c7e3ea;
+}
+
+html.mahindra .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #9abdd0;
+}
+
+html.naspers .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #B0B0B0;
+}
+
+html.aakash .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #888;
+}
+
+html.imarticus .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #769AAD;
+}
+
+html.iems .my-new-skill-item-ctr .description-ctr .program-description-ctr {
+    background-color: #fae5a8;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .pointer {
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    position: absolute;
+    display: none;
+    transition: all 0.5s;
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .description-ctr .program-description-ctr .pointer {
+    border-right: 10px solid #d1d1d1;
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .description-ctr .program-description-ctr .pointer {
+    border-left: 10px solid #d1d1d1;
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .description-ctr .program-description-ctr .pointer {
+    left: calc(100% + 5px);
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .description-ctr .program-description-ctr .pointer {
+    right: calc(100% + 5px);
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.show-description .program-description {
+    padding: 10px;
+    height: auto;
+    transform: scale3d(1, 1, 1);
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.active {
+    cursor: default;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.active .pointer {
+    display: block;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    color: #fff;
+}
+
+html.disprz .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #304268;
+}
+
+html.jazz .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #a94973;
+}
+
+html.hamstech .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #e9743f;
+}
+
+html.mahindra .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #304268;
+}
+
+html.naspers .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #0c6db2;
+}
+
+html.aakash .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #0095d1;
+}
+
+html.imarticus .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #035642;
+}
+
+html.iems .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr {
+    background-color: #656565;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    fill: #fff;
+}
+
+html.disprz .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #304268;
+}
+
+html.jazz .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #a94973;
+}
+
+html.hamstech .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #e9743f;
+}
+
+html.mahindra .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #304268;
+}
+
+html.naspers .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #0c6db2;
+}
+
+html.aakash .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #0095d1;
+}
+
+html.imarticus .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #035642;
+}
+
+html.iems .my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr .app-icon {
+    background-color: #656565;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr.active .program-name-ctr hr {
+    border-color: #fff;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr {
+    height: 75px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.25s;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 0 10px 0 10px;
+    background-color: #f1f0f1;
+    color: #727376;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr hr {
+    border-color: #727376 !important;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .app-icon {
+    fill: #727376;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .program-name {
+    padding: 5px;
+    height: calc(100% - 36px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr {
+    position: relative;
+    width: 80%;
+    cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+    .my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr:hover hr {
+        border-color: #999 !important;
+    }
+
+    .my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr:hover .app-icon {
+        fill: #999;
+    }
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr:active hr {
+    border-color: #999 !important;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr:active .app-icon {
+    fill: #999;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr hr {
+    margin: 8px 0;
+    transition: all 0.25s;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-name-ctr .description-trigger-ctr .app-icon {
+    position: absolute;
+    transition: all 0.25s;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 30px;
+    background-color: #f1f0f1;
+}
+
+.my-new-skill-item-ctr .description-ctr .program-description-ctr .program-description {
+    padding: 0px;
+    height: 0px;
+    transition: all 0.25s;
+    transform: scale3d(1, 0, 1);
+    font-family: "SFUIText-Bold";
+    font-size: 12px;
+}
+
+.my-new-skill-item-ctr .skills-new-list-view {
+    position: sticky;
+    top: 40px;
+    display: flex;
+    align-content: flex-start;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.My-new-Skills-Listing-View-ctr {
+    position: relative;
+}
+
+.My-new-Skills-Listing-View-ctr .heading {
+    padding: 10px 0;
+    position: sticky;
+    top: 0px;
+    width: calc(100% - 20px) !important;
+    background-color: #fff;
+    z-index: 1;
+}
+
+.My-new-Skills-Listing-View-ctr .skill-type-dropdown-ctr {
+    position: absolute;
+    top: -48px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 2;
+    width: 100%;
+}
+
+.My-new-Skills-Listing-View-ctr .skill-type-dropdown-ctr .Select {
+    width: 250px;
+}
+
+.My-new-Skills-Listing-View-ctr .skill-type-dropdown-ctr .Select-control {
+    background-color: transparent;
+    border-width: 0 0 1px 0;
+}
+
+.My-new-Skills-Listing-View-ctr .skill-type-dropdown-ctr .Select-value {
+    color: #fff;
+}
+
+.My-new-Skills-Listing-View-ctr .skill-type-dropdown-ctr .Select-clear-zone {
+    display: none;
+}
+
+.My-new-Skills-Listing-View-ctr .heading span {
+    color: #777;
+    font-family: "SFUIText-Regular";
+    font-size: 14px;
+}
+
+.my-new-skill-item-ctr .skill-list-ctr {
+    width: calc(100% - 250px);
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .skill-list-ctr {
+    border-left: 1px solid #d1d1d1 !important;
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .skill-list-ctr {
+    border-right: 1px solid #d1d1d1 !important;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element {
+    margin: 12px;
+    display: flex;
+    cursor: pointer;
+    flex-direction: column;
+    width: 200px;
+    height: 160px;
+    border-radius: 10px;
+    min-height: 50px;
+    box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+    transition: all 0.25s;
+    color: #8a8b8d;
+}
+
+@media (min-width: 1200px) {
+    .my-new-skill-item-ctr .learner-new-skill-listing-element:hover {
+        box-shadow: 0 2px 20px 3px rgba(0, 0, 0, 0.14);
+    }
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element:active {
+    box-shadow: 0 2px 20px 3px rgba(0, 0, 0, 0.14);
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .competency-ctr {
+    font-family: "SFUIText-Regular";
+    font-size: 12px;
+    display: flex;
+    padding: 5px 0 0 0;
+    align-content: center;
+    justify-content: center;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name {
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    color: #fff;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-with-bg {
+    background-size: cover;
+    background-position: center;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-with-bg-overlay {
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, .5);
+    border-radius: 5px 5px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name-overlay {
+    padding: 0 20px;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr {
+    position: absolute;
+    left: 0px;
+    top: 0px;
+}
+
+@media (min-width: 1200px) {
+    .my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr:hover .description-ctr {
+        display: block;
+    }
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr:active .description-ctr {
+    display: block;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr .app-icon {
+    top: 5px;
+    fill: #fff;
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr .app-icon {
+    right: 5px;
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr .app-icon {
+    left: 5px;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-name .description-tooltip-ctr .description-ctr {
+    top: 25px;
+    display: none;
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #fff;
+    border: 1px solid #efefef;
+    color: #8a8b8d;
+    font-family: "SFUIText-Regular";
+    font-size: 12px;
+    width: 200px !important;
+    left: 0px;
+    max-height: 115px !important;
+    overflow: auto;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr .module-count-ctr {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: "SFUIText-Regular";
+    font-size: 12px;
+}
+
+html[dir="ltr"] .my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr .module-count-ctr {
+    border-right: 1px solid #efefef !important;
+}
+
+html[dir="rtl"] .my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr .module-count-ctr {
+    border-left: 1px solid #efefef !important;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr .module-count-ctr .app-icon {
+    height: 20px;
+    margin-bottom: 5px;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-info-ctr .completion-percentage-ctr {
+    font-family: "SFUIText-Regular";
+    font-size: 12px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-self-enrolled .ribbon-box {
+    top: -2px;
+}
+
+html[dir="ltr"] .skill-self-enrolled .ribbon-box {
+    left: -2px;
+}
+
+html[dir="rtl"] .skill-self-enrolled .ribbon-box {
+    right: -2px;
+}
+
+.skill-self-enrolled .ribbon-text {
+    top: 22px;
+    width: 111px;
+}
+
+html[dir="ltr"] .skill-self-enrolled .ribbon-text {
+    left: -22px;
+}
+
+html[dir="rtl"] .skill-self-enrolled .ribbon-text {
+    right: -22px;
+}
+
+/* Hiding explore more link on Learning Progress widget */
+.corporate-learner-landing-page .landing-page-tab-switcher .tab-item.learner-explore-tab {
+    display: none;
+}
+
+.corporate-learner-landing-page .widget-container.my-development-plan-widget .development-journey-container .edit-journey-btn.journey-reopen-button {
+    display: none;
+}
+
+.corporate-learner-landing-page .widget-container.my-learning-analytics-widget .my-learning-analytics-container .item-container .item-details-container .explore-more-btn,
+.top-bar-container .collapsible-top-bar .user-profile-dropdown-container .Select-menu-outer .Select-option .logout,
+.user-profile-form-container .user-view .password .view-password,
+.journey-view .journey-step .search-header,
+.journey-view .journey-step .explore-preview-container .recommended-module-container .banner-container .form-container {
+    display: none;
+}
+
+/* Allowing update of public and private docs on user profile */
+.user-profile-form-container .user-profile-form.user-view .profile-docs-section,
+.user-profile-form-container .user-form-button-container.user-view .profile-save-button {
+    display: initial !important;
+}
+
+.user-profile-form-container .user-profile-form.user-view .password.disabled-element {
+    visibility: hidden;
+}
+
+/* Help video  icon on widgets - white */
+.my-journey-view-container .widget-container .widget-top-bar-container .widget-top-bar-heading .help-video .widget-help .app-icon {
+    fill: white;
+}
+
+/* Ordering filter section elements per Mahindra needs on Search and Journeys */
+.recommended-module-container .recommended-modules .filter-options-container .skill-filters-ctr-level-1 {
+    order: 1;
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .skill-filters-ctr-level-2 {
+    order: 2;
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .module-type-filters-ctr {
+    order: 3;
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .module-date-filters-ctr {
+    order: 4;
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .module-tag1-filters-ctr {
+    order: 5
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .skill-filters-ctr-level-0 {
+    order: 6
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .module-tag2-filters-ctr {
+    order: 7
+}
+
+.recommended-module-container .recommended-modules .filter-options-container .module-udf-filters-ctr,
+.recommended-module-container .recommended-modules .filter-options-container .program-filters-ctr {
+    display: none;
+}
+
+.journey-view .journey-step .recommended-module-container .recommended-modules .filter-options-container .skill-filters-ctr-level-0 {
+    display: none;
+}
+
+.journey-view.trainer-journey .journey-step .recommended-module-container .recommended-modules .filter-options-container .skill-filters-ctr-level-0 {
+    display: block;
+}
+
+.classroom-survey-container .survey-question-list .question-row .editable {
+    display: none;
+}
+
+.classroom-survey-container .survey-question-list .question-row .check-box, .classroom-survey-container .survey-question-list .question-row .edit-btn, .classroom-survey-container .survey-question-list .question-row .del-btn {
+    pointer-events: none;
+    cursor: none;
+    opacity: 0.5;
+}
+
+/*Learner Landing Page - Chrome 56 Support*/
+.chrome-56-support .corporate-learner-landing-page .my-journey-view-container .widget-container.my-leaderboard-widget, .chrome-56-support .corporate-learner-landing-page .my-journey-view-container .widget-container.my-skills-widget{
+    min-height: 600px !important;
+}
+
+/*Learner Landing Page - Edge 14&15 Support*/
+.edge-support .corporate-learner-landing-page .my-journey-view-container .widget-container.my-leaderboard-widget, .edge-support .corporate-learner-landing-page .my-journey-view-container .widget-container.my-skills-widget{
+    min-height: 600px !important;
+}

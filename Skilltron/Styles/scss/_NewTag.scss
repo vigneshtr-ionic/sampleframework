@@ -1,0 +1,18 @@
+.new-tag {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+    width: 36px;
+    border-radius: 20px;
+    padding: 2px 4px;
+    background-color: #50AC8E;
+    cursor: default;
+
+    .new-tag-text {
+        color: #ffffff;
+        display: inline-flex;
+        align-self: baseline;
+        @include fontSmall;
+    }
+}

@@ -1,0 +1,28 @@
+.infoicon-tooltip {
+    display: flex;
+    align-self: center;
+
+    .infoicon-tooltip-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .tooltip-bubble {
+        padding: 3px 10px;
+        box-shadow: none;
+        background-color: $forecolor;
+        border-radius: 10px;
+        z-index: 200;
+
+        &:after {
+            background-color: $forecolor;
+            box-shadow: none;
+        }
+
+        .tooltip-message {
+            color: $light-forecolor-1;
+            @include fontNormal;
+            @include make-dir-style-value(text-align, left, right);
+        }
+    }
+}

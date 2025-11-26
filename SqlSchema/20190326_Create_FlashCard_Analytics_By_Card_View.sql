@@ -1,0 +1,51 @@
+/****** Object:  View [dbo].[FlashCard_Analytics_By_Card_View]    Script Date: 26-03-2019 19:45:45 ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [dbo].[FlashCard_Analytics_By_Card_View] AS      
+
+SELECT  fp.Card_Number,
+		fp.Card_Type,
+		COUNT(la.User_Id) Viewed_By_Count,
+		SUM(ISNULL(la.Time_Spent, 0)) / IIF(COUNT(la.User_Id) = 0, 1, COUNT(la.User_Id)) Avg_Time_Spent,
+		SUM(CAST(JSON_VALUE(qr.User_Response_MetaData, '$.score') as bigint)) / IIF(COUNT(la.User_Id) = 0, 1, COUNT(la.User_Id)) Avg_Score,
+		fp.FlashCard_Activity_Id Activity_Id
+FROM 
+(
+	SELECT  (ROW_NUMBER() OVER (PARTITION BY FlashCard_Activity_Id ORDER BY Page_Sequence)) Card_Number,
+		FlashCard_Activity_Id,
+		CASE
+		WHEN ISJSON(Page_MetaData) = 1  AND JSON_VALUE(Page_MetaData, '$.isQuizTemplate') = 'true' THEN
+			'Question Card'
+		ELSE 
+			'Flash Card'
+		END as Card_Type,
+		Page_MetaData
+	FROM FlashCard_Activity_Pages
+) fp
+LEFT JOIN (
+	SELECT	[KEY] + 1 Card_Number, 
+			MAX(CAST(ISNULL(Value, 0) AS bigint)) Time_Spent,
+			a.Activity_Id,
+			la.User_Id
+	FROM Learner_Activity_Analytics la
+	INNER JOIN Activities a on a.Activity_Id = la.Activity_Id
+	CROSS APPLY
+	OPENJSON(Meta_Data, '$')
+	WHERE ISJSON(Meta_Data) = 1
+	and a.Activity_Type_Id = 12
+	GROUP BY [KEY], a.Activity_Id, la.User_Id
+) la on la.Card_Number = fp.Card_Number and la.Activity_ID = fp.FlashCard_Activity_Id 
+LEFT JOIN Question_Collection qc 
+	on	qc.Question_Context_Id = la.Activity_ID 
+	and qc.Question_Context_Type = 3
+	and JSON_VALUE(IIF(fp.Page_MetaData <> '', fp.Page_MetaData, null), '$.questionId') = qc.Question_Id
+LEFT JOIN Question_User_Responses qr on qc.Question_Id = qr.Question_Id and qr.User_Id = la.User_Id
+GROUP BY fp.FlashCard_Activity_Id, fp.Card_Number, fp.Card_Type
+
+GO
+
+

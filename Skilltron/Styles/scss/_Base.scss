@@ -1,0 +1,282 @@
+@use "sass:map";
+
+// Variables
+$caption-normal-bg-color: rgb(78, 172, 221);
+$caption-slightly-light-bg-color: rgb(157, 210, 236);
+$caption-light-bg-color: rgb(237, 247, 252);
+
+$component-bg-color: #FFF;
+
+$top-bar-height: 56; // includes top bar in collapsed mode only
+$xs-top-bar-height: 60;
+$content-panel-header-height: 40;
+$app-button-height: 36;
+
+// Images / Sprites
+
+$icons-sprite-file: url(../../Images/SpriteIcons.png);
+
+$icons-live-dashboard-sprite-file: url(../../Images/22_live_dashboard_sprite.png);
+
+// Functions
+
+// Device size mixins - Edit these carefully
+
+@mixin media-xs-devices {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
+
+@mixin media-xs-devices-landscape {
+  @media (max-width: 767px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+@mixin media-sm-devices {
+  @media (min-width: 768px) and (max-width: 991px) {
+    @content;
+  }
+}
+
+@mixin media-md-devices {
+  @media (min-width: 992px) and (max-width: 1199px) {
+    @content;
+  }
+}
+
+@mixin media-lg-devices {
+  @media (min-width: 1200px) {
+    @content;
+  }
+}
+
+@mixin media-lg-devices-down {
+  @media (max-width: 1440px) {
+    @content;
+  }
+}
+
+/*
+@mixin media-lg-devices-only {
+  @media (min-width: 1200px) and (max-width:1440px) {
+    @content;
+  }
+}
+
+@mixin media-ulg-devices {
+  @media (min-width: 1441px) { // ultra-large devices
+    @content;
+  }
+}
+*/
+
+@mixin media-sm-devices-up {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin media-md-devices-up {
+  @media (min-width: 992px) {
+    @content;
+  }
+}
+
+@mixin media-sm-devices-down {
+  @media (max-width: 991px) {
+    @content;
+  }
+}
+
+@mixin media-md-devices-down {
+  @media (max-width: 1199px) {
+    @content;
+  }
+}
+
+@mixin portrait-with-keyboard { // Possible approximation for Android chrome with keyboard up in portrait mode
+  //May be used for future reference -> mediaQuery - device-aspect-ratio: 1/0.9 instead of Height and Width
+  //Setting height of 450px to look well on Android devices with higher pixel density.
+  @media screen and (max-height: 450px) and (max-width: 450px) {
+    @content;
+  }
+}
+
+@mixin landscape-tablet-with-keyboard { // Possible approximation for Android chrome with keyboard up in portrait mode
+  @media screen and (max-height: 350px) and (min-width: 768px) and (max-width: 1199px) {
+    @content;
+  }
+}
+
+@mixin touch-devices {
+  @include media-md-devices-down {
+    @content;
+  }
+}
+
+@mixin not-touch-devices {
+  @include media-lg-devices {
+    @content;
+  }
+}
+
+@mixin hover-and-active($classSelector) {
+  @include not-touch-devices {
+    #{unquote($classSelector)}:hover {
+      @content
+    }
+  }
+  #{unquote($classSelector)}:active {
+    @content
+  }
+}
+
+/* Media Print query CSS */
+
+@mixin media-print {
+  @media print {
+    @content;
+  }
+}
+
+// Based on the idea presented here:
+// https://hacks.mozilla.org/2015/09/building-rtl-aware-web-apps-and-websites-part-1/
+@mixin dir-ltr {
+  html[dir="ltr"] & {
+    @content;
+  }
+}
+
+@mixin dir-rtl {
+  html[dir="rtl"] & {
+    @content;
+  }
+}
+
+@mixin make-dir-style-value($styleAttribute, $ltrAttributeValue, $rtlAttributeValue) {
+  @include dir-ltr {
+    #{$styleAttribute}: #{$ltrAttributeValue};
+  }
+  @include dir-rtl {
+    #{$styleAttribute}: #{$rtlAttributeValue};
+  }
+}
+
+@mixin make-dir-style-attribute($ltrStyleAttribute, $rtlStyleAttribute, $attributeValue) {
+  @include dir-ltr {
+    #{$ltrStyleAttribute}: #{$attributeValue};
+  }
+  @include dir-rtl {
+    #{$rtlStyleAttribute}: #{$attributeValue};
+  }
+}
+
+@mixin make-bootstrap-grid-styles-rtl($colStyle) {
+  @for $i from 1 through 12 {
+    .col-#{$colStyle}-#{$i} {
+      @include make-dir-style-value(float, right, left);
+    }
+    .col-#{$colStyle}-offset-#{$i} {
+      margin-left: initial;
+      margin-right: #{(100 * $i / 12) + "%"};
+    }
+  }
+}
+
+@mixin make-line-clamp($lineCount) {
+  display: -webkit-box;
+  -webkit-line-clamp: #{$lineCount};
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin input-placeholder{
+  ::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    @content;
+  }
+  ::-moz-placeholder { /* Firefox 19+ */
+    @content;
+  }
+}
+
+@mixin disable-element{
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@mixin no-pointer-events {
+  pointer-events: none !important;
+}
+
+@mixin media-ipad-device {
+  @media only screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin assign-font-family($ltrFontFamily, $rtlFontFamily) {
+  @include dir-ltr {
+    font-family: #{$ltrFontFamily};
+  }
+  @include dir-rtl {
+    font-family: #{$rtlFontFamily};
+  }
+}
+
+@mixin flex($justify-content: flex-start, $align-items: stretch, $direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify-content;
+  align-items: $align-items;
+}
+
+
+/**
+ * Map Deep Get Function
+ * =====================
+ * This function retrieves a value from a nested map structure based on provided keys.
+ * It iterates through the keys to navigate the nested structure and returns the final value.
+ *
+ * @param {Map} $map - The nested map structure
+ * @param {String} $keys... - Keys to navigate the nested map
+ * @return {Any} - The value retrieved from the nested map
+ * @example map-deep-get($map, "key1", "key2", "key3");
+ */
+@function map-deep-get($map, $keys...) {
+ $val: $map;
+ @each $key in $keys {
+   $val: map.get($val, $key);
+ }
+ @return $val;
+}
+
+@mixin table-rounded($radius: 8px) {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  th, td {
+    border: 1px solid #b8b8b8;
+  }
+
+  thead tr:first-child {
+    th:first-child {
+      border-start-start-radius: $radius;
+    }
+
+    th:last-child {
+      border-start-end-radius: $radius;
+    }
+  }
+
+  tbody tr:last-child {
+    td:first-child {
+      border-end-start-radius: $radius;
+    }
+
+    td:last-child {
+      border-end-end-radius: $radius;
+    }
+  }
+}

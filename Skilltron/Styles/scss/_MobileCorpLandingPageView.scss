@@ -1,0 +1,120 @@
+// TODO: Check and Remove these styles, if not used
+.corp-landing-screen, .mobile-landing-screen {
+  .info-section {
+    @include center-content-inside-div;
+    align-items: center;
+    &.skills-section {
+      // background-color: $dark-background-2;
+      @include themeColor(background-color, $accent);
+    }
+    &.buzz-section {
+      // background-color: $dark-background-1;
+      @include themeColor(background-color, $accentDark);
+    }
+    .app-icon {
+      width: 100px;
+      height: 100px;
+      fill: $normal-grey;
+    }
+  }
+  .summary-text {
+    color: $normal-grey;
+    padding: 20px;
+    @include mobile-fontLarge;
+    text-align: center;
+  }
+}
+
+.mobile-landing-screen {
+  .buzz-home-container .buzz-feed-list-container {
+    padding-top: 0;
+  }
+
+  .mobile-tab-item {
+    @include media-xs-devices {
+      height: 100% !important;
+      padding: 0 0 70px 0;
+    } 
+
+    &.courses-view{
+      .skill-panel-container{
+        
+        .skill-list{
+          padding-bottom:50px;
+          margin-top: -18px;
+          padding-top: 18px;
+        }
+      }
+    }
+  }
+
+  @include media-sm-devices-down {
+    .mobile-tab-item {
+      height: calc(100% - 40px);
+    }
+    .landing-page-tab {
+      .tab-item {
+        border: none;
+        &.skill {
+          @include themeColor(background-color, $accent);
+          // background-color: $dark-background-2;
+        }
+        &.buzz {
+          @include themeColor(background-color, $accent);
+          // background-color: $dark-background-1;
+           @include make-dir-style-attribute(border-left, border-right, 1px solid #fff);
+        }
+        &.upcomingliveclass {
+             @include make-dir-style-attribute(border-left, border-right, 1px solid #fff);
+            // background-color: lighten($dark-background-1,20%);
+            // background-color: #5E7AA7;
+            @include themeColor(background-color, $accentLight);
+
+        }
+      }
+    }
+  }
+
+  @include occupy-full-width;
+  .info-section {
+    height: 50%;
+  }
+  .loading-spinner {
+    position: absolute;
+    top: calc(50% - 15px); // spinner height is 30px
+    @include make-dir-style-attribute(left, right, calc(50% - 15px)); // spinner width is 30px
+
+    border: 3px solid white;
+    border-right-color: transparent;
+  }
+  .instruction-text {
+    color: $normal-grey;
+    @include mobile-fontNormal;
+  }
+
+  .tabs-container{
+    position:absolute;
+    padding:0;
+    width:100%;
+    bottom:0;
+  }
+}
+
+.corp-landing-screen {
+  height: 100%;
+  .info-section {
+    height: 100%;
+  }
+}
+
+.mobile-landing-screen.v-span-viewport-below-top-bar {
+  @include media-xs-devices {
+    height: 100% !important;
+  }
+}
+
+@include media-sm-devices-down{
+  .empty-data-view-ctr{
+    width:100%;
+  }
+}

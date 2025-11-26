@@ -1,0 +1,348 @@
+.wallet-analytics-container {
+  height: 100%;
+  .full-screen-header {
+    box-shadow: 0 0 9px 4px $light-grey;
+  }
+  .learning-wallet-page-content {
+    height: calc(100% - 80px);
+    width: 100%;
+    padding: 0 90px;
+  }
+
+  .heading-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 10px;
+    .widget-top-bar-heading {
+      display: flex;
+      font-size: 28px; // Hard-coded per Zeplin design
+      color: $text-dark-2;
+      line-height: 21px;
+      align-items: center;
+      width: 100%;
+    }
+    .widget-title {
+      .widget-title-border {
+        height: 4px;
+        @include themeColor(background-color, $accent);
+        width: 75%;
+        border-radius: 30px;
+        margin-top: 15px;
+      }
+    }
+  }
+  .analytics-content {
+    height: 100%;
+
+    .highlights-container {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+      .high-light-card {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $light-forecolor-1;
+        border-radius: 5px;
+        min-width: initial;
+
+        &:first-child {
+          @include make-dir-style-attribute(margin-right, margin-left, 12px);
+        }
+
+        &:not(:first-child) {
+          margin: 0 12px;
+        }
+
+        &:last-child {
+          @include make-dir-style-attribute(margin-right, margin-left, 0 !important);
+        }
+
+        .record-container {
+          display: flex;
+          flex-direction: column;
+          padding: 25px;
+          width: 100%;
+          .heading {
+            display: flex;
+            align-items: center;
+            @include fontSemiboldNormal;
+            margin-bottom: 15px;
+            .app-icon {
+              fill: $light-forecolor-1;
+              width: 35px;
+              height: 35px;
+              @include make-dir-style-attribute(margin-right, margin-left, 5px);
+            }
+          }
+          .value {
+            @include fontBoldMammoth;
+          }
+        }
+
+        &.opening-balance {
+          background-color: #40dca1;
+        }
+        &.debit {
+          background-color: #f85574;
+        }
+        &.credit {
+          background-color: #6066d9;
+        }
+
+        &.closing-balance {
+          background-color: #34a2ec;
+        }
+      }
+    }
+
+    .wallet-analytics-detail {
+      .action-controls {
+        display: flex;
+        align-items: center;
+        margin: 20px 0 0;
+        .month-dropdowns {
+          display: flex;
+          align-items: center;
+          .datetime-picker-ctr {
+            width: 167px;
+            @include make-dir-style-attribute(margin-right, margin-left, 20px);
+            border-radius: 5px;
+            height: 40px;
+            .datetime-picker-input {
+              height: 40px;
+              line-height: 40px;
+              @include fontBoldNormal;
+              @include themeColor(color, $accent);
+              width: 100%;
+              background-color: transparent;
+            }
+            &:not(:first-child) {
+              @include make-dir-style-attribute(margin-left, margin-right, 20px);
+            }
+            .rd-container-attachment {
+              top: 100% !important;
+              bottom: initial !important;
+              z-index: 1;
+            }
+          }
+        }
+        .export-button {
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+        }
+      }
+
+      .monthly-records {
+        margin-top: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        .month-record {
+          padding: 3px 22px 3px 31px;
+          background-color: white;
+          box-shadow: 0 0 10px 0 rgba(0, 114, 188, 0.25);
+          border-radius: 5px;
+          margin-bottom: 10px;
+          width: calc(100% - 4px);
+
+          &.expanded {
+            .expand-icon {
+              .app-icon {
+                transform: rotate(-90deg) !important;
+              }
+            }
+          }
+
+          .month-record-heading {
+            display: flex;
+            align-items: center;
+            height: 95px;
+            @include fontBoldLarge;
+            @include themeColor(color, $accent);
+            .month-name {
+              width: 100px;
+            }
+            .enrollment-details {
+              display: flex;
+              align-items: center;
+              margin: 0 20px;
+              color: $themeNeutral-5;
+              .label-display {
+                @include fontBoldLarge;
+                margin: 0 25px;
+                width: 150px;
+
+                .wallet-label {
+                  @include fontMedium;
+                }
+              }
+            }
+            .wallet-details {
+              display: flex;
+              align-items: center;
+              @include make-dir-style-attribute(margin-left, margin-right, auto);
+              .wallet-element {
+                width: 130px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 12px 0;
+                border-radius: 5px;
+                color: $light-forecolor-1;
+                @include fontNormal;
+                margin: 0 6px;
+                &.credited {
+                  background-color: #6066d9;
+                }
+                &.debited {
+                  background-color: #f85574;
+                }
+                .module-wallet-price-info {
+                  color: $light-forecolor-1;
+                }
+                /*.credit-value {
+                  @include fontBoldLarge;
+                }*/
+              }
+            }
+            .expand-icon {
+              @include themeColor(background-color, $accent);
+              width: 36px;
+              height: 36px;
+              text-align: center;
+              display: flex;
+              justify-content: center;
+              .app-icon {
+                fill: $light-forecolor-1;
+                width: 15px;
+                height: 15px;
+                transform: rotate(90deg);
+                margin: 10px;
+              }
+            }
+
+            .invisible {
+              visibility: hidden;
+            }
+          }
+          .module-record {
+            align-items: center;
+            flex-direction: column;
+            border-top: 1px solid $light-grey;
+            display: none;
+            &.expanded {
+              display: flex;
+            }
+            .enrollment-row {
+              width: 100%;
+              height: 56px;
+              display: flex;
+              align-items: center;
+              margin: 15px 0;
+              @include fontMedium;
+              .module-name {
+                @include fontBoldMedium;
+                height: 100%;
+                @include make-line-clamp(1);
+                img {
+                  width: 70px;
+                  @include make-dir-style-attribute(margin-right, margin-left, 20px);
+                  box-shadow: 0 0 4px 0 $light-grey;
+                  border-radius: 5px;
+                  background-position: center;
+                }
+              }
+              .module-status {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                .status-row {
+                  height: 30px;
+                  text-align: center;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  padding: 10px 25px;
+                  border-radius: 15px;
+                  color: $light-forecolor-1;
+                  &.pending {
+                    background-color: $themeNeutral-2;
+                  }
+                  &.completed {
+                    background-color: $themeNeutral-4;
+                  }
+                }
+              }
+
+              .enrollment-value {
+                &.credit {
+                  color: #6066d9;
+                }
+                &.debit {
+                  color: #f85574;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .wallet-analytics-empty {
+        margin: 25px 0;
+        height: 100px;
+        .empty-message {
+          height: 100%;
+        }
+      }
+    }
+  }
+
+  .action-buttons {
+    @include make-dir-style-attribute(margin-left, margin-right, auto);
+    @include make-dir-style-attribute(margin-right, margin-left, 20px);
+  }
+
+  .recharge-form {
+    width: 350px;
+    height: 180px;
+    background: white;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    color: black;
+    align-content: space-around;
+    justify-content: center;
+    padding: 20px;
+    .recharge-input {
+      margin-top: auto;
+    }
+    .message {
+      @include make-dir-style-value(text-align, left, right);
+      @include fontBoldNormal;
+    }
+    .buttons-ctr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 5px 0;
+      padding: 5px 0;
+      border-top: none;
+      margin-top: auto;
+    }
+  }
+}
+
+.module-wallet-price-info {
+  @include fontBoldLarge;
+  display: flex;
+  align-items: center;
+  @include themeColor(color, $accent);
+  .currency-image {
+    height: 24px;
+  }
+}

@@ -1,0 +1,86 @@
+.dashboard-right-pane {
+    &.corp-learner-certificates-widget {
+      .learner-certificates-listing-container {
+        height: calc(100% - 40px) !important;
+        padding: unset !important;
+        > :first-child > :first-child {
+          margin-right: -20px !important;
+        }
+        .learner-certificates-listing{
+            justify-content: left !important;
+            padding: unset !important;
+            gap: 16px !important;
+            margin-top: 30px !important;
+            height: unset !important;
+            .certificate-card{
+                width: 398px !important;
+                height: 180px !important;
+                min-height: 180px !important;
+                border-radius: 18px;
+                border: 0.5px solid #D8D8D8;
+                background: #FFF;
+                margin-right: unset !important;
+                margin-top: unset !important;
+                .certificate-header-container{
+                    display: flex;
+                    gap: 20px;
+                    padding: 15px;
+                    align-items: center;
+                    background: linear-gradient(90deg, #C9BEFE 0%, #E4D9FF 100%);
+                    border-radius: 16px 15px 0 0;
+                    >img{
+                        position: unset !important;
+                        margin-top: unset !important;
+                    }
+                    @include fontSemiboldNormal;
+                }
+                .text-content-ctr{
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    flex: 1;
+                    gap: 13%;
+                }
+            }
+        }
+      }
+      .widget-empty-content-ctr {
+        &.dashboard {
+            flex-direction: column;
+            margin-top: 6%;
+            .widget-empty-content-msg{
+                @include fontBoldLarge;
+                padding: 12px;
+            }
+            .widget-empty-content-desc{
+                @include fontSemiboldMedium;
+                color: #8C8C8C;
+            }
+        }
+      }
+      .certificate-loading-screen{
+        height: 80% !important;
+      }
+    }
+    .dashboard-header-container {
+        .additional-items-container .disprz-component-sort {
+            &.dashboard-certificates{
+                >:first-child{
+                    >:last-child{
+                        z-index: 999 !important;
+                    }
+                }
+                .dashboard-sort-menu{
+                    width: auto !important;
+                }
+            }
+        }
+    }
+}
+
+.certificate-old-header {
+    display: flex !important;
+    justify-content: center !important;
+    >img{
+        margin-bottom: 80px !important;
+    }
+}

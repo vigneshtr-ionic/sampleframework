@@ -1,0 +1,7 @@
+ALTER TABLE Modules ALTER COLUMN Provider_Meeting_Id NVARCHAR(1000);
+
+GO
+
+ALTER TABLE Modules_DELETED ALTER COLUMN Provider_Meeting_Id NVARCHAR(1000);
+
+GO

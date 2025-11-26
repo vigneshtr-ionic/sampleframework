@@ -1,0 +1,910 @@
+.versioning-ctr {
+    
+    /*
+        Below CSS is for Self-Paced Module Versioning Settings component under settings tab
+    */
+    &.version-setting-container {
+        .version-setting-header-ctr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: max-content;
+
+            .version-setting-header {
+                @include make-dir-style-attribute(margin-right, margin-left, 22px);
+                .version-settings-name-ctr {
+                    display: flex;
+                    align-items: center;
+                    margin: 0;
+
+                    .version-settings-name {
+                        @include fontBoldMedium;
+                    }
+
+
+                    .version-beta-tag {
+                        padding: 2px 5px;
+                        @include make-dir-style-attribute(margin-left, margin-right, 6px);
+                    }
+                }
+
+                .version-settings-header-desc {
+                    padding-top: 4px;
+                    width: max-content;
+                    color: #000000a6;
+                }
+            }
+
+            .toggle-version-setting {
+                margin-top: 5px;
+            }
+        }
+
+        .settings-rows {
+            margin-top: 8px;
+            color: #262626;
+
+            &.disable-enrollment-setting {
+                color: #8c8c8c;
+                cursor: not-allowed;
+                .radio-group {
+                    @include no-pointer-events();
+                    .radio-element {
+                        .radio-btn {
+                            border-color: #b0b0b0;
+                            background-color: #eeeeee;
+                        }
+
+                        &.active {
+                            .radio-btn {
+                                .radio-highlight {
+                                    background-color: #b0b0b0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .version-setting-info {
+            @include make-dir-style-attribute(padding-right, padding-left, 26px);
+            @include make-dir-style-attribute(padding-left, padding-right, 18px);
+            margin: 10px 0;
+        }
+    }
+
+    /*
+        Below CSS is for Versioning Modal Overlay
+    */
+    &.versioning-overlay-ctr {
+        background-color: #00000080;
+
+        /*
+            Below CSS is for AddLearner-To-New-Version-View
+        */
+        .goto-latest-version-overlay-ctr {
+            position: relative;
+
+            .goto-latest-version-close-btn {
+                background: $light-forecolor-1;
+                box-shadow: 0px 40px 55px -11px #0000001f;
+                border-radius: 21px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                cursor: pointer;
+                @include make-dir-style-attribute(right, left, -35px);
+
+                @include hover-and-active("&") {
+                    background: $light-forecolor-1 !important;
+
+                    .app-icon {
+                        fill: $forecolor !important;
+                    }
+                }
+                .app-icon {
+                    width: 12px;
+                    height: 12px;
+                    fill: $forecolor;
+                }
+            }
+
+            .goto-latest-version-ctr {
+                color: $forecolor;
+                height: 145px;
+                width: 460px;
+                background: $light-forecolor-1;
+                border-radius: 12px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 20px 0px;
+
+                .goto-newversion-text {
+                    text-align: start;
+                    color: #585561;
+                    @include fontNormal;
+                    padding: 0px 28px;
+                }
+
+                .modal-footer {
+                    display: flex;
+                    align-self: flex-end;
+                    padding: 0px 28px;
+                    .app-goto-button {
+                        border-radius: 8px;
+                        min-width: 0;
+                        height: 40px;
+                        width: 169px;
+                        border: none;
+                        @include themeColor(background-color, $accent);
+                        @include fontNormal;
+                    }
+                }
+            }
+        }
+
+        /*
+            Below CSS is for ModuleVersionDeletionView
+        */
+        .delete-version-overlay-ctr {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: $light-forecolor-1;
+            border-radius: 16px;
+            width: 420px;
+            color: $forecolor;
+            overflow: hidden;
+
+            .delete-version-header-ctr {
+                padding: 14px 20px;
+                background: #f3f2f3;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+
+                .app-icon {
+                    width: 25px;
+                    height: 25px;
+                    fill: #da3832;
+                    transform: rotate(180deg);
+                }
+                .header-txt {
+                    @include fontBoldLarge;
+                    padding-top: 4px;
+                }
+            }
+
+            .delete-version-content{
+                padding: 0 20px;
+                display: flex;
+                flex-direction: column;
+                
+                .delete-version-alert-text {
+                    display: flex;
+                    flex-direction: column;
+                    color: #585561;
+                    text-align: start;
+                    @include fontNormal;                    
+    
+                    .version-module-text {
+                        padding-top: 15px;
+                    }
+    
+                    .version-cannot-recover-text {
+                        padding-top: 20px;
+                    }
+                }
+
+                .delete-version-field{
+                    @include make-dir-style-value(text-align, left, right);
+
+                    .input-label-item{
+                        display: inline-block;
+                        padding: 12px 0px 6px 0px;
+                        color: #585561;
+                        text-align: start;
+                        @include fontBoldNormal;   
+                    }
+                    .required-field-icon{
+                        width: 6px;
+                        height: 6px;
+                        vertical-align: super;
+                        fill: #f60d23 !important;                        
+                    }
+                    .delete-version-input-form{
+                        display: block;
+                        width:100%;
+                        padding: 10px !important;
+                        border: 1px solid #c4c4c4 !important;
+                        border-radius: 6px !important;
+                        background-clip: border-box;
+                        text-transform: uppercase;
+                        &::placeholder{
+                            text-transform: none;
+                        }
+
+                        &.text-box-warning{
+                            border: 1px solid #DA3832 !important;
+                        }
+                    }
+                }
+            }
+
+            .delete-version-footer {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                padding: 18px;
+                .app-footer-button {
+                    border-radius: 8px;
+                    min-width: 0;
+                    height: 40px;
+                    width: 90px;
+                    border: none;
+                    @include fontNormal;
+                }
+
+                .cancel-btn {
+                    border: 1px solid #d8d8d8;
+                    color: #da3832;
+                    background: $light-forecolor-1;
+                    @include hover-and-active("&") {
+                        background-color: $light-forecolor-1;
+                        border-color: #d8d8d8;
+                    }
+                }
+                .delete-btn {
+                    color: $light-forecolor-1 !important;
+                    background: linear-gradient(270deg, #e46c67 0%, #da3832 100%);
+                }
+            }
+        }
+
+        /*
+            Below CSS is for ModuleVersionCreationView
+        */
+        .create-version-overlay-ctr {
+            position: relative;
+
+            .create-newversion-close-btn {
+                background: $light-forecolor-1;
+                box-shadow: 0px 40px 55px -11px #0000001f;
+                border-radius: 21px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                width: 28px;
+                height: 28px;
+                min-width: 28px;
+                cursor: pointer;
+                @include make-dir-style-attribute(right, left, -35px);
+
+                @include hover-and-active("&") {
+                    background: $light-forecolor-1 !important;
+
+                    .app-icon {
+                        fill: $forecolor !important;
+                    }
+                }
+                .app-icon {
+                    width: 12px;
+                    height: 12px;
+                    fill: $forecolor;
+                }
+            }
+
+            .create-version-ctr {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                background: $light-forecolor-1;
+                border-radius: 16px;
+                width: 100%;
+                height: 100%;
+                max-width: 685px;
+                overflow: hidden;
+
+                .create-version-header {
+                    padding: 14px 20px;
+                    background: #f3f2f3;
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 10px;
+                    color: $forecolor;
+                    @include fontBoldLarge;
+                }
+
+                .selected-setting-ctr {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: space-between;
+                    color: #585561;
+
+                    .setting-img-ctr {
+                        padding: 20px 0px;
+                        height: 220px;
+                        .setting-img {
+                            height: 180px;
+                        }
+                    }
+
+                    .setting-choosen {
+                        @include fontBoldNormal;
+                        padding-bottom: 14px;
+                        @include make-dir-style-value(text-align, left, right);
+                    }
+
+                    .selected-setting-info {
+                        display: grid;
+                        margin: 0px 38px;
+                        border: 1px solid #d8d8d8;
+                        border-radius: 6px;
+
+                        .setting-info-item {
+                            display: grid;
+                            grid-template-columns: 18% 82%;
+                            align-items: center;
+                            grid-template-rows: 70px;
+
+                            &:first-child {
+                                border-bottom: 1px solid #d8d8d8;
+                            }
+
+                            .setting-info-img {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                height: 70px;
+                                padding: 0px 15px;
+                                @include make-dir-style-attribute(border-right, border-left, 1px solid #d8d8d8);
+                            }
+
+                            .setting-info-text {
+                                @include fontNormal;
+                                text-align: start;
+                                padding: 0 15px;
+                            }
+                        }
+                    }
+
+                    .version-not-updated-note{
+                        margin: 12px 38px;
+                        font-style: italic;
+                        @include fontSmall;
+                        @include make-dir-style-value(text-align, left, right);
+                    }
+                }
+
+                .create-version-footer {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    padding: 10px 35px;
+                    padding-bottom: 24px;
+                    .app-footer-button {
+                        border-radius: 8px;
+                        min-width: 0;
+                        height: 40px;
+                        width: 90px;
+                        border: none;
+                        color: $light-forecolor-1;
+                        @include fontNormal;
+                    }
+
+                    .cancel-button {
+                        border: 1px solid #d8d8d8;
+                        background: $light-forecolor-1;
+                        @include themeColor(color, $accent);
+                        @include hover-and-active("&") {
+                            background-color: $light-forecolor-1;
+                            border-color: #d8d8d8;
+                        }
+                    }
+                    .create-button {
+                        @include themeColor(background-color, $accent);
+                    }
+                }
+            }
+
+            @include media-md-devices-down{
+                .create-version-ctr {
+                    width: 560px;
+                    .create-version-header {
+                        padding: 10px 20px;
+                        @include fontBoldMedium;
+                    }
+
+                    .selected-setting-ctr {
+                        .setting-img-ctr {
+                            padding: 15px 0;
+                            height: 170px;
+                            .setting-img {
+                                height: 140px;
+                            }
+                        }
+
+                        .setting-choosen {
+                            @include fontBoldSmall;
+                            padding-bottom: 8px;
+                        }
+
+                        .selected-setting-info {
+                            margin: 0px 25px;
+                            .setting-info-item {
+                                grid-template-rows: 60px;
+
+                                .setting-info-img {
+                                    height: 60px;
+                                    .info-img{
+                                        height: 25px;
+                                        width: 100%;
+                                    }
+                                }
+
+                                .setting-info-text {
+                                    padding: 0px 10px;
+                                    @include fontSmall;
+                                }
+                            }
+                        }
+
+                        .version-not-updated-note{
+                            margin: 8px 25px;
+                            @include fontTiny;
+                        }
+                    }
+
+                    .create-version-footer {
+                        padding: 5px 35px;
+                        padding-bottom: 18px;
+                        .app-footer-button {
+                            height: 32px;
+                            width: 78px;
+                            @include fontSmall;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /*
+        Below CSS is for version list dropdown
+    */
+    &.select-version-dropdown-ctr {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        height: 40px;
+        margin: 0 12px;
+
+        .select-version-label {
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+            @include fontNormal;
+            color: #585561;
+        }
+
+        .version-dropdown-disabled-tooltip{
+            .tooltip-bubble {
+                padding: 3px 10px;
+                box-shadow: none;
+                background-color: $forecolor;
+                border-radius: 10px;
+                z-index: 200;
+                &:after {
+                    background-color: $forecolor;
+                    box-shadow: none;
+                }
+    
+                .tooltip-message {
+                    color: $light-forecolor-1;
+                    @include fontNormal;
+                    @include make-dir-style-value(text-align, left, right);
+                }
+            }
+
+            .tooltip-position-bottom {
+                width: 320px;
+                top: calc(100% + 14px);
+                @include make-dir-style-attribute(left, right, 55%);
+
+                &:after {
+                    background-color: $forecolor;
+                }
+            }
+        }
+
+        .dropdown-ctr {
+            .dropdown-component {
+                .dropdown-menu-outer-ctr {
+                    .dropdown-menu {
+                        width: 215px;
+
+                        // CSS for Version Options
+                        .dropdown-item {
+                            .select-item {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                width: 100%;
+                                @include fontNormal;
+                                .select-label-ctr {
+                                    display: flex;
+                                    align-items: center;
+                                    padding: 0px;
+                                }
+
+                                .select-option-icons {
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    .version-icon {
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: flex-end;
+                                        width: 20px;
+                                        height: 20px;
+                                        .app-icon {
+                                            width: 16px;
+                                            height: 16px;
+                                        }
+                                    }
+                                    .version-tick-icon {
+                                        display: none;
+                                    }
+                                    .version-delete-icon {
+                                        @include make-dir-style-attribute(margin-left, margin-right, 8px);
+                                    }
+                                }
+                            }
+
+                            &.is-selected {
+                                .select-item {
+                                    .select-option-icons {
+                                        .version-tick-icon {
+                                            display: flex;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // CSS for dropdown version create
+                        .dropdown-create-option {
+                            padding: 0;
+                            .create-item-ctr {
+                                display: flex;
+                                align-items: center;
+                                justify-content: space-between;
+                                width: 100%;
+                                padding: 10px 12px;
+                                @include fontBoldNormal;
+                                @include themeColor(color, $accent, !important);
+                            }
+
+                            &.is-disabled {
+                                opacity: 1;
+                                .create-item-ctr{
+                                    opacity: 0.5;
+                                    color:  #8C8C8C !important;
+                                }
+                            }
+
+                            .create-version-tooltip{
+                                padding: 0;
+                                width: 100%;
+                                position: static;
+                                cursor: inherit;
+    
+                                .tooltip-bubble{
+                                    top: -2px;
+                                    padding: 0px;
+                                    box-shadow: none;
+                                    background-color: $forecolor;
+                                    border-radius: 10px;
+                                    width: 204px;
+                                    z-index: 200;
+                                    @include make-dir-style-attribute(right, left, 98%);
+                                    @include make-dir-style-attribute(0, right, unset);
+                                    &:after {
+                                        background-color: $forecolor;
+                                        box-shadow: none;
+                                        @include make-dir-style-attribute(top, 0, 30px);
+                                        @include make-dir-style-attribute(0, top, 19px);
+                                        @include make-dir-style-attribute(right, left, -10px);
+                                        @include make-dir-style-attribute(0, right, unset);
+                                    }
+                        
+                                    .tooltip-message {
+                                        color: $light-forecolor-1;
+                                        padding: 10px 16px;
+                                        word-spacing: 1px;
+                                        @include fontNormal;
+                                        @include make-dir-style-value(text-align, left, right);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        @include media-sm-devices-down {
+            .select-version-label {
+                display: none;
+            }
+        }
+    }
+
+        
+    /*
+        Below CSS if for Toast
+    */
+    &.module-versioning-toast {
+        width: 336px;
+        padding: 20px;
+        background-color: $forecolor !important;
+        border: none !important;
+        border-radius: 8px;
+        @include make-dir-style-attribute(padding-right, padding-left, 20px !important);
+
+        &.bottom-left {
+            @include make-dir-style-attribute(left, right, 60px);
+            bottom: 60px !important;
+        }
+
+        .toast-header-title {
+            color: $light-forecolor-1;
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+        }
+        .toast-message {
+            padding-top: 4px;
+            color: $light-forecolor-1;
+            width: fit-content;
+            @include make-dir-style-attribute(padding-left, padding-right, 32px);
+        }
+    }
+
+    /*
+        Below CSS is for Version Number Tag component
+    */
+    &.version-number-tag {
+        border: 1px solid #16141400;
+        background-color: #0000000d;
+        padding: 3px 6px;
+
+        .tag-text {
+            padding-top: 2px;
+            color: #000000a6;
+            overflow: visible;
+            @include fontBoldSmall;
+        }
+        
+        &.module-card-version-tag-ctr{
+            padding: 3px 10px !important;
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+        }
+
+        &.fullscreen-version-tag{
+            @include make-dir-style-attribute(margin-left, margin-right, 0px !important);
+        }
+    }
+
+
+    /*
+        Below CSS is for version number tag and tooltip info on trainer module card item
+    */
+
+    &.trainer-module-version-tag-ctr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .version-number-tag{
+            .module-card-version-tag-ctr{
+                margin-top:2px;
+            }
+        }
+        @include make-dir-style-attribute(margin-left, margin-right, 7px);
+        .trainer-module-item-tooltip { 
+            padding: 0 4px; 
+            width: 100%;      
+            .infoicon-tooltip-icon {
+                width: 16px;
+                height: 16px;
+            }
+            .tooltip-bubble {
+                width: 182px;
+                @include make-dir-style-attribute(left, right, -58px);
+                bottom: calc(100% + (24px / 2));
+                &:after {
+                    left: 0;
+                    @include make-dir-style-attribute(bottom, 0, -10px);
+                    @include make-dir-style-attribute(0, top, 75px);
+                    @include make-dir-style-attribute(left, right, 83%);
+                }
+            }
+        }
+    }
+
+    &.learner-version-dropdown{
+        margin:0 5px 0 5px !important;
+        .dropdown-menu-outer-ctr {
+            @include make-dir-style-attribute(right, left, 0px);
+            @include make-dir-style-attribute(left,right, unset);
+        }
+    }
+
+    /*
+    style for version dropdown in module detailed view
+    */
+    &.detail-view-dropdown-ctr{
+        &.module-detailed-view{
+            display: flex;
+            align-items: center;
+            width: 110px;
+            margin: 12px 0 16px;
+            .detail-view-dropdown{
+                width: inherit;
+                height: 24px;
+                @include make-dir-style-attribute(margin-left, margin-right, 10px);
+                &.Select{
+                    .Select-control{
+                        height: 24px;
+                        border-radius: 5px;
+                        border : 1px solid;
+                        @include themeColor(border-color, $accent);
+                        .Select-multi-value-wrapper{
+                            .Select-placeholder, .Select-value {
+                                line-height: 23px;
+                                @include themeColor(color, $accent);
+                                @include fontSmall;
+                                .Select-value-label{
+                                    @include fontBoldSmall;
+                                }
+                            }
+                            .Select-input{
+                                height:inherit;
+                            }
+                        }
+                        .Select-arrow-zone{
+                            @include make-dir-style-attribute(padding-right, padding-left, 5px);
+                            .Select-arrow{
+                                @include themeColor(border-top-color, $accent); 
+                                margin-bottom: 1px;
+                            }
+                        }
+                    }
+                    .Select-menu-outer{  
+                        border-radius: 7px;
+                        margin-top: 5px; 
+                        .Select-menu{
+                            border-radius: 7px;
+                        }   
+                        .Select-option{
+                            background: $light-forecolor-1;
+                            color: $forecolor;
+                            &.is-focused {
+                                @include themeColor(background-color, $accent);
+                                color: $light-forecolor-1;
+                            }
+                        }
+                    }
+                }
+                &.hide-menu{
+                    width:88px;
+                    &.Select{
+                        .Select-menu-outer,.Select-arrow-zone{
+                            display: none;
+                        }
+                    }
+                }
+            }
+            .tooltip-content-wrapper{
+                .tooltip-bubble{
+                    width: 500px !important;
+                }
+                .tooltip-position-bottom {
+                    @include make-dir-style-attribute(left,right,77%);
+                    top: calc(100% + (24px / 2));
+                }
+            }
+            .detail-view-tooltip{
+                @include make-dir-style-attribute(margin-left,margin-right,5px);
+            }
+        }
+    }
+
+    //css for Banner info in trainerView publish settings popup 
+    &.version-publish-settings-banner{
+        @include make-dir-style-attribute(padding-right, padding-left, 75px);
+        margin-bottom:10px;
+    }
+
+    &.disable-module-enrollment-setting {
+        .module-enrollment-setting-tooltip {
+            cursor: not-allowed !important;
+            .tooltip-bubble {
+                padding: 3px 10px;
+                box-shadow: none;
+                background-color: $forecolor;
+                border-radius: 10px;
+                z-index: 200;
+
+                &:after {
+                    background-color: $forecolor;
+                    box-shadow: none;
+                }
+
+                &.tooltip-position-right {
+                    width: 245px;
+                    padding: 2px;
+                    top: 18px;
+                    @include make-dir-style-attribute(left, right, calc(100% - 125px));
+
+                    &:after {
+                        @include make-dir-style-value(top, 30px, 22px)
+                    }
+                }
+
+                .tooltip-message {
+                    color: $light-forecolor-1;
+                    @include fontNormal;
+                    @include make-dir-style-value(text-align, left, right);
+                }
+            }
+
+            &.self {
+                .tooltip-bubble {
+                    &.tooltip-position-right {
+                        width: 336px;
+                    }
+                }
+            }
+        }
+        .settings-rows {
+            color: #8c8c8c;
+            cursor: not-allowed !important;
+            .radio-group {
+                @include no-pointer-events();
+                .radio-element {
+                    .radio-btn {
+                        border-color: #b0b0b0;
+                        background-color: #eeeeee;
+                    }
+
+                    &.active {
+                        .radio-btn {
+                            .radio-highlight {
+                                background-color: #eeeeee;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// css for todo module list item in landing page view
+.landing-page-todo-ctr{
+    .version-number-tag{
+        .tag-text {
+            padding-top: 0px;
+        }
+        &.module-card-version-tag-ctr{
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+        }
+    }
+}

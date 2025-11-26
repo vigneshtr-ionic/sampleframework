@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        @font-face {
+            font-family: 'Open San';
+            font-style: italic;
+            font-weight: 400;
+            src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+        }
+
+        body {
+            font-family: 'Verdana','Open Sans','Helvetica Neue', Helvetica, sans-serif;
+        }
+
+        .img-action {
+            @media (max-width:760px) {
+                height:50px; width:50px;
+            }
+        }
+        td{
+            font-size:14px;
+        }
+    </style>
+</head>
+<body style="margin:0;padding:0;">
+    <table align="center" style="background-color:#FAFAFA; font-size: 14px;">
+        <tbody align="center">
+            <tr height="25px"></tr>
+            <tr>
+                <td width="32px;"></td>
+                <td>
+                    <table height="100%" style="min-width:348px;background-color:#fff;" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+                            <tr height="32px">
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr align="center" style="float:left">
+                                <td width="32px"></td>
+                                <td>
+                                    <table border="0" cellspacing="0" style="border-collapse: collapse;width:100%;">
+                                        <tbody>
+                                    
+                                            <tr>
+                                                <td>
+                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" style="padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td align="left" style="color:#444;">Dear {{learnerName}},<br /><br />{{emailHeaderText}}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="32px"></tr>
+											{{#if description}}	
+<table align="left" border="0" cellspacing="0" cellpadding="0" style="padding:10px;">
+                                                        <tbody>											
+															<tr>
+																<td align="left" style="color:#444;" class="txt_content"><b>About this {{skillTerminology}}</b></td>
+															</tr>
+															<tr height="12px"></tr>
+															<tr>
+																<td align="left" style="color:#444;" class="txt_content">{{description}}</td>
+															</tr>
+															</tbody>
+															</table>
+											{{/if}}
+                                            <tr>
+                                                <td style="padding:15px;">
+                                                    <table align="center">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+                                                                    <table border="0" cellspacing="0" cellpadding="0" align="center" style="padding:10px;">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td align="center">
+                                                                                    <table width="100%" cellpadding="0" cellspacing="0">
+                                                                                        <tr>
+                                                                                            <td>
+																							<a class="button" href="{{skillUrl}}">
+                                                                                                <img src="{{skillImageUrl}}" height="263" width="350" style="background-color:#eee;background-image:url('{{skillImageUrl}}');background-repeat:no-repeat;background-size:cover;background-position:50% 50%;z-index:98;height:263px;width:350px;margin-left:0px;display:block;" />
+																								</a>
+                                                                                            </td>
+                                                                                        </tr>
+                                                                                    </table>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="32px"></tr>
+                                            <tr>
+                                                <td>
+                                                    <hr style="width:95%;" />													
+													{{#if moduleList}}
+                                                    <table border="0" cellspacing="0" cellpadding="10" align="center" style="padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="color:#444;">
+                                                                   This {{skillTerminology}} consists of the following {{modulesTerminology}} which are compulsory for you to complete: 
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td width="100%">
+                                                                    <table width="100%" border="0" cellspacing="0" cellpadding="10" align="center" style="border-collapse: collapse;max-width:550px;">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td>
+																				
+																				{{#each moduleList}}
+                                                                                    <table width="100%" border="0" style="border-collapse: collapse;margin-bottom:10px;min-width:500px;">
+                                                                                        <tbody>
+                                                                                            <tr>
+                                                                                                <td>
+																								<a class="button" href="{{moduleUrl}}" style="text-decoration:none">
+                                                                                                    <table border="0" cellspacing="0" cellpadding="0" style="background-color:#fff;width:100%;border-radius: 5px;border:1px solid #ccc">
+                                                                                                        <tr style="display:flex;align-items:center;height:75px;">
+                                                                                                            <td align="center" style="max-width:100px;display:flex">
+                                                                                                                <img src="{{moduleImageUrl}}" width="100px" height="75px" alt="Self-Paced" class="img-action" style="color:#444;font-size:12px;border-top-left-radius: 5px;    border-bottom-left-radius: 5px;"/>
+                                                                                                            </td>
+
+                                                                                                            <td style="padding:0 10px;height:100%;overflow:hidden">
+                                                                                                                <table border="0" cellspacing="0" cellpadding="2">
+                                                                                                                    <tbody>
+                                                                                                                        <tr>
+                                                                                                                            <td style="display:inline-block;max-width: 100%; min-width: 100px; color:#335572;padding-top:0.3em; padding-bottom:0.3em; text-transform:capitalize;">
+                                                                                                                               <b> {{selfpacedModuleName}} </b>
+                                                                                                                            </td>
+                                                                                                                        </tr>
+                                                                                                                        <tr title="{{moduleDescriptionTitle}}">
+                                                                                                                            <td style="font-weight:100;color:#83b4c9;font-size:11px;width: 100%;height: 100%;-webkit-line-clamp: 3;display: -webkit-box;overflow: hidden;text-overflow: ellipsis;">
+                                                                                                                                {{moduleDescription}}
+                                                                                                                            </td>
+                                                                                                                        </tr>
+                                                                                                                    </tbody>
+                                                                                                                </table>
+                                                                                                            </td>
+                                                                                                        </tr>
+                                                                                                    </table>
+																									</a>
+                                                                                                </td>
+                                                                                            </tr>
+                                                                                        </tbody>
+                                                                                    </table> 
+																		{{/each}}															
+																					
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+													{{/if}}
+                                                    <hr style="width:95%;" />
+                                                </td>
+                                            </tr>
+											<tr>
+																<td style="text-align: center;padding:15px 0;">
+																	 <a class="button" style="padding: 9px 17px;
+																	 margin: 0;
+																	 border-radius: 25px;
+																	 text-decoration: none;
+																	 background: #83b4c9;
+																	 background-color:#83b4c9;
+																	 color: white;" href="{{skillUrl}}">Go To {{skillTerminology}}</a> 
+																</td>
+															</tr>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+														
+                                                            <tr>
+                                                                <td style="color:#444;">
+                                                                    {{emailFooterText}}<br /><br /><br /><br />
+                                                                    Happy Learning!
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="50px">
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                        <tbody>
+                                                            <tr height=10px;>
+                                                                <td align="{{emailFooterAlignment}}">
+                                                                    <img src="{{emailFooterImageUrl}}" height="67" style="height:67px;object-fit:contain" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px"></tr>
+                                                            <tr height="8px"></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="32px"></td>
+                            </tr>
+                            <tr height="32px"></tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td width="32px"></td>
+            </tr>
+            <tr height="25px"></tr>
+        </tbody>
+    </table>
+</body>
+</html>

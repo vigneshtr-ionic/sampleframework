@@ -1,0 +1,42 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- master
+
+pool:
+ vmImage: ubuntu-latest
+
+container: shiftleft/sast-scan:latest
+
+steps:
+    - script: scan --build --type depscan --out_dir $(Build.ArtifactStagingDirectory)/CodeAnalysisLogs
+      displayName: "Perform Vulnerability Scan"
+      continueOnError: "true"
+
+    - task: PublishBuildArtifacts@1
+      displayName: "Publish scan logs"
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)/CodeAnalysisLogs'
+        ArtifactName: 'CodeAnalysisLogs'
+        publishLocation: 'Container'
+        StoreAsTar: true
+
+schedules:
+    - cron: "6 0 * * *"
+      displayName: Daily vulnerability scan
+      branches:
+        include:
+        - master
+    - cron: "9 0 * * *"
+      displayName: Daily vulnerability scan
+      branches:
+        include:
+        - master
+    - cron: "12 0 * * *"
+      displayName: Daily vulnerability scan
+      branches:
+        include:
+        - master

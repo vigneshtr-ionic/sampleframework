@@ -1,0 +1,188 @@
+.collapsible-learner-top-bar {
+  height: 56px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .learner-client-logo {
+    width: initial;
+    height: 56px;
+    padding: 0;
+    cursor: pointer;
+    img {
+      height: 100%;
+    }
+    &.landing-page {
+      @include make-dir-style-attribute(margin-left, margin-right, 20px);
+    }
+    &.with-back {
+      @include make-dir-style-attribute(margin-left, margin-right, 70px);
+    }
+  }
+  .tooltip-content-wrapper {
+    &.menu-items {
+      display: flex;
+      align-items: center;
+      .tooltip-bubble {
+        min-width: 90px;
+        max-width: 500px;
+        width: max-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+          ),
+          #121212;
+        box-shadow: none;
+        border-radius: 8px;
+        &.tooltip-position-bottom {
+          @include make-dir-style-attribute(left, right, 65%);
+          &:after {
+            background: linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.12),
+                rgba(255, 255, 255, 0.12)
+              ),
+              #121212;
+            border-top-left-radius: 25%;
+            width: 15px;
+            height: 15px;
+            box-shadow: none;
+          }
+        }
+        .tooltip-message {
+          color: $light-forecolor-1;
+          @include fontNormal;
+          @include make-dir-style-value(text-align, left, right);
+        }
+      }
+      .notification-count {
+        position: absolute;
+        background: #3ab876;
+        color: white;
+        border-radius: 20px;
+        @include fontBoldTiny;
+        top: 2px;
+        @include make-dir-style-attribute(right, left, 4px);
+        width: 17px;
+        height: 17px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+  .top-bar-menu-items {
+    display: flex;
+    .recommended-module-container {
+      overflow: initial;
+      flex: 1;
+    }
+    .top-bar-tile-options {
+      display: flex;
+      align-items: center;
+      margin: 0 20px;
+      &:after {
+        height: 20px;
+        background-color: #e5e5e5;
+        width: 2px;
+        border-radius: 5%;
+        content: "";
+      }
+      .top-bar-menu-item {
+        border-radius: 5px;
+        height: 38px;
+        width: 40px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        @include hover-and-active("&") {
+          background: #f3f2f3;
+        }
+        .app-icon {
+          width: 22px;
+        }
+      }
+    }
+    .profile-menu {
+      display: flex;
+      align-items: center;
+      @include make-dir-style-attribute(margin-right, margin-left, 25px);
+      cursor: pointer;
+      .profile-menu-icon {
+        height: 8px;
+        transition: transform 0.2s ease-in-out;
+        &.expanded {
+          transform: rotate(180deg);
+        }
+      }
+    }
+    .module-search-form {
+      display: flex;
+      align-items: center;
+    }
+  }
+  .user-thumbnail {
+    height: 32px;
+    width: 32px;
+    background: #80c98c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #000000;
+    @include fontSemiboldSmall;
+  }
+  .profile-options {
+    position: absolute;
+    top: 60px;
+    @include make-dir-style-attribute(right, left, 25px);
+    background: #1b1825;
+    color: #ffffff;
+    border-radius: 12px;
+    min-width: 200px;
+    padding: 20px;
+    z-index: 999;
+
+    .user-profile-details {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      .user-fullname {
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+      }
+    }
+
+    .profile-item {
+      display: flex;
+      border-radius: 4px;
+      height: 35px;
+      align-items: center;
+      padding: 0 7px;
+      cursor: pointer;
+      @include hover-and-active("&") {
+        background: #ffffff29;
+      }
+      .profile-item-icon {
+        height: 18px;
+        @include make-dir-style-attribute(margin-right, margin-left, 5px);
+      }
+    }
+    .seperate-profile {
+      border: 1px solid #323232;
+      margin: 5px 0;
+    }
+  }
+  .profile-view-overlay {
+    height: 100vh;
+    width: 100vw;
+    position: fixed;
+    top: 0px;
+    @include make-dir-style-attribute(right, left, 0px);
+    z-index: 998;
+  }
+}

@@ -1,0 +1,8 @@
+IF NOT EXISTS (SELECT 1 FROM Constants_Email_Types WHERE Email_Type_Id = 57)
+	BEGIN
+		INSERT INTO Constants_Email_Types (Email_Type_Id, Email_Type_Description, Template_File_Path, Email_Placeholders, Email_Subject, Email_Header_Text,Email_Footer_Text, Email_Footer_Image, Configuration_MetaData) VALUES (57,'A personalised recommendation email consisting of {term_module_n} based on {term_learner_1} history.','https://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/TemplateFiles/LearnerRecommendationEmail.html','learnerFirstName,learnerLastName','Your personalised learning recommendations','<table><tbody><tr><td style="font-weight:bold;padding-bottom:20px;font-size:16px;">Hi {{learnerFirstName}} {{learnerLastName}}! Did you know?</td></tr><tr><td>We constantly take note of your interests and after careful thought, present to you our recommendations.</td></tr></tbody></table>','Happy learning and collaboration with Learntron!<br /><br />The Learntron Team','https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/logo/disprzlogo.png','{"timerConfig":"* * * * 1","toIncludeMandatoryModules":false,"moduleTypes":[1],"enrollmentTypes":[],"managerTypesToCc":[],"toIncludeModuleTypes":false,"toIncludeEnrollmentTypes":false}');
+	END
+ELSE
+	BEGIN
+		UPDATE Constants_Email_Types SET Email_Type_Description = 'A personalised recommendation email consisting of {term_module_n} based on {term_learner_1} history.' WHERE Email_Type_Id = 57;
+	END

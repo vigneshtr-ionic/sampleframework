@@ -1,0 +1,32 @@
+$top-bar-bg:#36a9e1;
+$top-bar-bg-selected: rgba(0, 0, 0, 0.3);
+$top-bar-text:#FFF;
+
+$left-bar-bg:#4e5565;
+$left-bar-bg-hover: rgba(0, 0, 0, 0.3);
+$left-bar-bg-selected:#FFF;
+
+$dashboard-bg:#FFF;
+$dashboard-text:#36a9e1;
+$dashboard-separator:#36a9e1;
+
+$participant-bg-active:#5bc4bf;
+$participant-bg-hover:#ddf0f0;
+$participant-bg-normal:#ddf0f0;
+
+$receiving-bg-active:#00a651;
+$receiving-bg-hover:#cce7d4;
+$receiving-bg-normal:#b2e4ca;
+
+$connecting-bg-active:#f58220;
+$connecting-bg-hover:#fee2c8;
+$connecting-bg-normal:#fcd9bc;
+
+$not-receiving-bg-active:#ff0000;
+$not-receiving-bg-hover:#ffcccc;
+$not-receiving-bg-normal:#ffb2b2;
+
+$text-content:#4d4d4d;
+$text-videoBitrate:#f58220;
+$text-receiving:$receiving-bg-active;
+$text-not-receiving:#ff0000;

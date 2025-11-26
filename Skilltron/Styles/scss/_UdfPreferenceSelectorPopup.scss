@@ -1,0 +1,310 @@
+@import 'Base';
+
+.udf-selection-popup {
+  > div:nth-child(2) {
+    > div:last-child {
+      display: none;
+    }
+  }
+
+  .EAciX .YyFgV {
+    display: flex;
+  }
+
+  .udf-selection-container {
+    width: calc(min(60vw, 1000px));
+    height: calc(min(80vh, 800px));
+    max-height: unset !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+
+    .udf-selection-body {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+
+      .udf-columns {
+        display: flex;
+        gap: 20px;
+        height: calc(100% - 56px);
+        padding: 20px 24px;
+
+        .available-udf-container,
+        .selected-udf-container {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          padding: 20px;
+          border: 1px solid #d8d8d8;
+          border-radius: 12px;
+
+          .udf-title {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #d8d8d8;
+
+            .udf-counter {
+              font-size: 12px;
+              font-weight: 600;
+              border-radius: 40px;
+              padding: 4px 12px;
+              background-color: #3ab87666;
+            }
+          }
+
+          .udf-no-results {
+            display: flex;
+            padding: 12px;
+            font-size: 14px;
+            color: #6b7280;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+
+        .available-udf-container {
+          .search-bar {
+            margin: 12px 0 16px 0;
+          }
+
+          .udf-options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .udf-option {
+              display: flex;
+              min-height: 38px;
+              font-size: 14px;
+              padding: 8px 10px 4px;
+              border: 1px solid #d8d8d8;
+              border-radius: 6px;
+
+              .checkbox {
+                margin: 0;
+                justify-content: flex-start;
+              }
+            }
+          }
+        }
+
+        .selected-udf-container {
+          background-color: #f8f8f8;
+
+          .udf-title {
+            padding-bottom: 4px;
+          }
+
+          .banner {
+            min-width: unset !important;
+            padding: 8px 16px !important;
+            height: 40px;
+            margin: 12px 0 16px 0;
+          }
+
+          .udf-reorder-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            .udf-reorder-item {
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+
+              .draggable-container {
+                display: flex;
+                .drag-icon-btn {
+                  display: flex;
+                  align-self: center;
+                  padding: 9px 5px 5px 7px;
+                  cursor: grab;
+                  user-select: none;
+                  
+                  @include hover-and-active("&") {
+                    background-color: unset !important;
+                  }
+                }
+                .drag-icon {
+                  fill: black;
+                  width: 20px;
+                  height: 20px;
+                }
+              }
+
+              .draggable-container-item {
+                width: 100%;
+                min-height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 6px 18px;
+                position: relative;
+                background-color: white;
+                border-radius: 6px;
+                border: 1px solid #d8d8d8;
+                box-shadow: 0px 0px 8px 0px #00000029;
+
+                .udf-label {
+                  text-align: start;
+                  width: calc(100% - 30px);
+                }
+
+                .delete-icon-btn {
+                  display: flex;
+                  width: 22px;
+                  height: 22px;
+                  align-items: center;
+                  justify-content: center;
+                  background-color: #585561;
+                  position: relative;
+                  border-radius: 50%;
+                  box-shadow: 0 40px 55px -11px rgba(88, 85, 97, 0.12);
+
+                  // &::after {
+                  //   background: linear-gradient(
+                  //       0deg,
+                  //       rgba(88, 85, 97, 0.06),
+                  //       rgba(88, 85, 97, 0.06)
+                  //     ),
+                  //     #9a9a9a;
+                  //   border-radius: 50%;
+                  //   content: '';
+                  //   height: 100%;
+                  //   opacity: 0;
+                  //   position: absolute;
+                  //   transition: opacity 240ms ease-in-out;
+                  //   width: 100%;
+                  //   z-index: 1;
+                  // }
+
+                  @include hover-and-active("&") {
+                    background-color: #a6a6a6 !important;
+                  }
+
+                  .delete-icon {
+                    fill: white;
+                    height: 12px;
+                    width: 12px;
+                    z-index: 2;
+                  }
+                }
+              }
+
+              @include hover-and-active("&") {
+                .draggable-container {
+                  .drag-icon {
+                    fill: var(--accent) !important;
+                  }
+                }
+
+                .udf-label {
+                  @include fontBoldNormal;
+                }
+
+                .draggable-container-item {
+                  &::before {
+                    width: 10px;
+                    min-height: 38px;
+                    height: 100%;
+                    position: absolute;
+                    content: '';
+                    border-left: 4px solid var(--accent);
+                    border-radius: 6px;
+                    @include make-dir-style-attribute(left, right, 0px);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .udf-popup-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 28px;
+        align-items: center;
+        box-shadow: 0px -2px 8px 0px #0000001f;
+
+        .footer-save-action {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .save-text {
+            font-size: 14px;
+            color: #374151;
+          }
+        }
+
+        .footer-actions {
+          display: flex;
+          gap: 12px;
+        }
+      }
+    }
+  }
+
+  .scrollbar {
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #585561, #7a7682);
+      border-radius: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: #e6e6e6;
+    }
+  }
+}
+
+.report-hub-dialog-box {
+  &>div:nth-child(2) {
+    &>div:last-child {
+      display: none;
+    }
+  }
+  .dialog-box-body {
+    max-height: 700px;
+    width: 500px;
+
+    .dialog-box-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: black;
+      
+      .app-icon {
+        width: 167px;
+        height: 167px;
+      }
+
+      .dialog-title {
+        margin: 18px 0 0;
+        @include fontBoldLarge;
+      }
+
+      .dialog-box-description {
+        text-align: center;
+        padding: 20px 0;
+
+        span {
+          line-height: 26px;
+        }
+      }
+    }
+  }
+}

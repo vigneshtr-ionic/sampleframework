@@ -1,0 +1,138 @@
+.draftJsToolbar__buttonWrapper__1Dmqh {
+  display: inline-block;
+}
+
+.draftJsToolbar__button__qi1gf {
+  background: #fbfbfb;
+  color: $dark-forecolor-1;
+  font-size: 18px;
+  border: 0;
+  padding: 0;
+  vertical-align: bottom;
+  width: 36px;
+  height: 27px;
+  &.text-color{
+      text-align: center;
+  }
+  .label-name{
+      @include fontBoldLarge;
+      line-height: 1;
+      color:inherit;
+      height: 22px;
+  }
+}
+
+.draftJsToolbar__button__qi1gf svg {
+  fill: $dark-forecolor-1;
+}
+
+.draftJsToolbar__button__qi1gf:hover, .draftJsToolbar__button__qi1gf:focus {
+  background: #f3f3f3;
+  outline: 0; /* reset for :focus */
+  cursor: pointer;
+}
+
+.draftJsToolbar__active__3qcpF {
+  background: #efefef;
+  color: #444;
+}
+
+.draftJsToolbar__active__3qcpF svg {
+  fill: #444;
+}
+.draftJsToolbar__separator__3U7qt {
+  display: inline-block;
+  border-right: 1px solid #ddd;
+  height: 24px;
+  margin: 0 0.5em;
+}
+.draftJsToolbar__toolbar__dNtBH {
+display: flex;
+transform: none !important;
+visibility: visible !important;
+  @include make-dir-style-attribute(left, right, 0 !important);
+  top: 100% !important;
+  position: absolute;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0px 1px 3px 0px rgba(220,220,220,1);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.draftJsToolbar__toolbar__dNtBH:after, .draftJsToolbar__toolbar__dNtBH:before {
+  top: 100%;
+  left: 50%;
+  border: solid transparent;
+  content: " ";
+  height: 0;
+  width: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+.draftJsToolbar__toolbar__dNtBH:after {
+  border-color: rgba(255, 255, 255, 0);
+  border-top-color: #fff;
+  border-width: 4px;
+  @include make-dir-style-attribute(margin-left, margin-right, -4px);
+
+}
+.draftJsToolbar__toolbar__dNtBH:before {
+  border-color: rgba(221, 221, 221, 0);
+  border-top-color: #ddd;
+  border-width: 6px;
+  @include make-dir-style-attribute(margin-left, margin-right, -6px);
+}
+
+.ld-color-picker-modal-wrapper{
+    width: 240px;
+    position: absolute;
+    background-color: inherit;
+    .ld-color-picker-wrapper{
+        position: absolute;
+        margin-top: 1px;
+        border: 1px solid #F1F1F1;
+        border-radius: 2px;
+        background-color: inherit;
+        box-shadow: 0 1px 18px 0 rgba(0, 0, 0, 0.3);
+        margin-top: -3rem;
+        display: flex;
+        height: 15rem;
+        padding: 1.5rem;
+        padding-top: 1.8rem;
+        z-index: 100;
+        .ld-color-picker-close-wrapper{
+
+            position: absolute;
+            top: 0.2px;
+            right: 0.1px;
+            cursor: pointer;
+            border: 0;
+            background: transparent;
+            color: #ccc;
+
+            &:hover {
+              color: #9d1d20;
+            }
+            .ld-color-picker-close{
+                display: block;
+                margin: 0 0 0 auto;
+            }
+        }
+        .ld-color-picker{
+            display: flex;
+            flex-wrap: wrap;
+            .id-color-picker-item{
+                cursor: pointer;
+                width: 1px;
+                flex: 1 0 10%;
+                margin: 0.1px;
+                border-radius: 2px;
+                // background-color: ${props => props.color};
+                // border-color: ${props => props.color};
+            }
+        }
+    }
+}

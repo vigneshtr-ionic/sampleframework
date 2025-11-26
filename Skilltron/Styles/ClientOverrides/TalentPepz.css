@@ -1,0 +1,10 @@
+.top-bar-container, .scroll-experience-placeholder{
+  display: none !important;
+}
+.body-without-nav, .corporate-learner-landing-page{
+  padding-top: 0px !important;
+}
+
+.my-new-skill-item-ctr .learner-new-skill-listing-element .skill-with-bg-overlay{
+      background: rgba(0,0,0,0) !important;
+}

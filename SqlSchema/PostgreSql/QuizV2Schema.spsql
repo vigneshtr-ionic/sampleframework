@@ -1,0 +1,297 @@
+/*
+ Navicat Premium Data Transfer
+
+ Source Server         : Quiz Service 172.16.11.110
+ Source Server Type    : PostgreSQL
+ Source Server Version : 160001 (160001)
+ Source Host           : 172.16.11.110:5432
+ Source Catalog        : quiz_service
+ Source Schema         : public
+
+ Target Server Type    : PostgreSQL
+ Target Server Version : 160001 (160001)
+ File Encoding         : 65001
+
+ Date: 05/03/2024 13:52:44
+*/
+
+-- ----------------------------
+-- Table structure for quiz_participant_rooms
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quiz_participant_rooms";
+CREATE TABLE "public"."quiz_participant_rooms" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "started_on" timestamp,
+  "completed_on" timestamp,
+  "quiz_id" uuid,
+  "expected_completed_on" timestamp,
+  "device_description" varchar(200) COLLATE "pg_catalog"."default",
+  "current_language" varchar(5) COLLATE "pg_catalog"."default",
+  "user_id" int4,
+  "quiz_content" json,
+  "duration" int4,
+  "attempt_number" int4
+)
+;
+COMMENT ON COLUMN "public"."quiz_participant_rooms"."duration" IS 'time limit for learner doing quiz';
+
+
+SELECT create_distributed_table('quiz_participant_rooms', 'db_pointer')
+
+
+-- ----------------------------
+-- Table structure for quiz_learner_responses
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quiz_learner_responses";
+CREATE TABLE "public"."quiz_learner_responses" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "quiz_id" uuid,
+  "section_id" uuid,
+  "question_id" uuid,
+  "attempt_number" int4,
+  "created_on" timestamp,
+  "updated_on" timestamp,
+  "selected_answer_ids" int4[],
+  "participant_room_id" uuid,
+  "correct_answer_ids" varchar(200) COLLATE "pg_catalog"."default",
+  "is_correct" bool,
+  "user_id" int4
+)
+;
+
+
+SELECT create_distributed_table('quiz_learner_responses', 'db_pointer')
+
+
+-- ----------------------------
+-- Table structure for quiz_learner_responses_histories
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quiz_learner_responses_histories";
+CREATE TABLE "public"."quiz_learner_responses_histories" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "quiz_id" uuid,
+  "question_id" uuid,
+  "attempt_number" int4 NOT NULL,
+  "created_on" timestamp,
+  "updated_on" timestamp,
+  "selected_answer_ids" int4[],
+  "correct_answer_ids" varchar(200) COLLATE "pg_catalog"."default",
+  "is_correct" bool,
+  "participant_room_id" uuid,
+  "user_id" int4,
+  "section_id" uuid
+)
+;
+
+
+SELECT create_distributed_table('quiz_learner_responses_histories', 'db_pointer')
+
+
+-- ----------------------------
+-- Table structure for quiz_result_histories
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quiz_result_histories";
+CREATE TABLE "public"."quiz_result_histories" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "quiz_id" uuid,
+  "score" numeric,
+  "is_passed" bool,
+  "attempted_on" timestamp,
+  "attempt_number" int4,
+  "correct_count" int4,
+  "incorrect_count" int4,
+  "unanswered_count" int4,
+  "user_id" int4,
+  "total_questions" int4,
+  "correct_score" int4,
+  "unanswered_score" int4,
+  "max_score" int4,
+  "score_rate" numeric(10,2),
+  "correct_rate" numeric(10,2),
+  "incorrect_score" int4,
+  "wrong_score" int4,
+  "quiz_status" int2,
+  "participant_room_id" uuid
+)
+;
+
+
+SELECT create_distributed_table('quiz_result_histories', 'db_pointer')
+
+
+-- ----------------------------
+-- Table structure for quiz_results
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quiz_results";
+CREATE TABLE "public"."quiz_results" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "quiz_id" uuid,
+  "score" numeric,
+  "is_passed" bool,
+  "attempted_on" timestamp,
+  "attempt_number" int4,
+  "correct_count" int4,
+  "incorrect_count" int4,
+  "unanswered_count" int4,
+  "user_id" int4,
+  "total_questions" int4,
+  "correct_score" int4,
+  "unanswered_score" int4,
+  "max_score" int4,
+  "score_rate" numeric(10,2),
+  "correct_rate" numeric(10,2),
+  "incorrect_score" int4,
+  "wrong_score" int4,
+  "quiz_status" int2,
+  "participant_room_id" uuid
+)
+;
+
+
+SELECT create_distributed_table('quiz_results', 'db_pointer')
+
+
+-- ----------------------------
+-- Table structure for quizzes_v2
+-- ----------------------------
+DROP TABLE IF EXISTS "public"."quizzes_v2";
+CREATE TABLE "public"."quizzes_v2" (
+  "id" uuid NOT NULL,
+  "db_pointer" varchar(100) COLLATE "pg_catalog"."default",
+  "is_quiz_consumed" varchar(255) COLLATE "pg_catalog"."default",
+  "quiz_consumed_on" timestamp,
+  "program_id" int4,
+  "skill_id" int4,
+  "updated_on" timestamp,
+  "created_by" int4,
+  "created_on" timestamp
+)
+;
+
+
+SELECT create_distributed_table('quizzes_v2', 'db_pointer')
+
+
+-- ----------------------------
+-- Primary Key structure for table quiz_participant_rooms
+-- ----------------------------
+ALTER TABLE "public"."quiz_participant_rooms" ADD CONSTRAINT "quiz_participant_rooms_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Indexes structure for table quiz_learner_responses
+-- ----------------------------
+CREATE UNIQUE INDEX "uniq_last_learner_response" ON "public"."quiz_learner_responses" USING btree (
+  "db_pointer" "pg_catalog"."varchar_ops" ASC NULLS LAST,
+  "quiz_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "question_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "user_id" "pg_catalog"."int4_ops" ASC NULLS LAST
+);
+
+
+-- ----------------------------
+-- Uniques structure for table quiz_learner_responses
+-- ----------------------------
+ALTER TABLE "public"."quiz_learner_responses" ADD CONSTRAINT "quiz_learner_responses_quiz_id_question_id_user_id_key" UNIQUE ("db_pointer","quiz_id", "question_id", "user_id");
+
+
+-- ----------------------------
+-- Primary Key structure for table quiz_learner_responses
+-- ----------------------------
+ALTER TABLE "public"."quiz_learner_responses" ADD CONSTRAINT "quiz_learner_responses_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Indexes structure for table quiz_learner_responses_histories
+-- ----------------------------
+CREATE UNIQUE INDEX "uniq_learner_history_index" ON "public"."quiz_learner_responses_histories" USING btree (
+  "db_pointer" "pg_catalog"."varchar_ops" ASC NULLS LAST,
+  "quiz_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "question_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "user_id" "pg_catalog"."int4_ops" ASC NULLS LAST,
+  "attempt_number" "pg_catalog"."int4_ops" ASC NULLS LAST
+);
+
+
+
+-- ----------------------------
+-- Uniques structure for table quiz_learner_responses_histories
+-- ----------------------------
+ALTER TABLE "public"."quiz_learner_responses_histories" ADD CONSTRAINT "learner_responses_histories_quiz_id_question_id_user_id_att_key" UNIQUE ("db_pointer","quiz_id", "question_id", "user_id", "attempt_number");
+
+
+-- ----------------------------
+-- Primary Key structure for table quiz_learner_responses_histories
+-- ----------------------------
+ALTER TABLE "public"."quiz_learner_responses_histories" ADD CONSTRAINT "quiz_learner_responses_histories_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Indexes structure for table quiz_result_histories
+-- ----------------------------
+CREATE UNIQUE INDEX "quiz_result_histories_quiz_id_user_id_attempt_number_idx" ON "public"."quiz_result_histories" USING btree (
+  "db_pointer" "pg_catalog"."varchar_ops" ASC NULLS LAST,
+  "quiz_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "user_id" "pg_catalog"."int4_ops" ASC NULLS LAST,
+  "attempt_number" "pg_catalog"."int4_ops" ASC NULLS LAST
+);
+
+
+
+-- ----------------------------
+-- Primary Key structure for table quiz_result_histories
+-- ----------------------------
+ALTER TABLE "public"."quiz_result_histories" ADD CONSTRAINT "quiz_results_copy1_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Indexes structure for table quiz_results
+-- ----------------------------
+CREATE UNIQUE INDEX "quiz_results_quiz_id_user_id_idx" ON "public"."quiz_results" USING btree (
+  "db_pointer" "pg_catalog"."varchar_ops" ASC NULLS LAST,
+  "quiz_id" "pg_catalog"."uuid_ops" ASC NULLS LAST,
+  "user_id" "pg_catalog"."int4_ops" ASC NULLS LAST
+);
+
+
+
+-- ----------------------------
+-- Primary Key structure for table quiz_results
+-- ----------------------------
+ALTER TABLE "public"."quiz_results" ADD CONSTRAINT "quiz_results_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Primary Key structure for table quizzes_v2
+-- ----------------------------
+ALTER TABLE "public"."quizzes_v2" ADD CONSTRAINT "quizzes_pkey" PRIMARY KEY ("db_pointer","id");
+
+
+-- ----------------------------
+-- Foreign Keys structure for table quiz_participant_rooms
+-- ----------------------------
+ALTER TABLE "public"."quiz_participant_rooms" ADD CONSTRAINT "quiz_participant_rooms_quiz_id_fkey" FOREIGN KEY ("db_pointer","quiz_id") REFERENCES "public"."quizzes_v2" ("db_pointer","id") ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+
+-- ----------------------------
+-- Foreign Keys structure for table quiz_learner_responses
+-- ----------------------------
+ALTER TABLE "public"."quiz_learner_responses" ADD CONSTRAINT "quiz_learner_responses_quiz_id_fkey" FOREIGN KEY ("db_pointer","quiz_id") REFERENCES "public"."quizzes_v2" ("db_pointer","id") ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+
+-- ----------------------------
+-- Foreign Keys structure for table quiz_result_histories
+-- ----------------------------
+ALTER TABLE "public"."quiz_result_histories" ADD CONSTRAINT "quiz_results_copy1_quiz_id_fkey" FOREIGN KEY ("db_pointer","quiz_id") REFERENCES "public"."quizzes_v2" ("db_pointer","id") ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+
+-- ----------------------------
+-- Foreign Keys structure for table quiz_results
+-- ----------------------------
+ALTER TABLE "public"."quiz_results" ADD CONSTRAINT "quiz_results_quiz_id_fkey" FOREIGN KEY ("db_pointer","quiz_id") REFERENCES "public"."quizzes_v2" ("db_pointer","id") ON DELETE NO ACTION ON UPDATE NO ACTION;
+

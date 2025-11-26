@@ -1,0 +1,108 @@
+.auto-suggest-select-ctr {
+  .auto-suggest-input {
+    display: flex;
+    height: 30px;
+    align-items: center;
+    input {
+      min-width: 280px;
+      border-radius: 5px;
+      height: 30px;
+      @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      border: 1px solid #ccc;
+    }
+    .cropped-text {
+      @include make-dir-style-attribute(padding-right, padding-left, 75px);
+    }
+
+    .selected-msg-ctr {
+      @include fontTiny;
+      @include themeColor(background-color,$accent);
+      color: $light-forecolor-1;
+      border-radius: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width:70px;
+      @include make-dir-style-attribute(margin-left, margin-right, -73px);
+      .cross-btn
+      {
+        cursor: pointer;
+        transform: rotate(45deg);
+        @include fontBoldMedium;
+        @include make-dir-style-attribute(margin-left, margin-right, 2px);
+      }
+    }
+
+    .search-button {
+      height: 100%;
+      @include make-dir-style-attribute(margin-left, margin-right, 10px);
+      .app-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 30px;
+        max-height: 30px;
+        width: 30px;
+        span {
+          line-height: 30px;
+        }
+        .app-icon {
+          height: 20px;
+          width: 20px;
+        }
+      }
+    }
+  }
+  .auto-suggest-options {
+    height: 400px;
+    z-index: 3;
+    position: absolute;
+    border-radius: 5px;
+    width: 400px;
+    margin-top: 10px;
+    box-shadow: 0px 1px 2px 1px lightgrey;
+    background: $light-forecolor-1;
+    .options-container {
+      width: fit-content;
+      min-width: 400px;
+    }
+    .auto-suggest-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background-color: $light-forecolor-1;
+      cursor: pointer;
+      @include hover-and-active("&") {
+        @include themeColor(background-color, $accent, !important);
+        color: $light-forecolor-1 !important;
+      }
+      .app-icon {
+        min-height: 20px;
+        max-height: 20px;
+        min-width: 20px;
+        max-width: 20px;
+      }
+      .option-text {
+        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      }
+    }
+  }
+  .auto-suggest-selected-option {
+    height: 50px;
+    width: 200px;
+    position: absolute;
+    top:0px;
+    @include make-dir-style-attribute(left, right, 330px);
+    display: flex;
+    align-items: center;
+    @include fontTiny;
+    .app-icon {
+      height: 15px;
+      width: 15px;
+    }
+    .selected-option {
+      height: 20px;
+    }
+  }
+}

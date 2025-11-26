@@ -1,0 +1,82 @@
+  .modal-overlay {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8) !important;
+      top: 0;
+      @include make-dir-style-attribute(left, right, 0);
+      z-index: 101;
+
+      .advance-setting-alert {
+          @include make-dir-style-attribute(left, right, 50%);
+          top: 50%;
+          transform: translate(-50%, -50%);
+          margin: 0 auto;
+          z-index: 999;
+          background-color: $light-forecolor-1;
+          color: $forecolor;
+          padding: 40px;
+          border-radius: 5px;
+          height: 300px;
+          pointer-events: initial;
+
+          .radio-btn {
+              display: none;
+          }
+
+          .radio-btn-wrapper {
+              width: "100%";
+              padding: "0 33px";
+          }
+
+          .popup-heading {
+              margin-bottom: 15px;
+              @include fontBoldMedium;
+              @include themeColor(color, $accent);
+
+              .heading-close-btn {
+                  position: absolute;
+                  @include make-dir-style-attribute(right, left, 15px);
+                  top: 10px;
+
+                  .secondary-button {
+                      border: none;
+                      min-width: initial;
+                      transform: rotate(45deg);
+                      color: $cancellation-color !important;
+                      padding: 0 !important;
+
+                      @include hover-and-active("&") {
+                          background-color: transparent !important;
+                          color: $cancellation-color !important;
+                          box-shadow: none !important;
+                      }
+
+                      .app-button-label {
+                           @include fontMammoth;
+                      }
+                  }
+              }
+          }
+
+          &.addLearners-alert {
+              .popup-heading {
+                  margin: 0;
+              }
+
+              .selection-button-container {
+                  display: flex;
+                  align-items: center;
+
+              }
+
+              &.user-selection-alert {
+                  height: 90%;
+                  padding: 0;
+
+              }
+          }
+      }
+
+
+  }

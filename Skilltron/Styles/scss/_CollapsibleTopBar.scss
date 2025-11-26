@@ -1,0 +1,2096 @@
+$top-bar-ribbon-height: 5;
+$top-var-bottom-separator-height: 2;
+$top-bar-height-inner: $top-bar-height - $top-var-bottom-separator-height; // Provisioned for separator below topbar
+$xs-top-bar-height-inner: $xs-top-bar-height; // - $top-var-bottom-separator-height;
+$top-bar-button-size: $app-button-height;
+$top-bar-button-size-xs: $app-button-height-xs;
+$top-bar-button-margin: 7;
+$top-bar-button-margin-xs: 5;
+$thumbnail-size: $top-bar-height-inner - $top-bar-button-margin * 2;
+$thumbnail-size-xs: 36;
+$notification-count-bubble-size: 24;
+$context-dropdown-width: 190;
+$context-dropdown-width-xs: 70;
+// $bg-color: #c95789;
+$bg-color: $dark-background-3;
+$box-shadow-color: rgba(0, 0, 0, 0.12);
+$background-color: #fcfcfc;
+
+.body-without-nav {
+  height: 100%;
+  background-color: $background-color;
+  .scroll-experience-placeholder {
+    //Dummy Element to improve UI - Alistier
+    padding: 40px;
+  }
+  &.no-top-bar {
+    .scroll-experience-placeholder {
+      padding: 0;
+    }
+    .hide-top-offset {
+      top: 0 !important;
+    }
+  }
+  //.v-span-viewport-below-top-bar{
+  //    height: 100%;
+  //}
+}
+
+.top-bar-container {
+  .full-app-overlay {
+    bottom: auto;
+    height: 100vh;
+  }
+  // position: absolute;
+  position: relative;
+  &.collapsed-navbar {
+    transform: translate3d(0, -100%, 0) !important;
+    .collapsible-top-bar {
+      background-color: transparent !important;
+      .search-container {
+        .search-input {
+          background-color: transparent;
+        }
+      }
+      .profile-info {
+        background-color: transparent;
+      }
+    }
+  }
+
+  .app-button.icon-only.copy-link-icon {
+    &:hover {
+      background-color: $light-grey !important;
+    }
+  }
+  .copy-link-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    background-color: $light-forecolor-1;
+
+    .app-icon {
+      width: 15px;
+      height: 15px;
+      fill: $textcolor;
+    }
+  }
+
+  transform: translate3d(0, 0%, 0);
+  width: 100%;
+  z-index: 4;
+  background-color: white;
+  padding-bottom: #{$top-var-bottom-separator-height}px;
+  height: #{$top-bar-height}px;
+
+  @include media-xs-devices {
+    height: #{$xs-top-bar-height}px;
+  }
+  .notification-overlay {
+    position: absolute;
+    width: 100%;
+    height: calc(100vh - #{$top-bar-height-inner}px);
+    @include media-xs-devices {
+      height: calc(100vh - #{$xs-top-bar-height-inner}px);
+    }
+    background-color: rgba(41, 44, 70, 0.6);
+    // background-color: black;
+    z-index: 998; /* Changed as this should be below (.notification-container) which has z-index 999*/
+    // opacity: 0.5;
+  }
+  .top-bar-collar {
+    position: absolute;
+    @include make-dir-style-attribute(right, left, 0);
+    top: 0;
+    border-radius: 0 0 0 75%;
+    background-color: $bg-color;
+    border: none;
+    z-index: 2; // To ensure that it is clickable
+    .app-icon {
+      fill: white;
+    }
+    @include hover-and-active("&") {
+      background-color: darken($bg-color, 10%) !important;
+    }
+  }
+
+  .top-bar-border {
+    display: none;
+    height: #{$top-bar-ribbon-height}px;
+    width: 100%;
+    // background-color: $bg-color;
+  }
+  &:not(.new-top-bar) {
+    .collapsible-top-bar {
+      @include themeColor(background-color, $accent, !important);
+      .Select-option {
+        @include themeColor(background-color, $accent, !important);
+      }
+    }
+  }
+  .collapsible-top-bar {
+    width: 100%;
+    height: #{$top-bar-height-inner}px;
+    @include media-xs-devices {
+      height: #{$xs-top-bar-height-inner}px;
+    }
+
+    .user-context-dropdown {
+      min-width: 55px;
+      @include make-dir-style-value(float, left, right);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      // background-color: rgba($bg-color, 50%);
+      @include themeColor(background-color, $accent);
+      margin-top: 0px;
+      margin-bottom: 0px;
+      @include make-dir-style-attribute(
+        margin-right,
+        margin-left,
+        #{$top-bar-button-margin}px
+      );
+      @include make-dir-style-attribute(margin-left, margin-right, 3px);
+      @include media-xs-devices {
+        @include make-dir-style-attribute(
+          margin-right,
+          margin-left,
+          #{$top-bar-button-margin-xs}px
+        );
+      }
+
+      .Select {
+        width: 100%;
+        height: 100%;
+        .is-focused:not(.is-open) > .Select-control {
+          @include prefix-provider("box-shadow", none);
+        }
+
+        .Select-control {
+          @include themeColor(background-color, $accentDark);
+          .Select-value {
+            color: $light-forecolor-1 !important;
+          }
+          .Select-arrow {
+            fill: $light-forecolor-1;
+          }
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accentDark);
+          }
+        }
+
+        .Select-menu-outer {
+          width: 200px;
+          top: 60px;
+          border: none;
+          z-index: 9999999999;
+          .app-icon {
+            fill: $light-forecolor-1;
+          }
+          .Select-option {
+            @include themeColor(background-color, $accent);
+            color: $light-forecolor-1;
+            border-bottom: 1px solid $light-grey;
+            &:last-child {
+              border-bottom: none;
+              border-bottom-right-radius: 5px;
+              border-bottom-left-radius: 5px;
+            }
+            &.is-selected {
+              @include themeColor(background-color, $accentDark);
+            }
+            @include hover-and-active("&") {
+              @include themeColor(background-color, $accentDark);
+            }
+          }
+        }
+
+        .Select-control {
+          height: 100%;
+          width: 200px;
+          border: none;
+          @include prefix-provider("border-radius", 0px);
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+          @include prefix-provider("box-shadow", none);
+
+          @include media-xs-devices {
+            width: 50px;
+          }
+
+          @include media-sm-devices {
+            width: 70px;
+          }
+
+          .Select-placeholder {
+            display: none;
+          }
+
+          .Select-arrow-zone {
+            @include media-xs-devices {
+              padding: 0;
+            }
+          }
+
+          .Select-input {
+            @include media-xs-devices {
+              display: none !important;
+            }
+          }
+
+          .Select-multi-value-wrapper {
+            width: calc(100% - 25px);
+            display: flex;
+
+            @include media-xs-devices {
+              width: calc(100% - 5px);
+            }
+          }
+
+          .Select-value {
+            position: relative;
+
+            @include media-xs-devices {
+              padding: 0;
+            }
+            .item-text {
+              @include media-sm-devices {
+                display: none; // To Show only User type icon on Dropdown for xs devices
+              }
+
+              @include media-xs-devices {
+                display: none; // To Show only User type icon on Dropdown for xs devices
+              }
+            }
+          }
+        }
+      }
+
+      &.more-options-dropdown {
+        background-color: transparent !important;
+        .more-option-button {
+          display: flex;
+          align-items: center;
+        }
+        .Select-control {
+          width: auto;
+          background-color: transparent !important;
+          .app-icon {
+            fill: $light-forecolor-1;
+          }
+        }
+      }
+
+      .app-icon {
+        fill: white;
+      }
+      .app-button,
+      .dropdown-items {
+        width: #{$context-dropdown-width}px;
+        border: none;
+      }
+      .app-button {
+        height: #{$top-bar-height-inner}px;
+        @include media-xs-devices {
+          height: #{$xs-top-bar-height-inner}px;
+        }
+        border-radius: 0;
+      }
+      .dropdown-items {
+        .app-icon {
+          fill: white;
+        }
+      }
+
+      .user-context-item {
+        display: flex;
+        align-items: center;
+        @include make-dir-style-value(float, left, right);
+        .app-icon,
+        .item-text {
+          @include make-dir-style-value(float, left, right);
+        }
+      }
+
+      .app-button {
+        // Current User context should be constrained inside dropdown button
+        @include media-xs-devices {
+          width: initial;
+        }
+        .user-context-item {
+          width: calc(100% - 29px);
+          @include media-xs-devices {
+            width: initial;
+          }
+          .item-text {
+            @include overflow-ellipsis;
+            width: calc(100% - 34px);
+
+            @include media-xs-devices {
+              display: none; // To Show only User type icon on Dropdown for xs devices
+            }
+          }
+        }
+        .dropdown-arrow {
+          @include media-xs-devices {
+            @include make-dir-style-attribute(
+              margin-left,
+              margin-right,
+              initial
+            );
+          }
+        }
+      }
+
+      .dropdown-items {
+        @include hover-and-active("li") {
+          .app-icon {
+            fill: white;
+          }
+        }
+
+        @include media-xs-devices {
+          @include make-dir-style-attribute(left, right, initial);
+          @include make-dir-style-attribute(left, right, 0);
+        }
+
+        li {
+          height: 50px;
+          display: flex;
+          align-items: center;
+        }
+      }
+    }
+
+    .user-thumbnail {
+      &.new-top-bar-profile-image {
+        @include hover-and-active("&.clickable") {
+          border: 0px;
+          cursor: default;
+        }
+      }
+      @include make-dir-style-value(float, left, right);
+      background-repeat: no-repeat;
+      background-size: 100%;
+      border-radius: 50%;
+      width: #{$thumbnail-size}px;
+      height: #{$thumbnail-size}px;
+      margin: #{($top-bar-height-inner - $thumbnail-size) / 2}px #{$top-bar-button-margin}px;
+      @include media-xs-devices {
+        width: #{$thumbnail-size-xs}px;
+        height: #{$thumbnail-size-xs}px;
+        margin: #{($xs-top-bar-height-inner - $thumbnail-size-xs) / 2}px #{$top-bar-button-margin-xs}px;
+      }
+      @include hover-and-active("&.clickable") {
+        border: solid 2px white;
+        cursor: pointer;
+      }
+      .thumbnail-name {
+        @include fontNormal;
+        margin: 0;
+        width: 100%;
+        height: 100%;
+      }
+    }
+    .user-thumbnail.client-branding {
+      cursor: pointer;
+      border-radius: initial;
+      width: initial;
+      margin: 0;
+      padding: #{($top-bar-height-inner - $thumbnail-size) / 2}px #{$top-bar-button-margin}px;
+      height: #{$top-bar-height-inner}px;
+      img {
+        height: 100%;
+      }
+      .minor-tint {
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+    .user-profile-dropdown-container {
+      min-width: 20px;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+
+      .Select {
+        &.is-open {
+          &:before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(41, 44, 70, 0.6);
+            z-index: 2;
+          }
+        }
+        &.is-focused {
+          .Select-control {
+            border: none;
+            box-shadow: none;
+          }
+        }
+      }
+
+      // added from bottom
+      &.is-open {
+        .Select-control {
+          height: 25px;
+        }
+        .Select-menu-outer {
+          top: 57px;
+          @include make-dir-style-attribute(right, left, -12px);
+        }
+      }
+      .Select-control {
+        height: 20px;
+      }
+
+      .Select-placeholder {
+        display: none;
+      }
+
+      .Select-input {
+        width: 0 !important;
+      }
+
+      .Select-arrow-zone {
+        display: block;
+      }
+      .Select-option {
+        &.is-focused {
+          background-color: transparent;
+        }
+      }
+      //added from bottom
+
+      .Select-control {
+        background-color: transparent;
+        border: none !important;
+        .Select-multi-value-wrapper {
+          width: 100%;
+          height: 0;
+          display: flex;
+          align-items: center;
+        }
+      }
+      .Select-input {
+        display: none;
+        padding: 0px;
+      }
+      .Select-value {
+        @include make-dir-style-attribute(padding-left, padding-right, 5px);
+        width: 100%;
+        display: flex;
+        align-items: center;
+        .app-icon {
+          width: 10px;
+          height: 12px;
+        }
+        .Select-value-label {
+          .user-context-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .app-icon {
+              // fill: #fff;
+              @include themeColor(fill, $accentLight);
+            }
+            .item-text {
+              display: none;
+            }
+          }
+        }
+      }
+
+      .Select-menu-outer {
+        width: 220px;
+        border: none;
+        top: 50px;
+        border-radius: 5px !important;
+        @include make-dir-style-attribute(right, left, 1px);
+
+        @include fontSmall();
+        max-height: initial;
+        z-index: 102; // Above localized-overlay since this UI contains it
+        .Select-menu {
+          max-height: initial;
+        }
+        .Select-option {
+          @include themeColor(color, $accent);
+          border: none;
+          min-height: initial;
+          border-bottom: 1px solid $light-grey;
+          padding: 0;
+          cursor: initial;
+          pointer-events: none;
+
+          &:last-child {
+            border-bottom: none;
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+          }
+
+          .app-icon {
+            width: 16px;
+            height: 16px;
+          }
+
+          .item-text {
+            padding: 0 10px;
+            color: $forecolor;
+            @include fontBoldSmall;
+          }
+
+          .user-context-item {
+            display: flex;
+            align-items: center;
+            min-height: 45px;
+            padding: 15px 25px;
+            width: 100%;
+            cursor: pointer;
+            pointer-events: all;
+            .app-icon {
+              fill: $forecolor !important;
+            }
+            &.separator {
+              min-height: 30px;
+              cursor: none;
+              padding: 0px 15px;
+              pointer-events: none;
+              background-color: #f4f5f6;
+              .item-text {
+                @include fontSmall;
+              }
+            }
+            &.context-name-display {
+              .app-icon {
+                width: 18px;
+                height: 18px;
+              }
+            }
+          }
+
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accentMildLight);
+            .app-icon {
+              fill: $themeNeutral-5 !important;
+            }
+            .item-text {
+              color: $themeNeutral-5;
+            }
+          }
+        }
+      }
+      .dropdown {
+        min-width: 20px;
+        .Select {
+          width: 20px;
+          .Select-control {
+            border: none !important;
+          }
+          .Select-menu-outer {
+            min-width: 120px;
+          }
+        }
+      }
+    }
+
+    .contextual-info {
+      @include make-dir-style-value(float, left, right);
+      color: white;
+      height: 45px; // Based on assessment from UI
+      margin: #{($top-bar-height-inner - 45) / 2}px #{$top-bar-button-margin}px;
+      &.single-line {
+        line-height: 45px;
+      }
+
+      .primary-text {
+        @include fontBoldSmall;
+        display: block;
+        color: white;
+        @include overflow-ellipsis;
+        @include media-xs-devices {
+          @include mobile-fontLarge;
+        }
+      }
+
+      .secondary-text {
+        @include fontNormal;
+        @include make-dir-style-value(float, left, right);
+        color: $dark-grey;
+        @include overflow-ellipsis;
+        @include media-xs-devices {
+          @include mobile-fontSmall;
+        }
+      }
+    }
+
+    .top-bar-button {
+      width: #{$top-bar-button-size}px;
+      height: #{$top-bar-button-size}px;
+      margin: #{($top-bar-height-inner - $top-bar-button-size) / 2}px #{$top-bar-button-margin}px;
+      @include media-xs-devices {
+        width: #{$top-bar-button-size-xs}px;
+        height: #{$top-bar-button-size-xs}px;
+        margin: #{($xs-top-bar-height-inner - $top-bar-button-size-xs) / 2}px #{$top-bar-button-margin-xs}px;
+      }
+      @include make-dir-style-value(float, left, right);
+      &.expanded {
+        @include themeColor(background-color, $accentLight, !important);
+      }
+      &.seek-attention {
+        -webkit-animation: vibrate-animation 4s 0.7s ease-in-out infinite;
+        -webkit-transform-origin: 50% 0;
+        -moz-animation: vibrate-animation 4s 0.7s ease-in-out infinite;
+        -moz-transform-origin: 50% 0;
+        animation: vibrate-animation 4s 0.7s ease-in-out infinite;
+        transform-origin: 50% 0;
+      }
+    }
+
+    .progress-button {
+      .app-icon {
+        @include make-dir-style-attribute(left, right, 4px);
+        position: relative;
+      }
+    }
+    .top-bar-text-button {
+      background-color: transparent;
+      color: white;
+      height: #{$top-bar-button-size}px;
+      margin: #{($top-bar-height-inner - $top-bar-button-size) / 2}px #{$top-bar-button-margin}px;
+      @include media-xs-devices {
+        height: #{$top-bar-button-size-xs}px;
+        margin: #{($xs-top-bar-height-inner - $top-bar-button-size-xs) / 2}px #{$top-bar-button-margin-xs}px;
+      }
+    }
+    .other-courses-button {
+      display: none;
+    }
+    .notification-count-bubble {
+      background-color: #fa3e3e;
+      color: white;
+      position: absolute;
+      line-height: #{$notification-count-bubble-size}px;
+      min-width: #{$notification-count-bubble-size}px;
+      min-height: #{$notification-count-bubble-size}px;
+      border-radius: 50%;
+      @include make-dir-style-attribute(right, left, -3px);
+      top: -3px;
+      text-align: center;
+      @include fontSmall;
+      @include media-xs-devices {
+        @include mobile-fontSmall;
+        line-height: 20px;
+        min-width: 20px;
+        min-height: 20px;
+      }
+    }
+    .loading-spinner {
+      border-color: white;
+      border-right-color: transparent;
+      height: 26px;
+      width: 26px;
+      margin: #{($top-bar-height-inner - 26) / 2}px #{$top-bar-button-margin + (
+          $top-bar-button-size - 26
+        ) / 2}px;
+      @include media-xs-devices {
+        margin: #{($xs-top-bar-height-inner - 26) / 2}px #{$top-bar-button-margin-xs +
+          ($top-bar-button-size-xs - 26) / 2}px;
+      }
+    }
+    .marketplace-btn {
+      @include fontSemiboldNormal;
+      border-radius: 10px;
+      border: 2.4px solid transparent;
+      color: black;
+      padding: 0px 3px !important;
+      background: linear-gradient(white, white) padding-box,
+        conic-gradient(
+            from var(--border-angle),
+            #0a66c2 0%,
+            #ee473f 25%,
+            #ff8c45 50%,
+            #a435f0 75%,
+            #0a66c2 90%
+          )
+          border-box;
+      @include custom-animation(border-spin 2s linear 4);
+      @include make-dir-style-attribute(margin-right, margin-left, 7px);
+
+      &:hover {
+        color: black;
+        border: 2.4px solid transparent;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+      }
+    }
+    .support-btn {
+      @include fontSemiboldNormal;
+      border-radius: 6px;
+      border: 1px solid #d8d8d8;
+      padding: 0px 3px !important;
+      background-color: #ffffff !important;
+      &:hover {
+        background-color: #ffffff !important;
+      }
+      .app-icon {
+        display: block;
+        @include themeColor(fill, $accent);
+        width: 18px;
+        height: 18px;
+      }
+      .app-button-label {
+        @include make-dir-style-attribute(padding-left, padding-right, 4px);
+      }
+    }
+    .support-button {
+      padding: 6px 5px 2px !important;
+    }
+    .report-hub-button {
+      padding: 6px 5px 2px 7px !important;
+    }
+  }
+  .user-help-dropdown {
+    min-width: 40px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    .Select {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      .is-focused:not(.is-open) > .Select-control {
+        @include prefix-provider("box-shadow", none);
+      }
+
+      .Select-menu-outer {
+        width: 200px;
+        border: none;
+        z-index: 9999999999;
+        @include make-dir-style-attribute(right, left, 0);
+        .Select-option {
+          background-color: $light-forecolor-1;
+        }
+      }
+
+      .Select-control {
+        background-color: transparent;
+        height: 100%;
+        width: 40px;
+        border: none;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        border-radius: 0;
+        @include prefix-provider("box-shadow", none);
+
+        .Select-placeholder {
+          display: none;
+        }
+
+        .Select-arrow-zone {
+          display: none !important;
+        }
+
+        .Select-multi-value-wrapper {
+          width: 100%;
+          display: flex;
+        }
+
+        .Select-value {
+          color: $textcolor;
+          position: relative;
+          padding: 0;
+        }
+      }
+
+      &.is-open {
+        background-color: darken($bg-color, 10%);
+        .item-text {
+          color: $textcolor;
+          display: block;
+        }
+        .Select-control {
+          &::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(41, 44, 70, 0.6);
+            z-index: 2;
+          }
+        }
+      }
+    }
+
+    .app-icon {
+      height: 40px;
+      width: 40px;
+    }
+    .app-button,
+    .dropdown-items {
+      width: #{$context-dropdown-width}px;
+      @include themeColor(background-color, $accentLight);
+      border: none;
+      color: white;
+    }
+    .app-button {
+      height: #{$top-bar-height-inner}px;
+      @include media-xs-devices {
+        height: #{$xs-top-bar-height-inner}px;
+      }
+      border-radius: 0;
+    }
+    .dropdown-items {
+      .app-icon {
+        fill: white;
+      }
+    }
+
+    .user-help-item {
+      display: flex;
+      align-items: center;
+      @include make-dir-style-value(float, left, right);
+      .app-icon,
+      .item-text {
+        @include make-dir-style-value(float, left, right);
+      }
+    }
+
+    .app-button {
+      // Current User context should be constrained inside dropdown button
+      @include media-xs-devices {
+        width: initial;
+      }
+      .user-help-item {
+        width: calc(100% - 29px);
+        @include media-xs-devices {
+          width: initial;
+        }
+        .item-text {
+          @include overflow-ellipsis;
+          width: calc(100% - 34px);
+
+          @include media-xs-devices {
+            display: none; // To Show only User type icon on Dropdown for xs devices
+          }
+        }
+      }
+      .dropdown-arrow {
+        @include media-xs-devices {
+          @include make-dir-style-attribute(margin-left, margin-right, initial);
+        }
+      }
+    }
+
+    .dropdown-items {
+      @include hover-and-active("li") {
+        background-color: darken($bg-color, 10%);
+        .app-icon {
+          fill: white;
+        }
+      }
+
+      @include media-xs-devices {
+        @include make-dir-style-attribute(left, right, initial);
+        @include make-dir-style-attribute(left, right, 0);
+      }
+
+      li {
+        height: 50px;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    &.top-bar-button {
+      margin: 0 7px;
+      height: 100% !important;
+    }
+  }
+
+  &.new-top-bar {
+    box-shadow: 0 2px 10px 0 $box-shadow-color;
+
+    // position: relative;
+    .top-bar-action {
+      color: $textcolor;
+      text-transform: uppercase;
+      margin: 0 15px;
+      @include fontBoldSmall;
+      @include hover-and-active("&") {
+        text-decoration: underline;
+        cursor: pointer;
+      }
+    }
+    .user-help-dropdown {
+      .Select.is-open {
+        @include themeColor(background-color, $accent, !important);
+        .app-icon {
+          fill: #fff !important;
+        }
+        .Select-menu-outer {
+          .app-icon {
+            fill: $textcolor !important;
+          }
+          .Select-menu {
+            .Select-option {
+              background-color: $light-forecolor-1 !important;
+              @include hover-and-active("&") {
+                background-color: $light-grey !important;
+              }
+            }
+          }
+        }
+      }
+      .Select-control {
+        .Select-multi-value-wrapper {
+          border-radius: 50%;
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accent);
+            .user-help-icon {
+              fill: #fff;
+            }
+          }
+        }
+      }
+    }
+    .notification-overlay {
+      height: 100vh;
+      top: 0px;
+      position: fixed;
+    }
+    &.scroll-experience-cls {
+      position: fixed !important;
+      background-color: transparent;
+      @include prefix-provider("transition", transform 300ms ease);
+      & + .body-without-nav {
+        .nav-with-scroll-experience {
+          padding-top: #{$top-bar-height}px;
+        }
+      }
+      &.nav-with-bg {
+        background-color: $light-forecolor-1;
+      }
+    }
+    .collapsible-top-bar {
+      @include media-xs-devices {
+        display: block;
+      }
+      background-color: white;
+      display: flex;
+      align-items: center;
+      @include prefix-provider("transition", background-color 200ms ease);
+      .user-thumbnail {
+        margin: 0 15px;
+        width: 36px;
+        height: 36px;
+        &.client-branding {
+          width: initial;
+          height: 56px;
+          padding: 0;
+        }
+        &:not(.client-branding) {
+          @include make-dir-style-attribute(margin-right, margin-left, 0);
+        }
+      }
+      .contextual-info {
+        margin: 0;
+        padding: 0 5px;
+        .primary-text {
+          color: $textcolor;
+        }
+      }
+      .top-bar-button {
+        float: initial;
+        margin: 0 15px;
+
+        .app-icon {
+          padding: 5px;
+          &.user-help-icon {
+            padding: 0;
+          }
+        }
+      }
+      .module-search-form {
+        overflow: initial;
+        flex: 1;
+        .search-container {
+          padding: 0;
+          background-color: initial;
+          max-width: 350px;
+          border-radius: 23px;
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+          border: solid 1px $normal-grey;
+          .Select {
+            &.skill-filter-dropdown {
+              display: none;
+            }
+          }
+          .Select-control {
+            @include themeColor(background-color, $accent);
+            .Select-value {
+              color: #fff;
+              text-align: center;
+              max-width: 130px !important;
+            }
+            .Select-arrow {
+              border-color: #fff transparent transparent;
+            }
+          }
+          .search-input {
+            fill: $textcolor;
+            color: $textcolor;
+            padding: 0 20px;
+            @include fontNormal;
+            width: calc(100% - #{$app-button-height}px);
+            background-color: transparent;
+            @include overflow-ellipsis;
+          }
+          .search-button {
+            border: none;
+            @include hover-and-active("&") {
+              @include themeColor(background-color, $accent);
+            }
+          }
+          .clear-search {
+            .app-icon {
+              @include themeColor(fill, $accent);
+            }
+            @include hover-and-active("&") {
+              @include themeColor(background-color, $accent, !important);
+              .app-icon {
+                fill: $light-forecolor-1 !important;
+              }
+            }
+          }
+          & > * {
+            @include fontSmall;
+          }
+          .spinner-container {
+            display: flex;
+            width: 44px;
+            justify-content: center;
+            .loading-spinner {
+              width: #{$app-button-height / 2}px;
+              height: #{$app-button-height / 2}px;
+              &.enabled-status {
+                margin: 0;
+              }
+            }
+          }
+          .search-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            .app-icon {
+              height: 18px;
+              width: 18px;
+            }
+          }
+        }
+      }
+    }
+
+    .more-options-dropdown {
+      .more-option-button {
+        display: flex;
+        color: $textcolor;
+        @include fontBoldSmall;
+        align-items: center;
+      }
+      .app-icon {
+        fill: initial !important;
+      }
+      .Select-control {
+        width: 100px;
+      }
+      .Select {
+        &.is-open {
+          .Select-control {
+            &::before {
+              content: "";
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              background-color: rgba(41, 44, 70, 0.6);
+              z-index: 2;
+            }
+          }
+        }
+      }
+      .Select-menu-outer {
+        .Select-option {
+          background-color: $light-forecolor-1 !important;
+          color: $themeNeutral-6 !important;
+          @include fontBoldSmall;
+          @include hover-and-active("&") {
+            background-color: $light-grey !important;
+          }
+        }
+      }
+      @include hover-and-active("&") {
+        .Select-value {
+          .more-option-button {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .user-context-dropdown {
+      .Select-menu-outer {
+        top: 80px;
+      }
+      .Select-option {
+        color: initial;
+        background-color: $light-forecolor-1 !important;
+        border-bottom: 1px solid $light-grey;
+
+        &:last-child {
+          border-bottom: none;
+          border-bottom-right-radius: 5px;
+          border-bottom-left-radius: 5px;
+        }
+
+        @include hover-and-active("&") {
+          background-color: $light-grey !important;
+          color: $themeNeutral-6 !important;
+        }
+      }
+    }
+    .impersonate-img {
+      width: 350px;
+    }
+    .impersonation-alert {
+      @include make-dir-style-attribute(margin-right, margin-left, 80px);
+      position: relative;
+      @include make-dir-style-attribute(left, right, 180px);
+      bottom: 14px;
+      cursor: pointer;
+    }
+    .impersonate-coach-mark {
+      position: relative;
+      @include make-dir-style-attribute(right, left, 184px);
+      top: 14px;
+      .tooltip-position-bottom:after {
+        @include make-dir-style-attribute(left, right, 245px);
+      }
+      .tooltip-position-bottom {
+        top: 15px;
+      }
+      .impersonate-coachmark-body {
+        text-transform: none;
+        padding-top: 20px;
+        .heading {
+          @include fontBoldLarge;
+          @include themeColor(color, $accent);
+          margin-bottom: 8px;
+        }
+        .description {
+          @include fontNormal;
+          color: $forecolor;
+        }
+      }
+      .impersonate-coachmark-footer {
+        padding-top: 34px;
+        @include make-dir-style-attribute(margin-left, margin-right, 245px);
+      }
+    }
+    .profile-info-not-impersonate {
+      @include make-dir-style-attribute(margin-right, margin-left, 50px);
+    }
+    .profile-info {
+      display: flex;
+      align-items: center;
+      transition: all 0.5s;
+      cursor: pointer;
+      background-color: transparent;
+      height: 100%;
+      @include media-xs-devices {
+        @include make-dir-style-attribute(
+          margin-right,
+          margin-left,
+          0 !important
+        );
+        @include make-dir-style-value(float, left, right);
+      }
+      .profile-option-dropdown {
+        &.is-open {
+          .Select-control {
+            height: 25px;
+          }
+          .Select-menu-outer {
+            top: 57px;
+            @include make-dir-style-attribute(right, left, -12px);
+          }
+        }
+        .Select-control {
+          height: 20px;
+        }
+
+        .Select-multi-value-wrapper {
+          display: none;
+        }
+        .Select-arrow-zone {
+          display: block;
+        }
+        .Select-option {
+          &.is-focused {
+            background-color: transparent;
+          }
+        }
+      }
+      @include hover-and-active("&") {
+        .contextual-info {
+          .primary-text {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+  .old-view {
+    cursor: pointer;
+  }
+  .search-switching-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    @include hover-and-active("&") {
+      .search-switching-tooltip {
+        display: flex;
+      }
+    }
+    .search-switching-view-icon {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .search-switching-tooltip {
+      width: 147px;
+      display: none;
+      background-color: black;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 10px 16px;
+
+      /* Position the tooltip */
+      position: absolute;
+      z-index: 1;
+      @include fontSmall;
+      top: 35px;
+      line-height: 20px;
+      @include make-dir-style-attribute(right, left, 0px);
+    }
+
+    .search-switching-tooltip::after {
+      content: " ";
+      position: absolute;
+      bottom: 100%; /* At the top of the tooltip */
+      @include make-dir-style-attribute(left, right, calc(100% - 16px));
+      @include make-dir-style-attribute(margin-left, margin-right, -5px);
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent transparent black transparent;
+    }
+
+    .search-switching-view-text {
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      @include fontSemiboldNormal;
+      cursor: pointer;
+      // @include hover-and-active("&") {
+      //   text-decoration: underline;
+      // }
+    }
+
+    .search-switching-details {
+      display: none;
+      width: 360px;
+      height: auto;
+      border-radius: 10px;
+      position: absolute;
+      border-radius: 10px;
+      z-index: 999;
+      background-color: white;
+      align-items: center;
+      flex-direction: column;
+      filter: drop-shadow(0px 4px 14px rgba(0, 0, 0, 0.12));
+      top: 25px;
+      .new-search-details-img-ctr {
+        width: calc(100% - 30px);
+        height: 146px;
+        @include themeColor(background-color, $accentMildLight);
+        margin: 16px 16px 0;
+        background-color: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        .new-search-details-img {
+          width: 182px;
+          height: 106.263px;
+        }
+      }
+      .new-search-details-ctr {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        .new-search-details-header {
+          color: $accent;
+          @include themeColor(color, $accent);
+          @include fontBoldMedium;
+          line-height: normal;
+          margin-bottom: 8px;
+          display: flex;
+          .search-beta-msg {
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include fontNormal;
+            width: 41px;
+            height: 24px;
+            border-radius: 4px;
+            background: #ffc50b;
+            color: initial;
+          }
+        }
+
+        .new-search-details-desc {
+          color: #00000070;
+        }
+
+        .new-search-details-info {
+          color: #00000070;
+          @include fontSmall;
+          line-height: 20px;
+          margin-top: 32px;
+          margin-bottom: 17px;
+          font-style: italic;
+          align-items: center;
+
+          .note {
+            @include fontSemiboldSmall;
+            margin-right: 4px;
+          }
+
+          .row-info-icon {
+            width: 18px;
+            height: 18px;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+            fill: #4d4d4d;
+          }
+        }
+        .new-search-details-action {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: end;
+        }
+        .switch-search-button {
+          height: 40px;
+          padding: 8px 24px;
+          border-radius: 8px;
+        }
+      }
+    }
+    .search-switching-details-view {
+      position: relative;
+      margin: 0 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      @include hover-and-active("&") {
+        .search-switching-details {
+          display: flex;
+        }
+      }
+    }
+
+    .search-switching-view-text {
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      @include fontSemiboldNormal;
+      cursor: pointer;
+      @include hover-and-active("&") {
+        text-decoration: underline;
+      }
+    }
+
+    .search-switching-details {
+      display: none;
+      width: 360px;
+      height: auto;
+      border-radius: 10px;
+      position: absolute;
+      border-radius: 10px;
+      z-index: 999;
+      background-color: white;
+      align-items: center;
+      flex-direction: column;
+      filter: drop-shadow(0px 4px 14px rgba(0, 0, 0, 0.12));
+      .new-search-details-img-ctr {
+        width: calc(100% - 30px);
+        height: 146px;
+        @include themeColor(background-color, $accentMildLight);
+        margin: 16px 16px 0;
+        background-color: #f8f8f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        .new-search-details-img {
+          width: 182px;
+          height: 106.263px;
+        }
+      }
+      .new-search-details-ctr {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        .new-search-details-header {
+          color: $accent;
+          @include themeColor(color, $accent);
+          @include fontBoldMedium;
+          line-height: normal;
+          margin-bottom: 8px;
+          display: flex;
+          .search-beta-msg {
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            @include fontNormal;
+            width: 41px;
+            height: 24px;
+            border-radius: 4px;
+            background: #ffc50b;
+            color: initial;
+          }
+        }
+
+        .new-search-details-desc {
+          color: #00000070;
+        }
+
+        .new-search-details-info {
+          color: #00000070;
+          @include fontSmall;
+          line-height: 20px;
+          margin-top: 32px;
+          margin-bottom: 17px;
+          font-style: italic;
+          align-items: center;
+
+          .note {
+            @include fontSemiboldSmall;
+            margin-right: 4px;
+          }
+
+          .row-info-icon {
+            width: 18px;
+            height: 18px;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+            fill: #4d4d4d;
+          }
+        }
+        .new-search-details-action {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: end;
+        }
+        .switch-search-button {
+          height: 40px;
+          padding: 8px 24px;
+          border-radius: 8px;
+        }
+      }
+    }
+    .search-switching-details-view {
+      position: relative;
+      @include hover-and-active("&") {
+        .search-switching-details {
+          display: flex;
+        }
+      }
+    }
+  }
+}
+
+// Styling top bar with black BG for banner landing page
+.app-content-container.with-banner {
+  .top-bar-container.new-top-bar {
+    background-color: transparent;
+    box-shadow: none;
+    @include prefix-provider(animation, render-bnw-topbar 0.3s ease forwards);
+    @include prefix-provider("animation-delay", 0.3s);
+    @include prefix-provider("transform", translate3d(0, -100%, 0));
+    .collapsible-top-bar {
+      height: 100%;
+      background-color: transparent;
+      .language-selection {
+        .language-selection-icon {
+          fill: $light-forecolor-1;
+        }
+        .language-text {
+          color: $light-forecolor-1;
+        }
+        .Select-arrow {
+          border-color: $light-forecolor-1 transparent transparent;
+        }
+      }
+
+      .profile-info {
+        background-color: transparent;
+
+        .contextual-info {
+          .primary-text {
+            color: $light-forecolor-1 !important;
+          }
+        }
+        .user-profile-dropdown-container {
+          .Select-arrow-zone {
+            .Select-arrow {
+              border-color: $light-forecolor-1 transparent transparent;
+            }
+          }
+        }
+        @include hover-and-active("&") {
+          .contextual-info {
+            .primary-text {
+              text-decoration: underline;
+            }
+          }
+        }
+        .Select {
+          .Select-menu-outer {
+            top: 50px;
+            @include make-dir-style-attribute(right, left, -15px);
+            border-top-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+          }
+        }
+      }
+      .more-options-dropdown {
+        background-color: transparent !important;
+        .Select {
+          .Select-control {
+            background-color: transparent !important;
+            .Select-value {
+              .more-option-button {
+                color: $light-forecolor-1 !important;
+                .app-icon {
+                  fill: $light-forecolor-1 !important;
+                }
+              }
+            }
+            .Select-arrow-zone {
+              .Select-arrow {
+                border-color: $light-forecolor-1 transparent transparent;
+              }
+            }
+          }
+          &.is-open {
+            .Select-control {
+              &::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background-color: rgba(41, 44, 70, 0.6);
+                z-index: 2;
+              }
+            }
+          }
+          .Select-menu-outer {
+            top: calc(100% + 2px);
+            .Select-menu {
+              .Select-option {
+                background-color: $light-forecolor-1 !important;
+                padding: 15px 25px;
+                @include hover-and-active("&") {
+                  background-color: $light-grey !important;
+                }
+              }
+            }
+          }
+        }
+        @include hover-and-active("&") {
+          .Select-value {
+            .more-option-button {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+      .user-help-dropdown {
+        .Select {
+          .Select-multi-value-wrapper {
+            .user-help-item {
+              .user-help-icon {
+                fill: $light-forecolor-1 !important;
+              }
+            }
+            @include hover-and-active("&") {
+              background-color: $light-forecolor-1 !important;
+              .user-help-item {
+                .user-help-icon {
+                  fill: black !important;
+                }
+              }
+            }
+          }
+          &.is-open {
+            background-color: transparent !important;
+            .Select-multi-value-wrapper {
+              background-color: $light-forecolor-1 !important;
+              .user-help-item {
+                .user-help-icon {
+                  fill: black !important;
+                }
+              }
+            }
+            .Select-control {
+              &::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background-color: rgba(41, 44, 70, 0.6);
+                z-index: 2;
+              }
+            }
+          }
+          .Select-menu-outer {
+            top: calc(100% + 2px);
+            .Select-menu {
+              .Select-option {
+                background-color: $light-forecolor-1 !important;
+                @include hover-and-active("&") {
+                  background-color: $light-grey !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    & + .body-without-nav {
+      .scroll-experience-placeholder {
+        background-color: black;
+      }
+    }
+    .top-bar-action {
+      color: white;
+    }
+    .app-button {
+      &.top-bar-button {
+        color: $light-forecolor-1 !important;
+        .app-icon {
+          fill: $light-forecolor-1 !important;
+        }
+        @include hover-and-active("&") {
+          background-color: $light-forecolor-1 !important;
+          color: black !important;
+          .app-icon {
+            fill: black !important;
+          }
+        }
+        &.expanded {
+          background-color: $light-forecolor-1 !important;
+          .app-icon {
+            fill: black !important;
+          }
+        }
+      }
+    }
+    .module-search-form {
+      .search-container {
+        background-color: $light-forecolor-1;
+        .Select-control {
+          background-color: $light-forecolor-1 !important;
+          .Select-value {
+            color: black !important;
+          }
+          .Select-arrow {
+            border-color: black transparent transparent;
+          }
+        }
+        .search-input {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+  .search-switching-view {
+    .search-switching-view-text {
+      color: white;
+    }
+  }
+  .search-switching-view {
+    .search-switching-view-text {
+      color: white;
+    }
+  }
+}
+
+$bg-color-k12: #695370;
+
+.k12 {
+  .user-help-dropdown {
+    .Select {
+      .is-focused:not(.is-open) > .Select-control {
+        @include prefix-provider("box-shadow", none);
+      }
+
+      .Select-menu-outer {
+        .Select-option {
+          @include themeColor(background-color, $accent);
+          @include themeColor(color, $accent);
+          &.is-selected {
+            @include themeColor(background-color, $accentDark);
+          }
+          @include hover-and-active("&") {
+            .item-text {
+              color: #fff !important;
+            }
+            @include themeColor(background-color, $accentLight);
+          }
+        }
+      }
+
+      .Select-control {
+        background-color: transparent;
+
+        .Select-value {
+          color: $light-forecolor-1;
+
+          .item-text {
+            color: $light-forecolor-1;
+          }
+        }
+
+        .Select-input {
+          padding: 0;
+        }
+        @include hover-and-active("&") {
+          @include themeColor(background-color, $accentLight);
+        }
+      }
+      &.is-open {
+        @include themeColor(background-color, $accentDark);
+        .app-icon {
+          fill: white !important;
+        }
+        .item-text {
+          color: white !important;
+          @include overflow-ellipsis;
+          width: 140px;
+        }
+      }
+    }
+    .app-button,
+    .dropdown-items {
+      width: #{$context-dropdown-width}px;
+      @include themeColor(background-color, $accentDark);
+      color: white;
+    }
+
+    .user-help-item {
+      display: flex;
+      align-items: center;
+      @include make-dir-style-value(float, left, right);
+      .app-icon,
+      .item-text {
+        @include make-dir-style-value(float, left, right);
+      }
+    }
+
+    .app-button {
+      // Current User context should be constrained inside dropdown button
+      @include media-xs-devices {
+        width: initial;
+      }
+      .user-help-item {
+        width: calc(100% - 29px);
+        @include media-xs-devices {
+          width: initial;
+        }
+        .item-text {
+          @include overflow-ellipsis;
+          width: calc(100% - 34px);
+
+          @include media-xs-devices {
+            display: none; // To Show only User type icon on Dropdown for xs devices
+          }
+        }
+      }
+      .dropdown-arrow {
+        @include media-xs-devices {
+          @include make-dir-style-attribute(margin-left, margin-right, initial);
+        }
+      }
+    }
+
+    .dropdown-items {
+      @include hover-and-active("li") {
+        // background-color: darken($bg-color, 10%);
+        .app-icon {
+          fill: white;
+        }
+      }
+
+      @include media-xs-devices {
+        @include make-dir-style-attribute(left, right, initial);
+        @include make-dir-style-attribute(left, right, 0);
+      }
+
+      li {
+        height: 50px;
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+}
+
+.language-selection {
+  display: flex;
+  align-items: center;
+  border-radius: 25px;
+  padding: 0 10px;
+  cursor: pointer;
+  @include hover-and-active("&") {
+    .language-text {
+      text-decoration: underline;
+    }
+  }
+  .user-language-dropdown-container {
+    @include make-dir-style-attribute(margin-right, margin-left, 0);
+    .Select-menu-outer {
+      max-height: 300px !important;
+      overflow: auto;
+      .user-context-item {
+        position: relative;
+        .item-text {
+          @include make-dir-style-attribute(padding-left, padding-right, 20px);
+        }
+        .selected-language-icon {
+          position: absolute;
+          @include make-dir-style-attribute(left, right, 20px);
+          fill: #3ab876 !important;
+        }
+      }
+    }
+  }
+  .language-selection-icon {
+    height: 25px;
+  }
+
+  .language-text {
+    text-transform: uppercase;
+    @include fontBoldSmall;
+    padding: 0 5px;
+  }
+}
+
+@keyframes vibrate-animation {
+  0% {
+    @include prefix-provider(transform, rotate(0));
+  }
+  1% {
+    @include prefix-provider(transform, rotate(30deg));
+  }
+  3% {
+    @include prefix-provider(transform, rotate(-28deg));
+  }
+  5% {
+    @include prefix-provider(transform, rotate(34deg));
+  }
+  7% {
+    @include prefix-provider(transform, rotate(-32deg));
+  }
+  9% {
+    @include prefix-provider(transform, rotate(30deg));
+  }
+  11% {
+    @include prefix-provider(transform, rotate(-28deg));
+  }
+  13% {
+    @include prefix-provider(transform, rotate(26deg));
+  }
+  15% {
+    @include prefix-provider(transform, rotate(-24deg));
+  }
+  17% {
+    @include prefix-provider(transform, rotate(22deg));
+  }
+  19% {
+    @include prefix-provider(transform, rotate(-20deg));
+  }
+  21% {
+    @include prefix-provider(transform, rotate(18deg));
+  }
+  23% {
+    @include prefix-provider(transform, rotate(-16deg));
+  }
+  25% {
+    @include prefix-provider(transform, rotate(14deg));
+  }
+  27% {
+    @include prefix-provider(transform, rotate(-12deg));
+  }
+  29% {
+    @include prefix-provider(transform, rotate(10deg));
+  }
+  31% {
+    @include prefix-provider(transform, rotate(-8deg));
+  }
+  33% {
+    @include prefix-provider(transform, rotate(6deg));
+  }
+  35% {
+    @include prefix-provider(transform, rotate(-4deg));
+  }
+  37% {
+    @include prefix-provider(transform, rotate(2deg));
+  }
+  39% {
+    @include prefix-provider(transform, rotate(-1deg));
+  }
+  41% {
+    @include prefix-provider(transform, rotate(1deg));
+  }
+  43% {
+    @include prefix-provider(transform, rotate(0));
+  }
+  100% {
+    @include prefix-provider(transform, rotate(0));
+  }
+}
+
+@include not-touch-devices {
+  @include themify(".user-thumbnail.clickable:hover", "border-color", $accent);
+}
+
+@include themify(".user-thumbnail.clickable:active", "border-color", $accent);
+
+@include generate-keyframes(render-bnw-topbar) {
+  0% {
+    @include prefix-provider("transform", translate3d(0, -100%, 0));
+    opacity: 0;
+  }
+  100% {
+    @include prefix-provider("transform", translate3d(0, 0%, 0));
+    opacity: 1;
+  }
+}
+
+.landing-page-search {
+  &.learner-search-widget {
+    .search-container {
+      .search-in-progress {
+        span {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.container-fluid {
+  .local-overlay.contact-us-section {
+    .app-button.close-alert-button.iframe-close-button {
+      @include make-dir-style-attribute(right, left, 20px !important);
+      border-radius: 50% !important;
+      height: 30px !important;
+      width: 30px !important;
+      .app-icon {
+        margin: 0px;
+      }
+    }
+  }
+}
+
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@include generate-keyframes(border-spin) {
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+.feedback-ctr {
+  display: none;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  margin-top: -53px;
+  z-index: 1000;
+}
+
+.show-feedback {
+  display: block;
+}
+
+.learner-view-new-top-bar {
+  border-bottom: 1px solid #d8d8d8;
+  box-shadow: 0px 2px 6px 0px #00000033;
+  &.not-landing-page {
+    margin-bottom: 56px;
+    .collapsible-learner-top-bar .learner-client-logo {
+      margin-left: 32px !important;
+    }
+  }
+  .collapsible-learner-top-bar {
+    border-bottom: 1px solid #d8d8d8;
+    box-shadow: 0px 2px 6px 0px #00000033;
+
+    top: 0px;
+    position: fixed;
+    width: 100%;
+    z-index: 9;
+  }
+
+  .notification-overlay {
+    height: 100vh;
+    top: 0px;
+    position: fixed;
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(41, 44, 70, 0.6);
+    z-index: 998;
+  }
+}
+
+.full-app-overlay {
+  &.delete-notification-confirmation {
+    z-index: 999;
+  }
+}

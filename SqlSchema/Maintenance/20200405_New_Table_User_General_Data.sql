@@ -1,0 +1,18 @@
+IF OBJECT_ID ('User_General_Data', 'U') IS NULL
+BEGIN
+
+CREATE TABLE User_General_Data
+(
+	User_Id INT NOT NULL,
+	[Key] NVARCHAR(150) NOT NULL,
+	[Value] NVARCHAR(MAX),
+	Created_On DATETIME DEFAULT GETUTCDATE(),
+	Updated_On DATETIME DEFAULT GETUTCDATE()
+)
+
+ALTER TABLE User_General_Data ADD PRIMARY KEY (User_Id,[Key])
+
+
+END
+
+GO

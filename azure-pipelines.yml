@@ -1,0 +1,446 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- none # Your existing trigger configuration
+
+# Define runtime parameters here
+parameters:
+- name: deploymentRegion
+  displayName: Select Deployment Region
+  type: string
+  default: 'qa' # Set a default value, e.g., 'qa'
+  values:
+  - 'qa'
+  - 'postgres'
+  # Add any other regions your pipeline might target, e.g.,
+  # - 'production'
+  # - 'dev'
+
+variables:
+  solution: '**\CSES-APISolution.sln'
+  serviceName: ''
+  vnetName: ''
+  vmSize: ''
+  stgAccount: ''
+  stgContainer: ''
+  stgKey: ''
+  stgPrefix: ''
+  stgUrl: ''
+  deploymentConfiguration: ''
+  deploymentListenerConfiguration: ''
+  resourceGroup: ''
+  listenerResourceGroup: ''
+  url_cscfg: ''
+  url_cspkg: ''
+  listenerServiceName: ''
+  listenerVnetName: ''
+  listenerVmSize: ''
+  listenerstgPrefix: ''
+  listenerurl_cscfg: ''
+  listenerurl_cspkg: ''
+  weburl_cscfg: ''
+  weburl_cspkg: ''
+  APICloudServiceName: ''
+  WebCloudServiceName: ''
+  ListenerCloudServiceName: ''
+  publicIpApi: ''
+  publicIpWeb: ''
+  publicIpListener: ''
+  vmCount: ''
+  Last_Successful_CommitID: '' # This variable is used for diffing
+
+  # === VARIABLES FOR FILE PATHS ===
+  CombinedSqlScriptPath: '$(System.DefaultWorkingDirectory)\qa_combinedSQLscripts.sql'
+  SqlExecutionLogPath: '$(System.DefaultWorkingDirectory)\sql_execution.log'
+  # ========================================================
+
+  # === NEW VARIABLE: Control for Database Execution ===
+  SimulateDbExecution: true # Set to 'true' for testing/simulation (no DB execution). Set to 'false' for actual DB execution.
+  # ====================================================
+
+stages:
+
+- stage: API
+  displayName: 'API Service'
+  jobs:
+  - job: BuildAndDeployAPI
+    displayName: 'Build and Deploy API'
+    pool:
+      vmImage: 'windows-latest'
+
+    # Map the runtime parameter to a job-scoped variable
+    variables:
+      # This line assigns the value chosen for the 'deploymentRegion' parameter
+      # to a job-level variable also named 'deploymentRegion'.
+      # This makes it accessible as $(deploymentRegion) within this job.
+      deploymentRegion: ${{ parameters.deploymentRegion }}
+
+    # Enable OAuth token access for scripts in this job
+    #enableAccessToken: true
+
+    steps:
+    - checkout: self
+
+    # --- SQL Schema Deployment Steps Start ---
+
+    - task: PowerShell@2
+      displayName: '1. Collate Changed SQL Scripts'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "--- Script Start: Collate Changed SQL Scripts ---"
+          echo "Timestamp: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+
+          git config --global user.email "parvez.s@disprz.com"
+          git config --global user.name "Parvez Shakeel"
+
+          echo "Build No: $(Build.BuildId)"
+          echo "Repo Name: $(Build.Repository.Name)"
+          echo "Build Branch Name: $(Build.SourceBranchName)"
+          echo "Current Build SourceVersionCommitID: $(Build.SourceVersion)"
+
+          $env:lastSuccessfulCommitId = "$(Last_Successful_CommitID)"
+          echo "Last Successful Build CommitID (from pipeline variable): $env:lastSuccessfulCommitId"
+
+          $env:sQLFileName = "qa_combinedSQLscripts.sql"
+          $env:collatedSQLFilePath = "$(Build.ArtifactStagingDirectory)\$env:sQLFileName"
+
+          echo "Output SQL file name: $env:sQLFileName"
+          echo "Output SQL file path: $env:collatedSQLFilePath"
+
+          if (Test-Path ($env:collatedSQLFilePath) ) {
+              echo "Removing existing collated SQL file: $env:collatedSQLFilePath"
+              Remove-Item ($env:collatedSQLFilePath) -Force
+          } else {
+              echo "No existing collated SQL file found at: $env:collatedSQLFilePath"
+          }
+
+          $env:branchName = "$(Build.SourceBranchName)"
+          echo "Current branch being built: $env:branchName"
+
+          $changedSqlFiles = @()
+
+          if ([string]::IsNullOrEmpty($env:lastSuccessfulCommitId)) {
+              echo "No previous successful commit ID found. Collecting ALL SQL files from the current HEAD of the branch."
+              $changedSqlFiles = git ls-tree -r HEAD --name-only | Where-Object {
+                  $_ -like 'SqlSchema/**/*.sql' -and $_ -notlike 'SqlSchema/release/*'
+              }
+          } else {
+              echo "Collecting updated/new SQL files between commit '$env:lastSuccessfulCommitId' and 'HEAD'."
+              $changedSqlFiles = git diff --name-only --diff-filter=ACMRT $env:lastSuccessfulCommitId HEAD -- SqlSchema/**/*.sql ':!SqlSchema/release'
+          }
+
+          $sqlFilesToProcess = $changedSqlFiles | Where-Object {
+              $_ -ne "" -and $_.EndsWith(".sql", [System.StringComparison]::OrdinalIgnoreCase)
+          }
+
+          echo "--- Identified Changed/New SQL Files ---"
+          if ($sqlFilesToProcess.Count -eq 0) {
+              echo "No new or updated SQL files found to process."
+          } else {
+              $sqlFilesToProcess | ForEach-Object { echo "- $_" }
+          }
+          echo "----------------------------------------"
+
+          $i = 1
+          Foreach ($sqlfile in $sqlFilesToProcess) {
+              echo "Processing file ${i}: $sqlfile"
+
+              Write-Output "---<<< Start of Script $i >>>---" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "---" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "--- filename: $sqlfile" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "---" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+
+              $currentSqlContent = ""
+              try {
+                  $currentSqlContent = (git show "HEAD:$sqlfile")
+                  $currentSqlContent -join "`n" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              }
+              catch {
+                  Write-Error "Failed to read content for file: '$sqlfile'. Error: $($_.Exception.Message)"
+                  continue
+              }
+
+              Write-Output "---" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "---<<< End of Script $i >>>---" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              Write-Output "" | Add-Content $env:collatedSQLFilePath -Encoding UTF8
+              $i++
+          }
+
+          echo "---<<< Collated SQL file generation completed >>>---"
+          echo "Total SQL files processed: $($i - 1)"
+
+          echo "--- Script End: Collate Changed SQL Scripts ---"
+
+    - task: CopyFiles@2
+      displayName: 'Copy Collated SQL File to Working Directory'
+      inputs:
+        SourceFolder: '$(Build.ArtifactStagingDirectory)'
+        Contents: 'qa_combinedSQLscripts.sql'
+        TargetFolder: '$(System.DefaultWorkingDirectory)'
+
+    - task: replacetokens@5
+      displayName: 'Replace Tokens in dbRunScriptConfig.json'
+      inputs:
+        rootDirectory: '$(System.DefaultWorkingDirectory)'
+        targetFiles: 'dbRunScriptConfig.json'
+        tokenPattern: 'default'
+
+    - task: PowerShell@2
+      displayName: 'Execute Collated SQL Scripts on Databases'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "--->>>--- Start ---- script ---- execution >>>--------"
+          $path = "$(System.DefaultWorkingDirectory)\dbRunScriptConfig.json"
+          echo "path: $path"
+          echo "Content of dbRunScriptConfig.json AFTER token replacement:"
+          Get-Content $path
+          echo "------------------------------------------------------"
+
+          $Settings = (Get-Content $path -Raw) | ConvertFrom-Json
+
+          # IMPORTANT: For secure passwords, use Azure Key Vault integration or Azure DevOps Secret Variables.
+          # Example of using a secret variable (define 'SqlPassword' as a secret in a variable group)
+          # $SqlPass = "$(SqlPassword)" # Make sure 'SqlPassword' is linked via a variable group
+          $LearntronDBServerName = "disprzqa"
+          $SqlUsername = "Disprz@disprzqa"
+          $SqlPass = "LearnTron2015" # CONSIDER USING SECURE FILES OR VARIABLE GROUPS FOR SENSITIVE INFO - HIGH PRIORITY TO SECURE THIS!
+
+          $DBPrefix = $Settings.DBPrefix
+          $SqlFilePath = $Settings.SqlFilePath
+          $LogFilePath = $Settings.LogFilePath
+          $SkipDBNames = $Settings.SkipDBNames
+          echo "DBPrefix: $DBPrefix"
+          echo "SQLFilePath: $SqlFilePath"
+          echo "LogFilePath: $LogFilePath"
+          echo "DBskipnames: $SkipDBNames"
+          echo "------------------------------------------------------------------------------------------------------------"
+          $collatedSQL = (Get-Content $SqlFilePath) -join "`n"
+          echo ""
+          echo ""
+          echo "---start of collatedSQL contents for execution : -----------------------------------------------------------"
+          echo ""
+          echo $collatedSQL
+          echo "---end of collatedSQL contents for execution : ----------------------------------------------------------"
+          echo "-----------------------------------------------------------------------------------------------------------"
+          echo ""
+          echo ""
+
+          # === SIMULATION LOGIC START ===
+          $simulate = "$(SimulateDbExecution)".ToLower() -eq "true"
+
+          if ($simulate) {
+              echo "--- SIMULATION MODE ACTIVE: SQL scripts will NOT be executed on the database. ---"
+              echo "--- The collated SQL content (as if it would be executed) is printed above. ---"
+              echo "--- To enable actual database execution, change 'SimulateDbExecution: true' to 'SimulateDbExecution: false' in your pipeline variables. ---"
+
+              # In simulation mode, we'll pretend all scripts "succeeded" to allow the pipeline to continue.
+              $failedScripts = @()
+          } else {
+              # === ACTUAL EXECUTION LOGIC (only runs if SimulateDbExecution is false) ===
+              echo "--- executing the collatedSQL >>> --------------------------------------------------------------------"
+              $Conn = New-Object System.Data.SqlClient.SqlConnection("Server=tcp:$LearntronDBServerName.database.windows.net;Database=master;User ID=$SqlUsername;Password=$SqlPass;Trusted_Connection=False;Encrypt=True;Connection Timeout=30;")
+              try {
+                  $Conn.Open()
+              }
+              catch {
+                  Write-Error "Failed to connect to the database server: $($_.Exception.Message)"
+                  exit 1
+              }
+
+              $sqlCommand = New-Object System.Data.SqlClient.SqlCommand
+              $sqlCommand.Connection = $Conn
+              $sqlCommand.CommandText = "SELECT name FROM sys.databases where name like '$DBPrefix%'"
+
+              $SqlAdapter = New-Object System.Data.SqlClient.SqlDataAdapter
+              $SqlAdapter.SelectCommand = $sqlCommand
+              $DataSet = New-Object System.Data.DataSet
+              try{
+                  $SqlAdapter.Fill($DataSet)
+              }
+              catch{
+                   Write-Error "Failed to retrieve database list: $($_.Exception.Message)"
+                   $Conn.Close()
+                   exit 1
+              }
+              $Conn.Close()
+              $Result = $DataSet.Tables[0]
+
+              $failedScripts = @()
+
+              foreach ($Record in $Result) {
+                  $dbname = ($Record.name).ToString()
+
+                  if ($SkipDBNames.IndexOf($dbname) -eq -1) {
+                      Write-Host "Executing script for $dbname"
+                      try {
+                          $output = sqlcmd -U $SqlUsername -P $SqlPass -S "tcp:$LearntronDBServerName.database.windows.net" -d $dbname -i $SqlFilePath
+                          Write-Host $output
+                          write-output "$output ---- $dbname" | add-content $LogFilePath
+                          Write-Host "Execution completed for $dbname"
+                          Write-Host ""
+                      }
+                      catch {
+                          $errorMessage = $_.Exception.Message
+                          Write-Error "Failed to execute script for database: $dbname. Error: $errorMessage"
+                          write-output "Failed to execute script for database: $dbname. Error: $errorMessage" | add-content $LogFilePath
+                          $failedScripts += @{ Database = $dbname; Error = $errorMessage }
+                      }
+                  }
+              }
+
+              Write-Host "All tables are executed please refer the log file for error information..."
+
+              $log = (Get-Content $LogFilePath) -join "`n"
+              echo ""
+              echo "---Logfile contents of execution : ----------------------------------------------------------"
+              echo $log
+              echo "------------------------------------------------------------------------------------------------"
+              echo ""
+          } # === SIMULATION LOGIC END ===
+
+          # This success/failure check applies to both simulation and actual execution
+          if ($failedScripts.Count -gt 0) {
+              Write-Host "The following scripts failed to execute:"
+              foreach ($failedScript in $failedScripts) {
+                  Write-Host "     Database: $($failedScript.Database), Error: $($failedScript.Error)"
+              }
+              throw "One or more SQL scripts failed to execute. See log for details."
+          }
+          else{
+              Write-Host "All scripts executed successfully."
+          }
+
+          echo "--->>>--- Stopped ---- script ---- execution >>>--------"
+
+    - task: PowerShell@2
+      displayName: Setting Variables for build
+      inputs:
+        targetType: filePath
+        filePath: cloudservices_variables.ps1
+      env:
+        # Pass the pipeline variable 'deploymentRegion' as an environment variable 'DEPLOYMENTREGION'
+        DEPLOYMENTREGION: $(deploymentRegion)
+        # Assuming 'env' was intended to pass all current env vars, but explicit mapping is safer.
+        # Ensure all necessary variables are passed here if cloudservices_variables.ps1 relies on them.
+        # variables: env # This line is often used for debugging, but doesn't pass all pipeline vars as env vars by default.
+
+    - task: Bash@3
+      inputs:
+        targetType: 'inline'
+        script: 'env | sort'
+
+    - task: replacetokens@5
+      displayName: Replacing variables in deployment file
+      inputs:
+        targetFiles: |
+          CSES-API/ServiceConfiguration.Cloud.cscfg
+          CSES-API/ServiceConfiguration.Local.cscfg
+          CSES-API/ServiceDefinition.csdef
+
+    # - task: NuGetCommand@2
+    # - task: VSBuild@1
+    # - task: CopyFiles@2
+    # - task: CopyFiles@2
+
+    - task: AzureFileCopy@5
+      condition: or(eq(variables['deploymentRegion'], 'postgres'), eq(variables['deploymentRegion'], 'qa'))
+      inputs:
+        SourcePath: '$(Build.ArtifactStagingDirectory)\*'
+        azureSubscription: 'QA_Subscription'
+        Destination: 'AzureBlob'
+        storage: $(stgAccount)
+        ContainerName: $(stgContainer)
+        BlobPrefix: $(stgPrefix)
+        AdditionalArgumentsForBlobCopy: '--recursive'
+
+    - task: AzurePowerShell@5
+      condition: or(eq(variables['deploymentRegion'], 'postgres'), eq(variables['deploymentRegion'], 'qa'))
+      inputs:
+        azureSubscription: 'QA_Subscription'
+        ScriptType: 'InlineScript'
+        Inline: |
+          $account_name = ${env:stgAccount}
+          $account_key = ${env:stgKey} # IMPORTANT: Secure this via Key Vault or Secret Variable!
+          $context = New-AzStorageContext -StorageAccountName $account_name -StorageAccountKey $account_key
+          $sas = New-AzStorageAccountSASToken -Service Blob -ResourceType Service,Container,Object -Permission "rl" -ExpiryTime (Get-Date).AddMinutes(5) -Context $context
+          $cspkg = ${env:URL_CSPKG} +''+ $sas
+          $cscfg = ${env:URL_CSCFG} + '?' + $sas
+          Write-Host $cspkg
+          Write-Host $cscfg
+          Write-Host ("##vso[task.setvariable variable=cspkg]$cspkg")
+          Write-Host ("##vso[task.setvariable variable=cscfg]$cscfg")
+        azurePowerShellVersion: 'LatestVersion'
+
+    - task: AzureResourceManagerTemplateDeployment@3
+      condition: or(eq(variables['deploymentRegion'], 'postgres'), eq(variables['deploymentRegion'], 'qa'))
+      inputs:
+        deploymentScope: 'Resource Group'
+        azureResourceManagerConnection: 'QA_Subscription'
+        subscriptionId: '78acaca4-00d0-4059-8edd-a22ac9a5a6f2'
+        action: 'Create Or Update Resource Group'
+        resourceGroupName: '$(resourceGroup)'
+        location: 'Central India'
+        templateLocation: 'URL of the file'
+        csmFileLink: 'https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/DevOps/Template/CS-ES-QA-API.template.json'
+        csmParametersFileLink: 'https://disprzblobindia.blob.core.windows.net/skilltronassetspublic/DevOps/Template/QA-API.parameter.json'
+        overrideParameters: '-packageSasUri $(cspkg) -configurationSasUri $(cscfg) -cloudServiceName $(APICloudServiceName) -deploymentLabel deploy$(stgPrefix) -publicIPName $(publicIpApi)'
+        deploymentMode: 'Incremental'
+
+    - task: PowerShell@2
+      displayName: '3. Update Last_Successful_CommitID for Next Run'
+      condition: succeeded()
+      inputs:
+        targetType: 'inline'
+        # IMPORTANT: Enable access to the OAuth token for this job if not already (via enableAccessToken: true at job level)
+        script: |
+          $variableGroupName = "SqlDeploymentVariables" # <--- CONFIGURE THIS: Must match your Variable Group name!
+          echo "--- Script Start: Updating Last_Successful_CommitID ---"
+          echo "Attempting to update Variable Group '$variableGroupName' with new Last_Successful_CommitID: $(Build.SourceVersion)"
+
+          try {
+              $url = "$($env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI)$($env:SYSTEM_TEAMPROJECTID)/_apis/distributedtask/variablegroups?groupName=$variableGroupName&api-version=6.0-preview.2"
+              $headers = @{ Authorization = "Bearer $(System.AccessToken)" }
+
+              $response = Invoke-RestMethod -Uri $url -Headers $headers -Method GET -ErrorAction Stop
+
+              if (-not $response.value -or $response.value.Count -eq 0) {
+                  Write-Error "Variable group '$variableGroupName' not found. Ensure it exists and is linked to this pipeline."
+                  exit 1
+              }
+
+              $variableGroupId = $response.value[0].id
+              $variables = $response.value[0].variables
+
+              if ($variables.ContainsKey("Last_Successful_CommitID")) {
+                  $variables."Last_Successful_CommitID".value = "$(Build.SourceVersion)"
+                  echo "Found and updated 'Last_Successful_CommitID' in memory."
+              } else {
+                  $variables.Add("Last_Successful_CommitID", @{ value = "$(Build.SourceVersion)" })
+                  echo "Added 'Last_Successful_CommitID' to the variable group in memory (it didn't exist previously)."
+              }
+
+              $body = @{
+                  id = $variableGroupId
+                  type = "Vsts"
+                  name = $variableGroupName
+                  variables = $variables
+              } | ConvertTo-Json -Depth 10
+
+              $updateUrl = "$($env:SYSTEM_TEAMFOUNDATIONCOLLECTIONURI)$($env:SYSTEM_TEAMPROJECTID)/_apis/distributedtask/variablegroups/$variableGroupId`?api-version=6.0-preview.2"
+
+              Invoke-RestMethod -Uri $updateUrl -Headers $headers -Method PUT -Body $body -ContentType "application/json" -ErrorAction Stop
+
+              echo "Successfully updated Last_Successful_CommitID in variable group '$variableGroupName' to $(Build.SourceVersion)."
+          }
+          catch {
+              Write-Error "Failed to update variable group '$variableGroupName'. Error: $($_.Exception.Message)"
+              exit 1
+          }
+          echo "--- Script End: Updating Last_Successful_CommitID ---"

@@ -1,0 +1,1655 @@
+.certificates-view-ctr {
+    height: calc(100% - 50px);
+
+    & > div:first-child {
+        padding: 10px 0;
+        // height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        overflow-x: hidden !important;
+    }
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        margin: 0 auto;
+        background-color: #999;
+        border-radius: 100%;
+        -webkit-animation: sk-scaleout 1.0s infinite ease-in-out;
+        animation: sk-scaleout 1.0s infinite ease-in-out;
+    }
+
+    @-webkit-keyframes sk-scaleout {
+        0% {
+            -webkit-transform: scale(0)
+        }
+
+        100% {
+            -webkit-transform: scale(1.0);
+            opacity: 0;
+        }
+    }
+
+    @keyframes sk-scaleout {
+        0% {
+            -webkit-transform: scale(0);
+            transform: scale(0);
+        }
+
+        100% {
+            -webkit-transform: scale(1.0);
+            transform: scale(1.0);
+            opacity: 0;
+        }
+    }
+
+    .animate-and-hide {
+        transform: scale3d(0, 1, 1);
+        width: 0%;
+    }
+
+    .certificate-settings-ctr {
+        margin: 0 20px;
+        width: calc(100% - 40px);
+        transform-origin: 0% 50%;
+        transform: scale3d(1, 0, 1);
+        transition: all 0.35s;
+
+        .settings-ctr {
+            transform: scale3d(1, 0, 1);
+            transition: all 0.35s;
+        }
+
+        &.visible {
+            .settings-ctr {
+                transform: scale3d(1, 1, 1);
+            }
+
+            transform: scale3d(1, 1, 1) !important;
+        }
+    }
+
+    .certificate-builder-ctr {
+        transition: all 0.35s;
+        height: 360px !important;
+        position: relative;
+        margin-top: 0 !important;
+        margin: 0 10px;
+        width: calc(100% - 40px);
+
+        .center-loading-message {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-content: center;
+            height: 100%;
+            text-align: center;
+            padding-bottom: 80px;
+        }
+
+        .certificate-preview-unavailable-message{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .image-selector-overlay-bg {
+            position: absolute;
+            top: 76px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: calc(100% - 100px);
+            background: rgba(0, 0, 0, 0);
+            transition: all 0.75s;
+
+            &.darken {
+                background-color: rgba(0, 0, 0, 0.7);
+            }
+
+            .image-uploader-ctr {
+                border-radius: 5px;
+                flex-direction: column;
+                padding: 10px;
+                box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+                background-color: #fff;
+                height: 80%;
+                width: 80%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                .tip {
+                    padding: 5px;
+                    @include fontBoldSmall;
+                }
+
+                .image-action-buttons {
+                    background-color: rgba(255, 255, 255, 0.8);
+                    padding: 5px 5px 0 5px;
+
+                    .app-button {
+                        margin-top: 0px;
+
+                        .app-icon {
+                            @include themeColor(fill, $accent);
+                        }
+                    }
+                }
+
+                .image-selector-ctr {
+                    background-color: transparent;
+                    height: calc(100% - 65px);
+                    width: 100%;
+
+                    .selection-options .app-button {
+                        box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+                        border-radius: 5px;
+                    }
+                }
+            }
+        }
+
+        &.to-settings-view {
+            height: 100% !important;
+        }
+
+        .update-settings-ctr {
+            height: calc(100% - 75px);
+            display: flex;
+            transition: all 0.25s;
+
+            &.blur-bg {
+                @include blur-content(5px);
+            }
+
+            .iframe-ctr {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                height: 100%;
+                width: 60%;
+                position: relative;
+
+                .loading-message {
+                    margin-top: 20px;
+                }
+
+                .iframe-element {
+                    height: 100%;
+                    width: 100%;
+                    position: relative;
+
+                    .refresh-btn {
+                        position: absolute;
+                        bottom: 20px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    }
+                }
+            }
+
+            .design-input-fields-ctr {
+                padding: 15px;
+                height: 100%;
+                width: 40%;
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-around;
+                flex-direction: column;
+
+                .image-upload-trigger-ctr {
+                    &.image-selected {
+                        height: 20%;
+                        justify-content: space-between !important;
+                    }
+
+                    padding: 5px 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 100%;
+
+                    .app-button {
+                        margin: 0 10px;
+                    }
+
+                    .certificate-builder-image-display {
+                        max-width: 50%;
+                        width: auto;
+                        margin: 5px 0;
+                        height: 100%;
+                        border-radius: 5px;
+                        box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+                    }
+
+                    &.logo-trigger {
+                        &.image-selected {
+                            height: 23%;
+                            flex-direction: column;
+
+                            .certificate-builder-image-display {
+                                height: auto;
+                                max-width: 100%;
+                            }
+                        }
+
+                        .upload-image-btn {
+                            display: flex;
+                            align-items: center;
+                            width: 100%;
+
+                            .image-size-hint {
+                                color: $dark-grey;
+                            }
+                        }
+                    }
+                }
+
+                .combined-input {
+                    width: 100%;
+                    display: flex;
+
+                    input {
+                        width: 100%;
+                    }
+
+                    .app-icon {
+                        height: 15px;
+                    }
+                }
+
+                .required-field {
+                    width: 100%;
+                    display: flex;
+
+                    .expanding-textarea {
+                        width: 100%;
+                        border-bottom: 1px solid #efefef;
+                    }
+
+                    &.signing-authority {
+                        width: calc(100% - 27px);
+                    }
+                }
+
+                .heading {
+                    @include fontBoldMedium;
+                }
+
+                .combined-icons {
+                    width: 100%;
+                    display: flex;
+                    position: relative;
+                    .certificate-body-text {
+                        flex-direction: row-reverse;
+                        @include make-dir-style-attribute(padding-right, padding-left, 25px);
+                        &.required-field {
+                            .required-field-icon {
+                                @include make-dir-style-attribute(right, left, 0);
+                                position: absolute;
+                                z-index: 1;
+                            }
+                        }
+                    }
+                    .tooltip-content-wrapper {
+                        @include make-dir-style-attribute(right, left, 0);
+                        position: absolute;
+                        top: 15px;
+                        .tooltip-bubble {
+                            min-width: 300px;
+                        }
+                    }
+                }
+            }
+
+            .body-text-content-ctr {
+                width: 100%;
+            }
+
+            .alignment-setting-ctr {
+                display: flex;
+                justify-content: flex-end;
+                width: 100%;
+                @include make-dir-style-attribute(padding-right, padding-left, 5px);
+                gap: 5px;
+
+                .text-align-tooltip {
+                    text-align: center;
+                    .tooltip-bubble {
+                        max-width: 140px;
+                        min-width: 140px;
+                        white-space: break-spaces;
+                        
+                        .tooltip-message {
+                            padding: 7px;
+                        }
+                    }
+                }
+
+                .alignment-icon {
+                    border: 1px solid #D8D8D8;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 24px;
+                    width: 24px;
+                    border-radius: 3px;
+                    cursor: pointer;
+
+                    &.active {
+                        border-color: var(--accent);
+
+                        svg {
+                            fill: var(--accent);
+                        }
+                    }
+
+                    svg {
+                        fill: #4D4D4D;
+                        width: 16px;
+                        height: 16px;
+                    }
+                }
+            }
+        }
+
+        .increment-step-btn {
+            transform: scale3d(0, 0, 0);
+            width: 0;
+            transition: all 0.25s;
+
+            &.visible {
+                transform: scale3d(1, 1, 1);
+                width: auto;
+            }
+        }
+
+        .design-settings-updater-ctr {
+            transform-origin: 0% 100%;
+            transition: all 0.5s;
+            width: 100%;
+        }
+
+        .template-listing-ctr {
+            transform-origin: 0% 0%;
+            width: 100%;
+            height: 250px !important;
+            transition: all 0.5s;
+
+            & > div:first-child {
+                display: flex;
+                align-items: start;
+                justify-content: start;
+            }
+
+            .template-element-ctr {
+                position: relative;
+                margin: 20px;
+                min-width: 250px;
+                min-height: 202px;
+                cursor: pointer;
+                max-width: calc(33% - 40px);
+                max-height: 220px;
+                padding: 10px;
+                flex-direction: column;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                transition: all 0.25s;
+                border-radius: 5px;
+                border: 1px solid transparent;
+                box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+
+                .configured-icon-ctr {
+                    position: absolute;
+                    align-items: center;
+                    justify-content: center;
+                    top: 5px;
+                    @include make-dir-style-attribute(right, left, 5px);
+                    display: none;
+
+                    .app-button {
+                        @include themeColor(background-color, $accentLight);
+
+                        .app-icon {
+                            fill: $light-forecolor-1;
+                        }
+                    }
+
+                    &.configured {
+                        display: block;
+                    }
+                }
+
+                &.selected {
+                    @include themeColor(border-color, $accent);
+                }
+
+                @include hover-and-active('&') {
+                    box-shadow: 0 2px 20px 3px rgba(0, 0, 0, 0.14);
+                }
+
+                img {
+                    max-height: 160px;
+                }
+
+                .not-configured {
+                    position: absolute;
+                    width: 90%;
+                    height: 90%;
+                    display: flex;
+                    text-align: center;
+                    align-items: center;
+                    background-color: rgba(0, 0, 0, 0.56);
+                    color: $light-forecolor-1;
+                    border-radius: 5px;
+                }
+            }
+
+            .track-horizontal {
+                bottom: 0px;
+            }
+        }
+
+        &.admin-certificate-builder-ctr {
+
+            .design-input-fields-ctr {
+                display: block;
+                padding: 0 0 10px;
+
+                .heading {
+                    @include fontBoldMedium;
+                    padding: 18px 25px;
+                    @include themeColor("background", $accentVeryMildLight);
+                }
+
+                .input-fields-ctr {
+                    padding: 3px 30px 30px;
+                }
+
+                .field-ctr {
+                    margin-top: 25px;
+
+                    .field-label {
+                        margin-bottom: 7px;
+                        @include fontSemiboldNormal;
+                        display: block;
+
+                        .required-icon {
+                            @include fontSemiboldSmall;
+                            color: $required-icon-color;
+                            top: -2px;
+                            @include make-dir-style-attribute(margin-left, margin-right, 1px);
+                            position: relative;
+                        }
+                    }
+
+                    .input-field {
+                        width: 100%;
+
+                        textarea {
+                            border-bottom: 2px solid #ebebeb;
+                            padding: 8px 0 20px;
+                            @include prefix-provider("transition", border-color 0.4s ease-in-out);
+
+                            &::placeholder {
+                                color: #8C8C8C;
+                            }
+
+                            &:focus, &:active {
+                                @include themeColor("border-bottom-color", $accent);
+                            }
+                        }
+                    }
+
+                    input.input-field {
+                        border-bottom: 2px solid #ebebeb;
+                        padding: 6px 0 3px;
+
+                        &::placeholder {
+                            color: #8C8C8C;
+                        }
+                    }
+
+                    .body-label-ctr {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 4px;
+
+                        .label-tooltip-ctr {
+                            display: flex;
+                            align-items: center;
+                            width: 100%;
+
+                            .field-label {
+                                margin-bottom: 0;
+                            }
+
+                            .tooltip-content-wrapper {
+                                @include make-dir-style-attribute(margin-left, margin-right, 5px);
+                                height: 18px;
+                                margin-bottom: 1px;
+
+                                .app-icon {
+                                    width: 18px;
+                                    height: 18px;
+                                    fill: #1C274C;
+                                }
+
+                                .tooltip-bubble {
+                                    width: 250px;
+                                    top: -9px;
+                                    @include make-dir-style-attribute(left, right, 25px);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                .buttons-ctr {
+                    display: flex;
+                    justify-content: flex-end;
+                    gap: 10px;
+                    margin-top: 15px;
+
+                    .image-upload-trigger-ctr  {
+                        display: block;
+                        width: max-content;
+                        padding: 0;
+
+                        .certificate-builder-image-ctr {
+                            width: 90px;
+                            height: 60px;
+                            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+                            display: flex;
+                            padding: 5px;
+                            justify-content: center;
+                            align-items: center;
+                            border-radius: 3px;
+                            margin: 7px auto 0;
+
+                            .certificate-builder-image-display {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: contain;
+                                margin: 0;
+                                box-shadow: none;
+                                border-radius: 0;
+                                max-width: unset;
+                            }
+                        }
+
+                        .app-button {
+                            margin: 0;
+                            padding: 0 17px !important;
+
+                            .app-icon {
+                                display: inline-block;
+                                width: 17px;
+                                height: 17px;
+                                @include make-dir-style-attribute(margin-right, margin-left, 6px);
+                                @include themeColor(fill, $accent);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .certifications-listing-view-ctr {
+        height: 100%;
+        width: 100%;
+    }
+
+    .heading-text {
+        padding: 10px 0;
+        width: 100%;
+        border-bottom: solid 1px;
+        @include fontModerateMedium;
+        @include themeColor(color, $accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .button-ctr {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0px !important;
+
+            .app-button {
+                margin-right: 10px;
+            }
+        }
+    }
+
+    .card {
+        -webkit-box-shadow: 0px 15px 48px -16px rgba(173, 173, 173, 1);
+        -moz-box-shadow: 0px 15px 48px -16px rgba(173, 173, 173, 1);
+        box-shadow: 0px 15px 48px -16px rgba(173, 173, 173, 1);
+    }
+
+    .settings-ctr {
+        transition: all 0.5s;
+        height: auto;
+        width: 70%;
+        margin: 0 auto;
+
+        .setting-node {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            transition: all 0.25s;
+            padding: 20px;
+            border-bottom: 1px solid #f3f3f3;
+
+            &.header-node {
+                text-align: center;
+                text-transform: uppercase;
+                @include fontModerateNormal;
+
+                @include hover-and-active('&') {
+                    background-color: #fff;
+                }
+            }
+
+            .preview-image-ctr {
+                width: 100%;
+                display: flex;
+                background-color: #fafafa;
+                align-items: center;
+                justify-content: center;
+                height: 0px;
+                transform: scale3d(1, 0, 1);
+                transition: all 0.25s;
+
+                &.display-img {
+                    height: 240px;
+                    transform: scale3d(1, 1, 1);
+                }
+            }
+
+            .certificate-preview-img {
+                height: 0px;
+                transform: scale3d(1, 0, 1);
+                width: auto !important;
+                transition: all 0.25s;
+                padding-top: 0px;
+
+                &.display-img {
+                    height: 200px;
+                    transform: scale3d(1, 1, 1);
+                }
+            }
+
+            .settings-icon-ctr {
+                width: 10%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .cell {
+                width: 50%;
+                display: flex;
+                justify-content:flex-start;
+                align-items: center;
+
+                .Select-menu-outer {
+                    z-index: 5 !important;
+                    position: relative !important;
+                }
+
+                .Select-control {
+                    border-width: 0px 0px 1px 0px !important;
+                    width: 200px;
+                    z-index: 1 !important;
+                    background-color: transparent;
+
+                    .Select-value {
+                        display: flex;
+                        justify-content: flex-start;
+                        color: #000;
+                        margin-right: 10px;
+                    }
+
+                    .Select-clear-zone {
+                        display: none;
+                    }
+                }
+
+                .quick-preview-hover {
+                    cursor: pointer;
+                    color: #444;
+                    transition: all 0.15s;
+                    @include fontModerateTiny;
+                    margin: 0 10px;
+                    height: 100%;
+                    padding: 0px 5px;
+
+                    &.active {
+                        padding: 20px 10px;
+                        color: #999;
+                        background-color: #fafafa;
+                    }
+                }
+            }
+        }
+    }
+
+    .certificates-view {
+        height: 100%;
+        width: 100%;
+
+        .courses-selection-container {
+            @include make-dir-style-value(float, left, right);
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            justify-content: stretch;
+            @include themeColor(background-color, $accent);
+            color: $light-forecolor-1;
+
+            .course-selector {
+                width: 250px;
+                margin: 0 15px;
+
+                .Select {
+                    .Select-control {
+                        border: none;
+                        border-bottom: 1px solid $light-forecolor-1;
+                        @include themeColor(background-color, $accent);
+                        color: $light-forecolor-1;
+
+                        .Select-value {
+                            @include make-dir-style-attribute(padding-left, padding-right, 0);
+
+                            .Select-value-label {
+                                color: $light-forecolor-1;
+                                @include make-dir-style-attribute(padding-right, padding-left, 5px);
+                            }
+                        }
+
+                        .Select-input {
+                            padding: 0 !important;
+                        }
+
+                        .Select-arrow {
+                            border-color: $light-forecolor-1 transparent transparent;
+                        }
+                    }
+
+                    &.is-focused {
+                        .Select-control {
+                            box-shadow: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .course-certificate-section {
+            width: 100%;
+            height: calc(100% - 76px);
+            @include make-dir-style-value(float, left, right);
+
+            .course-certificates-view {
+                .button-ctr {
+                    position: absolute;
+                    @include make-dir-style-attribute(right, left, 40px);
+                    width: auto !important;
+                    top: -85px;
+
+                    .increment-step-btn {
+                        width: auto;
+                        transform: none;
+                    }
+                }
+
+                .update-settings-ctr {
+                    height: 100%;
+                }
+
+                .certificate-settings {
+                    width: 100%;
+                    @include make-dir-style-value(float, left, right);
+
+                    .certificates-options {
+                        padding: 15px !important;
+
+                        .certificate-row {
+                            width: 100%;
+                            @include make-dir-style-value(float, left, right);
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 15px 0;
+                            border-bottom: 1px solid $light-grey;
+
+                            .grade-options {
+                                display: flex;
+                                align-items: center;
+
+                                .grade-selector {
+                                    width: 130px;
+                                    margin: 0 15px;
+
+                                    .Select-input {
+                                        display: none !important;
+                                    }
+
+                                    .Select {
+                                        &.is-focused {
+                                            .Select-control {
+                                                box-shadow: none;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .settings-heading {
+                        .certificate-save-btn {
+                            @include make-dir-style-attribute(margin-left, margin-right, auto);
+                        }
+                    }
+                }
+
+                .certificate-alert {
+                    position: fixed;
+                }
+            }
+        }
+    }
+}
+
+.certificate-analytics-admin-container{
+  height: calc(100% - 85px);
+  margin: 0px 20px;
+  .certificate-user-wise-analytics {
+    height: calc(100% - 1px);
+    background: $light-forecolor-1;
+    border-radius: 5px;
+    .user-search-control {
+      padding:0;
+      z-index:3;
+      .search-form {
+        .search-link-wrapper {
+          .search-form-wrapper{
+            width:290px;
+          }
+        }
+      }
+    }
+    .report-header {
+      display: flex;
+      align-items: center;
+      padding: 10px 0;
+      min-height: 50px;
+      .reload-btn {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        .disabled {
+          fill: $disable-color !important;
+        }
+        .app-icon {
+          height: 25px;
+        }
+      }
+      .buttons-ctr{
+        display:flex;
+        .import-btn-container{
+            .input-group-addon{
+                .clickable-icon{
+                  fill:#fff;
+                }
+            }
+        }
+        .app-button{
+          margin:0 2px;
+        }
+        .export-certificates-ctr {
+            margin: 0px 5px;
+            display: flex;
+            align-items: center;
+            color: white;
+            width: 175px;
+            cursor: pointer;
+            @include border-radius(20px);
+            @include themeColor(background-color, $accent);
+            @include make-dir-style-attribute(padding-left, padding-right, 10px);
+            &:hover{
+                @include themeColor(background-color, $accentLight);
+            }
+            .export-certificates-dropdown {
+              min-width: 100px;
+              width: 100%;
+              .Select-control {
+                color: white;
+                border: none;
+                border-radius: inherit;
+                background-color: transparent;
+                .Select-multi-value-wrapper {
+                  .Select-value, .Select-placeholder {
+                    color: white;
+                  }
+                }
+                .Select-arrow-zone {
+                  width: 40px;
+                  .Select-arrow {
+                    border-color: #fff transparent transparent;
+                  }
+                }
+
+                  }
+                  .Select-menu-outer{
+                      width: 165px;
+                      @include make-dir-style-attribute(left, right, 5px);
+                      top: 105%;
+                      max-height:320px;
+                      box-shadow: 0 1px 6px 7px rgba(0,0,0,.1);
+                      z-index:10;
+                      .Select-menu{
+                          max-height:318px;
+                          .Select-option{
+                            &.is-focused{
+                              @include themeColor(background-color,$accent);
+                              color:white;
+                            }
+                          }
+                      }
+                  }
+              }
+          }
+        .disable {
+            color:$disable-color !important;
+            border: 1px solid #b7b7b7;
+            opacity: 1 !important;
+            background-color: rgba(0,0,0,0) !important;
+
+            .export-certificates-dropdown .Select-control {
+                .Select-multi-value-wrapper .Select-placeholder{
+                    color: #b7b7b7 !important;
+                }
+            }
+        }
+        .expanded-option{
+            position: relative;
+            cursor: pointer;
+            z-index: 999;
+            .three-dots-icon {
+              transform: rotate(90deg);
+              &.app-icon{
+                fill: black;
+              }
+            }
+            .expanded-option-select{
+                position: absolute;
+                width: 200px;
+                top: 40px;
+                @include make-dir-style-attribute(right, left, 0);
+                .Select-control{
+                    display: none;
+                }
+                .Select-menu-outer{
+                    box-shadow: 1px 1px 2px 2px rgba(0,0,0,.1);
+                    @include border-radius(4px);
+                    .Select-option.is-focused{
+                        background-color: white;
+                    }
+                }
+            }
+        }
+      }
+    }
+    .user-completion-listing{
+      height: calc(100% - 40px);
+      .search-widget{
+        height: calc(100% - 20px);
+        .widget-title{
+          display:none;
+        }
+        .widget-grid-ctr{
+          height: calc(100% - 40px) !important;
+          .header-row{
+            .sortable-icon{
+              display:none;
+            }
+            .header-text{
+              cursor:text;
+            }
+          }
+          .header-and-filters-ctr{
+            z-index:2;
+          }
+          .widget-grid{
+            .data-row{
+              max-height: 60px;
+              padding: 10px 0px;
+              &:hover{
+                  @include themeColor(background-color, $accentMildLight, !important);
+                  .checkbox-btn:not(.active){
+                    border: 2px solid $disable-color !important;
+                  }
+              }
+            }
+          }
+        }
+        .rendering-rows-ctr{
+          position: absolute;
+          width: 100%;
+          background: white;
+          z-index:2;
+        }
+        .numbered-pagination-ctr{
+          .paginator-ctr{
+            z-index:2;
+          }
+        }
+      }
+    }
+    .admin-certificates-filter-ctr{
+      .filter-options{
+        .filter-content{
+          .filter-section{
+              min-width:270px;
+          }
+        }
+      }
+    }
+  }
+  .import-listing-ctr{
+    height: 600px;
+    width: 1100px;
+    background: white;
+    border-radius: 5px;
+    color:black;
+    .search-widget{
+      height:100%;
+    }
+  }
+
+  .add-certificate-overlay, .bulk-upload-certificate-overlay{
+    z-index:90;
+  }
+
+}
+
+.admin-certificate-analytics-empty-view{
+    height: calc(100% - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.full-app-overlay.add-certificate-overlay{
+    z-index: get-z-index("modal", "base");
+}
+
+.add-certificate-form-ctr{
+    height: 750px;
+    max-height: 100%;
+    width: 600px;
+    background: white;
+    color: black;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    @include border-radius(5px);
+
+    &.admin-certificate-add{
+        z-index: get-z-index("modal", "base");
+
+        & .delete-file-btn{
+            z-index: 1;
+        }
+    }
+
+    .user-selection-ctr{
+      display:flex;
+      .selected-users-ctr{
+        display:flex;
+        align-items:center;
+        flex:1;
+        .selected-user{
+          @include fontMedium;
+        }
+      }
+      .app-icon{
+        width:10px;
+        height:10px;
+        margin:5px;
+      }
+    }
+
+    .form-field-with-label{
+      width: 100%;
+      @include make-dir-style-value(text-align, left, right);
+      .field-label{
+        @include fontBoldNormal;
+        display:flex;
+        align-items:center;
+        .app-icon{
+          width: 10px;
+          height: 10px;
+          margin: 0 5px;
+        }
+      }
+      .selector{
+        .Select-control{
+          border-radius:3px;
+        }
+      }
+    }
+    .buttons-ctr{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 5px;
+    }
+
+    .add-certificate-user-selection{
+      position: absolute;
+      height: 95vh;
+      width: 95vw;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+    }
+
+    .image-selector-ctr, .file-selector-ctr {
+        min-height: 290px;
+    }
+
+    .datepicker-ctr{
+        display: flex;
+        justify-content: space-between;
+        .datepicker-item{
+            display: flex;
+            position: relative;
+
+            .app-button.clear-btn{
+                position: absolute;
+                top: 27px;
+                @include make-dir-style-attribute(right, left, 36px);
+                cursor: pointer;
+                @include hover-and-active("&") {
+                    background-color: transparent !important;
+                }
+            }
+            .clear-icon{
+                height: 32px;
+                width: 32px;
+                fill: red;
+                &:hover{
+                    fill: red !important;
+                }
+            }
+        }
+    }
+}
+
+.bulk-upload-certificate-overlay{
+    .bulk-upload-modal{
+        position: absolute;
+        height: 70vh;
+        width: 40vw;
+        min-width: 512px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%);
+        background-color: white;
+        border-radius: 25px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        color: black;
+        &.bulk-delete-modal{
+            height: 60vh;
+            width: 25vw;
+        }
+        &.import-listing-ctr{
+            height: 95vh;
+            width: 90vw;
+            max-width: 1125px;
+            .modal-header{
+                height: 9%;
+            }
+            .modal-body{
+                padding: 10px;
+            }
+        }
+        .modal-header{
+            height: 12%;
+            max-height: 50px;
+            background-color: #F0F0F0;
+            @include fontBoldLarge;
+            display: flex;
+            align-items: center;
+            padding-inline-start: 20px;
+        }
+        .modal-body{
+            flex-grow: 1;
+            padding: 20px;
+            .file-selection-ctr{
+                .file-desc{
+                    text-align: start;
+                    margin-bottom: 15px;
+                    span{
+                        color: blue;
+                        cursor: pointer;
+                        &:hover{
+                            text-decoration: underline;
+                        }
+                    }
+                    &.zip-file-desc{
+                        margin-top: 30px;
+                    }
+                }
+
+                .file-selection{
+                    display: flex;
+                    gap: 5px;
+                    margin-inline-start: 12px;
+                    margin-top: 18px;
+                    .app-icon{
+                        cursor: pointer;
+                        height: 16px;
+                        width: 16px;
+                        @include themeColor(fill, $accent);
+                    }
+                    div{
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: flex-start;
+                        @include fontBoldWeight;
+                        @include themeColor(color, $accent);
+                        span{
+                            margin-inline-start: 10px;
+                            color: black;
+                            @include fontSmall;
+                        }
+                    }
+                }
+
+                .file-ctr{
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 5px;
+                    border: 1px solid #D8D8D8;
+                    border-radius: 6px;
+                    background-color: #F6F6F6;
+                    .app-icon{
+                        height: 20px;
+                        width: 20px;
+                        min-width: 20px;
+                        &.zip-file-icon{
+                            margin-inline-start: 10px;
+                        }
+                        &.excel-file-icon{
+                            margin-inline-start: 5px;
+                        }
+                    }
+                    .file-name{
+                        flex-grow: 1;
+                        display: flex;
+                        align-items: center;
+                        text-align: start;
+                        padding: 0 10px;
+                        @include fontBoldWeight;
+                        @include make-line-clamp(1);
+                        word-break: break-all;
+                    }
+                    .delete-icon-ctr{
+                        height: 25px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        padding: 2px;
+                        margin: 3px;
+                        border: 1px solid #D8D8D8;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        .app-icon{
+                            height: 16px;
+                            width: 16px;
+                        }
+                    }
+                }
+                .file-alert{
+                    text-align: start;
+                    color: $cancellation-color;
+                    margin: 5px 0px;
+                }
+            }
+
+            .progress-ctr{
+                width: 100%;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                .progress-circle{
+                    height: 150px;
+                    width: 150px;
+                    aspect-ratio: 1/1;
+                    .progressbar-text{
+                        @include fontBoldMammoth;
+                        color: $very-dark-grey !important;
+                    }
+                }
+                .upload-text{
+                    margin-top: 30px;
+                    @include fontBoldLarge;
+                }
+            }
+
+            .user-import-listing{
+                .search-and-filter-row, .widget-title{
+                    display: none !important;
+                }
+                .widget-grid-ctr {
+                    height: calc(100% - 55px) !important;
+                }
+                .buttons-ctr{
+                    .app-button{
+                        border-radius: 5px;
+                        @include fontBoldWeight;
+                        &.cancel-btn{
+                            margin-inline-start: auto;
+                        }
+                    }
+                }
+            }
+
+            .completion-ctr{
+                width: 100%;
+                height: 100%;
+                span{
+                    display: block;
+                    padding-top: 20px;
+                    @include fontMedium;
+                    &.primary-text{
+                        @include fontBoldLarge;
+                    }
+                }
+            }
+
+        }
+        .modal-footer{
+            height: 15%;
+            display: flex;
+            flex-direction: row-reverse;
+            align-items: center;
+            gap: 10px;
+            padding-inline-end: 20px;
+            .app-button{
+                border-radius: 5px;
+                @include fontBoldWeight;
+            }
+        }
+    }
+}
+
+
+.bulk-upload-certificate-error{
+    .error-modal{
+        height: 200px;
+        width: 450px;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: white;
+        color: black;
+        display: flex;
+        flex-direction: column;
+        .error-modal-heading{
+            height: 50px;
+            background-color: #F0F0F0;
+            @include fontBoldLarge;
+            display: flex;
+            align-items: center;
+            padding-inline-start: 20px;
+        }
+        .error-modal-body{
+            padding: 15px;
+            flex-grow: 1;
+            text-align: start;
+            @include fontMedium;
+        }
+        .error-modal-footer{
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-inline-end: 20px;
+            .app-button{
+                border-radius: 5px;
+                @include fontBoldWeight;
+            }
+        }
+    }
+}
+
+.sendemail-certificate-zip-modal {
+    .sendemail-zip-overlay-ctr {
+        display: flex;
+        flex-direction: row-reverse;
+        position: relative;
+
+        .zip-view-close-btn {
+            background: #ffffff;
+            box-shadow: 0px 40px 55px -11px #0000001f;
+            border-radius: 21px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            @include make-dir-style-attribute(right, left, -35px);
+
+            &:hover {
+                background: #ffffff !important;
+
+                .app-icon {
+                    fill: #000000 !important;
+                }
+            }
+            .app-icon {
+                width: 12px;
+                height: 12px;
+                fill: #000000;
+            }
+        }
+
+        .sendemail-zip-modal {
+            color: #000000;
+            width: 420px;
+            height: 484px;
+            background: #ffffff;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-body {
+            padding: 30px 30px 0;
+            height: 420px;
+
+            .sendemail-zip-img {
+                padding: 8px 0;
+                width: 197px;
+                height: 183px;
+            }
+
+            .sendemail-zip-msg {
+                padding: 18px 0;
+                color: #4d4d4d;
+                line-height: 23px;
+                @include fontBoldMedium;
+            }
+
+            .external-certificate-toggle {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: normal;
+                cursor: pointer;
+                @include fontNormal;
+
+                .toggle-btn {
+                    border: 1px solid #8c8c8c;
+                    border-radius: 4px;
+                    position: relative;
+                    cursor: pointer;
+                    vertical-align: text-top;
+                    height: 20px;
+                    width: 20px;
+                    @include make-dir-style-attribute(margin-right, margin-left, 8px);
+                    -webkit-appearance: none;
+                    transition: 0.2s;
+
+                    &:hover {
+                        border-color: #6a1ca6;
+                    }
+
+                    &:checked {
+                        background-color: #6a1ca6;
+                        border: none;
+                        opacity: 1;
+                        transition: 0.4s;
+                    }
+
+                    &:before {
+                        content: "";
+                        position: absolute;
+                        right: 50%;
+                        top: 50%;
+                        width: 5px;
+                        height: 9px;
+                        border: 2px solid #fff;
+                        border-width: 0 2px 2px 0;
+                        margin: -1px -1px 0 0;
+                        transform: rotate(45deg) translate(-50%, -50%);
+                        z-index: 2;
+                    }
+                }
+            }
+
+            .external-certificate-info {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                background: #4285f614;
+                border: 1px solid #4285f6;
+                border-radius: 9px;
+                padding: 16px;
+                width: 325px;
+                margin: 14px auto 0 !important;
+                @include make-dir-style-attribute(margin-left, margin-right, 12px);
+                .info-msg {
+                    text-align: start;
+                    @include fontNormal;
+                    line-height: 20px;
+                    @include make-dir-style-attribute(padding-left, padding-right, 8px);
+                }
+                .app-icon{
+                    width: 40px;
+                    height: 36px;
+                    fill: #4285f6;
+                }
+            }
+        }
+        .modal-footer {
+            display: flex;
+            align-items: end;
+            padding: 18px;
+            .app-confirm-button {
+                border-radius: 8px;
+                min-width: 0;
+                height: 40px;
+                width: 100px;
+                border: none;
+                background: linear-gradient(270deg, #9157bd 0%, #6a1ca6 100%);
+                @include fontNormal;
+            }
+        }
+    }
+}
+
+.export-certificate-zip-error {
+    .error-modal {
+        display: flex;
+        flex-direction: column;
+        background: #fff;
+        border-radius: 16px;
+        width: 420px;
+        height: 196px;
+        color: #000;
+        overflow: hidden;
+    }
+    .modal-header {
+        padding: 14px 20px;
+        background: #f0f0f0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        @include fontBoldLarge;
+        .app-icon{
+            width: 25px;
+            height: 25px;
+            fill: #DA3832;
+            transform: rotate(180deg);
+        }
+    }
+    .modal-body {
+        color: #4d4d4d;
+        text-align: start;
+        flex-grow: 1;
+        padding: 14px 20px;
+        @include fontNormal;
+    }
+    .modal-footer {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 16px;
+        .app-close-button {
+            border-radius: 8px;
+            min-width: 0;
+            height: 38px;
+            width: 83px;
+            border: none;
+            background: linear-gradient(270deg, #e46c67 0%, #da3832 100%);
+            @include fontNormal;
+        }
+    }
+}
+
+.bg-required-icon {
+    color: $required-icon-color;
+}

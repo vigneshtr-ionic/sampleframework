@@ -1,0 +1,3 @@
+CREATE NONCLUSTERED INDEX [nci_wi_Lesson_Execution_4AA8384E87B62D8AE837B43261FB03D8] ON [dbo].[Lesson_Execution] ([Plan_Item_Key], [Batch_Id]) INCLUDE ([Available_From], [Completion_Count], [Due_By], [Execution_Meta_Data], [Is_Launched], [Launch_Date], [Live_Session_Id]) WITH (ONLINE = ON)
+GO
+CREATE NONCLUSTERED INDEX [nci_wi_BuzzPosts_32E5758A08F835E7E742A29CD7FE7179] ON [dbo].[BuzzPosts] ([Created_By]) INCLUDE ([Audio_Reply_Count], [Buzz_Context_Id], [Buzz_Context_Type], [BuzzPost_Content], [BuzzPost_Share_Type], [Created_On], [Status], [Text_Reply_Count], [Video_Reply_Count], [View_Count]) WITH (ONLINE = ON)

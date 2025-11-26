@@ -1,0 +1,1 @@
+SELECT Activity_ID FROM Module_Activities_Mapping WHERE JSON_VALUE(Mapping_Meta_Data,'$.groupId') = @groupId

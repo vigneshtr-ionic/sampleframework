@@ -1,0 +1,477 @@
+.flashcard-activity-v1 {
+  &.activity-container {
+    height: 100%;
+    .activity-title {
+      @include fontBoldNormal;
+      @include themeColor(color, $accent);
+      padding: 10px;
+      text-align: center;
+      border-bottom: 1px solid;
+      @include themeColor(border-color, $accent);
+    }
+  }
+
+  .flashcard-activity {
+    display: flex;
+    height: calc(100% - 42px);
+
+    .app-button {
+      border-color: $lesson-planning-color-text;
+      color: $lesson-planning-color-text;
+      background-color: transparent;
+      .app-icon {
+        fill: $lesson-planning-color-text;
+      }
+      @include hover-and-active("&:not(.btn-disabled)") {
+        background-color: $lesson-planning-color-text;
+        color: white;
+        .app-icon {
+          fill: white;
+        }
+      }
+      &.icon-only {
+        @include hover-and-active("&") {
+          background-color: $lesson-planning-color-text !important;
+          .app-icon {
+            fill: white;
+          }
+        }
+      }
+    }
+    .empty-data {
+
+    }
+
+    .flashcard-page-overview {
+      background-color: $light-grey;
+      width: 70px; //increase width to accomdate scroll bar
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      padding-bottom: 20px;
+      @include media-xs-devices {
+        display: none;
+      }
+
+      .app-button {
+        margin-top: 10px;
+        height: 60px;
+        width: 40px;
+        border-radius: initial;
+        text-align: center;
+        padding: 0;
+        flex-shrink: 0;
+        justify-content: center;
+        @include themeColor(border-color, $accentLight, !important);
+        @include themeColor(color, $accentLight);
+        @include hover-and-active('&') {
+          @include themeColor(background-color, $accentLight);
+          color: #fff !important;
+        }
+        .app-button-label {
+          padding: 0;
+          @include fontLarge;
+        }
+        &.active {
+          // background-color: $lesson-planning-color-text;
+          @include themeColor(background-color, $accentDark);
+          color: #fff !important;
+          @include hover-and-active('&') {
+            background-color: white;
+            color: $lesson-planning-color-text;
+          }
+        }
+        & + .app-button {
+          @include make-dir-style-attribute(margin-left, margin-right, initial);
+        }
+      }
+    }
+    .wrapper {
+      display: flex;
+      // flex:1;
+      flex-grow: 1;
+      flex-direction: column;
+      width: calc(100% - 350px);
+      height: 100%;
+
+      @include media-xs-devices {
+        width: 100%;
+      }
+
+      .progress-box {
+        width: 36px;
+        height: 36px;
+        margin: 0 10px;
+        position: absolute;
+        right: 0;
+        .completed {
+          position: absolute;
+          width: 22px;
+          height: 22px;
+          margin: 7px;
+        }
+      }
+      .bottom-button-container {
+        margin: 5px 0;
+        display: flex;
+        justify-content: center;
+        .mandatory-manipulator {
+          margin: 0 10px;
+          display: flex;
+          .app-button {
+            @include make-dir-style-value(float, left, right);
+          }
+          .settings-text {
+            @include make-dir-style-value(float, left, right);
+            line-height: 36px;
+          }
+        }
+      }
+      &.hide-delete-button {
+        .flashcard-page-container {
+          .delete-page-button {
+            display: none;
+          }
+        }
+      }
+      .react-swipeable-view-container {
+        height: 100%;
+      }
+      .flashcard-page-container {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        @include media-xs-devices {
+          justify-content: initial;
+        }
+      ;
+        .delete-page-button {
+          margin-top: 10px;
+        }
+
+        &.empty-data {
+          .flashcard-page {
+            align-items: center;
+            .add-view-buttons-container {
+              width: 250px;
+              position: initial;
+              flex-wrap: wrap;
+              .app-button {
+                & + .app-button {
+                  @include make-dir-style-attribute(margin-left, margin-right, 15px);
+                }
+              }
+            }
+          }
+        }
+
+        .local-overlay {
+          .app-button {
+            background-color: white;
+          }
+        }
+
+        .flashcard-page {
+          background: $light-grey;
+          display: flex;
+          justify-content: center;
+          width: 320px;
+          position: relative;
+          height: 540px;
+          @include media-xs-devices {
+            width: 100%;
+            height: 100%;
+          }
+          .add-main-item {
+            height: 160px;
+            width: 160px;
+            border-radius: 160px;
+            .app-icon {
+              width: 100%;
+              height: 80px;
+            }
+            .app-button-label {
+              @include fontLarge;
+              padding: 0;
+            }
+            &.semi-circle {
+              position: absolute;
+              bottom: 0;
+              height: 40px;
+              width: 40px;
+              margin: 5px;
+              @include make-dir-style-attribute(left, right, -50px);
+              border-color: $lesson-planning-color-text;
+              background-color: $lesson-planning-color-text;
+              .app-icon {
+                fill: white;
+                width: 40px;
+                height: 40px;
+              }
+              @include hover-and-active("&:not(.btn-disabled)") {
+                background-color: transparent !important;
+                border-width: 1px;
+                .app-icon {
+                  fill: $lesson-planning-color-text !important;;
+                }
+              }
+              /*&.icon-only{
+                  @include hover-and-active("&"){
+                      background-color: $lesson-planning-color-text !important;
+                      .app-icon {
+                          fill: white;
+                      }
+                  }
+              }*/
+            }
+          }
+          .item-collection {
+            // display: flex;
+            flex: 1;
+            overflow: auto;
+            // flex-direction:column;
+            .rich-text-editor-container {
+              .editor-body {
+                cursor: text;
+                min-height: 50px;
+
+                .inline-toolbar-wrapper {
+                  position: absolute;
+                  .inline-toolbar {
+                    position: relative;
+                    top: -40px;
+                  }
+                }
+
+              }
+              .editor-body :global(.public-DraftEditor-content) {
+                min-height: 140px;
+              }
+            }
+            .flashcard-page-item {
+              min-height: 50px;
+              @include occupy-full-width;
+              position: relative;
+              @include hover-and-active('&') {
+                background-color: $light-grey;
+                cursor: pointer;
+              }
+              .inline-toolbar-wrapper {
+                display: none;
+              }
+              border: dashed 2px transparent;
+              &.active {
+                border: dashed 2px $dark-grey;
+                .inline-toolbar-wrapper {
+                  display: block;
+                }
+              }
+              &.image-item, &.video-item {
+                &.source-not-selected {
+                  border: dashed 2px $dark-grey;
+                }
+              }
+
+              .preview-image {
+                width: 100%;
+                margin-bottom: 10px;
+              }
+
+              .editor-container {
+                position: relative;
+                padding: 0 5px;
+                .public-DraftEditorPlaceholder-root {
+                  position: absolute;
+                  color: $dark-grey;
+                }
+                .editor-body {
+                  .ld-color-picker-modal-wrapper {
+                    .ld-color-picker-wrapper {
+                      background-color: white;
+                      .ld-color-picker-item {
+                        cursor: pointer;
+                        width: 1px;
+                        flex: 1 0 10%;
+                        margin: 1px;
+                        border-radius: 2px;
+                      }
+                    }
+                  }
+                }
+              }
+              .add-image-button {
+                width: 100%;
+                height: 100px;
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border: none;
+                .app-icon {
+                  width: 60px;
+                  height: 60px;
+                }
+                .app-button-label {
+                  text-transform: uppercase;
+                  @include fontLarge;
+                }
+                @include hover-and-active('&') {
+                  background-color: transparent !important;
+                  color: $dark-grey;
+                  .app-icon {
+                    fill: $dark-grey;
+                  }
+                }
+              }
+
+              .icon-delete {
+                position: absolute;
+                top: 0;
+                right: 0;
+              }
+
+              .document-activity-viewer {
+                padding: 0;
+
+                .buttons-ctr {
+                  display: none;
+                }
+              }
+              @include hover-and-active('&') {
+                background-color: #efefef;
+                cursor: pointer;
+              }
+            ;
+              &:first-child {
+                .rich-text-editor-container {
+                  .editor-body {
+                    .inline-toolbar-wrapper {
+                      position: fixed;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .add-view-buttons-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: absolute;
+            bottom: 0;
+            @include make-dir-style-attribute(left, right, 0);
+            .add-item {
+              line-height: 1;
+              height: 80px;
+              width: 80px;
+              border-radius: 80px;
+              .app-icon {
+                height: 50px;
+                width: 100%;
+                margin-top: -10px;
+              }
+              .app-button-label {
+                padding: 0;
+                line-height: 1;
+              }
+            }
+            .app-button {
+              & + .app-button {
+                @include make-dir-style-attribute(margin-left, margin-right, initial);
+              }
+            }
+            &.floating-type {
+              width: 100%;
+              background-color: $lesson-planning-color-text;
+              height: 50px;
+              z-index: 2;
+              .add-item {
+                display: initial;
+                height: 40px;
+                width: 40px;
+                .app-icon {
+                  fill: white;
+                  margin-top: initial;
+                  height: 40px;
+                  width: 40px;
+                }
+                @include hover-and-active("&:not(.btn-disabled)") {
+                  background-color: white !important;
+                  .app-icon {
+                    fill: $lesson-planning-color-text !important;
+                  }
+                }
+              }
+
+            }
+          }
+        }
+      }
+    }
+
+    &.flashcard-analytics-record {
+      flex-direction: column;
+      padding: 0 50px;
+      height: calc(100% - 32px) !important;
+      @include make-dir-style-value(text-align, left, right);
+      .report {
+        min-height: 200px;
+        width: 100%;
+        @include make-dir-style-value(float, left, right);
+        .av-report-search-widget {
+          &.search-widget {
+            height: 200px;
+            .widget-grid-ctr {
+              height: 100% !important;
+            }
+          }
+        }
+        .report-title {
+          @include fontBoldLarge;
+          padding: 5px 0;
+          border-bottom: 1px solid;
+          @include themeColor(border-color, $accent);
+        }
+        .widget-title {
+          display: none;
+        }
+      }
+      .reports {
+        height: calc(100% - 66px);
+        overflow: hidden;
+        overflow-y: auto;
+      }
+      .button-container {
+        padding: 10px 0;
+        text-align: center;
+      }
+    }
+
+    .confirmation-alert {
+      .app-button {
+        .app-icon {
+          fill: $light-forecolor-1 !important;
+        }
+        &.action {
+          background-color: $themeNeutral-4;
+          color: $light-forecolor-1 !important;
+        }
+        &.secondary-button {
+          background-color: $themeNeutral-3;
+          color: $light-forecolor-1 !important;
+        }
+      }
+    }
+
+  }
+
+  .activity-right-pane {
+    @include make-dir-style-attribute(left, right, 0 !important);
+  }
+}

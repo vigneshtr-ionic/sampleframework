@@ -1,0 +1,79 @@
+$border: #DDE1E8;
+
+.user-card-container {
+    display: flex;
+    column-gap: 10px;
+    align-items: center;
+    @include make-dir-style-attribute(margin-left, margin-right, 10px);
+
+    .user-card {
+        display: flex;
+        align-items: center;
+        padding: 5px;
+        border: 1px solid $border;
+        border-radius: 7px;
+
+        .round-thumbnail {
+            height: 28px;
+            width: 28px;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+
+            .thumbnail-name {
+                @include fontMedium;
+            }
+
+            .thumbnail-image {
+                height: 100%;
+                width: 100%;
+            }
+        }
+
+        .user-name {
+            @include make-line-clamp(1);
+            word-break: break-all;
+            max-width: 150px;
+            
+        }
+
+        .user-close-btn {
+            height: 20px;
+            width: 20px;
+            background-color: rgba(0, 0, 0, 0.65) !important;
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+
+            .close-btn-icon {
+                fill: white;
+                height: 10px;
+                width: 20px;
+            }
+
+            @include hover-and-active("&") {
+                background-color: rgba(87, 99, 108, 0.5) !important;
+            }
+        }
+
+        &.read-only {
+            cursor: default;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+    }
+
+    .user-count-ctr {
+        display: flex;
+
+        .user-count {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 28px;
+            width: fit-content;
+            min-width: 28px;
+            border-radius: 50%;
+            padding: 5px;
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+            @include themeColor(background-color, $accent, !important);
+            color: #fff;
+        }
+    }
+}

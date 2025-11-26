@@ -1,0 +1,320 @@
+.user-defined-fields {
+  height: 80% !important;
+  .widget-title {
+    line-height: 1.5;
+  }
+  .widget-grid-ctr {
+    @include make-dir-style-value(float, left, right);
+    border-bottom: 1px solid;
+    @include themeColor(border-color, $accent);
+    .no-data {
+      color: #aaaaaa;
+    }
+  }
+
+  &.user-defined-fields-on-edit {
+    & > .widget-grid-ctr {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+  }
+}
+
+.user-inputs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  .field-item {
+    @include make-dir-style-value(float, left, right);
+    width: 250px;
+    padding: 0 10px;
+  }
+  .combined-input {
+    width: auto;
+    @include make-dir-style-value(float, left, right);
+  }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.user-defined-field-container, .feedback-template-container {
+  height: 100%;
+  .search-widget {
+    width: calc(100% - 20px) !important;
+    margin: 0 10px;
+  }
+  .widget-grid-ctr {
+    .header-row {
+      height: auto !important;
+      line-height: 18px !important;
+      padding: 10px 0;
+    }
+    overflow: auto; // Fix the height issue as elements of search-widget are floated
+    .data-row {
+      display: flex;
+      align-items: center;
+      .udf-leaderboard-config-options-ctr {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .settings-container {
+          display: flex;
+          align-items: center;
+          margin: 10px 0;
+          .settings-text {
+            line-height: 16px;
+          }
+
+          &.disabled {
+            color: $light-grey;
+            .checkbox-btn {
+              border-color: $light-grey;
+            }
+          }
+        }
+      }
+      .text-center {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+  .edit-field-container {
+    flex-direction: row;
+    align-items: center;
+  }
+  .user-defined-list, .feedback-template-list {
+    @include center-content-inside-div;
+    height: 100%;
+    .toast-msg {
+      position: fixed;
+      bottom: -100px;
+      @include make-dir-style-attribute(right, left, 100px);
+      transition: all 0.5s;
+      background-color: #222;
+      color: #fff;
+      border-radius: 5px;
+      padding: 10px;
+      max-width: 350px;
+      &.active {
+        bottom: 30px !important;
+      }
+    }
+    .search-widget {
+      max-height: calc(100% - 80px);
+      height: 100%;
+      /*overflow-y: auto;*/
+      .widget-grid-ctr {
+        overflow: initial;
+        height: calc(100% - 90px) !important;
+      }
+    }
+    .pii-message-udf {
+      margin: 10px 68px;
+    }
+
+    &.pii-message {
+      height: calc(100% - 30px) !important;;
+    }
+  }
+
+  .button-container {
+    margin-top: 10px;
+  }
+
+}
+
+// User Defined Field Creation / Updation
+
+.user-defined-field-creation {
+  // justify-content: flex-start;
+  padding-bottom: 15px;
+  .heading {
+    @include fontLarge;
+  }
+
+  .udf-checkbox-container {
+    display: flex;
+    gap: 50px;
+    .mandatory-box, .checkbox-help-text {
+      @include make-dir-style-value(float, left, right);
+    }
+    .checkbox-help-text {
+      display: inline-block;
+      &.disabled {
+        color: $light-grey;
+      }
+    }
+    .udf-checkbox-tooltip-message{
+      @include make-dir-style-attribute(margin-right, margin-left, 6px);
+      &.tooltip-content-wrapper {
+        .tooltip-bubble {
+        z-index: 200;
+        box-shadow: none;
+        padding: 3px 10px;
+        background-color: $forecolor;
+        @include border-radius(10px);
+
+        &:after {
+          box-shadow: none;
+          background-color: $forecolor;              
+        }
+
+        &.tooltip-position-right {
+          top: -24px;
+          width: 300px;
+          padding: 2px 6px;            
+          @include make-dir-style-attribute(left, right, calc(100% + 12px));
+          &:after {
+              @include make-dir-style-value(top, 34px, 23px);
+            }
+          }
+        }
+
+        .tooltip-message {
+          color: $light-forecolor-1;
+          @include fontNormal;
+          word-wrap: break-word;
+          @include make-dir-style-value(text-align, left, right);
+        }
+      }
+    }
+
+    .sensitive-box{
+      display: flex;
+      gap: 2px;
+      align-items: center;
+      .sensitive-udf-checkbox-tooltip{
+        @include make-dir-style-attribute(margin-right, margin-left, 6px);
+        &.tooltip-content-wrapper {
+          .tooltip-bubble {
+          z-index: 200;
+          box-shadow: none;
+          padding: 3px 10px;
+          background-color: $forecolor;
+          @include border-radius(10px);
+
+          &:after {
+            box-shadow: none;
+            background-color: $forecolor;              
+          }
+
+          &.tooltip-position-right {
+            top: -24px;
+            width: 300px;
+            padding: 2px 6px;            
+            @include make-dir-style-attribute(left, right, calc(100% + 12px));
+            &:after {
+                @include make-dir-style-value(top, 34px, 23px);
+              }
+            }
+          }
+
+          .tooltip-message {
+            color: $light-forecolor-1;
+            @include fontNormal;
+            word-wrap: break-word;
+            @include make-dir-style-value(text-align, left, right);
+          }
+        }
+      }
+    }
+  }
+}
+
+// List builder
+.list-builder-container {
+  padding: 10px;
+  border: solid 1px $normal-grey;
+  height: inherit;
+  max-height: 50%;
+  .listing-container {
+    /*max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid $themeNeutral-7;
+    padding: 10px;*/
+    height: calc(100% - 82px);
+    max-height: calc(100% - 90px);
+    margin-top: 10px;
+    margin-bottom: 12px;
+    overflow: auto;
+    .single-listing-item-parent {
+      position: fixed !important;
+      background-color: rgba(0, 0, 0, 0.05);
+      &:nth-child(odd) {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+    .single-listing-item {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      .single-list-value {
+        flex: 1;
+        padding: 0 5px;
+      }
+      .edit-item-input {
+        flex: 1;
+        margin: 0 5px;
+      }
+      .listbuilder-icons-container {
+        /*@include center-content-inside-div;
+        flex-direction: row;
+        max-width: 72px;*/
+        .deletion-spinner {
+          height: 26px;
+          width: 26px;
+          margin: 5px;
+        }
+      }
+    }
+  }
+  .add-list-container {
+    display: flex;
+    .new-item-input {
+      flex: 1;
+    }
+    .addition-spinner {
+      height: 26px;
+      width: 26px;
+    }
+  }
+  .list-input {
+  }
+  /*.no-float-input{
+    float: none!important;
+    height: 52px;
+  }*/
+}
+
+.edit-allowed-values-ctr {
+  height: 50%;
+  margin-top: 12px;
+  .list-builder-container {
+    height: 100%;
+    max-height: 100%;
+    margin-top: 12px;
+    .listing-container {
+      max-height: 100%;
+      overflow: hidden;
+    }
+    &.list-with-add-builder {
+      .listing-container {
+        height: calc(100% - 82px);
+        margin-top: 10px;
+        margin-bottom: 12px;
+      }
+    }
+  }
+}
+
+.udf-field-name{
+  display: flex;
+  align-items: center;
+  word-wrap: break-word;
+}

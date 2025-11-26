@@ -1,0 +1,359 @@
+@include themify(".course-info .course-title", "color", $accent);
+@include themify(".course-info .courses-scalar.scalar-display .scalar-display-value", "color", $accent);
+// @include themify(".course-info .course-edit-button .app-icon", "fill", $accent, " !important");
+
+@mixin height-mixin($width,$course-info-height) {
+  height: 3/4 * $width + $course-info-height !important;
+}
+
+.course-info-arrow-tab {
+  min-width: 33.3333%;
+  line-height: 50px;
+  position: relative;
+  // background: #969696;
+  @include themeColor(color, $accentLight);
+  background: transparent;
+  text-align: center;
+  margin: 0 auto;
+  @include media-xs-devices {
+    height: 65px;
+    padding: 4px
+  }
+}
+
+// .course-info-arrow-tab:after, .course-info-arrow-tab:before{
+//     content:"";
+//     position:absolute;
+//     width:20px;
+//     height:50%;
+//     left:100%;
+//     @include media-xs-devices {
+//       display: none
+//     }
+// }
+// .course-info-arrow-tab:after{
+//     bottom:0;
+//     background: linear-gradient(to right bottom,  #969696 50%, transparent 50%);
+//     @include media-xs-devices {
+//       display: none
+//     }
+// }
+// .course-info-arrow-tab:before{
+//       top:0;
+//     background: linear-gradient(to right top,  #969696 50%, transparent 50%);
+//     @include media-xs-devices {
+//       display: none
+//     }
+// }
+
+.courses-view {
+  .corp-learner {
+    .course-list {
+      padding: 10px 10px;
+    }
+    .program-category-header-text {
+      @include fontBoldLarge;
+      text-transform: uppercase;
+      display: flex;
+      width: 100%;
+      @include make-dir-style-value(justify-content, left, right);
+      color: $overlay-2;
+      padding: 10px 0;
+      max-width: 750px;
+      margin: auto;
+    }
+    ul.skill-list {
+      height: auto;
+      overflow: visible;
+      background: transparent;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 742px;
+      margin: auto;
+    }
+    .skill-list {
+      display: block;
+    }
+  }
+  .panel-header {
+    &-text {
+      @include make-dir-style-value(text-align, left, right);
+      margin: 0 20px;
+      border-bottom: 1px solid $very-dark-grey;
+      width: calc(100% - 40px);
+      .panel-head-icon {
+        fill: $very-dark-grey;
+        position: relative;
+        top: 5px;
+        @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      }
+    }
+    background-color: #efefef !important;
+    color: $very-dark-grey !important;
+  }
+
+  .skill-panel-container {
+    height: calc(100% - 40px); // 40px for panel-header above listing
+    @include media-xs-devices {
+      height: 100%;
+    }
+    .course-list {
+      background-color: #efefef !important;
+      .course-item {
+        border-radius: 15px;
+        // border-bottom: 4px solid $light-grey !important;
+        // border-right: 4px solid $light-grey !important;
+        width: 350px !important;
+        // @include height-mixin(350px, 120px);
+        height: auto !important;
+        top: 0px;
+        position: relative;
+        @include hover-and-active("&") {
+          .app-button {
+            .app-icon {
+              fill: #fff !important;
+            }
+          }
+          .course-info {
+            @include themeColor(background-color, $accent);
+            .course-title {
+              color: #fff !important;
+            }
+            .courses-scalars-container {
+              .courses-scalar.scalar-display {
+                .scalar-display-value {
+                  color: #fff !important;
+                }
+                .scalar-display-icon {
+                  fill: #fff !important;
+                }
+                .scalar-display-caption {
+                  color: #fff !important;
+                }
+              }
+            }
+          }
+        }
+        // @include media-xs-devices {
+        //   width: 300px !important;
+        //   @include height-mixin(300px, 100px);
+        // }
+      ;
+
+        // height: 382px !important;
+        margin: 10px 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-color: white;
+
+        .skill-image {
+          // width: 320px !important;
+          // height: 240px !important;
+          border-radius: 15px 15px 0 0;
+          width: 100% !important;
+          min-height: 263px !important;
+          height: auto;
+          @include media-xs-devices {
+            // width: 270px !important;
+            height: 202px !important;
+          }
+        ;
+        }
+
+        // @include hover-and-active("&:not(.disabled)") {
+        //   border: 2px solid $light-grey !important;
+        // }
+        // @include hover-and-active("&.disabled") {
+        //   cursor: default;
+        //   border: none;
+        // }
+        .course-info {
+          width: 100%;
+          bottom: 0;
+          border-radius: 0 0 15px 15px;
+          //background-color: rgba(255, 255, 255, 1);
+          background-color: #fff;
+          transition: background-color 0.25s;
+          .course-title {
+            //@include occupy-full-width;
+            @include themeColor(color, $accent);
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            width: fit-content;
+            max-width: 80%;
+            margin: 0 auto;
+            @include center-content-inside-div;
+            height: 50px;
+            text-align: center;
+            transition: color 0.3s ease-in;
+            @include fontLarge;
+            @include media-xs-devices {
+              @include mobile-fontLarge;
+              height: 40px;
+            }
+          }
+          .course-title-desc-ctr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            .course-desc-icon {
+              &.app-icon {
+                @include themeColor(fill, $accent);
+                transition: fill 0.25s;
+              }
+            }
+          }
+          .courses-scalars-container {
+            @include occupy-full-width;
+            display: flex;
+            justify-content: space-between;
+            .courses-scalar.scalar-display {
+              width: 100px;
+              display: inline-block;
+              .scalar-display-value {
+                @include themeColor(color, $accent);
+                transition: color 0.3s ease-in;
+                @include fontMammoth;
+                @include media-xs-devices {
+                  @include mobile-fontMammoth;
+                }
+              }
+              .scalar-display-icon {
+                @include themeColor(fill, $accent);
+                transition: fill 0.3s ease-in;
+              }
+              .scalar-display-caption {
+                @include themeColor(color, $accent);
+                transition: color 0.3s ease-in;
+                @include media-xs-devices {
+                  @include mobile-fontTiny;
+                }
+              }
+            }
+          }
+          .course-edit-button {
+            .app-icon {
+              @include hover-and-active("&") {
+                fill: white !important;
+              }
+            }
+          }
+        }
+        &.disabled {
+          opacity: 0.5;
+          // TODo: INclude ribbon-box style here
+        }
+        .ribbon-box {
+          width: 206px;
+          height: 190px;
+          @include media-xs-devices {
+            @include make-dir-style-attribute(right, left, inherit);
+            @include make-dir-style-attribute(left, right, 0);
+          }
+          .ribbon-text {
+            padding: 2px 33px;
+            @include make-dir-style-attribute(left, right, -54px);
+            top: 54px;
+            width: 260px;
+            color: $light-forecolor-1;
+            text-align: center;
+            background-color: $dark-forecolor-1;
+            @include fontNormal;
+            @include media-xs-devices {
+              top: 58px;
+              @include make-dir-style-attribute(left, right, -56px);
+              @include fontSmall;
+              @include prefix-provider("transform", rotate(315deg));
+              @include dir-rtl {
+                @include prefix-provider("transform", rotate(46deg));
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .learner-journey {
+    @include make-dir-style-value(float, right, left);
+    margin-top: 5px;
+  }
+}
+
+/*.course-container {
+  width: 400px;
+  height: 440px; //300px for image, 50px for title and 60px for the scalar container
+  margin: 12px 10px 12px 10px;
+  @include make-dir-style-value(float, left, right);
+  border: 1px solid $very-light-grey;
+  padding: 0;
+  position: relative;
+  outline: none;
+
+
+  @include media-xs-devices {
+    margin: 10px 10px;
+    width: 300px;
+    height: 325px;
+  }
+
+}
+
+.course-image {
+  width: 100%;
+  height: 300px;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  @include media-xs-devices {
+
+    width: 299px; //300px seems to overshoot it marginally
+    height: 225px;
+  }
+
+}*/
+
+/* Code is for reference on animation
+.example-enter {
+  opacity: 0.01;
+}
+
+.example-enter.example-enter-active {
+  opacity: 1;
+  transition: opacity 5000ms ease-in;
+}
+
+.example-leave {
+  opacity: 1;
+}
+
+.example-leave.example-leave-active {
+  opacity: 0.01;
+  transition: opacity 3000ms ease-in;
+}
+
+*/
+
+.course-animation-appear {
+  //opacity: 0.01;
+  transform: scale3d(0.5, 0.5, 1);
+  //transform: translate3d(0,100%,0);
+}
+
+.course-animation-appear.course-animation-appear-active {
+  //opacity: 1;
+  transform: scale3d(1, 1, 1);
+  //transform: translate3d(0,0,0);
+  transition: transform 0.7s ease-in-out;
+
+}
+
+/*.course-panel-container {
+  @include center-content-and-make-scrollable;
+  height: calc(100% - #{$content-panel-header-height}px);
+  @include make-dir-style-value(float, left, right);
+  padding: 0 15px;
+}*/

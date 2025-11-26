@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ServiceConfiguration serviceName="SkilltronWebAzure" xmlns="http://schemas.microsoft.com/ServiceHosting/2008/10/ServiceConfiguration" osFamily="5" osVersion="*" schemaVersion="2015-04.2.6">
+  <Role name="PresentationLayer">
+    <Instances count="1" />
+    <ConfigurationSettings>
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.Enabled" value="true" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountUsername" value="Heuristix" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountEncryptedPassword" value="MIIBnQYJKoZIhvcNAQcDoIIBjjCCAYoCAQAxggFOMIIBSgIBADAyMB4xHDAaBgNVBAMME1dpbmRvd3MgQXp1cmUgVG9vbHMCEDS+D4zX/t2sRDsmRi6d4vgwDQYJKoZIhvcNAQEBBQAEggEAa4DPfNXdKqaN3fcSeu6/qqwFjtK+tpXVK8r4at+R3KcGVpMc2XdeLPp+9aEJCRoqYhXR7FleF6MqN/qvwx+tMg8GaJu9ZahbhNj/B0945ilclpBDK71glGOQdPj7gA3NVMncZq33dHPw7Nn7Lv07iDItsKzaIqZxLdnMIgveO3b32MavqpVg81Z1mmc/mk89GmTf2ARi3hAj7oGpPagA1NeQq7oZ+UfE5cPsH7XMSe1xpKhm18NMZG0/iRqjJLJthTy1BUGISy4Dh/uSPKgz8ndVvNDwqt6xUPYA/7KscmgR+NafNlH9+Ii2SQxnUUrxVk5vAnr5WPXAvG4d45/Z+DAzBgkqhkiG9w0BBwEwFAYIKoZIhvcNAwcECIPyZC5qJclNgBBq/PgbtDpy/Gw0aSWxb3By" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteAccess.AccountExpiration" value="2045-12-31T23:59:59.0000000+05:30" />
+      <Setting name="Microsoft.WindowsAzure.Plugins.RemoteForwarder.Enabled" value="true" />
+    </ConfigurationSettings>
+    <Certificates>
+      <Certificate name="Microsoft.WindowsAzure.Plugins.RemoteAccess.PasswordEncryption" thumbprint="B75D7AA5D291A855A2C5E193C5104131B9B6B933" thumbprintAlgorithm="sha1" />
+    </Certificates>
+  </Role>
+</ServiceConfiguration>

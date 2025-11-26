@@ -1,0 +1,359 @@
+.skill-analytics {
+  height: calc(100% - 50px);
+  .panel-head{
+      display: flex !important;
+      font-size: 24px;
+      border-bottom: 1px solid;
+      @include themeColor(border-bottom-color, $accentLight);
+      padding: 7px 0 !important;
+      background: #fff !important;
+      margin: 0 auto;
+      width: calc(100% - 30px);
+      p{
+        margin-bottom: 0px !important;
+      }
+  }
+  .skill-analytics-dashboard {
+    height: calc(100% - 50px);
+    padding-bottom: 40px;
+    // background-color: $dark-background-5;
+    @include media-sm-devices-down {
+      height: inherit;
+    }
+    &.overlay-view {
+      > div.chart-widget {
+        visibility: hidden;
+      }
+    }
+    .analytics-widget-container {
+        .panel-title{
+          @include make-dir-style-value(text-align, left, right);
+          padding: 15px 0 5px;
+          border-bottom: 1px solid $normal-grey !important;
+          @include fontModerateMedium;
+        }
+        &.analytics-type{
+          background-color: #fff;
+          margin: 10px;
+          padding-bottom: 20px;
+          width: calc(100% - 20px);
+        }
+        &.half-page{
+          @media (min-width: 992px){
+            width: calc(50% - 20px);
+          }
+          .chartContainer{
+            width: 400px;
+            margin: 0 auto;
+            &.empty-chart{
+              opacity: 0.5;
+            }
+            .learner-type{
+              @include make-dir-style-value(text-align, left, right);
+            }
+            .completion-percent-text{
+              padding: 5px 0;
+              @include fontTiny;
+            }
+          }
+        }
+        .empty-data-block{
+          min-width: 350px;
+          padding: 20px;
+          @include themeColor(background-color,$accent);
+          color: $light-forecolor-1;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, calc(-50% - 20px));
+          display: flex;
+          align-items: center;
+          border-radius: 5px;
+        }
+    }
+    .panel-title, .sub-title {
+      padding-bottom: 10px;
+      padding-top: 40px;
+      text-align: center;
+      @include fontNormal;
+      @include media-lg-devices {
+        @include fontLarge;
+      }
+      @include media-sm-devices-down {
+        @include mobile-fontBoldLarge;
+      }
+      @include media-md-devices-down {
+        padding-bottom: 15px;
+        padding-top: 15px;
+      }
+    }
+    .sub-title {
+      @include make-dir-style-value(text-align, left, right);
+      padding: 10px;
+      // background-color: rgba(255, 255, 255, 0.2);
+      background-color: $very-light-grey;
+      @include themeColor(border-bottom-color, $accentLight);
+      // color: #fff !important;
+      @include fontMedium;
+      @include media-xs-devices {
+        @include mobile-fontMedium;
+      }
+    }
+    .sub-title, .sub-panel-body {
+      @include occupy-full-width;
+    }
+    .sub-panel-body {
+      padding: 10px;
+    }
+    .count-tile {
+      text-align: center;
+      padding: 15px;
+
+      @include media-sm-devices-down {
+        .scalar-display-caption {
+          @include mobile-fontSmall;
+        }
+      }
+      .scalar-display-value {
+        // color: #fff;
+          @include themeColor(color, $accentDark);
+      }
+      .app-icon {
+        // fill: #fff;
+          @include themeColor(fill, $accentDark);
+      }
+    }
+
+    .buzz-analytics {
+      @include media-sm-devices-down {
+        padding: 0px;
+      }
+      .buzz-row-item {
+        @include media-sm-devices-up {
+          padding-bottom: 15px;
+        }
+        @include media-sm-devices-down {
+          @include fontSmall;
+        }
+        .response-insight {
+          @include fontTiny;
+        }
+      }
+    }
+    .chart-widget {
+      min-height: 400px;
+      .chartContainer {
+        height: 270px;
+        &.empty-chart{
+          opacity: 0.5;
+        }
+        &.learner-activity-rate{
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 270px;
+          
+        }
+        .learner-activity-detail{
+          display: flex;
+        }
+        .learner-activity-description{
+          .learner-type{
+            @include fontBoldNormal;
+            padding: 10px 0;
+          }
+          .completion-percent{
+            @include fontNormal;
+            .percent{
+              @include fontBoldNormal;
+            }
+          }
+        }
+      }
+      > .sub-title {
+        margin-top: 10px;
+      }
+    }
+    .module-completion-analytics-ctr {
+      &.chart-widget {
+        min-height: 300px;
+      }
+      .chartContainer {
+        @media (min-width: 1440px){
+          width: 50%;
+        }
+        .panel-sub-title{
+          @include make-dir-style-value(text-align, left, right);
+          padding: 20px 0;
+          text-transform: capitalize;
+          @include fontBoldNormal;
+          .time-spent-rate{
+            @include fontSmall;
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          }
+        }
+        .module-completion-rate{
+          display: flex;
+          margin: 15px 0px;
+          .module-completion-title{
+            width: 135px;
+          }
+          .module-completion-graph{
+            margin: 0px 5px;
+            width: calc(100% - 150px);
+            max-width: 500px;
+            svg{
+              width: 100%;
+            }
+          }
+          .completion-percent{
+            width: 10px;
+          }
+        }
+        .engagement-rate{
+          display: flex;
+          .engagement-rate-items{
+            margin: 0 5px;
+            .time-spent-container{
+              border: 1px;
+              width: 110px;
+              height: 100px;
+              border-radius: 5px;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              .time-spent{
+                color: #fff;
+                @include fontBoldLarge;
+              }
+            }
+            .module-type{
+              padding: 10px 0;
+              @include fontBoldSmall;
+            }
+          }  
+        }
+      }
+      .empty-data-block{
+        transform: translate(-50%,-30%)
+      }
+    }
+
+    .label-text {
+      @include fontNormal;
+      @include media-sm-devices-down {
+        @include mobile-fontNormal;
+      }
+    }
+    .caption-text {
+      @include media-sm-devices-down {
+        @include mobile-fontSmall;
+      }
+    }
+    .label-text,
+    .caption-text {
+      color: #555;
+      @include make-dir-style-value(text-align, left, right);
+    }
+    .analytics-more-button-container {
+      text-align: center;
+      .analytics-more-button {
+        .app-icon {
+          @include themeColor(fill, $accentDark);
+          @include make-dir-style-value(float,right,left);
+        }
+        @include hover-and-active("&") {
+          color: #fff !important;
+          .app-icon {
+            fill: #fff;
+          }
+        }
+      }
+    }
+
+    .analytics-details-header {
+      @include fontLarge;
+      padding: 10px 0;
+      display: flex;
+      justify-content: center;
+      flex-direction: row;
+      align-items: center;
+      .analytics-details-title {
+        //50 px is close icon width.
+        width: calc(100% - 50px);
+        @include make-dir-style-value(float, left, right);
+      }
+    }
+
+    .analytics-details {
+      width: 90%;
+      margin: 0 auto;
+      height: calc(100% - 60px);
+      .extra-long-column-text{
+        width: 200px;
+      }
+      .widget-title {
+        display: none;
+      }
+      .widget-scroll-container {
+        height: calc(100% - 55px);
+      }
+    }
+
+    .grid-widget {
+      .header-row {
+        @include media-xs-devices {
+          display: none;
+        }
+      }
+      .widget-grid-ctr {
+        height: 100%;
+        .widget-grid {
+          height: calc(100% - 60px);
+        }
+      }
+    }
+
+    .skill-level-analytics {
+      height: calc(100% - 100px);
+      .completion-analytics {
+        height: 100%;
+        .batch-analytics-title-ctr {
+          justify-content: flex-end;
+          background-color: $light-forecolor-1;
+          margin-top: 0px;
+        }
+        .module-analytics {
+          background-color: $light-forecolor-1;
+          padding: 15px;
+          height: 100%;
+          .search-widget {
+            .widget-grid-ctr {
+              height: calc(100% - 80px) !important;
+            }
+            .numbered-pagination-ctr {
+              width: 100%;
+              align-items: center;
+              .pagination-ctr, .pagination-count-ctr{
+                margin-top: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.white-overlay {
+  &.local-overlay {
+    padding: 0px;
+	z-index: 10;
+    .overlay-container {
+      background-color: $light-forecolor-1;
+      color: $very-dark-grey;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

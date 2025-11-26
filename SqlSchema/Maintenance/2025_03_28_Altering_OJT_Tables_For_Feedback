@@ -1,0 +1,59 @@
+IF NOT EXISTS (SELECT * FROM sys.columns 
+               WHERE object_id = OBJECT_ID('OJT_Pointers') 
+               AND name = 'Feedback_Type')
+BEGIN
+    ALTER TABLE OJT_Pointers 
+    ADD Feedback_Type INT NOT NULL DEFAULT 1;
+END
+
+IF EXISTS (SELECT * FROM sys.columns 
+           WHERE object_id = OBJECT_ID('OJT_Pointers') 
+           AND name = 'Rule_Type'
+           AND is_nullable = 0)
+BEGIN
+    ALTER TABLE OJT_Pointers 
+    ALTER COLUMN Rule_Type INT NULL;
+END
+
+IF EXISTS (SELECT * FROM sys.default_constraints dc
+           JOIN sys.columns c ON dc.parent_object_id = c.object_id AND dc.parent_column_id = c.column_id
+           WHERE c.object_id = OBJECT_ID('OJT_Pointers')
+           AND c.name = 'Feedback_Type')
+BEGIN
+    ALTER TABLE OJT_Pointers ALTER COLUMN Feedback_Type INT NOT NULL;
+END
+
+IF NOT EXISTS (SELECT * FROM sys.columns 
+               WHERE object_id = OBJECT_ID('Evaluation_Responses') 
+               AND name = 'Feedback')
+BEGIN
+    ALTER TABLE Evaluation_Responses 
+    ADD Feedback NVARCHAR(MAX) NULL;
+END
+
+IF NOT EXISTS (SELECT * FROM sys.columns 
+               WHERE object_id = OBJECT_ID('Evaluation_Responses_deleted') 
+               AND name = 'Feedback')
+BEGIN
+    ALTER TABLE Evaluation_Responses_deleted 
+    ADD Feedback NVARCHAR(MAX) NULL;
+END
+
+IF NOT EXISTS (SELECT * FROM sys.columns 
+               WHERE object_id = OBJECT_ID('OJT_Responses_Histories') 
+               AND name = 'Feedback')
+BEGIN
+    ALTER TABLE OJT_Responses_Histories 
+    ADD Feedback NVARCHAR(MAX) NULL;
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sys.check_constraints 
+               WHERE parent_object_id = OBJECT_ID('OJT_Pointers')
+               AND name = 'CHK_Rule_Type_Required')
+BEGIN
+    ALTER TABLE OJT_Pointers 
+    ADD CONSTRAINT CHK_Rule_Type_Required 
+    CHECK (Feedback_Type <> 1 OR (Feedback_Type = 1 AND Rule_Type IS NOT NULL));
+END
+GO

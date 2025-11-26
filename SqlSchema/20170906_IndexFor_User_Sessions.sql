@@ -1,0 +1,2 @@
+CREATE NONCLUSTERED INDEX [nci_wi_User_Sessions_2AD6B0F67C07A6F9B89F7A3A4B5F2DA0] ON [dbo].[User_Sessions] ([Session_Identifier]) WITH (ONLINE = ON)
+GO

@@ -1,0 +1,171 @@
+.quick-action-buttons {
+  display: flex;
+  gap: 24px;
+  padding: 10px 16px;
+  margin: 32px 0;
+
+  .tooltip-large-label {
+    .tooltip-bubble {
+      width: 75%;
+      @include make-dir-style-attribute(left, right, 50%);
+      &:after {
+        box-shadow: unset;
+        @include make-dir-style-value(top, 98%, 70%);
+        @include make-dir-style-value(right, 0%, 50%);
+      }
+    }
+  }
+
+  .quick-action-button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease-in-out;
+    position: relative; // For better control of background effects
+    overflow: hidden;
+    background-size: 200% 100%; // Set background size for transition effect
+    @include make-dir-style-value(
+      background-position,
+      195% 0,
+      0% 0
+    ); // Initial position
+    box-shadow: 4px 8px 36px 0px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+      @include make-dir-style-value(
+        background-position,
+        100% 0 !important,
+        0 100% !important
+      );
+      background-size: 300% 100% !important;
+      transition: background-position 0.5s ease-in-out, transform 0.2s ease,
+        box-shadow 0.2s ease-in-out;
+    }
+
+    &.pendingEvaluations:hover {
+      @include make-dir-style-value(
+        background,
+        linear-gradient(
+          90deg,
+          #ffffff 66%,
+          rgba(91, 197, 108, 0.2) 66.5%,
+          #ffffff 100%
+        ),
+        linear-gradient(
+          270deg,
+          #ffffff 66%,
+          rgba(91, 197, 108, 0.2) 66.5%,
+          #ffffff 100%
+        )
+      );
+    }
+
+    &.learningProgressIndicator:hover {
+      @include make-dir-style-value(
+        background,
+        linear-gradient(
+          90deg,
+          #ffffff 66%,
+          rgba(77, 128, 240, 0.2) 66.5%,
+          #ffffff 99.29%
+        ),
+        linear-gradient(
+          270deg,
+          #ffffff 66%,
+          rgba(77, 128, 240, 0.2) 66.5%,
+          #ffffff 99.29%
+        )
+      );
+    }
+
+    &.myReportees:hover {
+      @include make-dir-style-value(
+        background,
+        linear-gradient(
+          90deg,
+          #ffffff 66%,
+          rgba(174, 93, 236, 0.2) 66.5%,
+          #ffffff 99.29%
+        ),
+        linear-gradient(
+          270deg,
+          #ffffff 66%,
+          rgba(174, 93, 236, 0.2) 66.5%,
+          #ffffff 99.29%
+        )
+      );
+    }
+
+    &.learningRecommendations:hover {
+      @include make-dir-style-value(
+        background,
+        linear-gradient(
+          90deg,
+          #ffffff 66%,
+          rgba(246, 139, 106, 0.2) 66.5%,
+          #ffffff 99.29%
+        ),
+        linear-gradient(
+          270deg,
+          #ffffff 66%,
+          rgba(246, 139, 106, 0.2) 66.5%,
+          #ffffff 99.29%
+        )
+      );
+    }
+  }
+
+  .icon-container {
+    .llp-icon {
+      height: 60px;
+      width: 60px;
+    }
+  }
+  .notify-icon-container {
+    display: flex;
+    justify-content: end;
+    width: 60px;
+    padding-right: 20px;
+    img.notify-icon {
+      height: 40px;
+      width: 40px;
+    }
+  }
+
+  .label {
+    @include fontMedium;
+    color: #585561;
+    @include make-dir-style-value(text-align, left, right);
+    word-wrap: break-word;
+    margin-bottom: 0;
+    font-weight: normal;
+    @include overflow-ellipsis;
+  }
+}
+
+/* Keyframes for bounce */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse-shadow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(241, 196, 15, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(241, 196, 15, 0);
+  }
+}

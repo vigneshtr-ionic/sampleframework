@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterupdate_users AFTER UPDATE ON public.users REFERENCING OLD TABLE AS deleted NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgafterupdate_users();

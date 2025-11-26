@@ -1,0 +1,32 @@
+.dashboard-right-pane.widget-container.my-learning-partners-widget {
+  .learning-partners-ctr .learning-partner-fullscreen-container {
+    background: white !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px !important;
+    height: unset !important;
+    @include make-dir-style-value(
+      justify-content,
+      left !important,
+      right !important
+    );
+    min-height: unset !important;
+    .learning-partner-card.dashboard {
+      height: 140px !important;
+      width: 280px !important;
+      border-radius: 12px !important;
+      background: #f0f0f0 !important;
+      align-items: center !important;
+      margin: unset !important;
+      .img-container {
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        > img {
+          height: 80px !important;
+          width: 240px !important;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+    <Schema Namespace="PostgresMasterModel.Store" Provider="Npgsql" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AspNetRoles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserClaims">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="ClaimType" Type="text" />
+          <Property Name="ClaimValue" Type="text" />
+        </EntityType>
+        <EntityType Name="AspNetUserLogins">
+          <Key>
+            <PropertyRef Name="LoginProvider" />
+            <PropertyRef Name="ProviderKey" />
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="LoginProvider" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="ProviderKey" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="UserId" Type="varchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUserRoles">
+          <Key>
+            <PropertyRef Name="UserId" />
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="UserId" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="RoleId" Type="varchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AspNetUsers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="userSessionIdentityString" Type="text" />
+          <Property Name="Email" Type="varchar" MaxLength="256" />
+          <Property Name="EmailConfirmed" Type="bool" Nullable="false" />
+          <Property Name="PasswordHash" Type="text" />
+          <Property Name="SecurityStamp" Type="text" />
+          <Property Name="PhoneNumber" Type="text" />
+          <Property Name="PhoneNumberConfirmed" Type="bool" Nullable="false" />
+          <Property Name="TwoFactorEnabled" Type="bool" Nullable="false" />
+          <Property Name="LockoutEndDateUtc" Type="timestamp" />
+          <Property Name="LockoutEnabled" Type="bool" Nullable="false" />
+          <Property Name="AccessFailedCount" Type="int4" Nullable="false" />
+          <Property Name="UserName" Type="varchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Constants_Auth_Types">
+          <Key>
+            <PropertyRef Name="Auth_Type_Id" />
+          </Key>
+          <Property Name="Auth_Type_Id" Type="int4" Nullable="false" />
+          <Property Name="Auth_Type" Type="varchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Jobs">
+          <Key>
+            <PropertyRef Name="JobId" />
+          </Key>
+          <Property Name="JobId" Type="int4" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Job_Hook" Type="text" Nullable="false" />
+          <Property Name="PostData" Type="text" Nullable="false" />
+          <Property Name="Scheduled_On" Type="timestamp" Nullable="false" />
+          <Property Name="Created_On" Type="timestamp" Nullable="false" />
+          <Property Name="IsProcessing" Type="bool" Nullable="false" />
+          <Property Name="Db_Pointer" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'Skilltronmaster.public.Jobs_DELETED' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Jobs_DELETED">
+          <Key>
+            <PropertyRef Name="JobId" />
+            <PropertyRef Name="Job_Hook" />
+            <PropertyRef Name="PostData" />
+            <PropertyRef Name="Scheduled_On" />
+            <PropertyRef Name="Created_On" />
+            <PropertyRef Name="IsCompleted" />
+            <PropertyRef Name="Completed_On" />
+            <PropertyRef Name="Db_Pointer" />
+          </Key>
+          <Property Name="JobId" Type="int4" Nullable="false" />
+          <Property Name="Job_Hook" Type="text" Nullable="false" />
+          <Property Name="PostData" Type="text" Nullable="false" />
+          <Property Name="Scheduled_On" Type="timestamp" Nullable="false" />
+          <Property Name="Created_On" Type="timestamp" Nullable="false" />
+          <Property Name="IsCompleted" Type="bool" Nullable="false" />
+          <Property Name="Completed_On" Type="timestamp" Nullable="false" />
+          <Property Name="Db_Pointer" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="User_Collection">
+          <Key>
+            <PropertyRef Name="User_Name" />
+            <PropertyRef Name="DB_Pointer" />
+          </Key>
+          <Property Name="User_Id" Type="int4" Nullable="false" />
+          <Property Name="User_Name" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="First_Name" Type="varchar" MaxLength="100" />
+          <Property Name="Last_Name" Type="varchar" MaxLength="100" />
+          <Property Name="Password" Type="varchar" MaxLength="500" />
+          <Property Name="Email" Type="varchar" MaxLength="150" />
+          <Property Name="Created_On" Type="timestamp" Nullable="false" />
+          <Property Name="DB_Pointer" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Auth_Type" Type="int4" Nullable="false" />
+          <Property Name="Salt_String" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_public_AspNetUserClaims_public_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserClaims" Type="Self.AspNetUserClaims" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserClaims">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_public_AspNetUserLogins_public_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserLogins" Type="Self.AspNetUserLogins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserLogins">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_public_AspNetUserRoles_public_AspNetRoles_RoleId">
+          <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetRoles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_public_AspNetUserRoles_public_AspNetUsers_UserId">
+          <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AspNetUsers">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="AspNetUserRoles">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="PostgresMasterModelStoreContainer">
+          <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="public" store:Type="Tables" />
+          <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaims" Schema="public" store:Type="Tables" />
+          <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogins" Schema="public" store:Type="Tables" />
+          <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRoles" Schema="public" store:Type="Tables" />
+          <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Constants_Auth_Types" EntityType="Self.Constants_Auth_Types" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Jobs" EntityType="Self.Jobs" Schema="public" store:Type="Tables" />
+          <EntitySet Name="User_Collection" EntityType="Self.User_Collection" Schema="public" store:Type="Tables" />
+          <EntitySet Name="Jobs_DELETED" EntityType="Self.Jobs_DELETED" store:Type="Tables" store:Schema="public">
+            <DefiningQuery>SELECT  
+    [Jobs_DELETED].[JobId] AS [JobId], 
+    [Jobs_DELETED].[Job_Hook] AS [Job_Hook], 
+    [Jobs_DELETED].[PostData] AS [PostData], 
+    [Jobs_DELETED].[Scheduled_On] AS [Scheduled_On], 
+    [Jobs_DELETED].[Created_On] AS [Created_On], 
+    [Jobs_DELETED].[IsCompleted] AS [IsCompleted], 
+    [Jobs_DELETED].[Completed_On] AS [Completed_On], 
+    [Jobs_DELETED].[Db_Pointer] AS [Db_Pointer]
+    FROM [public].[Jobs_DELETED] AS [Jobs_DELETED]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_public_AspNetUserClaims_public_AspNetUsers_UserId" Association="Self.FK_public_AspNetUserClaims_public_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK_public_AspNetUserLogins_public_AspNetUsers_UserId" Association="Self.FK_public_AspNetUserLogins_public_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_public_AspNetUserRoles_public_AspNetRoles_RoleId" Association="Self.FK_public_AspNetUserRoles_public_AspNetRoles_RoleId">
+            <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_public_AspNetUserRoles_public_AspNetUsers_UserId" Association="Self.FK_public_AspNetUserRoles_public_AspNetUsers_UserId">
+            <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+            <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>

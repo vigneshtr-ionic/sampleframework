@@ -1,0 +1,4 @@
+ALTER TABLE Evaluations ALTER COLUMN Evaluation_Name NVARCHAR(250) NOT NULL
+GO
+ALTER TABLE Evaluations_Deleted ALTER COLUMN Evaluation_Name NVARCHAR(250) NOT NULL
+GO

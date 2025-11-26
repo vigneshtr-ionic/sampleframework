@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<License>
+  <Data>
+    <LicensedTo>Harness Handitouch Private Limited</LicensedTo>
+    <LicenseType>Developer OEM</LicenseType>
+    <LicenseNote>Limited to 1 developer.</LicenseNote>
+    <OrderID>121212042532</OrderID>
+    <OEM>This is a redistributable license</OEM>
+    <Products>
+      <Product>Aspose.Total</Product>
+    </Products>
+    <EditionType>Enterprise</EditionType>
+    <SerialNumber>62d64e1b-5046-4ad5-95d7-c0cf491c047d</SerialNumber>
+    <SubscriptionExpiry>20130608</SubscriptionExpiry>
+    <LicenseVersion>2.2</LicenseVersion>
+  </Data>
+  <Signature>qkW/e+IVXk1McQpTAE5/nPmPDjSCSQZOcgRrXuvH8WMNbfaTUok6aUN6chIxIiD09Vo3Zl7tTC6o/fUTKHFNDn9O53QzWDgkzFyMapWrV46VwIVTx8/peFY+yu7DTmEOJRHxaW9MTdiN0dJ8h9lVqJs7ay/01U3RD2zmKz4ImBA=</Signature>
+</License>

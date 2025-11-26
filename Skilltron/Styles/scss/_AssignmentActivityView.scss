@@ -1,0 +1,2759 @@
+$border: #DDE1E8;
+
+@mixin apply-tooltip-top-styles {
+    &.tooltip-position-top {        
+    &:after {
+      width: 10px;
+      height: 10px;
+      top: unset;
+      @include make-dir-style-attribute(left, right, 7px);
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+    }
+  }
+}
+
+@mixin apply-tooltip-message-style {
+    .tooltip-message {
+      color: $light-forecolor-1;
+      @include fontNormal;
+      @include make-dir-style-value(text-align, left, right);
+    }
+}
+
+.lesson-planning-container {
+  &.collapsed {
+    .assignment-view-v2 {
+      .attachment-close-btn {
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 0);
+      }
+    }
+  }
+}
+.lesson-planning-container {
+  .assignment-grading-container-v2 {
+    .assignment-grading {
+      .compact-user-listing {
+        top: 80px;
+        .category-details-container {
+          &.category-details {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+.save-exit-btn-container {
+  margin: 0 10px;
+  .black-tooltip {
+   &.tooltip-content-wrapper {
+      .tooltip-bubble {
+        min-width: 210px;
+        max-width: 210px;
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+        @include make-dir-style-attribute(left, right, 50%);
+        @include apply-tooltip-message-style();
+        @include apply-tooltip-top-styles();
+      }
+    }
+  }
+}
+
+.assignment-activity-container-v2 {
+  display: flex;
+  flex-direction: column;
+  .assignment-view-v2 {
+    flex: 1;
+    height: 100%;
+  }
+  .assignment-type-selector-ctr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    .assignment-type-selector {
+      .header {
+        @include fontBoldLarge;
+        padding-bottom: 20px;
+      }
+    }
+    .radio-label {
+      @include fontMedium;
+    }
+    .radio-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2px solid;
+      margin: 5px 2px;
+      padding: 2px;
+      @include themeColor(border-color, $accent);
+
+      .radio-highlight {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        margin: 0;
+        @include make-dir-style-value(float, left, right);
+
+        &.checked-state {
+          @include themeColor(background-color, $accent);
+        }
+      }
+    }
+    .btn-ctr {
+      padding-top: 20px;
+    }
+  }
+  input[disabled] {
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+.assignment-grading-container-v2 {
+  text-align: initial;
+  .assignment-attachment {
+    .attachment-selector {
+      height: 100%;
+    }
+    .attachment-close-btn {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+    }
+
+    .doc-thumbnails-button {
+      display: none;
+    }
+
+    .attachment-content {
+      height: 100%;
+      .buttons-ctr {
+        display: none;
+      }
+      .document-activity-viewer {
+        padding: 0;
+      }
+    }
+  }
+}
+
+.assignment-view-v2 {
+  display: flex;
+  flex-direction: column;
+
+  &.attachments-included {
+    flex-direction: row;
+    .assignment-form {
+      padding: 0 15px;
+    }
+    &.is-mobile {
+      .assignment-form {
+        width: 0;
+        padding: 0;
+      }
+    }
+  }
+  .max-grade-container {
+    flex: 1;
+    margin: 10px 0;
+    .heading-text {
+      @include fontLarge;
+      display: flex;
+      align-items: center;
+      .app-icon {
+        width: 40px;
+        height: 40px;
+      }
+    }
+    .maxpoint-container {
+      flex-direction: row;
+      align-items: baseline;
+      @include make-dir-style-attribute(margin-left, margin-right, 35px);
+      @include fontNormal;
+      .required-field-icon {
+        height: 12px;
+        width: 12px;
+      }
+      .rubrics-btn-ctr {
+        @include make-dir-style-attribute(margin-left, margin-right, 15px);
+        display: flex;
+        align-items: center;
+        .section-text{
+          @include make-dir-style-attribute(margin-right, margin-left, 15px);
+        }
+      }
+    }
+  }
+
+  .question-navigator {
+    display: flex;
+    justify-content: center;
+    // margin-left:
+    margin: 10px 20px 0;
+    .question-scroller {
+      overflow-x: auto;
+      display: flex;
+      .question-thumbnail {
+        margin: 0 2px;
+        height: auto;
+        line-height: 30px;
+        min-width: 45px;
+        text-align: center;
+        position: relative;
+        @include fontBoldMedium;
+        @include hover-and-active('&') {
+          cursor: pointer;
+          background-color: lightgrey;
+        }
+        &.current-question {
+          @include themeColor(color, $accentDark);
+          @include themeColor(border-bottom-color, $accentDark);
+
+          border-bottom: 2px solid !important;
+          background-color: lightgrey;
+
+        }
+        .required-field-icon {
+          height: 12px;
+          width: 12px;
+          position: absolute;
+        }
+      }
+    }
+
+  }
+
+  .assignment-form {
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .assignment-batch-title {
+    @include fontLarge();
+    @include media-sm-devices {
+      @include mobile-fontLarge();
+    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    .summary-text {
+      margin: 0 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .filter-container {
+      display: flex;
+      align-items: center;
+    }
+    .dropdown {
+      margin: 0 10px;
+      @include fontNormal;
+      //display: flex; Affecting for longer text
+      align-self: center;
+      .Select .Select-control {
+        border-radius: initial;
+        min-width: 150px;
+        background-color: #fbfbfb;
+      }
+    }
+    .review-button {
+      border-radius: initial;
+      @include make-dir-style-attribute(right, left, 10px);
+      top: 10px;
+      // background-color: $lesson-planning-color-text;
+      min-width: 180px;
+      @include themeColor(background-color, $accent);
+      color: white;
+      border: none;
+      height: 40px;
+      border-radius: 4px;
+      @include make-dir-style-attribute(padding-left, padding-right, 0px);
+      @include hover-and-active('&') {
+        // background-color: $lesson-planning-color-dark-bg;
+        @include themeColor(background-color, $accentLight);
+      }
+      .app-icon {
+        margin: 0 5px 0 2px;
+        fill: white;
+      }
+    }
+  }
+  .button-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    border-top: solid 1px;
+    /* &.question-container {
+      border-top: none;
+      .settings-container {
+        display: flex;
+        align-items: center;
+        @include make-dir-style-attribute(margin-left, margin-right, 15px);
+      }
+    } */
+  }
+
+  .question-text-container {
+    padding: 20px 0 10px;
+    display: flex;
+    align-items: center;
+    .question-text {
+      flex: 1;
+    }
+    .settings-container {
+      display: flex;
+      align-items: center;
+    }
+    .assignment-question-delete-btn, .settings-container {
+      @include make-dir-style-attribute(padding-right, padding-left, 30px !important);
+    }
+    .maxpoint-container {
+      flex-direction: row;
+      align-items: baseline;
+      .grading-input {
+        width: 60px;
+      }
+      input[disabled] {
+        background: rgba(0, 0, 0, 0.03);
+      }
+      input[readonly] {
+        background: rgba(0, 0, 0, 0.03);
+      }
+      .required-field-icon {
+        width: 12px;
+        height: 12px;
+        margin: 6px;
+      }
+      .rubrics-btn-ctr {
+        @include make-dir-style-attribute(margin-left, margin-right, 15px);
+        display: flex;
+        align-items: center;
+        .section-text {
+          @include make-dir-style-attribute(margin-right, margin-left, 15px);
+        }
+      }
+      .points-ctr{
+        display: flex;
+        .required-field-icon{
+          position: relative;
+          top: -5px;
+        }
+      }
+    }
+    .question-meta-label {
+      @include fontBoldNormal;
+      &.mandatory-msg {
+        padding: 0 10px;
+      }
+    }
+    &.toggle-question {
+      .question-text {
+        @include hover-and-active('&') {
+          cursor: pointer;
+          text-decoration: underline;
+        }
+        .app-icon {
+          width: 16px;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          &.expanded {
+            transform: rotate(180deg);
+          }
+        }
+      }
+
+    }
+  }
+  .question-text {
+    @include fontBoldLarge;
+    display: flex;
+    align-items: center;
+    .required-field-icon {
+      width: 10px;
+      padding-bottom: 10px;
+    }
+    &.student-view {
+      @include hover-and-active('&') {
+        cursor: pointer;
+      }
+      .expand-question {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    &.response-text {
+      padding-bottom: 10px;
+      @include media-xs-devices {
+        padding: 0;
+      }
+    }
+
+  }
+  .response-mobile-editor.expanding-textarea {
+    border: solid 1px $dark-grey;
+    margin-bottom: 5px;
+    min-height: 100px;
+  }
+
+
+  /*.grading-container {
+    .maxpoint-container {
+      margin-left: 36px !important;
+      .datetime-picker-ctr {
+        margin: 0 10px;
+      }
+      .required-field-icon {
+        width: 10px;
+        padding-bottom: 10px;
+      }
+      .summary-text {
+        padding: 0 5px;
+      }
+      .allowed-marks-input {
+        border: solid 1px lightgrey;
+        width: 110px;
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+      }
+
+    }
+  }*/
+
+  .assignment-settings-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    .button-container {
+      border-top: none;
+    }
+    .assignment-setting {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      @include make-dir-style-attribute(padding-right, padding-left, 40px);
+      .setting-heading {
+        padding: 10px 0;
+        @include fontLarge();
+        @include media-sm-devices {
+          @include mobile-fontLarge;
+        }
+      }
+      .button-container {
+        border: none;
+      }
+      .setting-subheading {
+        padding: 8px 0;
+        border-bottom: solid 1px;
+        @include themeColor(border-bottom-color, $accent);
+        .heading-text {
+          @include themeColor(color, $accent);
+          @include fontLarge;
+          display: flex;
+          align-items: center;
+          .app-icon {
+            width: 40px;
+            height: 40px;
+          }
+        }
+
+        .assignment-setting-container {
+          @include make-dir-style-attribute(margin-left, margin-right, 40px);
+          height: auto;
+          .without-spinner {
+            -moz-appearance: textfield;
+            &::-webkit-outer-spin-button,
+            &::-webkit-inner-spin-button {
+              -webkit-appearance: none;
+            }
+          }
+          .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            .assignment-dropdown {
+              width: 60px !important;
+              background: transparent;
+              text-align: center;
+              .Select-control {
+                border-radius: 5px;
+              }
+              &.with-border{
+                height: 30px;
+                width: 100px;
+                border: 1px solid $dark-grey;
+                border-radius: 5px;
+                padding: 0 5px;
+                margin: 0 5px;
+                @include make-dir-style-value(text-align, left, right);
+              }
+              &.alert{
+                border: 2px solid $dark-red;
+              }
+              &.read-only {
+                pointer-events: none;
+                opacity: 0.5;
+              }
+            }
+            .evaluators-select-button {
+              margin: 0 10px;
+            }
+          }
+        }
+        & + .button-container {
+          flex: 1;
+          align-items: flex-end;
+        }
+
+        .grading-max-points-section {
+          display: flex;
+          flex-direction: column;
+          .grading-headings {
+            padding: 10px 0;
+            border-bottom: 1px solid;
+            display: flex;
+          }
+          .grade-score {
+            display: flex;
+            align-items: center;
+            padding: 5px;
+          }
+        }
+      }
+      .evaluator-settings{
+        .summary-text{
+          @include make-dir-style-value(text-align,left,right);
+          max-width: 50%;
+          display: flex;
+          align-items: center;
+          .addEvaluators-content {
+            white-space: nowrap;
+          }
+          .tooltip-bubble{
+            height: 50px;
+            width: 245px;
+            background: $tooltip-dark-gradient !important;
+            .tooltip-message{
+              @include fontBoldSmall;
+              @include make-dir-style-attribute(margin-left, margin-right, 5px);
+              color: white !important;
+            }
+          }
+        }
+        .trainer-edit-btn {
+          width: 40px;
+          height: 40px;
+          @include make-dir-style-attribute(padding-left, padding-right, 12px);
+          padding-top: 8px;
+          border: 1px solid black;
+          border-radius: 8px;
+          border: 1px solid #D8D8D8;
+          background: #FFF;
+          @include make-dir-style-attribute(margin-left, margin-right, 10px);
+          vertical-align: center;
+        }
+        .evaluator-dropdown{
+          &.Select {
+            width: 170px;
+            @include make-dir-style-value(text-align, left, right);
+            color: black !important;
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+
+            ::-webkit-scrollbar {
+              width: 6px;
+            }
+
+            ::-webkit-scrollbar-thumb {
+              background-color: darkgrey;
+              border-radius: 5px;
+            }
+
+            .Select-control {
+              border-radius: 7px;
+              cursor: pointer;
+
+              .Select-multi-value-wrapper {
+                .Select-placeholder {
+                  color: $textcolor;
+                }
+
+                .Select-value {
+                  .Select-value-label {
+                    color: $textcolor;
+                  }
+                }
+              }
+            }
+
+            .Select-menu-outer {
+              .Select-option {
+                background: linear-gradient(90deg, var(--accentVeryMildLight) 0%, var(--accentGradientRight) 100%);
+
+                &.is-focused {
+                  @include themeColor(background-color, $accent);
+                  color: white;
+                }
+              }
+            }
+          }
+          &.read-only {
+            .Select-control{
+              pointer-events: none;
+              opacity: 0.5;
+              cursor: default;
+            }
+          }
+        }
+      }
+      .marking-settings{
+        .checkbox-container{
+          &.pass-value{
+            display: flex;
+            align-items: center;
+            @include make-dir-style-attribute(padding-left, padding-right, 60px);
+          }
+          &.disable-text{
+            .edit-pass-criteria-text,.complete-learner-text{
+              color: $dark-grey;
+            }
+          }
+
+          .edit-criteria-text {
+            color: #C92434;
+            @include make-dir-style-attribute(margin-left, margin-right, 10px);
+            .required-field-icon{
+              height: 10px;
+              width: 10px;
+              top: -5px;
+              @include make-dir-style-attribute(left, right, 0px);
+            }
+            .text-field{
+              @include make-dir-style-attribute(padding-left, padding-right, 3px);
+            }
+        }
+        }
+
+        .app-icon {
+          position: relative;
+          top:10px;
+          @include make-dir-style-attribute(right, left, -10px);
+        }
+      }
+      .response-settings{
+        .assignment-setting-container{
+          @include make-dir-style-attribute(margin-left, margin-right, 30px);
+        }
+      }
+    }
+    .assignment-evaluators-selection {
+      position: fixed;
+      top: 10px;
+      @include make-dir-style-attribute(left,right,10px);
+      height: calc(100% - 20px);
+      width: calc(100% - 20px);
+      margin: 0;
+      z-index: 1;
+      .button-container {
+        background-color: white;
+      }
+    }
+  }
+
+
+  .question-response-container {
+    flex: 1;
+    &.learner-response-container {
+      padding-bottom: 20px;
+      .assignment-with-grade {
+        margin: 0;
+        width: 50%;
+        @include make-dir-style-value(float, left, right);
+      }
+      /*.teacher-feedback-section {
+        width: 50%;
+        @include make-dir-style-value(float, right, left);
+      }*/
+    }
+
+    .response-container {
+      padding-top: 20px;
+      .rubrics-flow-ctr {
+        @include make-dir-style-attribute(margin-left,margin-right,auto !important);
+      }
+    }
+
+    .rich-text-editor-container {
+      &.response-text{
+        font-style: italic;
+      }
+      .dropdown {
+        width: 150px;
+        .Select-control {
+          border-radius: initial;
+          border: solid 1px $dark-grey;
+          color: white;
+          .Select-value {
+            color: inherit;
+          }
+          .Select-arrow {
+            // border-color: white transparent transparent;
+          }
+        }
+        .Select-menu-outer {
+          border-color: $dark-grey;
+          .small {
+            font-size: 12px;
+          }
+          .normal {
+            font-size: 14px;
+          }
+          .large {
+            font-size: 30px;
+          }
+          .huge {
+            font-size: 40px;
+          }
+        }
+      }
+      .editor-container {
+        .RichEditor-controls {
+          display: flex;
+          margin: 0 10px;
+          .RichEditor-styleButton {
+            // color: white;
+            cursor: pointer;
+            /*border-top: solid 1px;
+            border-bottom: solid 1px;*/
+            padding: 0 10px;
+            // margin: 10px 2px ;
+            display: flex;
+            align-items: center;
+            border: none;
+            .app-icon {
+              // fill:white;
+            }
+            @include hover-and-active("&") {
+              background-color: $very-dark-grey;
+              border: none;
+
+            }
+            /*&:nth-child(odd){
+              border-left:solid 1px;
+            }
+            &:nth-child(even){
+              border-left:solid 1px;
+            }
+            &:first-child{
+              border-left:solid 1px;
+            }
+            &:last-child{
+              border-right:solid 1px;
+            }*/
+            &.Bold {
+              font-weight: bold;
+            }
+            &.Italic {
+              font-style: italic;
+            }
+            &.Underline {
+              text-decoration: underline;
+            }
+          }
+          .RichEditor-styleButton.RichEditor-icon {
+            padding: 0;
+          }
+          .RichEditor-activeButton {
+            background-color: $very-dark-grey;
+
+          }
+        }
+        .editor-body {
+          flex: 1;
+          cursor: text;
+          background-color: white;
+          border: solid 1px $dark-grey;
+          margin-bottom: 5px;
+          min-height: 100px;
+          .DraftEditor-root {
+            padding: 5px;
+          }
+          .DraftEditor-editorContainer {
+            position: relative;
+            z-index: 1;
+            .public-DraftEditor-content {
+              .public-DraftStyleDefault-ul {
+                list-style-type: disc;
+                -webkit-padding-start: 40px;
+              }
+            }
+          }
+          .public-DraftEditorPlaceholder-root {
+            position: absolute;
+            .public-DraftEditorPlaceholder-inner {
+              color: grey;
+            }
+          }
+        }
+        .editor-body.RichEditor-hidePlaceholder {
+          .public-DraftEditorPlaceholder-root {
+            display: none;
+          }
+        }
+        .editor-body.disabled {
+          cursor: auto;
+          border: none;
+          padding: 15px 0;
+          min-height: initial;
+          @include media-xs-devices {
+            padding: 0;
+            margin: 0;
+            .DraftEditor-root {
+              padding: 0;
+            }
+          }
+        }
+        .editor-controls {
+          display: flex;
+          // margin: 15px 0;
+          // background-color: $dark-grey;
+        }
+      }
+    }
+  }
+
+  .assignment-attachment {
+    .attachment-selector {
+      height: 100%;
+    }
+    .attachment-close-btn {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+    }
+
+    .doc-thumbnails-button {
+      display: none;
+    }
+
+    .attachment-content {
+      height: 100%;
+      .buttons-ctr {
+        display: none;
+      }
+      .document-activity-viewer {
+        padding: 0;
+      }
+    }
+    .audio-player-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 50%;
+      margin: 20% auto;
+      .visualizer {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.assignment-analytics-v2 {
+
+  .assignment-title {
+    @include fontBoldLarge;
+    height: 70px;
+    background-color: $bg-grey;
+    .summary-text {
+      display: flex;
+      align-self: center;
+      @include make-dir-style-attribute(margin-right, margin-left, 10px);
+      .app-button {
+        height: 26px;
+        @include make-dir-style-attribute(margin-left, margin-right, 8px);
+        .app-icon {
+          height: 20px;
+          width: 26px;
+        }
+      }
+    }
+
+  }
+  .categorized-user-listing {
+    flex: 1;
+    .category-item {
+      .item-text {
+        color: white;
+      }
+      @include hover-and-active("&") {
+        opacity: 0.85;
+      }
+    }
+  }
+  .analytics-title {
+    @include fontNormal;
+    border-bottom: solid 1px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .user-listing {
+    .user-listing-item {
+      width: 31%;
+      background-color: #efefef;
+      margin: 5px;
+      .user-details {
+        .user-metadata, .user-role {
+          color: $dark-grey;
+        }
+      }
+    }
+  }
+  .button-container {
+    display: flex;
+    justify-content: center;
+  }
+  .responses-segregrated-view {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    //overflow-y: auto;
+    align-items: flex-start;
+    .category-header {
+      width: 350px;
+      // background-color: $bg-grey;
+      .summary-text {
+        @include fontLarge;
+        width: 175px;
+      }
+      .progress-bar-container {
+        width: 150px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        border-left: solid 1px $light-grey;
+        .completed-indicator {
+          @include themeColor(background-color, $accent);
+          height: inherit;
+          @include make-dir-style-attribute(margin-right, margin-left, 5px);
+        }
+        .completed-label {
+          border-radius: 50%;
+          line-height: 26px;
+          height: 25px;
+          width: 25px;
+          color: white;
+          text-align: center;
+          &.three-digit {
+            width: 50px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          &.not-started {
+            color: $cancellation-color;
+          }
+          &.in-progress {
+            color: $warning-color;
+          }
+          &.submitted-and-not-graded {
+            color: #00b37d;
+          }
+          &.submitted-and-graded {
+            color: $action-color;
+          }
+        }
+      }
+      .category-header-item {
+        display: flex;
+        min-height: 70px;
+        @include fontLarge;
+        align-items: center;
+        padding: 5px 10px;
+        @include hover-and-active('&') {
+          cursor: pointer;
+          background-color: $bg-grey;
+        }
+        &.active-tab {
+          background-color: $bg-grey;
+        }
+        &.category-click-disabled {
+          cursor: initial;
+          @include hover-and-active('&') {
+            background-color: initial;
+          }
+        }
+        &.not-started {
+          color: $cancellation-color;
+        }
+        &.in-progress {
+          color: $warning-color;
+        }
+        &.submitted-and-not-graded {
+          color: #00b37d;
+        }
+        &.submitted-and-graded {
+          color: $action-color;
+        }
+      }
+    }
+    .assignment-participant-listing-container{
+      height: 100%;
+      flex: 1;
+      background-color: #eaeceb;
+      overflow: hidden;
+      border-radius: 5px;
+      padding-bottom: 50px;
+      .participant-listing-header{
+        display:flex;
+        align-items: center;
+        padding: 15px 15px 0;
+        .participant-loaded-info{
+          padding: 5px;
+          @include make-dir-style-attribute(margin-right,margin-left,auto);
+        }
+        .close-category-btn{
+          @include make-dir-style-attribute(margin-left,margin-right,auto);
+        }
+      }
+    }
+    .category-details-container {
+      position: relative;
+      flex: 1;
+      justify-content: center;
+      // background-color: white;
+      background-color: $bg-grey;
+      height: 100%;
+      padding: 15px;
+      .close-category-btn {
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 0);
+      }
+    }
+    .category-details {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+
+      .user-listing-item, .user-item {
+        display: flex;
+        width: 280px;
+        height: 100px;
+        align-items: center;
+        padding: 5px 10px;
+        cursor: pointer;
+        text-align: initial;
+        @include hover-and-active('&.selectable') {
+          background-color: #fafafa;
+          cursor: pointer;
+        }
+        @include hover-and-active('&') {
+          cursor: auto;
+        }
+        .user-details {
+          margin: 0 5px;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          max-width: 170px;
+          .user-name {
+            @include fontMedium;
+            @include overflow-ellipsis;
+            width: 100%;
+          }
+          .user-role {
+            @include fontSmall;
+          }
+        }
+
+        .rank-info {
+          width: 80px;
+          height: 80px;
+          margin-top: 20px;
+          .rank {
+            height: 40px;
+          }
+          .participants {
+            height: 40px;
+          }
+        }
+        &.user-graded {
+          width: 330px;
+          @include hover-and-active('&') {
+            cursor: pointer;
+            background-color: #fafafa;
+          }
+          .user-listing-item {
+            padding: 0;
+          }
+          &.graded-container {
+            background-color: #fff;
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+            margin-bottom: 10px;
+            .graded-section {
+              text-align: center;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              span {
+                @include themeColor(color, $accent);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                @include fontBoldMedium;
+              }
+            }
+          }
+        }
+        &.inactive-user {
+          opacity: 0.5;
+        }
+      }
+      .user-item {
+        justify-content: space-around;
+      }
+    }
+  }
+
+  .empty-data-view-ctr, .assignment-view-v2 {
+    //   height: calc(100% - 200px);
+    flex: 1;
+    .question-response-container {
+      .rich-text-editor-container {
+
+        .editor-body {
+          border: initial;
+        }
+      }
+    }
+    .user-grade-container {
+      display: none;
+
+    }
+    .assignment-title {
+      display: none;
+    }
+    .question-text.feedback-text {
+      display: none;
+    }
+    .button-container {
+      display: none;
+    }
+  }
+}
+
+@include themify(".assignment-analytics-v2 .categorized-user-listing .category-item", "background-color", $accent);
+
+.assignment-grading-container-v2 {
+  display: flex;
+  flex-direction: column;
+  &.attachment-opened { // When attachment is opened, letting the children wrap
+    &.feedback-attachment{
+      .assignment-grading,
+      .assignment-attachment{
+        height: calc(100% - 50px);
+      }
+    }
+    flex-wrap: wrap;
+    flex-direction: row;
+    .assignment-student-details {
+      width: 100%;
+    }
+    .attachment-selector{
+      .document-selector{
+        .app-button.large-button{
+          height: 80px;
+          width: 108px;
+        }
+        .supported-files-icons{
+          width: 55px;
+          height: 50px;
+        }
+        .supported-filetypes-message {
+          padding: 5px 0;
+          margin-top: 5px;
+        }
+        .pii-alert-container{
+          .pii-message-udf{
+            max-width: 95% !important;
+            &.floating-message-container{
+              padding: 5px;
+              gap:6px;
+            }
+            .icon-ctr{
+              min-height: 15px;
+              .icon-controller {
+                  width: 14px;
+                  height: 14px;
+                  aspect-ratio: 1/1;
+                  cursor: pointer;
+              }
+            }
+            .title {
+              @include fontBoldSmall;
+            }
+            .message {
+              @include fontTiny;
+            }
+          }
+        }
+      }
+    }
+  }
+  .assignment-student-details {
+    @include themeColor(color, $accent, !important);
+    @include fontLarge;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    .student-name {
+      @include fontBoldLarge;
+      margin: 0 5px;
+    }
+    .app-button {
+      height: 30px;
+      width: 30px;
+      .app-icon {
+        height: inherit;
+        width: inherit;
+        line-height: 30px;
+      }
+    }
+  }
+
+  .assignment-grading {
+    .assignment-grade-animation-enter {
+      opacity: 0.01;
+    }
+    .assignment-grade-animation-enter.assignment-grade-animation-enter-active {
+      opacity: 1;
+      transition: opacity 500ms ease-in;
+    }
+    .assignment-grade-animation-leave {
+      opacity: 1;
+    }
+    .assignment-grade-animation-leave.assignment-grade-animation-leave-active {
+      opacity: 0.01;
+      transition: opacity 500ms ease-in;
+    }
+    .comment-grade-container {
+      flex: 0.7;
+      border: solid 1px;
+      @include themeColor(border-color, $accent);
+      position: relative;
+      padding-bottom: 10px;
+      padding-top: 10px;
+      .comment-grade-section {
+        padding-bottom: 10px;
+        @include fontNormal;
+        .grading-section {
+          display: flex;
+          align-items: center;
+          padding: 0 15px;
+          .grade-text-ctr {
+            display: flex;
+          }
+          .grading-input {
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            .allowed-marks-input {
+              width: 60px;
+            }
+            .grade-rubrics-btn {
+              @include make-dir-style-attribute(margin-left,margin-right,10px)
+            }
+
+          }
+          .progress-bar-container {
+            width: 140px;
+            margin: 0 10px;
+            .progress-icon {
+              display: none;
+            }
+            .progress-section {
+              border: solid 1px #999;
+              .learner-completion-text {
+                display: none;
+              }
+            }
+          }
+          .app-icon {
+            width: 10px;
+            height: 10px;
+          }
+
+        }
+        .feedback-attachment-section{
+          margin-top: 10px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          padding-bottom: 10px;
+          .add-attachment-btn{
+            padding: 0 !important;
+          }
+          .attachments-container{
+            padding-top: 0;
+          }
+        }
+        .comment-section {
+          margin-top: 20px;
+          display: flex;
+          align-items: flex-start;
+          // max-width: calc(100% - 110px - 30px);
+          .expanding-textarea {
+            height: 80px;
+            overflow: auto;
+            overflow-x: hidden;
+            margin: 0 10px;
+          }
+          &:first-child {
+            max-width: initial;
+          }
+        }
+        @include media-md-devices-down {
+          margin-top: 5px;
+        }
+      }
+      .edit-button {
+        position: absolute;
+        top: 10px;
+        @include make-dir-style-attribute(right, left, 20px);
+
+      }
+      .question-text {
+        @include themeColor(color, $accent, !important);
+        padding-left: 15px;
+      }
+
+    }
+    .button-container {
+      border: none;
+      &.grade-toggle-container {
+        padding: 0;
+        align-items: center;
+        justify-content: flex-start;
+        &.not-clickable {
+          pointer-events: none;
+          .grade-dropdown {
+            display: none;
+          }
+        }
+        .grade {
+          @include themeColor(background-color, $accent);
+          color: white;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 10px 0;
+          @include hover-and-active('&') {
+            cursor: pointer;
+          }
+          .grade-dropdown {
+            &.collapsed {
+              transform: rotate(180deg);
+            }
+            fill: white;
+            margin: 0 10px;
+            width: 16px;
+            height: 24px;
+          }
+        }
+      }
+    }
+
+    .compact-user-listing {
+      color: #333;
+      background-color: white;
+      top: 150px;
+      justify-content: initial;
+      text-align: initial;
+      .category-details-container.category-details {
+        flex: initial;
+      }
+    }
+    .assignment-view-v2 {
+      opacity: 1;
+      transition: opacity 0.5s ease;
+      &.attachments-included {
+        height: calc(100% - 100px - 50px); // the way the attachment DOM is rendered flex: 1 does not work
+        flex: initial;
+        & + .grade-toggle-container {
+          margin: 0 15px;
+        }
+        & ~ .comment-grade-container {
+          margin: 0 15px;
+          width: calc(100% - 30px);
+        }
+      }
+    }
+    &.fade-ui {
+      .assignment-view-v2 {
+        opacity: 0.5;
+        &.attachments-included {
+          height: calc(100% - 100px - 215px);
+        }
+      }
+    }
+  }
+  .assignment-attachment {
+    padding: 0;
+  }
+}
+
+.assignment-view-v2 {
+  padding: 0;
+  .attachments-container {
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    width: 100%;
+    .setting-heading {
+      @include fontBoldNormal;
+      display: flex;
+      align-items: center;
+      .required-field-icon {
+        width: 10px;
+        padding-bottom: 10px;
+      }
+    }
+    .file-attachments-list {
+      .attachment-item {
+        @include occupy-full-width;
+        background: transparent;
+        .settings-container {
+          line-height: 36px;
+        }
+        padding: 5px 0;
+        & > * {
+          @include make-dir-style-value(float, left, right);
+        }
+        @include hover-and-active("&:not(.not-clickable)") {
+          outline-offset: -2px;
+          outline: solid 1px;
+          // background-color: $dark-forecolor-1;
+          @include themeColor(background-color, $accentDark);
+          color: white;
+          .app-icon {
+            fill: white;
+          }
+        }
+
+        .attachment-file-type-icon {
+          height: 40px;
+          width: 40px;
+        }
+
+        .settings-container {
+          display: flex;
+          align-items: center;
+        }
+
+        .remove-attachment-btn, .selected-pointer {
+          @include make-dir-style-value(float, right !important, left !important);
+        }
+
+        .attachment-file-name {
+          line-height: 40px;
+          @include overflow-ellipsis;
+          width: calc(100% - 300px);
+        }
+
+        .download-option-container {
+          width: 190px;
+          display: flex;
+        }
+
+        .download-attachment-btn {
+          @include make-dir-style-value(float, right !important, left !important);
+        }
+
+        .download-attachment {
+          .app-icon {
+            fill: $light-forecolor-1;
+          }
+        }
+
+        .selected-pointer {
+          width: 25px;
+          @include make-dir-style-attribute(margin-left, margin-right, -10px);
+          margin-top: 5px;
+        }
+        .loading-spinner {
+          height: 24px;
+          width: 24px;
+          margin: 6px 4px;
+        }
+      }
+    }
+  }
+  .assignment-form {
+    .assignment-response-container {
+      display: flex;
+    }
+    .question-section {
+      height: calc(100% - 100px);
+      width: 100%;
+      &.question-with-feedback {
+        width: 75%;
+      }
+      .question-response-container {
+        padding: 0 15px;
+      }
+    }
+    .trainer-grade-and-feedback-section {
+      width: 25% !important;
+      background-color: $very-light-grey;
+      .trainer-feedback-section {
+        padding: 25px;
+        .trainer-feedback-heading {
+          @include fontBoldLarge;
+          text-align: center;
+          margin: 10px 0  30px;
+        }
+        .trainer-feedback-container {
+          background-color: #fff;
+          box-shadow: 1px 8px 20px grey;
+          margin-bottom: 30px;
+          border-radius: 10px;
+          padding: 15px;
+          &:last-child {
+            margin-bottom: 0;
+          }
+          .heading {
+            @include fontBoldMedium;
+            &.from-evaluator {
+              padding-bottom: 10px;
+              .open-activity-icon {
+                text-decoration: underline;
+              }
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+            }
+          }
+          .trainer-grade-section {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            span {
+              @include themeColor(background-color, $accent);
+              color: #fff;
+              border-radius: 50%;
+              width: 100px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 100px;
+              @include fontMedium;
+            }
+          }
+          .trainer-comment-section {
+            white-space: pre-wrap; // Comments can have newline
+          }
+        }
+      }
+
+      .rank-ctr {
+        margin-top: 20px;
+        @include make-dir-style-attribute(margin-left, margin-right, 20px);
+        .rank-info {
+          width: 100px;
+          height: 100px;
+          .rank {
+            height: 50px;
+          }
+          .participants {
+            height: 50px;
+          }
+        }
+      }
+    }
+    .avg-score-card{
+      position: absolute !important;
+      top: 50px;
+      min-height: 440px !important;
+      @include make-dir-style-attribute(left, right, 50%);
+      transform: translateX(-50%);
+      width:40% !important;
+      border: 1px solid $border;
+      border-radius: 10px;
+      background-color: #fff;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
+      .score-header{
+        padding: 10px 0;
+        border-bottom:2px solid $border;
+        @include fontBoldLarge;
+        .result-pass{
+          color:green;
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+        .result-fail{
+          color:red;
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+      }
+      .percent-text{
+        margin:20px 0 20px;
+      }
+      .score-percentage {
+        width: 150px;
+        margin: 0 auto 40px;
+
+        .user-count-metric-progress {
+          position: relative;
+
+          .progress-text {
+            position: absolute;
+            @include make-dir-style-attribute(left, right, 50%);
+            top: 50%;
+            padding: 0px;
+            margin: 0px;
+            transform: translate(-50%, -50%);
+            @include themeColor(background-color, $accent);
+            color: $light-forecolor-1;
+            border-radius: 50%;
+            width: 83%;
+            height: 83%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .knob-text {
+              .score-value {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                line-height: 1;
+
+                .participant-score {
+                  @include fontSemiboldHuge;
+                  font-size: 35px;
+                }
+              }
+            }
+          }
+        }
+      }
+      .avg-points{
+        margin: 10px auto;
+        text-align: center;
+        @include fontBoldNormal;
+        .score-text{
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+        &.overall-score{
+          @include make-dir-style-attribute(padding-left,padding-right, 25px);
+        }
+      }
+
+      .reattempt-ctr {
+        margin: 40px auto 10px;
+        .reattempt-tooltip {
+          position: absolute;
+          &.tooltip-content-wrapper {
+            .tooltip-bubble {
+              min-width: 200px;
+              max-width: 200px;
+              background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+
+              &.tooltip-position-top {
+
+                &:after {
+                  width: 10px;
+                  height: 10px;
+                  top: unset;
+                  @include make-dir-style-attribute(left, right, 7px);
+                  background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+                }
+              }
+
+              .tooltip-message {
+                color: $light-forecolor-1;
+                @include fontNormal;
+                @include make-dir-style-value(text-align, left, right);
+              }
+            }
+          }
+
+          .app-icon {
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+            margin-bottom: 12px;
+            fill: red;
+            height: 15px;
+            width: 15px;
+          }
+        }
+
+      }
+    }
+  }
+
+  .assignment-attachment {
+    padding: 0;
+    .attachment-selector {
+      padding: 0;
+      .document-selector {
+        margin: initial;
+        height: 100%;
+      }
+    }
+    .document-activity-viewer {
+      .flowplayer .fp-player .fp-controls {
+        .add-interactive-question-btn {
+          display: none;
+        }
+      }
+    }
+    .attachment-recording-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+  }
+}
+.trainer-grading {
+  .rubrics-def {
+    width: 55%;
+  }
+}
+.rubrics-flow-ctr {
+  .app-button {
+    @include make-dir-style-attribute(margin-left,margin-right,5px);
+  }
+}
+.rubrics-view {
+  width: 800px;
+  max-height: 775px;
+  height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
+  background-color: $light-forecolor-1;
+  color: initial !important;
+  padding: 28px 37px;
+
+  &.rubrics-scrollbar{
+    height: 725px !important;
+  }
+
+  .buttons-ctr{
+    margin-bottom: 5px;
+  }
+
+  .rubrics-ctr{
+    &>div:first-child{
+      @include make-dir-style-attribute(padding-right,padding-left,10px);
+    }
+    .rubrics-header {
+      display: flex;
+      @include fontBoldMedium;
+      margin-bottom: 30px;
+      @include themeColor(color,$accent);
+      .template-selector {
+        @include fontBoldNormal;
+        color:  initial !important;
+        @include make-dir-style-attribute(margin-left,margin-right,auto);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .Select {
+          width: 200px;
+          @include make-dir-style-attribute(margin-left,margin-right,10px);
+          .rubric-template-item {
+            .item-text {
+              @include make-dir-style-value(text-align,left,right);
+              @include fontBoldSmall;
+              width: 160px;
+            }
+            .display-text {
+              @include overflow-ellipsis;
+            }
+          }
+        }
+      }
+    }
+  }
+  .total-score-ctr {
+    @include fontBoldNormal;
+    color:  initial !important;
+    padding: 0 10px;
+    margin-bottom: 10px;
+    .total-score {
+      @include make-dir-style-attribute(margin-left,margin-right,auto);
+      width: fit-content;
+    }
+  }
+  .rubrics-elements-ctr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+  }
+  .rubric-item-ctr {
+    display: flex;
+    margin-bottom: 10px;
+  }
+  .rubrics-def-header {
+    display: flex;
+    @include fontBoldNormal;
+  }
+  .rubrics-def{
+    width: 70%;
+    display: flex;
+  }
+  .rubrics-target,.rubrics-weightage {
+    width: 15%;
+    display: flex;
+  }
+  .rubrics-weightage {
+    flex-direction: column;
+    .green-color {
+      color: $action-color;
+    }
+    .red-color {
+      color: $cancellation-color;
+    }
+  }
+  .rubrics-target {
+    .learner-score {
+      padding: 0 10px !important;
+      border: 1px solid #c4c4c4 !important;
+      border-radius: 5px !important;
+      width: 90%;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  input {
+    padding: 0 10px !important;
+    border: 1px solid #c4c4c4 !important;
+    border-radius: 5px !important;
+    width: 90%;
+    height: 45px;
+  }
+  input[disabled] {
+    background: rgba(0, 0, 0, 0.03);
+  }
+  input[readonly] {
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+.assignment-analytics-view-v2 {
+  padding: 0 26px;
+  margin: 0 auto;
+  width: 100%;
+  .assignment-analytics-content {
+    height: 100%;
+    margin:  0 26px;
+    .assignment-analytics-user-view {
+      height: 100%;
+      position: relative;
+      .fetching-message {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        @include make-dir-style-attribute(left,right,50%);
+        transform: translate(-50%, -50%);
+      }
+      .assignment-analytics-user-header {
+        height: 50px;
+        @include fontBoldMedium;
+        display: flex;
+        align-items: center;
+      }
+      .analytics-view-option-container {
+        display: flex;
+        position: relative;
+        .Select {
+          width: 200px;
+          .Select-control {
+            border-radius: 5px;
+          }
+          .rubric-template-item {
+            z-index: 2;
+            .item-text {
+              @include make-dir-style-value(text-align, left, right);
+              @include fontBoldSmall;
+              width: 160px;
+              z-index: 2;
+            }
+            .display-text {
+              @include overflow-ellipsis;
+              z-index: 2;
+            }
+          }
+          .Select-menu-outer {
+            z-index: 2;
+          }
+        }
+        .analytics-btn {
+          @include make-dir-style-attribute(margin-left,margin-right,auto);
+          position: relative;
+          .download-options-ctr {
+            background: $light-forecolor-1;
+            z-index: 5;
+            position: absolute;
+            display: none;
+            background: white;
+            @include make-dir-style-attribute(right,left,0);
+            z-index: 5;
+            width: 230px;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+            border-radius: 6px;
+            .option-item {
+              @include fontSemiboldNormal;
+              height: 40px;
+              cursor: pointer;
+              padding: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              @include hover-and-active("&") {
+                @include themeColor(background,$accent);
+                color: $light-forecolor-1;
+              }
+              .info-ctr {
+                position: relative;
+                .app-icon {
+                  fill: $cancellation-color;
+                  width: 15px;
+                  height: 15px;
+                }
+                .permission-ctr {
+                  position: absolute;
+                  width: 200px;
+                  background: white;
+                  padding: 5px;
+                  border-radius: 5px;
+                  border: 1px solid #ccc;
+                  @include make-dir-style-attribute(right, left, -50px);
+                  @include themeColor(border-color,$accent);
+                  display: none;
+                  @include fontSmall;
+                  color: initial;
+                }
+                .permission-ctr:after {
+                  content: "";
+                  position: absolute;
+                  bottom: 100%;
+                  @include make-dir-style-attribute(right,left,50px);
+                  border-width: 7px;
+                  border-style: solid;
+                  border-color: transparent;
+                  @include themeColor(border-bottom-color,$accent);
+                }
+                @include hover-and-active('&') {
+                  .permission-ctr {
+                    display: block;
+                  }
+                }
+              }
+            }
+          }
+          .open-view {
+            display: block;
+          }
+        }
+        .assignment-analytics-filter-ctr {
+          display: flex;
+          .user-search-control {
+            position: initial;
+            margin-top: initial;
+            width: 370px;
+            .advance-search-container {
+              transition: all 0.25s;
+              @include prefix-provider("transform", scale3d(1, 0, 1));
+              opacity: 0;
+              position: absolute !important;
+              transform-origin: top;
+              background-color: #fff !important;
+              z-index: 2;
+              padding: 10px;
+              width: 100%;
+              height: 55vh;
+              align-items: center;
+              display: flex;
+              flex-wrap: wrap;
+              top: 0px;
+              @include make-dir-style-attribute(right, left, 0px);
+              .udf-scroll-container {
+                max-height: 50vh !important;
+                overflow: auto;
+                width: 100%;
+                .udf-filters-ctr {
+                  width: 100%;
+                  border-bottom: 1px solid #efefef;
+                  overflow: auto;
+                  padding-bottom: 20px;
+                  display: flex;
+                  flex-wrap: wrap;
+
+                  .udf-option {
+                    .string-type-input {
+                      border: 1px solid #ccc;
+                      height: 33px;
+                      width: 100%;
+                      border-radius: 3px;
+                      padding: 0 10px !important;
+                    }
+                  }
+                }
+              }
+
+              .udf-option {
+                padding: 5px 10px !important;
+                @include fontBoldSmall;
+                display: block;
+                input {
+                  border: 1px solid #ccc !important;
+                  height: 36px !important;
+                  width: 100%;
+                  border-radius: 5px !important;
+                  padding: 0 10px;
+                  @include fontSmall;
+                }
+                .input-label-item {
+                  padding-bottom: 5px;
+                  @include make-dir-style-value(text-align, left, right);
+                }
+                .Select-control {
+                  border-radius: 5px;
+                  @include make-dir-style-value(text-align, left, right);
+                  .Select-input {
+                    input {
+                      border: 0 none !important;
+                      height: #{$app-button-height - 2}px !important;
+                    }
+                  }
+                }
+                &.default-filters {
+                  padding: 5px 10px !important;
+                  input {
+                    width: 100%;
+                  }
+                }
+              }
+              .text-left-align {
+                @include make-dir-style-value(text-align, left, right);
+              }
+              .btn-ctr {
+                display: flex;
+                width: 100%;
+                justify-content: center;
+                align-items: center;
+                .app-button {
+                  margin: 15px 10px 5px;
+                }
+              }
+              .filter-container {
+                height: calc(100% - 60px); // Ignoring Button Container height
+                width: 100%;
+                .filter-with-scrollbar {
+                  align-items: center;
+                  display: flex;
+                  flex-wrap: wrap;
+                }
+              }
+              &.show-advanced-search {
+                opacity: 1;
+                border: 1px solid #efefef;
+                box-shadow: 0px 15px 48px -16px #adadad;
+                transform: scale3d(1, 1, 1);
+              }
+              .Select {
+                .Select-menu-outer {
+                  width: calc(25% - 25px);
+                  position: fixed;
+                  top: initial;
+                  @include make-dir-style-value(text-align, left, right);
+                }
+              }
+              .completion-time-period {
+                position: relative;
+                .rd-container-attachment {
+                  bottom: auto !important;
+                  top: 35px !important;
+                  z-index: 1;
+                  box-shadow: 0px 15px 25px -16px #adadad;
+                }
+              }
+              .tooltip-ctr {
+                position: relative;
+                @include hover-and-active('&') {
+                  .tooltip-text {
+                    display: block;
+                  }
+                }
+                .tooltip-text {
+                  position: absolute;
+                  background: white;
+                  z-index: 1;
+                  border: 1px solid #ccc;
+                  @include make-dir-style-value(text-align, left, right);
+                  padding: 8px;
+                  width: 380px;
+                  top: 100%;
+                  @include make-dir-style-attribute(left, right, 0);
+                  display: none;
+                  @include fontSmall;
+                  box-shadow: 0px 16px 16px -16px #adadad;
+                  border-radius: 5px;
+                  white-space: pre;
+                  strong {
+                    @include fontBoldSmall;
+                    display: block;
+                    margin-bottom: 3px;
+                  }
+                }
+              }
+            }
+            .search-link-wrapper {
+              .search-container {
+                background: $light-forecolor-1;
+              }
+            }
+          }
+          &.audience-filter {
+            position: initial;
+            margin: initial !important;
+            .user-search-control {
+              position: initial;
+              width: initial;
+              margin: initial;
+              .search-form-wrapper {
+                display: block !important;
+              }
+            }
+          }
+        }
+      }
+      .quiz-analytics-view-detail {
+        background: white;
+        height: calc(100% - 120px);
+        border: 1px solid #ccc;
+        margin-top: 15px;
+        border-radius: 5px;
+        .widget-title {
+          display: none;
+        }
+        .widget-grid-ctr {
+          height: calc(100% - 55px) !important;
+          border-radius: 5px;
+          .header-and-filters-ctr{
+            z-index: 1;
+            .header-row {
+              background: white;
+            }
+          }
+          .widget-grid {
+            .clickable-item {
+              @include themeColor(color,$accent, !important);
+            }
+            .result {
+              &.pass {
+                color: green;
+              }
+
+              &.fail {
+                color: red;
+              }
+            }
+          }
+        }
+        .buttons-ctr  {
+          padding: initial;
+        }
+        .cancel-btn {
+          display: none;
+        }
+        .use-btn{
+          display: none;
+        }
+      }
+      .assignment-user-analytics-container {
+        position: relative;
+        min-width: 800px;
+        min-height: 600px;
+        height: 80%;
+        width: 80%;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
+        background-color: #F9F9F9;
+        color: initial !important;
+        .assignment-user-analytics-header {
+          @include fontBoldMedium;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 70px;
+          background: $light-forecolor-1;
+          padding-top: 30px;
+          position: relative;
+          .grade-for-msg {
+            @include themeColor(color,$accent);
+          }
+          .select-box {
+            display: flex;
+            .grade-for-msg {
+              display: flex;
+              align-items: center;
+              @include make-dir-style-attribute(margin-right, margin-left, 10px);
+            }
+            .Select {
+              width: 250px;
+
+            }
+          }
+          .overall-score {
+            position: absolute;
+            @include make-dir-style-attribute(right,left,35px);
+          }
+        }
+        .assignment-user-analytics-content {
+          margin-top: 10px;
+          height: calc(100% - 140px);
+          padding: 0 37px;
+          .assignment-question {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            @include fontBoldMedium;
+          }
+          .question-details {
+            display: flex;
+            height: calc(100% - 20px);
+            .user-question-detail-section {
+              width: 50%;
+              @include make-dir-style-attribute(border-right, border-left, 1px solid #ccc);
+              padding: 0 20px 0 0;
+              height: calc(100% - 50px);
+              .question-container {
+                min-height: 150px;
+                height: 50%;
+                background: $light-forecolor-1;
+                border-radius: 10px;
+                padding: 30px;
+                text-align: initial;
+                margin-bottom: 20px;
+                border: 1px solid rgba(0, 0, 0, 0.2);
+                position: relative;
+                .attachment-count-ctr {
+                  position: absolute;
+                  bottom: 0;
+                  @include make-dir-style-attribute(right,left,10px);
+                  .count {
+                    position: absolute;
+                    top: -10px;
+                    @include make-dir-style-attribute(right,left,-10px);
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    @include themeColor(background,$accent);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: $light-forecolor-1;
+                  }
+                  .hover-content {
+                    position: absolute;
+                    top: -70px;
+                    @include make-dir-style-attribute(right,left,-100px);
+                    width: 200px;
+                    background: white;
+                    padding: 5px;
+                    border-radius: 5px;
+                    z-index: 5;
+                    border: 1px solid;
+                    @include themeColor(border-color,$accent);
+                    display: none;
+                    @include fontSmall
+                  }
+                  .hover-content:after {
+                    content: "";
+                    position: absolute;
+                    top: 100%;
+                    left: 50%;
+                    @include make-dir-style-attribute(left,right,50%);
+                    @include make-dir-style-attribute(margin-left,margin-right,-10px);
+                    border-width: 7px;
+                    border-style: solid;
+                    border-color: transparent;
+                    @include themeColor(border-top-color,$accent);
+                  }
+                  @include hover-and-active('&') {
+                    .hover-content {
+                      display: block;
+                    }
+                  }
+                }
+              }
+              .answer-container {
+                min-height: 180px;
+                height: calc(50% - 20px);
+                background: $light-forecolor-1;
+                border-radius: 10px;
+                padding: 30px 0;
+                text-align: initial;
+                border: 1px solid rgba(0, 0, 0, 0.2);
+                .answer-container-header {
+                  @include fontBoldNormal;
+                  margin-bottom: 20px;
+                  padding: 0 30px;
+                }
+                .answer-content {
+                  height: calc(100% - 30px);
+                  position: relative;
+                  padding: 0 30px;
+                  .attachment-count-ctr {
+                    position: absolute;
+                    bottom: 0;
+                    @include make-dir-style-attribute(right,left,10px);
+                    .count {
+                      position: absolute;
+                      top: -10px;
+                      @include make-dir-style-attribute(right,left,-10px);
+                      width: 20px;
+                      height: 20px;
+                      border-radius: 50%;
+                      @include themeColor(background,$accent);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: $light-forecolor-1;
+                    }
+                    .hover-content {
+                      position: absolute;
+                      top: -70px;
+                      @include make-dir-style-attribute(right,left,-100px);
+                      width: 200px;
+                      background: white;
+                      padding: 5px;
+                      border-radius: 5px;
+                      z-index: 5;
+                      border: 1px solid;
+                      @include themeColor(border-color,$accent);
+                      display: none;
+                      @include fontSmall;
+                    }
+                    .hover-content:after {
+                      content: "";
+                      position: absolute;
+                      top: 100%;
+                      left: 50%;
+                      @include make-dir-style-attribute(margin-left,margin-right,-10px);
+                      border-width: 7px;
+                      border-style: solid;
+                      border-color: transparent;
+                      @include themeColor(border-top-color,$accent);
+                    }
+                    @include hover-and-active('&') {
+                      .hover-content {
+                        display: block;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            .trainer-grading-ctr {
+              width: 50%;
+              padding: 0  0  0 20px;
+              height: calc(100% - 50px);
+              .trainer-comment {
+                min-height: 150px;
+                height: 40%;
+                background: $light-forecolor-1;
+                border-radius: 10px;
+                padding: 30px;
+                text-align: initial;
+                margin-bottom: 20px;
+                border: 1px solid rgba(0, 0, 0, 0.2);
+                .trainer-comment-header {
+                  @include fontBoldNormal;
+                  margin-bottom: 20px;
+                }
+                .trainer-comment-content {
+                  height: calc(100% - 20px);
+                }
+              }
+              .rubric-view {
+                min-height: 220px;
+                height: calc(60% - 20px);
+                .rubric-elements {
+                  display: flex;
+                  justify-content: center;
+                  flex-direction: column;
+                  .rubric-header {
+                    @include fontBoldNormal;
+                  }
+                  .rubric-item {
+                    display: flex;
+                    width:100%;
+                    text-align: initial;
+                    .rubric-def {
+                      @include overflow-ellipsis;
+                      width: 40%;
+                    }
+                    .rubric-score {
+                      width: 30%;
+                      padding: 0 10px !important;
+                      .score-meter {
+                        .meter-bar {
+                          height: 7px;
+                        }
+                        .meter-value-pointer {
+                          height: 20px;
+                          width: 4px;
+                        }
+                      }
+                    }
+                    .rubric-weightage {
+                      width: 30%;
+                    }
+                    .box-style {
+                      height: 40px;
+                      border: 1px solid rgba(0, 0, 0, 0.2);
+                      border-radius: 5px;
+                      @include make-dir-style-attribute(margin-right, margin-left, 5px);
+                      padding: 10px;
+                      margin-top: 10px;
+                    }
+                  }
+
+                }
+              }
+            }
+          }
+          .start-end-ctr {
+            top: initial !important;
+            bottom: -1px;
+          }
+        }
+        .non-rubrics-view {
+          display: flex;
+          flex-direction: column;
+          .question-content {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            .question-detail {
+              width: 100%;
+              @include make-dir-style-value(text-align,left,right);
+              margin-bottom: 20px;
+              @include fontBoldMedium;
+            }
+            .question-text {
+              width: 100%;
+              @include make-dir-style-value(text-align,left,right);
+              position: relative;
+              .attachment-count-ctr {
+                position: absolute;
+                bottom: 0;
+                @include make-dir-style-attribute(right,left,10px);
+                .count {
+                  position: absolute;
+                  top: -10px;
+                  @include make-dir-style-attribute(right,left,-10px);
+                  width: 20px;
+                  height: 20px;
+                  border-radius: 50%;
+                  @include themeColor(background,$accent);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: $light-forecolor-1;
+                }
+                .hover-content {
+                  position: absolute;
+                  top: -70px;
+                  @include make-dir-style-attribute(right,left,-100px);
+                  width: 200px;
+                  background: white;
+                  padding: 5px;
+                  border-radius: 5px;
+                  z-index: 5;
+                  border: 1px solid;
+                  @include themeColor(border-color,$accent);
+                  display: none;
+                  @include fontSmall;
+                }
+                .hover-content:after {
+                  content: "";
+                  position: absolute;
+                  top: 100%;
+                  left: 50%;
+                  @include make-dir-style-attribute(margin-left,margin-right,-10px);
+                  border-width: 7px;
+                  border-style: solid;
+                  border-color: transparent;
+                  @include themeColor(border-top-color,$accent);
+                }
+                @include hover-and-active('&') {
+                  .hover-content {
+                    display: block;
+                  }
+                }
+              }
+            }
+          }
+          .learner-content {
+            height: 80%;
+            margin: 20px 0;
+            width: 100%;
+            display: flex;
+            .learner-answer {
+              width: 55%;
+              @include make-dir-style-value(text-align,left,right);
+              height: 100%;
+              background: $light-forecolor-1;
+              border: 1px solid rgba(0, 0, 0, 0.1);
+              padding: 10px;
+              border-radius: 10px;
+              .learner-answer-header {
+                @include fontBoldNormal;
+                margin-bottom: 20px;
+              }
+              .learner-answer-content {
+                height: calc(100% - 30px);
+                position: relative;
+                .attachment-count-ctr {
+                  position: absolute;
+                  bottom: 0;
+                  @include make-dir-style-attribute(right,left,10px);
+                  .count {
+                    position: absolute;
+                    top: -10px;
+                    @include make-dir-style-attribute(right,left,-10px);
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    @include themeColor(background,$accent);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: $light-forecolor-1;
+                  }
+                  .hover-content {
+                    position: absolute;
+                    top: -70px;
+                    @include make-dir-style-attribute(right,left,-100px);
+                    width: 200px;
+                    background: white;
+                    padding: 5px;
+                    border-radius: 5px;
+                    z-index: 5;
+                    border: 1px solid;
+                    @include themeColor(border-color,$accent);
+                    display: none;
+                    @include fontSmall;
+                  }
+                  .hover-content:after {
+                    content: "";
+                    position: absolute;
+                    top: 100%;
+                    left: 50%;
+                    @include make-dir-style-attribute(margin-left,margin-right,-10px);
+                    border-width: 7px;
+                    border-style: solid;
+                    border-color: transparent;
+                    @include themeColor(border-top-color,$accent);
+                  }
+                  @include hover-and-active('&') {
+                    .hover-content {
+                      display: block;
+                    }
+                  }
+                }
+              }
+            }
+            .trainer-grades {
+              width: calc(45% - 20px);
+              @include make-dir-style-attribute(margin-left,margin-right,20px);
+              display: flex;
+              flex-direction: column;
+              @include make-dir-style-value(text-align,left,right);
+              height: 100%;
+              .trainer-comment {
+                height: 50%;
+                .trainer-header {
+                  @include fontBoldNormal;
+                  margin-bottom: 10px;
+                }
+                .traier-comment-content {
+                  height: calc(100% - 30px);
+                  border: 1px solid rgba(0, 0, 0, 0.1);
+                  padding: 10px;
+                  border-radius: 10px;
+                }
+              }
+              .user-score {
+                height: calc(50% - 20px);
+                margin-top: 20px;
+                .user-score-header {
+                  @include fontBoldNormal;
+                  margin-bottom: 10px;
+                  margin-top: 20px;
+                }
+                .user-score-content {
+                  border: 1px solid rgba(0, 0, 0, 0.1);
+                  height: 70px;
+                  padding: 10px;
+                  border-radius: 5px;
+                }
+              }
+            }
+          }
+        }
+        .close-btn {
+          position: absolute;
+          @include make-dir-style-attribute(right,left,10px);
+          top: 5px;
+          z-index: 5;
+          .app-button {
+            height: 30px;
+          }
+          .app-icon {
+            width: 30px;
+            height: 30px;
+          }
+        }
+        .button-ctr {
+          .app-button {
+            @include make-dir-style-attribute(margin-right,margin-left,15px);
+          }
+        }
+      }
+    }
+    .assignment-question-analytics {
+      margin-top: 30px;
+      padding: 0 15px;
+      height: calc(100% - 40px);
+      .rubric-element-scroll-bar {
+        height: calc(100% - 20px) !important;
+        }
+      .export-btn {
+        .app-button {
+          @include make-dir-style-value(float,right,left);
+          margin-bottom: 10px;
+        }
+      }
+      .assignment-question-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-align: initial;
+        .question-data {
+          display: flex;
+          flex-direction: column;
+          border: 1px solid rgba(0, 114, 188, 0.1);
+          border-radius: 3px;
+          margin-bottom: 25px;
+          .question-details {
+            display: flex;
+            height: 60px;
+            align-items: center;
+            background: rgba(0, 114, 188, 0.05);
+            border-radius: 3px;
+            padding: 5px;
+            @include fontBoldNormal;
+            .question-text {
+              @include overflow-ellipsis;
+              width: 60%;
+            }
+            .question-score {
+              width: 20%;
+            }
+            .jump-right {
+              @include make-dir-style-attribute(margin-left,margin-right,auto);
+            }
+            .rubric-count {
+              width: 15%;
+            }
+            .arrow-ctr {
+              width: 5%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              .app-icon {
+                width: 15px;
+                height: 15px;
+              }
+              .up-arrow {
+                transform: rotate(-90deg);
+                margin-bottom: 10px;
+              }
+              .down-arrow {
+                transform: rotate(90deg);
+                margin-bottom: 0px;
+              }
+            }
+          }
+          .clickable {
+            cursor: pointer;
+          }
+
+          .non-clickable {
+            cursor: not-allowed;
+          }
+          .rubrics-details {
+            padding: 5px;
+            display: none;
+            .rubric-data {
+              display: flex;
+              align-items: center;
+              margin: 10px 0;
+              height: 30px;
+              .rubric-def {
+                width: 50%;
+              }
+              .rubric-target-score {
+                width: 10%;
+              }
+              .rubric-weightage {
+                width: 10%;
+              }
+              .rubric-weightage {
+                width: 10%;
+              }
+              .rubric-avg {
+                width: 10%;
+              }
+              .rubric-score-distribution {
+                width: 20%;
+                .score-meter {
+                  .meter-bar {
+                    background: #6BBD45;
+                  }
+                  .meter-value-pointer {
+                    background: #BDCB30;
+                  }
+                }
+              }
+            }
+            .rubrics-header {
+              @include fontSemiboldNormal;
+            }
+          }
+          .open-view {
+            display: block;
+          }
+        }
+      }
+    }
+  }
+}

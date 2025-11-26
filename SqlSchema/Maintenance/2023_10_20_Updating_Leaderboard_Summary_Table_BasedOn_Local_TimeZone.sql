@@ -1,0 +1,43 @@
+-- -- BEGIN TRANSACTION; 
+-- DECLARE @timezoneOffset bigint
+-- DECLARE @TimezoneName varchar(max) =  (select Setting_Value from Application_Settings where Setting_Id = 13)
+
+-- IF NOT EXISTS (SELECT * FROM SYS.time_zone_info WHERE name = @TimezoneName)
+--  SET @timezoneOffset = Datediff( MINUTE, GETUTCDATE() , GETUTCDATE() )
+-- ELSE 
+--  SET @timezoneOffset = Datediff( MINUTE, GETUTCDATE() at time zone @TimezoneName, GETUTCDATE() )
+
+
+-- -- Updating Leaderboard_Monthly_Summary table with the latest leaderboard log values based on local time zone
+-- UPDATE Leaderboard_Monthly_Summary SET
+-- Points_Earned = 
+-- (
+-- 	select 
+-- 	SUM(Points_Earned) 
+-- 	from 
+-- 	Leaderboard_Log 
+-- 	where
+-- 	DATEPART(YEAR, SWITCHOFFSET(Event_Date, @timezoneOffset)) = Year
+-- 	and DATEPART(MONTH, SWITCHOFFSET(Event_Date, @timezoneOffset)) = Month
+-- 	and User_Id = Leaderboard_Monthly_Summary.User_Id
+-- ),
+-- Skill_Aggregates = 
+-- (
+-- 	select 
+-- 	Skill_Id as skillId,
+-- 	SUM(Points_Earned) as pointsEarned
+-- 	from 
+-- 	Leaderboard_Log 
+-- 	where
+-- 	DATEPART(YEAR, SWITCHOFFSET(Event_Date, @timezoneOffset)) = Year
+-- 	and DATEPART(MONTH, SWITCHOFFSET(Event_Date, @timezoneOffset)) = Month
+-- 	and User_Id = Leaderboard_Monthly_Summary.User_Id
+-- 	and Skill_Id is not null
+-- 	group by Skill_Id
+-- 	FOR JSON PATH
+-- )
+-- -- we can add condition as well like this
+-- -- where User_Id = 139300
+
+-- -- ROLLBACK TRANSACTION; 
+-- GO

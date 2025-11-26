@@ -1,0 +1,1009 @@
+// Base Styles + UI Components
+@import "_ThemeColorDefinitions";
+@import "_Base";
+@import "_Fonts";
+@import "_CommonStyles";
+@import "_ButtonsV2";
+@import "_CategorizedSkillsWidget";
+@import "_Spinner";
+@import "_LoadingMask";
+@import "_SearchWidget";
+@import "_GridWidget";
+@import "_DateTimePicker";
+@import "_Scroller";
+@import "_TimerComponent";
+@import "_CollapsibleTopBar";
+@import "_CollapsibleLearnerTopBar";
+@import "_TabbedComponent";
+@import "_ExpandingTextArea";
+@import "_FilterHelper";
+@import "_DataInputFormV2";
+@import "_CategorizedUserListing";
+@import "_LiveClassOperations";
+@import "_AdvancedSelectOptionRenderer";
+@import "_Tooltip";
+@import "_UserLeaderboardLogsView";
+@import "_Toast";
+@import "_SortMenu";
+@import "_Accordion";
+@import "_FloatingMessageBox";
+@import "_BetaTag";
+@import "_ToggleSwitch";
+@import "_SelectDropDown";
+@import "_InfoIconTooltip";
+@import "_Banner";
+@import "_ZIndex";
+@import "_CollapsibleText";
+@import "_NewTag";
+@import "_UserBadge";
+@import "_AppDrawer";
+
+// Individual UI / Views
+@import "_loginView";
+@import "_UserSearchWidget";
+@import "_MobileCorpLandingPageView";
+@import "_SkillsView";
+@import "_BannersView";
+@import "_TeamsView";
+@import "_skillLevelAnalytics";
+@import "_SkillDetailedView";
+@import "_CertificatesView";
+@import "_ClassRoomModule";
+@import "_ModuleDetailedView";
+@import "_LearnerModuleConsumption";
+@import "_PlatformLinkQrCodePopup";
+@import "_ActivityListDisplay";
+@import "_DocumentActivityView";
+@import "_QuizView";
+@import "_AdministrationView";
+@import "_ApprovalWorkflowEntityMapping";
+@import "_CompletionRatioAnalytics";
+@import "_LeaderboardPointsReport";
+@import "_ReportAnalytics";
+@import "_ContentEngagementAnalytics";
+@import "_UserProfileAndAdmin";
+@import "_ReportDashboard";
+@import "_EmailSettingsView";
+@import "_UserDefinedFieldsView";
+@import "_AppLevelRolesView";
+@import "_TrainingCalendar";
+@import "_BuzzView";
+@import "_CoursesView";
+@import "_UpcomingClassesView";
+@import "_Notifications";
+@import "_ProgramsView";
+@import "_WeblinkActivityView";
+@import "_UserDeviceManagement";
+@import "_LessonPlanning";
+@import "_CourseUserManagement";
+@import "_AssignmentActivityView";
+@import "_SessionAnalyticsReport";
+@import "_LiveDashboardColors";
+@import "_LiveClassesDashboard";
+@import "_ApplicationSettings";
+@import "_FlashcardActivity";
+@import "_FlashcardActivityV2";
+@import "_InlineDraftStyle";
+@import "_SplashScreen";
+@import "_AppOnlyWarningView";
+@import "_LanguageSelectionView";
+@import "_NotificationsView";
+@import "_SelectedUsersWithImage";
+@import "_ClassRoomAttendanceModal";
+@import "_ClassroomSession";
+@import "_ClassroomAddLearnersModal";
+
+//Partial for intermediate screen between Disprz to third party content provider
+@import "_LeaderboardView";
+@import "_LeaderboardDashboardView";
+@import "_LearnerLandingLeftMenu";
+@import "_LearnerDashboardView";
+@import "_LearnerDashboardBannerView";
+@import "_LearnerDashboardQuickActions";
+@import "_LearnerDashboardLearningSections";
+@import "_SkillExploration";
+@import "_GradebookView";
+@import "_IEsupport";
+@import "_Edgesupport";
+@import "_Chrome56support";
+@import "_JourneyView";
+@import "_journeyDashboardView";
+@import "_MicroExperienceView";
+@import "_ClassroomExternalPageView";
+@import "_IDAPJourneyView";
+@import "_CorporateLandingPageView";
+@import "_Artifact";
+@import "_SkillDetailsPageView";
+@import "_TeamsChatView";
+@import "_OrganizationalAnalytics";
+@import "_StudentAnalyticsView";
+@import "_StudentActivityAnalyticsView";
+@import "_CorporateProgItem";
+@import "_CorporateSkillsView";
+@import "_CorporateModulesView";
+@import "_TrainerSearchResultsView";
+@import "_PublicVibeWidgetView";
+@import "_TrainerCorporateViews";
+@import "_SelfPacedModule";
+@import "_NewCorpLearnerLanding";
+@import "_ContentGenerationView";
+@import "_UdfPreferenceSelectorPopup";
+
+// New Corp Trainer  Screen
+@import "_CorpSkillDetailedView";
+@import "_LearningWalletView";
+@import "_AutoSuggestInput";
+@import "_ScoreMeter";
+@import "DisprzLiveV2";
+@import "_LearnerSearchWidget";
+@import "_ProctoredDashboardView";
+
+@import "_AutoTranslateModal";
+@import "_LanguageSelectionPopup";
+@import "_CorporateUserConfirmationAlertV2";
+@import "_SearchForm";
+@import "_WebAppIFrameView";
+@import "_UserReporteesView";
+
+@import "_ReportContent";
+@import "_ModuleExplorationItemView";
+
+@import "_SupportFloatingactionButtonWithMenu";
+
+//SCSS style for Versioning
+@import "_ModuleVersioning";
+
+//Style for CustomizedNotificationView
+@import "_CustomizedNotificationView";
+
+//Style for eSignature
+@import "_EsignTrainer";
+
+//style for genericConfirmationModal
+@import "_GenericConfirmationModal";
+
+//style for QuickActionView
+@import "_QuickActionView";
+
+// Style for New Recommendation
+@import "_LearningRecommendationsView";
+
+// Style for New certificate
+@import "_LearnerCertificatesView";
+
+// Style for Buzz View Dashboard
+@import "_BuzzViewV2";
+
+// Style for Learning Partners dashboard
+@import "_LearningPartnersView";
+
+@import "_CustomConsentForm";
+
+body {
+  @include fontNormal;
+}
+
+.universal-feedback-trigger-container {
+  position: absolute;
+  inset-inline-end: 63px;
+  height: auto;
+  bottom: 40px;
+  z-index: 501; //keeping as 501 to display universal feedback component over other components.
+}
+
+.feedback-container {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  div[aria-label="feedback-form"] > div:nth-child(2) > span {
+    block-size: unset;
+  }
+}
+
+ul {
+  list-style-type: none;
+  -webkit-padding-start: 0;
+  padding-inline-start: 0; // Because Firefox adds 40px to this, which is unnecessary on the UI
+  margin-bottom: 0; // Overriding bootstrap's default of 10px
+  padding: 0; // Because IE adds 40px to this
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"] {
+  border: none;
+  border-bottom: solid 1px lightgrey;
+  padding: 5px 0 0;
+  border-radius: 0; // For iOS Safari, which adds a 5px radius to its textfields
+  -webkit-appearance: none; // For iOS Safari, which adds a border shadow to its textfields
+  background-color: $light-forecolor-1;
+  @include prefix-provider(transition, border-color 0.4s ease-in-out);
+
+  &:focus {
+    outline: none;
+    // border-bottom: 1px solid;
+    // @include themeColor(border-bottom-color, $accent, !important);
+  }
+}
+
+.live-v2:not(.minimize) {
+  .fc-widget-normal {
+    display: none;
+  }
+}
+
+.app-body-style {
+  background-color: rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch !important; //Added to have smooth scrolling in iOS devices
+
+  .app-content-container {
+    background-color: $light-forecolor-1;
+    margin: 0 auto;
+    width: 100%;
+    height: 100vh;
+
+    .impersonated-user {
+      .learner-impersonate-timer {
+        display: flex;
+        justify-content: space-evenly;
+        position: fixed;
+        top: 100px;
+        z-index: 501; //added to show above all other components
+        align-items: center;
+        flex-direction: row;
+        height: 45px;
+        min-width: 110px;
+        color: white;
+        @include make-dir-style-value(
+          border-radius,
+          0 24px 24px 0,
+          24px 0px 0px 24px
+        );
+
+        &.hidden {
+          visibility: hidden;
+        }
+        &.visible {
+          visibility: visible;
+        }
+        &.color-green {
+          background-color: #3ab876;
+          box-shadow: 0 0 10px rgba(58, 184, 118, 0.45);
+          outline: 4px solid rgba(58, 184, 118, 0.45);
+        }
+
+        &.color-red {
+          background-color: #da3832;
+          box-shadow: 0 0 10px rgba(218, 56, 50, 0.45);
+          outline: 4px solid rgba(218, 56, 50, 0.45);
+        }
+
+        .vertical-line {
+          height: 55%;
+          width: 0.5px;
+          background: white;
+        }
+
+        .timer {
+          @include make-dir-style-value(padding-right, 10px, 10px);
+        }
+      }
+
+      .learner-impersonate-banner {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85vw;
+        z-index: 501; //added to show above all other components
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    .main-scrollbar-container {
+      scroll-behavior: auto;
+    }
+
+    .main-scrollbar-container.on-scroll-top {
+      scroll-behavior: smooth;
+    }
+
+    .gameinar_items {
+      &.changesingameinar {
+        -webkit-animation: glowing 1500ms infinite;
+        -moz-animation: glowing 1500ms infinite;
+        -o-animation: glowing 1500ms infinite;
+        animation: glowing 1500ms infinite;
+      }
+
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 18px);
+      bottom: 40px;
+      z-index: 100;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: space-between;
+      width: auto;
+      padding-left: 10px;
+      padding-right: 10px;
+      gap: 10px;
+      height: 40px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.24);
+      border-radius: 8px;
+
+      .mute {
+        cursor: pointer;
+
+        .app-button {
+          .app-icon {
+            height: 18px;
+          }
+        }
+      }
+      .caption {
+        cursor: pointer;
+      }
+      .gameinar-minimize {
+        cursor: pointer;
+        opacity: 0.5;
+
+        &:hover {
+          opacity: unset;
+        }
+
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+
+        .item-row {
+          width: 100%;
+
+          .wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+
+            .text {
+              width: 137px;
+              height: 17px;
+              font-style: normal;
+              font-weight: 600;
+              font-size: 14px;
+              line-height: 17px;
+              /* identical to box height */
+
+              text-align: center;
+
+              color: #6a1ca6;
+
+              /* Inside auto layout */
+
+              flex: none;
+              order: 1;
+              flex-grow: 0;
+            }
+          }
+        }
+      }
+    }
+    .speechconversation {
+      position: absolute;
+      bottom: 40px;
+      width: 70%;
+      z-index: 999999;
+      left: 15%;
+      display: grid;
+      grid-gap: 3px;
+      .speehtext {
+        min-height: 50px;
+        padding: 5px;
+        padding-bottom: 0;
+        display: flex;
+        align-items: center;
+        position: relative;
+        transition-duration: 250ms;
+        transition-property: top;
+        top: 0;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(0, 0, 0, 0.24);
+        border-radius: 10px;
+        .profile-alias {
+          width: 30px;
+          height: 30px;
+          margin-left: 10px;
+          justify-content: center;
+          display: flex;
+          align-items: center;
+          border-radius: 50%;
+        }
+        .content-wrapper {
+          padding-left: 10px;
+          width: calc(100% - 50px);
+          .content {
+            color: rgba(255, 255, 255, 0.8);
+            padding-left: 8px;
+            .username {
+              font-family: "Custom-Bold";
+              font-size: 14px;
+              .facilitator-badge {
+                background: linear-gradient(
+                  105.16deg,
+                  #bd2e7a 0.7%,
+                  #6a1ca6 98.65%
+                );
+                padding: 3px;
+                border-radius: 4px;
+              }
+            }
+          }
+        }
+      }
+    }
+    .app-button {
+      &.switch {
+        z-index: 100000;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+      }
+    }
+
+    .hierarchy-back-button {
+      width: 40px;
+      height: 40px;
+      position: absolute;
+      @include make-dir-style-attribute(left, right, 0);
+      top: 0;
+      border-radius: 0 0 75% 0;
+      border: none;
+      z-index: 3; // To ensure that it is clickable
+      .app-icon {
+        // User join-icon which would be a right-arrow
+        fill: white;
+      }
+
+      @include hover-and-active("&") {
+        background-color: darken($bg-color, 10%) !important;
+      }
+
+      @include media-xs-devices {
+        position: fixed;
+      }
+    }
+
+    &.api-mode {
+      .hierarchy-back-button {
+        display: none;
+      }
+
+      .top-bar-container {
+        display: none;
+      }
+
+      .skill-detail-container {
+        display: none;
+      }
+
+      .activity-right-pane {
+        height: 100vh;
+      }
+
+      .activity-detail-container {
+        .buttons-ctr {
+          display: none;
+        }
+      }
+    }
+
+    .re-open-assignment-submission-overlay {
+      .bg-overlay {
+        height: 100%;
+        width: 100%;
+        top: 0px;
+        @include make-dir-style-attribute(left, right, 0px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        position: fixed;
+      }
+
+      .re-open-assignment-container {
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        flex-direction: column;
+        width: 700px;
+        height: 180px;
+        padding: 25px;
+        z-index: 2;
+      }
+
+      .re-open-assignment-message-text {
+        color: $light-forecolor-1;
+        padding-top: 15px;
+      }
+
+      .buttons-container {
+        padding-top: 20px;
+      }
+    }
+
+    .dialogbox {
+      width: 500px;
+    }
+  }
+
+  //// ALL BOOTSTRAP OVER-RIDES
+  // Bootstrap override container-fluid and row to avoid inheriting margin and padding
+  .container-fluid {
+    padding: 0;
+
+    .row {
+      margin: 0;
+    }
+  }
+
+  // BOOTSTRAP OVER-RIDES FOR RTL
+  @include dir-rtl {
+    @include make-bootstrap-grid-styles-rtl(xs);
+    @include media-sm-devices-up {
+      @include make-bootstrap-grid-styles-rtl(sm);
+    }
+    @include media-md-devices-up {
+      @include make-bootstrap-grid-styles-rtl(md);
+    }
+    @include media-lg-devices {
+      @include make-bootstrap-grid-styles-rtl(lg);
+    }
+    .pull-right {
+      float: left !important;
+    }
+    .pull-left {
+      float: right !important;
+    }
+  }
+}
+
+$program-side-bar-size: 50;
+.program-side-bar {
+  width: #{$program-side-bar-size}px;
+  height: 100%;
+  @include make-dir-style-value(float, left, right);
+  @include themeColor(background-color, $accent);
+  color: #fff;
+  transition: background-color 0.3s;
+  @include hover-and-active("&.clickable") {
+    cursor: pointer;
+    @include themeColor(background-color, $accentLight);
+  }
+
+  .program-name {
+    transform: rotate(180deg);
+    word-break: normal;
+    @include fontHuge;
+    /*writing-mode: vertical-rl;*/
+    @include prefix-provider("writing-mode", vertical-rl);
+    text-align: center;
+    line-height: #{$program-side-bar-size}px;
+    height: calc(100% - #{$program-side-bar-size}px);
+    @include overflow-ellipsis;
+    padding: 10px 0;
+  }
+
+  .group-icon {
+    top: #{$program-side-bar-size}px;
+    width: #{$program-side-bar-size}px;
+    height: #{$program-side-bar-size}px;
+
+    &.app-icon {
+      fill: #fff;
+    }
+  }
+
+  & + .gr-part {
+    width: calc(100% - #{$program-side-bar-size}px) !important;
+  }
+
+  &.hide + .gr-part {
+    width: 100% !important;
+  }
+}
+
+.gr-part {
+  width: 100%;
+  @include make-dir-style-value(float, left, right);
+  height: 100%;
+  //Fix for Back Arrow
+  .hierarchy-back-button {
+    .app-icon {
+      fill: #3c3c3c !important;
+    }
+  }
+}
+
+.gr-larger-part {
+  width: 62%;
+  @include make-dir-style-value(float, left, right);
+}
+
+.gr-smaller-part {
+  width: 38%;
+  @include make-dir-style-value(float, left, right);
+}
+
+.activity-launch-alert-overlay {
+  z-index: 100000;
+
+  .notification-text {
+    padding-bottom: 15px;
+  }
+}
+
+// Apply this style to your containers that will be below the topbar and need to occupy remaining viewport height
+.top-bar-container,
+.learner-view-new-top-bar {
+  &.collapsed + .v-span-viewport-below-top-bar {
+    height: calc(100% - #{$top-bar-ribbon-height}px);
+  }
+
+  & + .v-span-viewport-below-top-bar {
+    height: calc(100% - #{$top-bar-height}px);
+    @include media-xs-devices {
+      height: calc(100% - #{$xs-top-bar-height}px);
+    }
+  }
+}
+
+/*.v-span-viewport-below-top-bar {
+  padding-top: #{$top-bar-ribbon-height}px;
+  height: 100%;
+}*/
+
+@include not-touch-devices {
+  @include themify(
+    ".top-bar-container:not(.collapsed) + .v-span-viewport-below-top-bar .hierarchy-back-button:hover",
+    "background-color",
+    $accent,
+    "!important"
+  );
+}
+
+.local-overlay {
+  .close-button {
+    position: absolute;
+    top: 0;
+    @include make-dir-style-attribute(right, left, 0);
+  }
+}
+
+@include themify(
+  ".top-bar-container:not(.collapsed) + .v-span-viewport-below-top-bar .hierarchy-back-button:active",
+  "background-color",
+  $accent,
+  "!important"
+);
+.top-bar-container:not(.collapsed) + .v-span-viewport-below-top-bar {
+  .hierarchy-back-button {
+    background-color: initial;
+    margin: #{($top-bar-height-inner - $top-bar-button-size) / 2}px #{$top-bar-button-margin}px;
+    height: #{$top-bar-button-size}px;
+    width: #{$top-bar-button-size}px;
+    border-radius: #{$top-bar-button-size / 2}px;
+    @include media-xs-devices {
+      margin: #{($xs-top-bar-height-inner - $top-bar-button-size-xs) / 2}px #{$top-bar-button-margin-xs}px;
+      height: #{$top-bar-button-size-xs}px;
+      width: #{$top-bar-button-size-xs}px;
+      border-radius: #{$top-bar-button-size-xs / 2}px;
+    }
+
+    position: absolute;
+    @include make-dir-style-attribute(left, right, 0);
+    top: 0;
+
+    .app-icon {
+      height: #{$top-bar-button-size}px;
+      width: #{$top-bar-button-size}px;
+      @include media-xs-devices {
+        height: #{$top-bar-button-size-xs}px;
+        width: #{$top-bar-button-size-xs}px;
+      }
+    }
+  }
+}
+
+.tabs-container + .v-span-viewport-below-top-bar {
+  // height: calc(100vh - #{$top-bar-height + $tab-component-height}px);
+  @include media-xs-devices {
+    height: calc(100vh - #{$xs-top-bar-height + $tab-component-height}px);
+  }
+}
+
+// Heading Element for the content portion inside a View
+@include themify(".panel-header", "color", $accent);
+.panel-header {
+  line-height: #{$content-panel-header-height}px;
+  text-align: center;
+  color: $very-dark-grey;
+
+  @include fontLarge;
+  @include media-xs-devices {
+    @include mobile-fontLarge;
+  }
+}
+
+//Fix for Back Arrow
+.k12 {
+  .hierarchy-back-button {
+    .app-icon {
+      fill: #fff !important;
+    }
+  }
+}
+
+/// CHECK AND REMOVE THIS - ADDED FOR RESTRICTING K12 USERS FROM UPLOADING PROFILE DOCUMENT - AS THIS GETS MIS-USED
+
+.k12 .user-profile-form.admin.user-view .public-profile-doc-button {
+  display: none;
+}
+
+// EDUCATION FLOW DOES NOT NEED BUZZ POSTING TO USERS WITH SPECIFIC ROLES
+
+.k12
+  .buzz-post-creation-form-ctr
+  .share-preferences-ctr
+  .share-preference-item[data-sharetype="2"] {
+  display: none;
+}
+
+//// CLIENT-SPECIFIC OVER-RIDES
+
+// For Nulearn hide student count within a batch for students in courses listing
+.nulearn,
+.aakash {
+  .courses-view
+    .skill-panel-container
+    .course-list
+    .course-item
+    .course-info
+    .courses-scalars-container {
+    .courses-scalar.scalar-display.learner-count.is-student {
+      display: none;
+    }
+  }
+}
+
+.aakash {
+  .button-container.access-button {
+    display: none;
+  }
+}
+
+// For Imarticus, Aakash and Internal client environments show the program level analytics
+.aakash,
+.imarticus,
+.stagingedu,
+.edu,
+.devk12 {
+  .program-list {
+    .program-container {
+      .program-analytics-btn {
+        display: block;
+      }
+    }
+  }
+}
+
+// For hamstech and internal client envs alone, enable Other Courses button on top bar
+.hamstech,
+.stagingedu,
+.edu,
+.devk12 {
+  .top-bar-container .other-courses-button {
+    display: initial;
+  }
+}
+
+// For RadioMirchi hide the Explore button on top bar for learner
+.radiomirchi
+  .collapsible-top-bar
+  .app-button.icon-only.top-bar-button[title="Explore"] {
+  display: none;
+}
+
+// For DICE Academy logo becomes too big if this height is not set
+.isdispoc
+  .top-bar-container.new-top-bar
+  .collapsible-top-bar
+  .user-thumbnail.client-branding {
+  height: 36px;
+}
+
+//For iems
+.app-content-container.iems {
+  .corporate-learner-landing-page
+    .widget-container.my-learning-analytics-widget,
+  .corporate-learner-landing-page
+    .widget-container.my-learning-analytics-widget
+    .widget-top-bar-container,
+  .admin-view-container .view-types-listing,
+  .skill-details .skill-detail-container,
+  .skill-details .skill-detail-container .user-mapping-container,
+  .program-side-bar {
+    @include themeColor(background-color, $accent, !important);
+  }
+
+  .skill-details .skill-detail-container .skill-details .skill-detail {
+    @include themeColor(background-color, $accent, !important);
+  }
+}
+
+.motilaloswal {
+  .corporate-learner-landing-page
+    .widget-container.my-skills-widget
+    .my-skills-listing
+    .skills-list-view
+    .skill-item.empty-skill {
+    display: none;
+  }
+}
+
+.app-content-container.mnm,
+.app-content-container.mnmqa {
+  .reportees-competency-listing {
+    .competency-selector {
+      .Select-menu {
+        .Select-option:nth-child(n + 3) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+// IE Fix to remove offset for .module-item-container
+@supports (-ms-ime-align: auto) {
+  .module-item-container {
+    left: 48px;
+  }
+  .my-recommendations-widget {
+    .my-recommendations-landing-page {
+      .modules-container.recommendations {
+        .app-icon {
+          margin-top: 8px;
+        }
+      }
+    }
+  }
+}
+
+.live-class-in-iFrame {
+  .top-bar-container {
+    @include disable-element;
+  }
+
+  .lesson-planning {
+    .hierarchy-back-button {
+      @include disable-element;
+    }
+  }
+
+  .hierarchy-back-button {
+    @include disable-element;
+  }
+
+  .lesson-planning-tabbar {
+    @include disable-element;
+  }
+}
+
+.live-class-iframe {
+  position: absolute;
+  width: 100%;
+  height: calc(100% - 55px);
+  top: 55px;
+  z-index: 10000;
+  @include prefix-provider("transform", scale(0));
+  @include prefix-provider("transition-property", transform);
+  @include prefix-provider("transition-duration", 500ms);
+  left: 0;
+  transform-origin: center center;
+
+  &.minimize {
+    transform-origin: bottom right;
+  }
+}
+
+.live-class-iframe.open {
+  transform: scale(1);
+  background: white;
+}
+
+@keyframes glowing {
+  0% {
+    background-color: white;
+    -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    background-color: white;
+    -webkit-box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+  100% {
+    background-color: white;
+    -webkit-box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+  }
+}
+.learner-onboarding-view {
+  width: 100%;
+  height: 100%;
+  background: none;
+  overflow-y: scroll;
+  border: none !important;
+  border-color: transparent !important;
+  object-fit: contain;
+}
+
+.learner-onboarding-view::-webkit-scrollbar {
+  display: none;
+}
+
+.reporthub-view {
+  height: 100%;
+
+  .full-screen {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+.module-federated-react-wrapper.disprz-component {
+  .disprz-datepicker {
+    input::placeholder {
+      @include fontSmall;
+    }
+
+    width: 100%;
+  }
+}
+
+.disprz-dialogbox {
+  &.early-completion-popup> :nth-child(2) {
+    width: 600px !important;
+  }
+}
+
+#disprz-popper {
+  .react-datepicker-popper {
+    z-index: get-z-index("modal", "actionable", "date-picker-menu");
+
+    // changing opacity and visibility properties to show the date picker menu in learner landing page -> add certificate popup
+    opacity: 1;
+    visibility: visible;
+
+    .react-datepicker__day-name {
+      line-height: 28px;
+      width: 28px;
+    }
+
+    .react-datepicker__day {
+      line-height: 28px;
+    }
+    .react-datepicker{
+      width: 486px;
+    }
+  }
+}

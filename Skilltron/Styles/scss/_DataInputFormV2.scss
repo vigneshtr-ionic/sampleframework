@@ -1,0 +1,412 @@
+$field-height: 35;
+@include themify(".form-heading", "color", $accent);
+.data-input-form {
+  @include center-content-inside-div;
+  overflow: hidden;
+  overflow-y: auto;
+
+  hr {
+    margin: 10px 0;
+    border-top: 1px solid;
+    @include themeColor(border-top-color, $accent, !important);
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+  }
+
+  .form-heading {
+    @include fontLarge;
+    text-transform: capitalize;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    /*text-decoration: underline;*/
+
+    &.small-heading {
+      text-transform: capitalize;
+      text-decoration: none;
+    }
+  }
+
+  input {
+    height: #{$field-height}px;
+  }
+
+  // Base CSS for any field
+  .input-item {
+    margin: 10px 0;
+    @include media-xs-devices {
+      margin: 5px 0;
+    }
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+  }
+
+  // CSS for a input field that needs to occupy half the width of an input-item
+  .half-width {
+    @include make-dir-style-value(float, left, right);
+    @include media-sm-devices-up {
+      width: calc(50% - 5px);
+      @include make-dir-style-attribute(margin-right, margin-left, 5px);
+      & + .half-width {
+        @include make-dir-style-attribute(margin-right, margin-left, initial);
+        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      }
+    }
+    @include media-xs-devices {
+      width: 100%;
+      margin-bottom: 10px;
+      & + .half-width {
+        margin-bottom: 0; // The following half-width field need not have bottom margin in xs devices
+      }
+    }
+    &.batch-end-date-with-clear {
+      .batch-end-date {
+        .datetime-picker-input {
+          width: calc(100% - 36px);
+        }
+      }
+      .icon-only {
+        display: inline-block;
+        vertical-align: bottom;
+      }
+    }
+  }
+
+  // Required fields will have an asterisk at the end
+  .required-field {
+    @include make-dir-style-value(float, left, right);
+
+    & > input, & > .expanding-textarea, & > .dropdown, & > .image-selector-ctr, & > .combined-input, & > .invalid-message, & > .Select {
+      @include make-dir-style-value(float, left, right);
+      width: calc(100% - 15px);
+    }
+    .required-field-icon {
+      width: 8px;
+      height: 8px;
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      vertical-align: text-top;
+      fill: $required-icon-color !important;
+    }
+  }
+
+  .expanding-textarea {
+    border: none;
+    border-bottom: solid 1px $light-grey;
+    color: $textcolor;
+    @include make-dir-style-value(float, left, right);
+    &.active > pre {
+      min-height: #{$field-height - 2}px; // Subtract 2 px border on top and bottom edges from this block element height
+    }
+    & textarea:focus {
+      border-bottom: 1px solid;
+      color: $textcolor;
+    }
+    & textarea, & pre {
+      padding: 5px 0 0;
+    }
+  }
+
+  .dropdown {
+      .app-button {
+      width: 100%;
+    }
+  }
+
+  .combined-input {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    &.input-with-icon {
+      input[type=password].combined-input-box{
+        @include make-dir-style-attribute(padding-right, padding-left, 35px !important);
+      }
+      .app-icon{
+        height:30px;
+        width:30px;
+      }
+    }
+
+    &.input-with-icon-group {
+      input[type=password].combined-input-box{
+        @include make-dir-style-attribute(padding-right, padding-left, 65px !important);
+      }
+      .app-icon{
+        height:30px;
+        width:30px;
+      }
+    }
+
+    .eye-icon-btn{
+      width: 30px;
+      height: 30px;
+      margin: 3px;
+      display: flex;
+      align-items: center;
+      border-radius: 50%;
+      cursor: pointer;
+      svg.eye-icon{
+        fill: #c4c4c4 !important;
+      }
+      &:hover, &.show{
+        background-color: #d3d3d3 !important;
+        svg.eye-icon{
+          fill: white !important;
+        }
+      }
+      &.icon-group{
+        @include make-dir-style-attribute(right, left, 30px !important);
+      }
+    }
+
+    .loading-spinner, .app-button, .app-icon, .eye-icon-btn{
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+    }
+
+    .app-button {
+      width: 36px;
+      .app-icon {
+        position: relative;
+        @include make-dir-style-attribute(right, left, 0);
+      }
+    }
+
+    input {
+      width: 100%;
+      height: 36px;
+      @include fontNormal;
+      @include make-dir-style-attribute(padding-right, padding-left, 0);
+      @include make-dir-style-attribute(border-right, border-left, 0px transparent);
+    }
+  }
+
+  input[type=number] {
+    // Below CSS will remove the spin-button from the number-field
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  .label-text {
+    padding: 0;
+    line-height: #{$field-height}px;
+    @include make-dir-style-value(float, left, right);
+    &.clickable {
+      @include hover-and-active("&") {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .input-label-item {
+    text-transform: uppercase;
+    @include fontSmall;
+    @include media-xs-devices {
+      @include fontSmall;
+    }
+    & + .input-item, & + .combined-input > .input-item, & + .combined-input > .app-button {
+      margin-top: 0 !important;
+    }
+    color: $textcolor;
+  }
+
+  .invalid-message {
+    @include make-dir-style-value(float, left, right);
+    width: 100%;
+    color: white;
+    background-color: $cancellation-color;
+    padding: 5px;
+    @include fontSmall;
+  }
+
+  .button-container {
+    margin: 10px 0;
+    .app-button {
+      margin: 0 10px;
+    }
+  }
+}
+
+/**** New Form element Changes ***/
+.data-input-form {
+  input[type="text"], input[type="password"], input[type="email"], textarea {
+    padding: 0 10px !important;
+    border: 1px solid $border-light-color !important;
+    border-radius: 5px !important;
+    background-clip: border-box;
+  }
+  textarea {
+    padding: 6px 10px !important;
+    min-height: 35px;
+  }
+  .input-label-item {
+    @include fontBoldNormal;
+    margin-bottom: 10px;
+    text-transform: capitalize;
+  }
+  .Select {
+    //width: 100% !important;
+    &.is-open {
+      .Select-control {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+      }
+      .Select-menu-outer {
+        .Select-option {
+          color: $textcolor;
+          &.is-focused {
+            @include themeColor(background-color, $accent, !important);
+            color: $light-forecolor-1 !important;
+          }
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accent, !important);
+            color: $light-forecolor-1 !important;
+          }
+          &.is-disabled {
+            color: $disabletextcolor !important;
+            @include hover-and-active("&") {
+              color: $disabletextcolor !important;;
+              background-color: transparent !important;
+            }
+          }
+        }
+      }
+    }
+    .Select-control {
+      border: 1px solid $border-light-color !important;
+      border-radius: 5px !important;
+      display: flex;
+      align-items: center;
+      .Select-multi-value-wrapper {
+        width: calc(100% - 25px);
+        .Select-arrow-zone {
+          width: 25px;
+          height: 25px;
+        }
+      }
+    }
+    .Select-control, .Select-menu-outer {
+      border-color: $border-light-color !important;
+    }
+    &.has-value {
+      .Select-control {
+        .Select-value-label {
+          color: $textcolor;
+        }
+      }
+    }
+    &.Select--multi {
+      .Select-control {
+        display: table;
+        .Select-value-label {
+          color: $light-forecolor-1;
+        }
+      }
+    }
+  }
+
+  .input-item {
+    input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, input[type="number"]:focus, textarea:focus {
+      border-color: $border-light-color !important;
+    }
+  }
+  .required-field {
+    @include make-dir-style-value(text-align, left, right);
+    .input-label-item {
+      display: inline-block;
+    }
+  }
+}
+
+// App Form container
+
+.app-form-container {
+  background-color: $very-light-background;
+  height: 100%;
+  .v-span-viewport-below-top-bar {
+    height: calc(100% - 76px); // leaving bottom button-container
+  }
+  .button-container {
+    clear: both;
+    background-color: $light-background;
+    padding: 20px 0;
+  }
+  .data-input-form {
+    .form-heading {
+      @include fontSemiboldLarge;
+      @include themeColor(color, $accent);
+      text-transform: none;
+      @include make-dir-style-value(text-align, left, right);
+      &.top-heading {
+        margin-top: 55px;
+      }
+    }
+    .expanding-textarea {
+      &.description {
+        height: 108px;
+      }
+    }
+    .required-field {
+      .inline-block {
+        display: inline-block;
+      }
+      input, .combined-input, .expanding-textarea, .dropdown, .image-selector-ctr, .invalid-message, .Select {
+        width: 100%;
+      }
+    }
+    .checkbox-row {
+      @include make-dir-style-attribute(margin-right, margin-left, 5px);
+    }
+    .input-item {
+      .dropdown {
+        margin-bottom: 10px;
+      }
+    }
+  }
+  .image-selector-ctr {
+    .default-images {
+      @include make-dir-style-attribute(margin-left, margin-right, 0px);
+      .img-ctr {
+        @include make-dir-style-attribute(margin-left, margin-right, -10px);
+        margin-top: -10px;
+      }
+    }
+    .image-selector-cropper {
+      &.resize {
+        margin-top: 0;
+      }
+    }
+  }
+  &.user-profile-form-container {
+
+    .data-input-form {
+      .password {
+        .edit-view-container{
+          position: absolute;
+          @include make-dir-style-attribute(right, left, 5px);
+          bottom: 3px;
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          .edit-button {
+            position: static;
+            width: 25px;
+            height: 25px;
+            .app-icon {
+              width: 25px;
+              height: 25px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.top-bar-container + .app-form-container {
+  height: calc(100% - #{$top-bar-height}px);  // leaving top-bar-container
+}
+
+/**** New Form element Changes ***/

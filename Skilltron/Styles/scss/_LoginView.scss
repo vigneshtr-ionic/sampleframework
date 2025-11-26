@@ -1,0 +1,761 @@
+
+.login-container {
+  height: 100vh;
+  position: relative;
+  &.registration-view{
+    background: white;
+    .detail-text{
+      margin: 15px;
+      margin-top:10px;
+      text-align: center;
+    }
+    .login-fields-container{
+      box-shadow: none;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+      transform: none;
+      border: none;
+      height: 100%;
+      position: initial;
+      .guest-login-btn{
+        position: absolute;
+        bottom: 10px;
+      }
+      .input-item{
+        width: 400px;
+      }
+      .app-button{
+        min-height: 38px;
+      }
+      .login-error{
+        position: relative;
+        bottom: -10px;
+        width: 400px;
+      }
+    }
+  }
+  .guest-url-link{
+    display:none;
+  }
+  .product-version {
+    position: absolute;
+    top: 0;
+    @include make-dir-style-attribute(left, right, 0);
+    padding: 10px;
+    background-color: rgba(255,255,255, 0.5);
+    transition: opacity 500ms ease-in;
+    opacity: 0;
+    @include hover-and-active("&") {
+      opacity: 1;
+    }
+  }
+  .thankyou-text{
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+    align-items: center;
+    @include  fontMedium;
+  }
+
+  &.login-side-layout{
+    .login-top-pane {
+      height: 100%;
+      width: 67%;
+      background-position: center center !important;
+      background-color: white !important;
+      }
+      .login-bottom-pane {
+        display: none;
+      }
+
+
+      .login-fields-container {
+        display: flex;
+        flex-direction: column;
+        width: 33%;
+        height: 100%;
+        justify-content: center;
+        padding-bottom: 0;
+        top: 0;
+        transform: translate(0, 0) !important;
+        -webkit-transform: translate(0, 0) !important;
+        -moz-transform: translate(0, 0) !important;
+        -ms-transform: translate(0, 0) !important;
+        -o-transform: translate(0, 0) !important;
+        @include make-dir-style-attribute(right, left, 0);
+        @include make-dir-style-attribute(left, right, auto);
+        align-items: center;
+        border: 0 none !important;
+        box-shadow: none !important;
+      }
+
+     .additional-signin-button-ctr {
+        position: initial;
+        top: initial;
+      }
+      .login-fields-container{
+        &.hide-client-logo{
+          height: 100%;
+        }
+        .data-input-form {
+          height: initial;
+          .combined-input-box
+          {
+            @include fontNormal;
+          }
+        }
+        .forgot-password-container {
+          width: 100%;
+        }
+        .login-error {
+          position: initial;
+          margin-top: 10px;
+        }
+        .forgot-password-error {
+          position: initial;
+        }
+      }
+      .language-selector {
+        z-index: 1;
+      }
+  }
+
+  .additional-signin-button-ctr {
+    position: absolute;
+    top: 100%;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5px;
+    &.forgot-credentials-hide{
+      top: calc(100% - 37px);
+    }
+    .additional-buttons-ctr {
+      margin-top: 5px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      flex-wrap: wrap;
+      padding: 0 20px;
+      .app-button {
+        @include fontSemiboldNormal;
+        width: 49%;
+        border-color: $disable-color !important;
+      }
+      .half-width{
+        &:nth-child(odd){
+          @include make-dir-style-attribute(margin-right, margin-left, 1% !important);
+      }
+        &:nth-child(even){
+          @include make-dir-style-attribute(margin-left, margin-right, 1% !important);
+        }
+      }
+      .full-width{
+        width: 100% !important;
+      }
+    }
+    .or-text, .siginin-button {
+      margin: 5px 0 10px!important;
+    }
+    .or-text {
+      width: max-content;
+      margin: 0 15px !important;
+      text-align: center;
+      @include fontSemiboldNormal;
+      color: $very-dark-grey;
+    }
+    @include media-xs-devices {
+      top: auto;
+      bottom: 10px;
+    }
+  }
+  .form-with-additional-buttons {
+    overflow: visible;
+  }
+  .google-recaptcha-disclaimer {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .error-message-ctr{
+    .toast-container.fail{
+      max-width: calc(100vw - 75vw);
+      background-color: #fae7e6;
+      bottom: 30px;
+      @include make-dir-style-attribute(left, right, unset);
+      @include make-dir-style-attribute(right, left, 20px);
+      @include make-dir-style-attribute(padding-right, padding-left, 70px !important);
+      @media (max-width: 992px) {
+        max-width: calc(100vw - 78vw);
+        @include make-dir-style-attribute(right, left, 10px);
+        @include make-dir-style-attribute(padding-right, padding-left, 30px !important);
+      }
+      @media (max-height: 650px) {
+         bottom: 20px;
+      }
+      .toast-message {
+        @include make-dir-style-attribute(padding-left, padding-right, 32px !important);
+      }
+    }
+    .toast-header{
+      @include make-dir-style-value(float, left, right);
+    }
+    .toast-close-icon{
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      @include make-dir-style-attribute(right, left, 1px !important);
+    }
+    .app-icon.icon-controller{
+      transform: scale(.9);
+      width: 27px;
+    }
+    .toast-message{
+      margin-top: 2px;
+      @include fontSemiboldSmall;
+    }
+  }
+}
+
+.login-top-pane {
+  height: 50%;
+  background: white;
+  //transition: background 1s ease-out;
+  @include media-xs-devices {
+    height: 35%;
+  }
+  @include media-xs-devices-landscape {
+    height: 15%;
+  }
+}
+
+.login-bottom-pane {
+  height: 50%;
+  @include media-xs-devices {
+    height: 65%;
+  }
+  @include media-xs-devices-landscape {
+    height: 85%;
+  }
+  background: white;
+}
+
+.login-fields-container {
+  background: white;
+  width: 400px;
+  height: 330px;
+  justify-content: initial;
+  .icon-wrong{
+     .app-icon{
+         fill : $themeNeutral-3 !important;
+     }
+  }
+  &.guest-thankyou{
+    transform: initial;
+    height: 100%;
+    width: 100%;
+    left: 0;
+    top: 0;
+    justify-content: center;
+    align-items: center;
+  }
+  &.hide-client-logo {
+    height: 255px;
+    transform: translate(-50%, 0%);
+    .client-logo {
+      display: none;
+    }
+  }
+  &.hide-login-form { /* Hiding login box completely */
+    .data-input-form, .additional-signin-button-ctr .or-text {
+      display: none;
+    }
+    .additional-signin-button-ctr {
+      top: 80px;
+      .app-button{
+        width: 220px;
+      }
+    }
+  }
+  .success-message-ctr{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      .success-message{
+          color: $action-color;
+      }
+      .app-icon{
+          fill: $action-color !important;
+      }
+  }
+  .form-inputs-ctr{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    .reset-container{
+        display:flex;
+        align-items:center;
+        margin-top:10px;
+        .app-button{
+            @include make-dir-style-attribute(margin-right, margin-left, 20px);
+        }
+    }
+    .password-policy{
+        cursor: pointer;
+    }
+  }
+  a.help {
+    cursor: pointer;
+    padding: 5px 0;
+    @include themeColor(color, $accent);
+    @include media-xs-devices-landscape {
+      display: none;
+    }
+    @include portrait-with-keyboard {
+      display: none !important;
+    }
+    @include hover-and-active("&") {
+      @include themeColor(color, $accent);
+    }
+  }
+  @include media-sm-devices-up {
+    transform: translate(-50%, -25%);
+  }
+
+  @include media-xs-devices {
+    width: 100%;
+    height: 65%;
+    top: 35%;
+    position: absolute;
+    &.center-align {
+      left: initial;
+      transform: initial;
+    }
+  }
+
+  @include media-xs-devices-landscape {
+    top: 15%;
+    height: 100%;
+  }
+
+  .client-logo {
+    margin: 10px auto 0 auto;
+    width: 150px;
+    height: 66px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: 50% 50%; // To center logo in case its needs to be
+  }
+
+  .input-item {
+    padding: 0 20px;
+  }
+
+  .login-error {
+    text-align: center;
+    width: 100%;
+    position: relative;
+    bottom: 0;
+    background-color: $cancellation-color;
+    color: white;
+    height: 25px;
+    line-height: 25px;
+    margin-top: 15px;
+    @include fontNormal;
+    @include media-xs-devices {
+      position: initial;
+      @include mobile-fontNormal;
+    }
+  }
+  .forgot-password-error{
+    text-align: center;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    background-color: $cancellation-color;
+    color: white;
+    @include fontNormal;
+    @include fontNormal;
+    @include media-xs-devices {
+      position: initial;
+      @include mobile-fontNormal;
+    }
+  }
+
+  .app-button {
+    width: initial;
+    align-self: center;
+    margin: 0 auto;
+    padding: 0 10px;
+    & > span {
+      @include make-dir-style-value(float, left, right);
+    }
+    .loading-spinner {
+      height: 22px;
+      width: 22px;
+      margin: 5px;
+      @include media-xs-devices {
+        height: 20px;
+        width: 20px;
+      }
+    }
+  }
+  .forgot-password-container{
+    margin: 10px 0px;
+    &.center-align-content {
+      height: calc(100% - 175px);
+      @include media-xs-devices {
+        height: initial;
+        .button-container .app-button {
+          margin: 0 5px;
+        }
+      }
+    }
+    .success-msg{
+      @include center-content-inside-div;
+      align-items: center;
+    }
+    .item-row {
+      display: flex;
+      padding: 5px 20px;
+      .forgot-password-option {
+        padding: 0;
+      }
+      .text {
+        display: flex;
+        align-items: center;
+      }
+      .app-button {
+        margin:0;
+      }
+    }
+    .button-container{
+     display: inline-flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    &.otp-validation-container {
+      .otp-error {
+        position: initial;
+      }
+      .otp-success{
+        color: $action-color;
+      }
+    }
+  }
+  .input-item.hide + .app-button {
+    margin-top: 60px;
+  }
+  .data-input-form {
+    display: block;
+    overflow: hidden;
+    text-align: center;
+    .input-item {
+      .input-label-item {
+        @include make-dir-style-value(text-align, left, right);
+      }
+    }
+    .signin-button-ctr{
+      @include make-dir-style-attribute(padding-right, padding-left, 0);
+      @include make-dir-style-attribute(padding-left, padding-right, 20px);
+      margin: 5px 0 10px;
+      width: 50%;
+      @include make-dir-style-value(float, left, right);
+      &.signin-loading {
+        width: 100%;
+        @include make-dir-style-attribute(padding-right, padding-left, 20px);
+      }
+      .app-button{
+        @include fontSemiboldNormal;
+        width: 100%;
+        margin-top: 0px;
+      }
+    }
+    .app-button {
+      float: none !important;
+      margin-bottom: 0;
+      margin-top: 10px;
+      width: 100%;
+    }
+    a.help {
+      display: inline-block;
+      @include fontSemiboldNormal;
+      color: #a6a6a6 !important;
+      width: 50%;
+      @include make-dir-style-value(text-align, left, right);
+      margin-top: 8px;
+      @include make-dir-style-attribute(padding-left, padding-right, 20px);
+    }
+  }
+}
+
+.partner-logo, .learntron-logo {
+  position: absolute;
+  margin: 0 0 10px;
+  bottom: 0;
+  height: 50px;
+  width: 150px;
+  background-position: 50% 50%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  @include media-xs-devices {
+    font-size: smaller;
+    margin: 5px !important ;
+    width: 120px;
+  }
+  @include portrait-with-keyboard {
+    display: none !important;
+  }
+  @include media-xs-devices-landscape {
+    display: none;
+  }
+  .caption-text {
+    position: absolute;
+    bottom: 100%;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.partner-logo {
+  @include make-dir-style-attribute(left, right, 0);
+  @include make-dir-style-attribute(margin-left, margin-right, 20px);
+}
+.learntron-logo {
+  @include make-dir-style-attribute(right, left, 0);
+  @include make-dir-style-attribute(margin-right, margin-left, 20px);
+}
+
+
+.language-selector {
+  position: absolute;
+  top: 15px;
+  right: 20px; // RTL is not required - language selector should be on top right of login page
+  padding: 17px 15px;
+  @include themeColor(background-color,$accent);
+  height: 30px;
+  color: $light-forecolor-1;
+  .language-selection-icon{
+    fill: $light-forecolor-1 !important;
+    height: 23px;
+  }
+  .Select-arrow-zone {
+    .Select-arrow {
+      border-color: $light-forecolor-1 transparent transparent;
+    }
+  }
+  .user-profile-dropdown-container {
+    min-width: 20px;
+    @include make-dir-style-attribute(right, left, 0);
+    top: 0;
+
+    .Select {
+      &.is-open{
+        &:before {
+            content: "";
+            position: fixed;
+            top: 0;
+            @include make-dir-style-attribute(left,right,0);
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(41,44,70,0.6);
+            z-index: 2;
+
+        }
+      }
+      &.is-focused {
+        .Select-control {
+          border: none;
+          box-shadow: none;
+        }
+      }
+    }
+
+    .Select-control {
+      height: 20px;
+    }
+
+    .Select-placeholder {
+      display: none;
+    }
+
+    .Select-input {
+      width: 0 !important;
+    }
+
+    .Select-arrow-zone {
+      display: block;
+    }
+    .Select-option {
+      &.is-focused {
+        background-color: transparent;
+      }
+    }
+    .Select-control {
+      background-color: transparent;
+      border: none !important;
+      .Select-multi-value-wrapper {
+        width: 100%;
+        height: 0;
+        display: flex;
+        align-items: center;
+      }
+    }
+    .Select-input {
+      display: none;
+      padding: 0px;
+    }
+    .Select-value {
+      @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      .app-icon {
+        width: 10px;
+        height: 12px;
+      }
+      .Select-value-label {
+        .user-context-item {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          .app-icon {
+            // fill: #fff;
+            @include themeColor(fill, $accentLight);
+          }
+          .item-text {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .Select-menu-outer {
+      width: 220px;
+      border: none;
+      top: 40px;
+      @include make-dir-style-value(right,1px, -60px);
+      border-radius: 5px !important;
+
+      @include fontSmall();
+      max-height: initial;
+      z-index: 102;
+      .Select-menu {
+        max-height: initial;
+      }
+      .Select-option {
+        @include themeColor(color, $accent);
+        border: none;
+        min-height: initial;
+        border-bottom: 1px solid $light-grey;
+        padding: 0;
+        cursor: initial;
+        pointer-events: none;
+
+        &:last-child {
+          border-bottom: none;
+          border-bottom-right-radius: 5px;
+          border-bottom-left-radius: 5px;
+        }
+
+        .app-icon {
+          width: 16px;
+          height: 16px;
+        }
+
+        .item-text {
+          padding: 0 10px;
+          color: $forecolor;
+          @include fontBoldSmall;
+        }
+
+        .user-context-item {
+          display: flex;
+          align-items: center;
+          min-height: 45px;
+          padding: 15px 25px;
+          width: 100%;
+          cursor: pointer;
+          pointer-events: all;
+          .app-icon{
+            fill: $forecolor !important;
+          }
+          &.separator {
+            min-height: 30px;
+            cursor: none;
+            padding: 0px 15px;
+            pointer-events: none;
+            background-color: #F4F5F6;
+            .item-text {
+              @include fontSmall;
+            }
+          }
+          &.context-name-display {
+            .app-icon {
+              width: 24px;
+              height: 24px;
+              @include make-dir-style-attribute(margin-left, margin-right, -4px);
+            }
+            .item-text {
+              @include make-dir-style-attribute(margin-left, margin-right, -4px);
+            }
+          }
+        }
+
+        @include hover-and-active("&") {
+          @include themeColor(background-color,$accentMildLight);
+          .app-icon {
+            fill: initial !important;
+          }
+        }
+      }
+    }
+  }
+}
+.password-agreement {
+    height: auto;
+    width: 400px;
+    background-color: white;
+    border-radius: 10px;
+    position: relative;
+    .password-header{
+        border-bottom:1px solid grey;
+        .close-button-icon {
+            position: absolute;
+            top:5px;
+            @include make-dir-style-attribute(right, left, 0);
+        }
+        .password-heading {
+            width: inherit;
+            padding:10px 0px;
+            @include themeColor(color, $accent);
+            @include fontBoldLarge;
+        }
+    }
+    .password-policy {
+        display:flex;
+        color: black;
+        padding: 5px 0px 5px 10px;
+        @include make-dir-style-value(text-align, left, right);
+        @include fontBoldMedium;
+        .policy-number{
+            padding:0px 5px;
+        }
+    }
+}
+
+// https://developers.google.com/recaptcha/docs/faq#id-like-to-hide-the-recaptcha-badge.-what-is-allowed
+.grecaptcha-badge {
+  visibility: hidden;
+}

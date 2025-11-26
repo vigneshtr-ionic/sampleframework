@@ -1,0 +1,699 @@
+.gradebook-fullscreen {
+  position: absolute;
+  top: 0;
+  z-index: 9;
+  height: 100% !important;
+  width: 100%;
+  .full-screen-header {
+    background-color: $light-forecolor-1;
+    width: 100%;
+  }
+  .body-below-full-screen-header {
+    width: 100%;
+    padding-top: 50px;
+    .widget-title {
+      display: none;
+    }
+  }
+}
+
+.grade-book-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  .new-grade-title {
+    @include fontHuge;
+    padding: 50px 0;
+
+  }
+  .grade-book-listing {
+    align-items: center;
+    height: calc(100% - 56px);
+    .widget-title {
+      @include fontBoldLarge;
+    }
+    .widget-grid-ctr {
+      width: 100%;
+      height: 100% !important;
+      .checkbox-item {
+        display: none;
+      }
+    }
+  }
+}
+
+.button-ctr {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.grade-book-create-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: calc(100%) !important;
+  /*margin: 20px;*/
+  border: solid 1px $light-grey;
+
+  .tab-step-buttons {
+    position: absolute;
+    top: 50%;
+    background-color: lightgrey;
+    height: 60px;
+    &.btn-disabled {
+      background-color: transparent;
+    }
+    &.previous-step {
+      @include make-dir-style-attribute(left, right, 0);
+      @include make-dir-style-value(border-radius, 0 50% 50% 0, 50% 0 0 50%);
+    }
+    &.next-step {
+      @include make-dir-style-attribute(right, left, 0);
+      @include make-dir-style-value(border-radius, 50% 0 0 50%, 0 50% 50% 0);
+    }
+  }
+  /*.tabs-container {
+    width: 100%;
+    height: 60px;
+    margin: 15px 0;
+    // background-color: red;
+    .tab-item {
+      @include fontMedium;
+      color: $very-dark-grey;
+      border: none;
+      .app-icon {
+        fill: $very-dark-grey;
+      }
+      .step {
+        @include fontBoldLarge;
+        padding: 5px 0;
+      }
+      .tab-item-text {
+        @include fontLarge;
+        color: $very-dark-grey;
+      }
+
+      &.active-tab {
+        @include themeColor(color, $accentDark, !important);
+        @include themeColor(border-top-color, $accentDark, !important);
+        border-bottom: solid !important;
+        border-width: 3px !important;
+        position: relative;
+        border-left-color: transparent;
+        border-right-color: transparent;
+        transition: border-color 0.3s, color 0.3s;
+        .app-icon {
+          @include themeColor(fill, $accentDark, !important);
+        }
+        &:first-child {
+          border-left-color: transparent;
+        }
+        &:last-child {
+          border-right-color: transparent;
+        }
+        &:after, &:before {
+          bottom: -26px;
+          left: 50%;
+          border: solid transparent;
+          content: " ";
+          height: 0;
+          width: 0;
+          position: absolute;
+          pointer-events: none;
+        }
+        &:before {
+          z-index: 1;
+          border-color: rgba(136, 183, 213, 0);
+          border-top-color: #fff;
+          border-width: 12px;
+          margin-left: -12px;
+          top: calc(10% - 2px) !important;
+          transition: border-width 0.3s, border-color 0.3s;
+        }
+
+        &:after {
+          border-color: rgba(194, 225, 245, 0);
+          // border-bottom-color: #c2e1f5;
+          @include themeColor(border-top-color, $accentDark);
+          border-width: 12px;
+          margin-left: -12px;
+          transition: border-width 0.3s, border-color 0.3s;
+        }
+      }
+      &.review-submissions-tab {
+        span.tab-item-text {
+          padding: 0 5px;
+        }
+
+      }
+    }
+
+  }*/
+  .new-grade-title {
+    @include fontHuge;
+    height: 56px;
+    width: 100%;
+    background-color: $light-grey;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .cancel-button {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 10px;
+    }
+    .app-button {
+      margin: 0 5px;
+    }
+  }
+  .grade-book-create-steps-container {
+    display: flex;
+    width: 100%;
+    flex-shrink: 0;
+    .step-item {
+      height: 100px;
+      flex: 1;
+      margin: 0 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      @include fontLarge;
+    }
+  }
+  .search-widget {
+    width: 100%;
+    height: calc(100% - 50px - 56px); // 90px - tabs; 56px - heading
+    .step-content-view {
+      height: calc(100% - 56px); // 56px - button ctr
+    }
+    .publish-title {
+      .title {
+        @include make-dir-style-value(float, left, right);
+        @include fontBoldLarge;
+        line-height: 36px;
+      }
+      .dropdown {
+        width: initial;
+        .Select-control {
+          border-bottom-color: initial !important;
+          color: initial !important;
+          .Select-multi-value-wrapper {
+            .Select-value {
+              color: initial !important;
+            }
+          }
+        }
+        .Select-menu-outer {
+          border-color: initial !important;
+          .Select-option {
+            color: initial !important;
+            @include hover-and-active('&') {
+              background-color: $dark-grey !important;
+            }
+          }
+        }
+        .Select-value {
+          color: initial !important;
+          .user-context-item {
+            .item-text {
+              @include fontBoldLarge;
+              text-transform: inherit;
+            }
+          }
+        }
+      }
+    }
+
+    &.fill-score-view {
+      .step-content-view {
+        margin: 0 50px;
+        width: calc(100% - 100px);
+        justify-content: flex-start;
+        // .batch-dropdown {
+        //   display: flex;
+        //   justify-content: center;
+        //   margin: 0 0 10px;
+        //   align-items: flex-end;
+        //
+        //   .batch-container {
+        //     min-width: 400px;
+        //   }
+        //   .app-button {
+        //     margin: 0 10px;
+        //     border-radius: 0;
+        //   }
+        // }
+        .score-table-container {
+          overflow-x: auto;
+          height: calc(100% - 56px - 56px);
+          .score-table {
+            .score-header-row, .score-row {
+              display: flex;
+              .score-cell {
+                flex-shrink: 0;
+                padding: 10px 5px;
+                background-color: #fafafa;
+                input {
+                  padding: 0 5px;
+                }
+                .title {
+                  @include fontBoldNormal;
+                  @include overflow-ellipsis;
+                }
+                .sub-title {
+                  @include overflow-ellipsis;
+                }
+                .score-percent {
+                  width: 100%;
+                }
+                .score-add-container {
+                  text-align: center;
+                }
+                &.subcomponent-header {
+                  display: initial;
+                }
+                &.student-score-cell {
+                  cursor: pointer;
+                  &:hover {
+                    .gradebook-student-drilldown {
+                      display: block;
+                      top: 10px;
+                    }
+                  }
+                  .gradebook-student-drilldown {
+                    position: absolute;
+                    @include make-dir-style-attribute(left, right, 100px);
+                    top: 0px;
+                    z-index: 3;
+                    border: 1px solid;
+                    background-color: #fff;
+                    padding: 5px;
+                    border-radius: 5px;
+                    height: 150px;
+                    display: none;
+                    width: 250px;
+                    @include fontSmall;
+                    &.search-widget {
+                      .widget-grid-ctr {
+                        height: 100% !important;
+                      }
+                    }
+                    .widget-grid-ctr {
+                      height: 100%;
+                      width: 100%;
+                      margin: 0;
+                      padding: 0;
+                      .widget-grid {
+                        height: 100%;
+                        width: 100%;
+                        .component-title {
+                          @include fontSmall;
+                        }
+                        .score-text {
+                          width: 50%;
+                        }
+                      }
+                    }
+                  }
+                }
+                .score-with-color {
+                  color: white;
+                  min-width: 50px;
+                  text-align: center;
+                  &.themeNeutral2 {
+                    background-color: $themeNeutral-2;
+                  }
+                  &.themeNeutral3 {
+                    background-color: $themeNeutral-3;
+                  }
+                  &.themeNeutral4 {
+                    background-color: $themeNeutral-4;
+                  }
+                }
+              }
+            }
+            .score-row {
+              &:last-child, &:nth-last-child(2) {
+                .score-cell {
+                  &.student-score-cell {
+                    .gradebook-student-drilldown {
+                      top: initial;
+                    }
+                  }
+                }
+              }
+            }
+            .score-row {
+              &:nth-child(2) {
+                .score-cell {
+                  &.student-score-cell {
+                    .gradebook-student-drilldown {
+                      top: 10px;
+                    }
+                  }
+                }
+              }
+            }
+            .score-header-row {
+              .score-cell {
+                background-color: $normal-grey;
+                border-bottom: solid 1px;
+                padding: 15px 5px;
+                .subcomponent-container {
+                  width: calc(100% - 36px);
+                  @include make-dir-style-value(float, left, right);
+                }
+              }
+            }
+            .score-row {
+              &:nth-child(odd) {
+                .score-cell {
+                  background-color: $light-grey;
+                }
+              }
+              .score-cell:last-child {
+                .score-add-container {
+                  // background-color: red;
+                  display: none;
+                }
+              }
+
+              &:nth-last-child(-n+3) {
+                .score-cell {
+                  .gradebook-student-drilldown {
+                    top: initial;
+                    bottom: 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+        .widget-grid-ctr {
+          .header-row {
+            line-height: 26px;
+            height: 55px;
+          }
+          .widget-grid {
+            height: calc(100% - 55px);
+          }
+        }
+      }
+      .student-score-drilldown {
+        color: initial;
+        background-color: white;
+      }
+      &.view-gradebook {
+        .step-content-view {
+          margin: 0 20px;
+          width: calc(100% - 40px);
+        }
+        .input-item {
+          margin: 10px 200px;
+          width: calc(100% - 400px);
+        }
+        .score-table-container {
+          height: calc(100% - 56px);
+        }
+      }
+    }
+    &.batch-selection {
+      .batch-selection-container {
+        height: calc(100% - 56px);
+        justify-content: center;
+        padding-bottom: 150px; //dropdown height
+        .expanding-textarea {
+          min-width: 250px;
+        }
+      }
+    }
+    .gradebook-publish-view {
+      padding: 0 10px;
+      height: calc(100% - 56px);
+      .batch-scores-summary-chart-ctr {
+        height: calc(100% - 45px - 10px);
+        overflow: auto;
+        width: calc(100% - 200px);
+        margin: 0 100px;
+        .batch-summary-chart {
+          // min-height: 1024px
+          .highcharts-container {
+            .batch-row {
+              .batch-name {
+                @include fontBoldNormal;
+              }
+            }
+          }
+        }
+      }
+      .button-ctr {
+        height: 45px;
+      }
+      .module-buttons-container {
+        .deletion-button {
+          color: $light-forecolor-1 !important;
+        }
+      }
+    }
+  }
+  .select-activity-container {
+    // height: calc(100% - 70px - 56px);
+    align-items: center;
+    justify-content: flex-start;
+    .lesson-planning, .empty-data-view-ctr {
+      height: calc(100% - 76px);
+      width: 450px;
+      .lesson-listing {
+        width: 100%;
+        .collapsable-collar {
+          display: none;
+        }
+        .compact-topic-container {
+          .topic-element.selected-for-importing {
+            @include themeColor(background-color, $accent);
+            color: white;
+            .topic-element-home-icon {
+              fill: white !important;
+            }
+            .topic-text {
+              .topic-item-indicator {
+                .topic-element-activity-type {
+                  fill: white !important;
+                }
+                .topic-title {
+                  color: white !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    .lesson-dropdown {
+      width: 450px;
+    }
+    .button-ctr {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 0;
+    }
+  }
+  .step-content-view {
+    height: calc(100% - 90px - 56px);
+    width: 100%;
+
+    .dropdown {
+      .Select-control {
+        border-bottom-color: initial !important;
+        color: initial !important;
+        .Select-multi-value-wrapper {
+          .Select-value {
+            color: initial !important;
+          }
+        }
+      }
+      .Select-menu-outer {
+        border-color: initial !important;
+        .Select-option {
+          color: initial !important;
+          @include hover-and-active('&') {
+            background-color: $dark-grey !important;
+          }
+        }
+      }
+      .Select-value {
+        color: initial !important;
+      }
+    }
+    .data-input-form {
+      height: calc(100% - 56px);
+    }
+    .expanding-textarea {
+      width: 100%;
+    }
+    .input-item.side-by-side {
+      display: flex;
+      align-items: center;
+      .input-label-item {
+        @include make-dir-style-value(text-align, right, left);
+      }
+    }
+
+    .save-gradebook {
+      width: 150px;
+    }
+    .widget-grid-ctr {
+      margin: 0 250px;
+      height: calc(100% - 66px);
+      overflow-x: auto;
+      .header-row {
+        display: flex;
+        * {
+          // text-align: center;
+          flex-shrink: 0;
+        }
+      }
+      .widget-grid {
+        .data-row {
+          display: flex;
+          * {
+            flex-shrink: 0;
+            // text-align: center;
+          }
+          input {
+            width: 100px;
+          }
+        }
+      }
+    }
+    .component-table {
+      height: calc(100% - 56px);
+      justify-content: flex-start;
+      .component-header-row {
+        padding: 10px 0;
+        border-bottom: 1px solid;
+        @include fontBoldMedium;
+        flex-shrink: 0;
+      }
+      .component-row {
+        padding: 5px 0;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        background-color: $very-light-grey;
+        &:nth-child(odd) {
+          background-color: $normal-grey;
+        }
+
+        .component-cell {
+          .component-title {
+            @include fontBoldMedium;
+            .expanding-textarea {
+              width: 100%;
+            }
+          }
+          .component-sub-title {
+            @include fontSmall;
+          }
+        }
+        @include hover-and-active("&.clickable-row") {
+          background-color: $dark-grey;
+          cursor: pointer;
+        }
+      }
+    }
+
+    &.component-definition {
+      .data-input-form {
+        justify-content: flex-start;
+      }
+      .dropdown-input.activity-dropdown {
+        .user-context-item {
+          display: flex;
+          align-items: center;
+          .app-icon {
+            fill: #62717A;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+          }
+        }
+      }
+    }
+  }
+  .button-container {
+    padding: 5px 0;
+  }
+  .empty-gradebook-components {
+    height: calc(100% - 56px - 100px);
+    .app-button {
+      &.add-button {
+        color: $light-forecolor-1 !important;
+      }
+    }
+  }
+}
+
+.gradebook-student-drilldown {
+  .batch-scores-summary-chart-ctr {
+    height: calc(100% - 55px) !important;
+    display: block !important;
+    .form-heading {
+      @include fontBoldLarge;
+      padding: 20px 0;
+      &.component-drilldown-heading {
+        border-bottom: solid 1px $light-grey;
+      }
+    }
+    .widget-grid {
+      .header-row {
+        // text-align: center;
+      }
+      .data-row {
+        display: flex;
+        align-items: center;
+        line-height: initial;
+      }
+      .row-item {
+        .score-percent {
+          width: 100%;
+        }
+        .component-title {
+          @include fontBoldLarge;
+        }
+        .grading-info {
+          display: flex;
+          align-items: center;
+          &.gradebook-pending-info {
+            align-items: flex-start;
+          }
+          .info-icon {
+            fill: $themeNeutral-10;
+          }
+          .info-message {
+            @include fontSmall;
+            color: $dark-grey;
+            display: block;
+          }
+        }
+        &.score-text {
+          text-align: initial;
+        }
+      }
+
+    }
+    .certificate-preview {
+      height: calc(100% - 10px);
+      width: 100%;
+      border: none;
+    }
+
+  }
+}
+
+.gradebook-display {
+  background-color: $light-forecolor-1 !important;
+  z-index: 4;
+  @include make-dir-style-value(text-align, left, right);
+  color: initial;
+}

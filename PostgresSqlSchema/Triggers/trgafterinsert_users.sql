@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterinsert_users AFTER INSERT ON public.users REFERENCING NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION trgafterinsert_users();

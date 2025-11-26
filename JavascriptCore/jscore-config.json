@@ -1,0 +1,27 @@
+﻿{
+  "core-js-modules": {
+    "core-utils": [
+      "Scripts/global/Utils.js",
+      "Scripts/global/ModularApiUrlComparer.js",
+      "Scripts/global/Support.js",
+      "Scripts/global/CoreConnector.js",
+      "Scripts/global/DataTypeOverrides.js",
+      "Scripts/global/base/Point.js",
+      "Scripts/global/base/Size.js",
+      "Scripts/global/event/Observable.js",
+      "Scripts/global/event/ApplicationEvents.js",
+      "Scripts/global/util/AjaxCaller.js",
+      "Scripts/global/util/AjaxFileUploader.js",
+      "Scripts/global/util/BrowserDetect.js",
+      "Scripts/global/util/MathTransforms.js",
+      "Scripts/global/util/Serializer.js",
+      "Scripts/global/util/PeriodicActionTimer.js"
+    ],
+    "quiz": [
+      "Scripts/activity/quiz/Quiz.js",
+      "Scripts/activity/quiz/question/QuizQuestionContentItem.js",
+      "Scripts/activity/quiz/question/AbstractQuizQuestion.js",
+      "Scripts/activity/quiz/question/MultipleChoiceQuestion.js"
+    ]
+  }
+}

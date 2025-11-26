@@ -1,0 +1,5373 @@
+.journey-view, .selfpaced-module-view, .trainer-search-view, .email-settings-view {
+  .hierarchy-back-button {
+    .app-icon {
+      @include themeColor(fill, $accent);
+    }
+  }
+  .new-search-bar-position{
+    @include make-dir-style-attribute(margin-left, margin-right, auto) ;
+    .search-icon-ctr{
+      display: none;
+    }
+  }
+
+    .journey-text.remaining-text-footer {
+      width: 100%;
+    }
+
+  .uppercase {
+    text-transform: uppercase;
+  }
+
+  .journey-audience-draft {
+    height: calc(100% - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #F5F5F5;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+
+    .draft-msg {
+      width: 400px;
+      @include fontBoldLarge;
+    }
+  }
+
+  .tabs-container.top-tabbar {
+    width: 100%;
+    height: 50px;
+    margin: 15px 0;
+    // background-color: red;
+    .tab-item {
+      // @include fontMedium;
+      color: $very-dark-grey;
+      border: none;
+
+      .app-icon {
+        fill: $very-dark-grey;
+      }
+
+      .step {
+        @include fontBoldMedium;
+        padding: 5px 0;
+      }
+
+      .tab-item-text {
+        @include fontMedium;
+        color: $very-dark-grey;
+      }
+
+      &.active-tab {
+        @include themeColor(color, $accentDark, !important);
+        @include themeColor(border-top-color, $accentDark, !important);
+        position: relative;
+        border-left-color: transparent;
+        border-right-color: transparent;
+        transition: border-color 0.3s, color 0.3s;
+
+        .tab-item-text {
+          :after {
+            @include themeColor(background, $accent);
+          }
+        }
+
+        .app-icon {
+          @include themeColor(fill, $accentDark, !important);
+        }
+      }
+
+      &.review-submissions-tab {
+        span.tab-item-text {
+          padding: 0 5px;
+        }
+
+      }
+    }
+  }
+
+  .tabs-container.right-pane {
+    width: 100%;
+    height: 50px;
+    margin: 15px 0;
+
+    .tab-item {
+      @include fontMedium;
+      color: $very-dark-grey;
+      border: none;
+
+      .app-icon {
+        fill: $very-dark-grey;
+      }
+
+      .step {
+        @include fontBoldLarge;
+        padding: 5px 0;
+      }
+
+      &.active-tab {
+        @include themeColor(color, $accentDark, !important);
+        @include themeColor(border-top-color, $accentDark, !important);
+        border-bottom: solid !important;
+        border-width: 3px !important;
+        position: relative;
+      }
+    }
+  }
+
+  .config-setting {
+    &.journey-step {
+      height: calc(100% - 130px);
+    }
+  }
+
+  .journey-step, .import-activities-container, .trainer-search-container {
+    height: calc(100% - 90px);
+
+    &.manager-view {
+      height: 100%;
+
+      .explore-preview-container {
+        .recommended-module-container, .learning-partner-container {
+          .modules-container.recommendations {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .tooltip-ctr {
+      height: 30px;
+      width: 30px;
+      display: flex;
+      cursor: pointer;
+      @include hover-and-active('&') {
+        .tooltip-text {
+          display: block;
+        }
+      }
+
+      .tooltip-text {
+        position: absolute;
+        @include make-dir-style-attribute(left, right, 180px);
+        top: 0px;
+        display: none;
+        z-index: 3;
+        border: 1px solid;
+        @include themeColor(border-color, $accent);
+        background-color: #fff;
+        padding: 5px;
+        border-radius: 5px;
+      }
+    }
+
+    // .title{
+    //     @include fontBoldLarge;
+    //     height: 50px;
+    //     margin-top: 100px;
+    //     text-align: center;
+    // }
+    .journey-form {
+      height: calc(100% - 56px);
+      padding-bottom: 50px;
+      display: block !important;
+      overflow: unset;
+      min-width: 850px;
+      width: 65%;
+      margin: auto;
+
+      .readonly {
+        .tooltip-ctr, .required-field {
+          display: none;
+        }
+
+        .expanding-textarea, input {
+          border-radius: 5px;
+          background-color: rgba(0, 0, 0, 0.05);
+        }
+      }
+
+      .input-item {
+        &.readonly {
+          .expanding-textarea, input {
+            border: none;
+          }
+
+        }
+
+        .input-label-item {
+          @include fontBoldNormal;
+          @include make-dir-style-value(float, left, right);
+
+        }
+
+        .journey-duration {
+          @include make-dir-style-attribute(padding-left, padding-right, 0);
+
+          .invalid-message {
+            position: absolute;
+            bottom: -27px;
+          }
+        }
+
+        &.side-by-side {
+          .input-label-item {
+            // @include make-dir-style-value(text-align, right, left);
+            padding-top: 5px;
+          }
+        }
+
+        .expanding-textarea, input {
+          border: solid 1px #e2e8e9;
+          padding: 5px;
+        }
+
+        .anticipated-month {
+          @include make-dir-style-value(float, left, right);
+          width: 100%;
+          height: 35px;
+          padding: 5px;
+          @include fontNormal;
+        }
+      }
+
+      .journey-column {
+        display: inline-flex;
+        width: calc(100% - 16px);
+      }
+
+      .journey-points-card {
+        background: #FFFFFF;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+        border-radius: 4px;
+        position: relative;
+        padding: 15px;
+
+        .journey-points-label {
+          @include fontBoldNormal;
+          display: flex;
+          align-items: center;
+
+          .tooltip-content-wrapper {
+            height: 30px;
+          }
+        }
+
+        .journey-points-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 5px 0;
+
+          .journey-points-label {
+            @include fontNormal;
+            width: 200px;
+            @include make-dir-style-value(text-align, left, right);
+          }
+
+          .journey-points-input {
+            width: 80px;
+            height: 40px;
+            border: 1px solid $light-grey;
+            border-radius: 5px;
+            text-align: center;
+            margin: 0 5px;
+          }
+        }
+      }
+
+      .journey-goal {
+        height: 150px;
+
+        .input-label-item {
+          display: flex;
+          align-items: center;
+          height: 30px;
+          margin-bottom: 0px;
+        }
+
+        &.duration-container {
+          height: auto;
+          display: flex;
+          align-items: center;
+        }
+
+        .survey-settings-container {
+          @include fontBoldNormal;
+          display: flex;
+
+          .app-button {
+            @include fontBoldNormal;
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+          }
+        }
+
+        .journey-certificates {
+          margin: 0 !important;
+        }
+
+        .journey-description {
+          height: calc(100% - 20px);
+        }
+
+        &.readonly {
+          height: initial;
+        }
+
+        &.survey-certificate-container {
+          padding: 20px;
+          align-items: initial;
+        }
+
+      }
+
+      input, textarea {
+        padding: 5px;
+      }
+
+      .assignment-settings {
+        padding: 15px;
+        width: 100%;
+        @include make-dir-style-value(float, left, right);
+
+        .assignment-heading {
+          @include fontBoldMedium;
+          margin: 5px 0;
+        }
+
+        .setting-container {
+          width: 100%;
+          @include make-dir-style-value(float, left, right);
+
+          .setting-row {
+            width: 100%;
+            @include make-dir-style-value(float, left, right);
+            padding: 10px 0;
+            margin: 10px 0;
+            background-color: lighten($very-light-grey, 2%);
+
+            .invite-preference-description {
+              margin: 0 10px;
+            }
+          }
+        }
+
+        .batch-selection-radio {
+          width: 25px;
+          height: 25px;
+          border-radius: 50%;
+          border: 2px solid;
+          margin: 5px 2px;
+          padding: 2px;
+          @include themeColor(border-color, $accent);
+
+          &.disabled {
+            padding: 0;
+            @include themeColor(border-color, $accentMildLight);
+
+            .batch-selection-inner {
+              background-color: #000000;
+              opacity: 0.2;
+              width: 21px;
+              height: 21px;
+            }
+          }
+
+          .batch-selection-inner {
+            width: 16px;
+            height: 17px;
+            border-radius: 50%;
+            @include make-dir-style-value(float, left, right);
+
+            &.checked-state {
+              @include themeColor(background-color, $accent);
+            }
+          }
+        }
+
+        .drip-option {
+          margin-top: 10px;
+        }
+
+        .batch-option {
+          display: flex;
+          cursor: pointer;
+
+          .heading-with-tooltip {
+            display: flex;
+            align-items: center;
+
+            .tooltip-content-wrapper {
+              height: 30px;
+
+              .tooltip-bubble {
+                width: 300px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+
+                &.tooltip-position-right {
+                  &:after {
+                    background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+                  }
+                }
+
+                .tooltip-message {
+                  color: $light-forecolor-1;
+                  @include fontNormal;
+                }
+              }
+
+              .info-icon {
+                fill: #000000
+              }
+            }
+          }
+
+          .option-heading {
+            @include fontBoldNormal;
+          }
+        }
+      }
+
+      .selfenrollment-settings {
+        padding: 15px;
+        width: 100%;
+        @include make-dir-style-value(float, left, right);
+
+        .show-loading-placeholder {
+          height: 100px;
+        }
+
+        .selfenrollment-heading, .journey-target-heading {
+          @include fontBoldMedium;
+          margin: 5px 0;
+        }
+
+        .settings-rows {
+          .enrolment-setting {
+            width: 100%;
+            @include make-dir-style-value(float, left, right);
+            padding: 10px 0;
+            margin: 10px 0;
+            background-color: lighten($very-light-grey, 2%);
+            display: flex;
+            flex-direction: column;
+            align-items: inherit;
+            padding: 5px 15px;
+
+            .radio-element {
+              margin: 5px 0;
+
+              &.active {
+                .radio-btn {
+                  @include themeColor(border-color, $accent);
+                }
+              }
+
+              .radio-btn {
+                width: 15px;
+                height: 15px;
+                border: 1px solid;
+                border-color: #9da6ab;
+
+                .radio-highlight {
+                  width: 9px;
+                  height: 9px;
+                }
+              }
+            }
+          }
+        }
+
+        &.udf-fields {
+          .settings-rows {
+            display: flex;
+            flex-direction: column;
+            padding: 0 20px;
+            background-color: lighten($very-light-grey, 2%);
+            margin: 10px 0;
+
+            .udf-filters-ctr {
+              padding: 15px 0;
+
+              .setting-row {
+                display: flex;
+                align-items: center;
+                color: #3c3c3c;
+                margin: 5px 0;
+
+                .udf-field-selector {
+                  width: 300px;
+                  @include make-dir-style-attribute(margin-right, margin-left, 20px);
+
+                  .Select-control {
+                    height: 44px;
+
+                    .Select-value {
+                      display: flex;
+                      align-items: center;
+                    }
+                  }
+                }
+
+                .type-selector {
+                  width: 320px;
+                  @include make-dir-style-attribute(margin-right, margin-left, 20px);
+
+                  .Select-control {
+                    height: 44px;
+
+                    .Select-placeholder {
+                      display: flex;
+                      align-items: center;
+                    }
+
+                    .Select-multi-value-wrapper {
+                      width: 100%;
+                      min-height: 44px;
+                      // .Select-value-label {
+                      //   @include fontSemiboldNormal;
+                      //   color: $content-font-color;
+                      // }
+                      .Select-value {
+                        background-color: transparent;
+                        border: none;
+
+                        .Select-value-icon {
+                          @include themeColor(background-color, $accent);
+                          color: $light-forecolor-1;
+                          @include fontSmall;
+                          width: 16px !important;
+                          height: 16px !important;
+                        }
+
+                        .Select-value-label {
+                          @include fontSemiboldNormal;
+                          color: $content-font-color;
+                        }
+                      }
+                    }
+                  }
+                }
+
+                .button-container {
+                  margin: 0;
+
+                  .app-button {
+                    margin: 0;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .journey-certificates {
+        .checkbox-row {
+          .checkbox-btn {
+            margin: 0;
+          }
+
+          .setting-text {
+            padding: 0 10px;
+          }
+        }
+      }
+    }
+
+    .journey-element-collection {
+      // height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      overflow-x: auto;
+      position: relative;
+
+      .element-thumbnail {
+        width: 100%;
+        // height: 160px;
+        padding: 5px 5px 0;
+        position: relative;
+        flex-shrink: 0;
+        border: solid 1px $dark-grey;
+        @include fontSmall;
+        display: flex;
+        flex-direction: column;
+        min-height: 100px;
+        margin-bottom: 10px;
+
+        .module-type-name, .module-scehduled-date {
+          // @include fontBoldSmall;
+          // text-align: center;
+          @include themeColor(color, $accentLight);
+          // @include themeColor(border-color, $accent2Light);
+          // border: 1px solid;
+          @include fontSemiboldSmall;
+          @include make-dir-style-value(text-align, left, right);
+          // border-radius: 10px;
+          padding: 0 10px;
+          margin-bottom: 5px;
+          // align-self: center;
+        }
+
+        .skill-name {
+          // flex:1;
+          // border: solid 1px $dark-grey;
+          // border-radius: 25px;
+          @include fontSemiboldNormal;
+          @include overflow-ellipsis;
+          // color: $dark-grey;
+          @include themeColor(color, $accent);
+          @include make-dir-style-value(text-align, left, right);
+          // margin-bottom: 10px;
+          padding: 5px 10px;
+
+          .skill-icon {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            @include make-dir-style-attribute(margin-right, margin-left, 5px);
+
+          }
+        }
+
+        .module-name-container {
+          flex: 1;
+          text-align: center;
+          // @include overflow-ellipsis;
+          @include fontBoldNormal;
+          @include themeColor(color, $accent);
+
+          .module-name {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            line-height: 16px; /* fallback */
+            max-height: calc(32px + 20px);
+            @include make-dir-style-value(text-align, left, right);
+            overflow: hidden;
+            top: - 5px;
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            background-color: $light-forecolor-1 !important;
+            @include themeColor(color, $accent);
+            @include themeColor(border-color, $accent);
+            border-bottom: 1px solid;
+          }
+
+        }
+
+        .month-preview {
+          @include themeColor(background-color, $accent);
+          margin: 0 !important;
+          @include fontBoldNormal;
+          color: white;
+          padding: 10px;
+          text-align: center;
+          position: relative;
+          width: calc(100% + 10px);
+          border-bottom-left-radius: 5px;
+          border-bottom-right-radius: 5px;
+          @include make-dir-style-attribute(left, right, -5px);
+        }
+
+        .remove-element {
+          // @include make-dir-style-attribute(right, left, 0);
+          border-radius: 0;
+          @include themeColor(background-color, $accent);
+          color: white;
+          border: none;
+          padding: 0;
+        }
+
+        .module-type-icon {
+          width: 50px;
+          height: 50px;
+          position: absolute;
+          top: 0;
+          @include make-dir-style-attribute(left, right, 0);
+
+        }
+
+        &.already-selected {
+          background-color: $very-light-grey;
+
+        }
+
+        &.remove-icon-present {
+          .module-name {
+            @include make-dir-style-value(text-align, left, right);
+            // @include make-dir-style-attribute(margin-right, margin-left, 30px);
+            // width: calc(100% - 30px);
+          }
+        }
+
+        &.empty-month {
+          border: solid 1px $dark-grey;
+          height: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          background-color: $light-grey;
+          height: initial;
+          min-height: initial;
+          padding: 10px;
+          border-radius: 10px;
+
+          &.solid-border {
+            border: solid 2px $dark-grey;
+          }
+
+          .empty-label {
+            @include fontNormal;
+            color: $dark-grey;
+          }
+        }
+      }
+
+    }
+
+    .search-header {
+      padding: 10px 75px 0;
+      @include fontBoldNormal;
+      height: 40px;
+    }
+
+    .explore-preview-container {
+      height: calc(100% - 56px);
+      display: flex;
+      clear: both;
+
+      .pre-requisites-new-search-view{
+        margin: 15px auto 0 auto;
+        width: calc(100% - 70px);
+        .new-search-view{
+          margin-bottom: 25px;
+        }
+        .new-search-module-search-results-container {
+          height: calc(100% - 110px);
+        }
+      }
+
+      /* &.below-search-header {
+         height: calc(100% - 56px - 40px);
+
+       }*/
+
+      &.new-search-widget-wrapper{
+        display: block;
+        height: 85%;
+        .email-type-new-search-view{
+          height: calc(100% - 105px);
+          .skill-search-container{
+            margin: 30px 0px 20px;
+          }
+        }
+      }
+
+      .recommended-module-container, .learning-partner-container {
+        height: 100%;
+        transition: width 0.25s;
+
+        .banner-container {
+          background-image: none;
+
+          .form-container {
+            padding: 0;
+            background-color: white;
+
+            .heading-text {
+              display: none;
+            }
+
+            .search-form {
+              padding: 0 60px;
+
+              .search-container {
+                .search-button {
+                  @include themeColor(color, $accent)
+                }
+              }
+            }
+          }
+        }
+
+        .modules-container {
+          margin: 20px 45px;
+        }
+
+        .module-category {
+          .module-item-container {
+
+            .add-journey {
+              position: absolute;
+              height: 20px;
+              width: 20px;
+              top: 5px;
+              border-radius: 50%;
+              @include make-dir-style-attribute(right, left, 5px);
+
+              &.selected {
+                background-color: $action-color;
+                fill: white;
+                padding: 4px;
+              }
+
+              &.blank-selection {
+                background-color: rgba(255, 255, 255, 0.7);
+                border: solid 1px $action-color;
+              }
+
+              // @include themeColor(background-color, $accent);
+              // margin:0 !important;
+              // @include fontBoldNormal;
+              // color:white;
+              // padding: 10px;
+              // text-align: center;
+              // position: relative;
+              // width: calc(100% + 20px);
+              // border-bottom-left-radius: 5px;
+              // border-bottom-right-radius: 5px;
+              // @include make-dir-style-attribute(left, right, -10px);
+              //
+              // &.is-selected{
+              //     @include themeColor(background-color, $accent2);
+              //
+              // }
+            }
+          }
+        }
+
+        // .module-detail-overlay{
+        //     .enroll-button{
+        //         display: none;
+        //     }
+        // }
+      }
+
+      .journey-overview {
+        height: calc(100% - 40px);
+        background-color: white !important;
+        transition: all 0.5s ease;
+        transform: scale(1);
+        @include make-dir-style-attribute(padding-left, padding-right, 0);
+
+        &.scaled-down {
+          width: 0;
+          transform: scale(0, 1);
+          padding: 0;
+        }
+
+        .bottom-overview-title {
+          color: black;
+          @include fontBoldMedium;
+        }
+
+        .journey-element-collection {
+          height: calc(100% - 40px);
+          overflow-y: auto;
+          flex-direction: column;
+          overflow-x: hidden;
+        }
+
+        .button-container {
+          .app-button {
+            margin-top: 5px;
+          }
+        }
+      }
+
+      .month-sequence {
+        height: 100%;
+        transition: width 0.5s ease;
+
+        // width: calc(100% - 200px);
+        @include make-dir-style-value(float, right, left);
+
+        .month-sequence-collection {
+          height: 100%;
+          overflow-x: auto;
+          // margin: 0 0 50px 50px;
+          display: flex;
+          flex-wrap: wrap;
+
+          .month-container {
+            .title {
+              @include fontBoldLarge;
+            }
+
+            text-align: center;
+            flex-shrink: 0;
+            border-radius: 5px;
+            margin: 0px 0 20px;
+
+            .month-title {
+              text-align: center;
+              margin: 0 0 10px;
+
+              .month-label {
+                @include fontBoldNormal;
+              }
+            }
+
+            .journey-element-collection {
+              .element-thumbnail {
+                cursor: pointer;
+
+                .module-name {
+                  border-top-left-radius: 0;
+                  border-top-right-radius: 0;
+                  // width: calc(100% - 50px - 36px);
+                  // @include make-dir-style-attribute(margin-left, margin-right, 50px);
+
+                }
+              }
+            }
+
+            .remove-module-confirmation {
+              position: fixed;
+
+              .heading-text {
+                @include fontLarge;
+                padding: 10px;
+              }
+            }
+
+            .multi-batch-overlay {
+              position: fixed;
+
+              .module-batches-container {
+                background-color: white;
+                color: black;
+                margin: 0 250px;
+                padding: 10px 25px;
+                position: relative;
+
+                .heading-text {
+                  @include fontLarge;
+                }
+
+                .module-heading-container {
+                  display: flex;
+                  align-items: center;
+
+                  .module-type-icon {
+                    width: 70px;
+                    height: 70px;
+                  }
+
+                  .module-name {
+                    @include fontHuge;
+                  }
+                }
+              }
+
+              .close-popup {
+                position: absolute;
+                top: 0;
+                @include make-dir-style-attribute(right, left, 0);
+              }
+
+              .batch-row {
+                display: flex;
+                align-items: center;
+                @include fontLarge;
+              }
+            }
+          }
+        }
+      }
+
+    }
+
+    .journey-overview {
+      // height: 150px;
+      &.sequence-journey {
+        .element-thumbnail {
+          margin: 10px;
+          // width: 150px;
+          width: 100%;
+          max-width: calc(100% - 30px);
+          // height: 196px;
+          border-radius: 5px;
+        }
+      }
+
+      @include themeColor(background-color, $accent);
+
+      .bottom-overview-title {
+        text-align: center;
+        color: white;
+        @include fontBoldLarge;
+        // height: 50px;
+      }
+
+    }
+
+    .search-sub-header {
+      margin: 20px 45px;
+      @include fontNormal;
+      height: 40px;
+      align-items: center;
+
+      .skill-names {
+        @include fontBoldNormal;
+      }
+    }
+
+    .module-listing-ctr {
+      width: 100%;
+      padding: 0 26px;
+      margin-top: 5px;
+
+      .module-filter-ctr {
+        display: flex;
+        align-items: center;
+
+        .auto-suggest-select-ctr {
+          @include make-dir-style-attribute(margin-right, margin-left, 15px);
+
+          input {
+            height: 36px;
+          }
+        }
+
+        .module-text-input {
+          min-width: 280px;
+          border-radius: 5px;
+          height: 36px;
+          border: 1px solid #ccc;
+          @include make-dir-style-attribute(padding-left, padding-right, 5px);
+          @include make-dir-style-attribute(padding-right, padding-left, 30px);
+        }
+
+        .app-button {
+          @include make-dir-style-attribute(margin-left, margin-right, 15px);
+        }
+
+        .clear-search-btn {
+          @include make-dir-style-attribute(margin-left, margin-right, -30px);
+          height: 30px;
+          cursor: pointer;
+        }
+
+        .spinner-container {
+          @include make-dir-style-attribute(margin-left, margin-right, 15px);
+        }
+      }
+
+      .activity-selection-info {
+        margin-top: 15px;
+        @include fontMedium;
+      }
+
+      .modules-listing {
+        height: 100%;
+
+        .search-results {
+          margin: initial;
+          margin-top: 15px;
+
+          .search-filter-facets-container {
+            padding: initial;
+            height: calc(100% - 10px) !important;
+          }
+
+          .module-search-results-container, .nlp-search-modules-ctr {
+            padding: initial;
+            height: 100% !important;
+            width: 83.33333333% !important;
+          }
+
+          .search-filter-facets-container {
+            width: 16.66666667% !important;
+          }
+        }
+
+        &.empty-ctr {
+          @include fontLarge;
+          padding: 10px 0px;
+          margin-top: 15px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      .selected-item {
+        padding: 1px;
+        border: 2px solid;
+        @include themeColor(border-color, $accent);
+
+      }
+
+      .center-loading-message {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+        @include fontLarge;
+      }
+    }
+  }
+
+  .import-activities-container {
+    width: calc(100% - 100px);
+    height: calc(100% - 100px);
+    background: $light-forecolor-1;
+    padding: 20px;
+    color: $textcolor;
+    @include make-dir-style-value(text-align, left, right);
+    position: relative;
+
+    .module-listing-ctr {
+      width: 100%;
+    }
+
+    .close-btn {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 10px);
+      top: 10px;
+      height: 28px;
+      width: 28px;
+
+      .app-icon {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  .journey-planner-overlay {
+    &.learner-message-overlay {
+      text-align: initial;
+    }
+
+    .classroom-module-container {
+      width: 700px;
+      margin: 0 auto;
+      border-radius: 10px;
+      background-color: white;
+      color: black;
+      position: relative;
+      padding: 0 10px;
+      max-height: 550px;
+
+      .close-popup {
+        position: absolute;
+        top: 0;
+        @include make-dir-style-attribute(right, left, 0);
+      }
+
+      .journey-planner-header {
+        display: flex;
+        align-items: center;
+
+        .title {
+          @include fontLarge;
+        }
+
+        .journey-planner-icon {
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      .heading-text {
+        @include fontNormal;
+        text-align: initial;
+        padding: 0 15px;
+
+        &.cost-approval-heading {
+          padding: 15px 26px 15px 0;
+          border-bottom: dashed 1px $light-grey;
+        }
+      }
+
+      .learner-message {
+        height: 150px;
+        overflow: auto;
+        text-align: initial;
+
+        textarea {
+          height: inherit;
+          padding: 5px;
+        }
+      }
+
+      .class-room-wrapper {
+        overflow: auto;
+        max-height: calc(550px - 100px - 51px - 56px);
+
+        .classroom-detail:last-child {
+          border: none;
+        }
+
+        .classroom-detail {
+          border-bottom: dashed 1px $light-grey;
+          align-items: center;
+
+          &.preview-module {
+            display: flex;
+          }
+
+          .module-heading {
+            flex: 1;
+            display: flex;
+            align-items: center;
+
+            .module-type-icon {
+              width: 50px;
+              height: 50px;
+            }
+
+            .module-name {
+              @include fontNormal;
+
+            }
+
+            &.cost-rejection-container {
+              justify-content: center;
+
+              .radio-container {
+                display: flex;
+                @include fontLarge;
+                padding: 20px 15px;
+                align-items: center;
+                cursor: pointer;
+
+                input[type="radio"] {
+                  margin: 0;
+                }
+
+                .cost-status-details {
+                  padding: 0 5px;
+                }
+              }
+            }
+
+            &.cost-heading {
+              padding: 0 50px;
+              @include fontLarge;
+            }
+          }
+
+          .batch-row {
+            display: flex;
+            align-items: center;
+            @include fontSmall;
+            padding: 5px;
+          }
+        }
+      }
+
+      .manager-confirmation {
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    &.cost-confirmation-overlay {
+      .classroom-module-container {
+        .class-room-wrapper {
+          max-height: calc(550px - 51px - 30px - 36px - 56px);
+        }
+      }
+    }
+  }
+
+  .journey-step.approval-mode {
+    height: 100%;
+
+    .manager-title {
+      @include fontBoldLarge;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .explore-preview-container {
+      .month-sequence {
+        // width: calc(100% - 350px);
+        .month-sequence-collection {
+          // margin: 0 150px;
+        }
+      }
+
+      .journey-overview.manager-approving-screen {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        overflow: auto;
+        height: 100%;
+        // width: 350px;
+        // padding: 0 25px;
+        .manager-changes-container {
+          .title {
+            @include fontNormal;
+            padding: 5px 0;
+          }
+
+          .manager-changes-text-box {
+            background-color: $very-light-grey;
+            min-height: 70px;
+            padding: 5px;
+            border: dashed 1px;
+          }
+        }
+
+        .manager-comments {
+          display: flex;
+          flex-direction: column;
+          flex-shrink: 0;
+
+          &.submitted-journey {
+            justify-content: center;
+            height: 100%;
+          }
+
+          .manager-comment-text {
+            width: 100%;
+
+            .expanding-textarea {
+              border: solid 1px;
+              min-height: 100px;
+              transform: scale3d(1, 1, 1);
+              transition: transform 0.25s;
+            }
+
+            &.hidden {
+              .expanding-textarea {
+                transform: scale3d(0, 0, 0);
+              }
+            }
+          }
+
+          .manager-label {
+            @include fontBoldLarge;
+            text-align: center;
+            padding: 10px 0;
+          }
+
+          .journey-data-label {
+            @include fontBoldNormal;
+
+            &.manager-comments-ctr {
+              padding-bottom: 5px;
+
+              .app-icon {
+                position: absolute;
+                @include make-dir-style-attribute(right, left, 0);
+                margin: 3px 15px 0 0;
+                transform: rotate(90deg);
+                transition: all 0.25s;
+                height: 16px;
+                cursor: pointer;
+                @include hover-and-active("&") {
+                  @include themeColor(fill, $accent, !important)
+                }
+              }
+
+              .open {
+                .app-icon {
+                  transform: rotate(270deg);
+                }
+              }
+            }
+          }
+
+          .journey-item {
+            padding: 0 0 10px;
+
+          }
+
+          .individual-comment {
+            margin: 10px 0;
+
+            .manager-details {
+              display: flex;
+              padding-bottom: 10px;
+              flex-direction: row;
+
+              .user-thumbnail {
+                border-radius: 30px;
+                width: 60px;
+                height: 60px;
+                flex-shrink: 0;
+                margin: 0 10px;
+                // @include make-dir-style-attribute(margin-right, margin-left, 10px);
+
+              }
+
+              .time-stamp {
+                margin: 0 10px;
+
+              }
+
+              .manager-name {
+                @include fontBoldLarge;
+
+                .time-stamp {
+                  @include fontNormal;
+                }
+              }
+
+              .comment-text-container {
+                flex: 1;
+
+                .comment-status {
+                  @include fontBoldNormal;
+                  @include make-dir-style-value(text-align, right, left);
+
+                  &.APPROVED {
+                    color: green;
+                  }
+
+                  &.NOT.APPROVED {
+                    color: red;
+                  }
+                }
+
+                .comment-text {
+                  @include fontNormal;
+                }
+              }
+            }
+
+            &:nth-child(2n) {
+              .manager-details {
+                flex-direction: row-reverse;
+
+                .comment-text-container {
+                  .comment-status {
+                    @include make-dir-style-value(text-align, left, right);
+                  }
+                }
+              }
+            }
+          }
+
+        }
+
+        &.learner-screen {
+          // display: block;
+          // padding: 0 10px;
+        }
+
+        &.with-tabs {
+          .journey-overview.sequence-journey {
+            height: calc(100% - 90px);
+            width: 100%;
+            padding: 0;
+
+            .bottom-overview-title {
+              display: none;
+            }
+
+            .journey-element-collection {
+              height: 100%;
+            }
+          }
+
+          .manager-label {
+            display: none;
+          }
+        }
+
+        .button-container {
+          .journey-status {
+            @include fontBoldLarge;
+
+            &.NOT.APPROVED {
+              color: $cancellation-color;
+            }
+
+            &.APPROVED {
+              color: $action-color;
+            }
+          }
+        }
+      }
+    }
+
+    &.after-manager-reviewed {
+      height: calc(100% - 90px);
+
+    }
+
+    &.manager-view {
+      .explore-preview-container {
+        height: calc(100% - 36px - 56px);
+      }
+    }
+
+  }
+
+  .button-container {
+    padding: 10px 0;
+    text-align: center;
+  }
+
+  .learner-resubmission-overlay {
+    align-items: center;
+
+    .input-label-item {
+      @include make-dir-style-value(float, left, right);
+      @include fontNormal;
+    }
+
+    .learner-message {
+      height: 150px;
+      text-align: initial;
+
+      textarea {
+        height: inherit;
+        padding: 5px;
+      }
+    }
+  }
+
+  &.trainer-journey {
+    .journey-sequence-view, .journey-score-card-view {
+      height: calc(100% - 50px);
+      width: 100%;
+      margin-top: -15px;
+
+      .external-page-frame {
+        height: 100%;
+        width: 100%;
+        border: none;
+      }
+
+      .score-card-preview {
+        padding: 0;
+      }
+    }
+
+    .user-import {
+      background: white;
+      background-color: white !important;
+      box-shadow: 0px 15px 48px -16px #adadad;
+      border-radius: 10px;
+      height: calc(100% - 90px);
+
+      .header-row {
+        background-color: white !important;
+      }
+    }
+
+    .reload-btn {
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+      cursor: pointer;
+    }
+
+    .journey-step .explore-preview-container .recommended-module-container .banner-container .form-container .search-form {
+      padding: 0;
+    }
+
+    .journey-step .explore-preview-container .recommended-module-container .modules-container {
+      margin: 0;
+      width: 100%;
+      padding-top: 10px;
+
+      &.search-results {
+        height: calc(100% - 56px);
+
+        .recommended-modules {
+          height: 100%;
+
+          .search-filter-facets-container {
+            height: calc(100% - 65px);
+          }
+
+          .module-search-results-container {
+            height: calc(100% - 65px);
+          }
+        }
+      }
+    }
+
+    position: absolute;
+    top: 0;
+    z-index: 9;
+    height: 100% !important;
+    width: 100%;
+
+    .full-screen-header {
+      background-color: $light-forecolor-1;
+
+      .journey-header-shareable-link {
+        .copy-btn {
+          margin: 0;
+        }
+
+        &.copied {
+          .tooltip-bubble {
+            &:after {
+              @include make-dir-style-attribute(left, right, 5px);
+            }
+          }
+        }
+
+        .copied-cls {
+          margin: 0;
+        }
+      }
+    }
+
+    .empty-data-view-ctr {
+      height: calc(100% - 90px);
+
+      .import-btn-container {
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+      }
+
+      .import-btn {
+        @include themeColor(color, $accent, !important);
+        background: $light-forecolor-1 !important;
+        @include hover-and-active("&") {
+          @include themeColor(background-color, $accentMildLight, !important);
+        }
+      }
+    }
+
+    .assign-msg {
+      max-width: 500px;
+      position: absolute;
+      top: 10px;
+      @include make-dir-style-attribute(right, left, 10px);
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      color: $cancellation-color;
+      border-color: $cancellation-color;
+      border: 2px solid;
+      margin: 0 10px;
+      @include fontBoldSmall;
+
+      .loading-spinner {
+        max-height: 20px;
+        min-height: 20px;
+        max-width: 20px;
+        min-width: 20px;
+        margin: 0 10px;
+      }
+
+      &.analytics-margin {
+        @include make-dir-style-attribute(right, left, 120px);
+      }
+    }
+
+    .survey-analytics-container {
+      .analytics-container {
+        height: calc(100% - 80px) !important;
+        justify-content: initial;
+        overflow: hidden;
+      }
+    }
+
+    .journey-step {
+      .setting-overlay {
+        z-index: 20;
+        .journey-survey-alert {
+          width: calc(100% - 30px);
+          height: calc(100% - 30px);
+          overflow: hidden;
+
+          .creation-btns {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .popup-heading {
+            height: 30px;
+            margin: 0;
+          }
+
+          .data-input-form {
+            height: calc(100% - 30px) !important;
+            justify-content: flex-start !important;
+            margin-top: 12px;
+
+            &.survey-authoring-container {
+              width: 100%;
+              background-color: $light-forecolor-1;
+              height: 100%;
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              position: relative;
+              .template-selector {
+                display: flex;
+                align-items: flex-start;
+                flex-direction: column;
+                @include make-dir-style-attribute(margin-left, margin-right, 45px);
+                .input-label-item {
+                  @include fontBoldNormal;
+                  color: $textlightcolor;
+                  width: 200px;
+                  @include make-dir-style-value(text-align, left, right);
+                }
+                .Select {
+                  width: calc(100% - 200px);
+                  @include make-dir-style-value(text-align, left, right);
+                }
+              }
+
+              .evaluation-authoring-iframe-container {
+                height: 100%;
+                width: 100%;
+                overflow: hidden;
+                &.with-template-selector {
+                  height: calc(100% - 60px);
+                  margin-bottom: 10px;
+                }
+              }
+
+              .external-page-frame {
+                width: 100%;
+                height: 100%;
+                border: none;
+              }
+            }
+
+            .survey-question-list {
+              height: calc(100% - 100px);
+            }
+          }
+        }
+
+        .survey-preview-alert {
+          .survey-prview-iframe {
+            height: calc(100% - 30px) !important;
+            justify-content: flex-start !important;
+          }
+        }
+      }
+    }
+
+    .survey-analytics-container {
+      .questions-list-container {
+        height: calc(100% - 75px) !important;
+        overflow: hidden;
+        overflow-y: auto;
+      }
+    }
+
+    .header-title {
+      display: flex;
+      flex-direction: column;
+      line-height: initial;
+
+      .journey-name {
+
+      }
+
+      .journey-type {
+        @include fontSmall;
+        color: $dark-grey;
+      }
+    }
+
+    .publish-btn-container {
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+      @include make-dir-style-attribute(margin-right, margin-left, 70px);
+      display: flex;
+      align-items: center;
+
+      .journey-publish-btn {
+        border-radius: 5px;
+        padding: 0 35px !important;
+      }
+
+      .publish-sucess {
+        color: $action-color;
+        margin: 0 5px;
+      }
+
+      .success-tick-icon-cls {
+        fill: $action-color;
+        width: 16px;
+      }
+    }
+  }
+}
+
+// Outdated modules deletion alert
+.outdated-modules-display {
+  .alert-message {
+    display: flex;
+    flex-direction: column;
+
+    .modules {
+      white-space: pre;
+      @include make-dir-style-value(text-align, left, right);
+    }
+  }
+}
+
+//journey listing
+.journey-listing {
+  .journey-header {
+    height: 45px;
+  }
+
+  .empty-journey-listing {
+  }
+
+  ul.skill-list {
+    display: flex !important;
+  }
+
+  .journey-item {
+    width: 300px !important;
+    min-height: 125px;
+    padding: 10px 20px !important;
+    align-items: flex-start !important;
+
+    .journey-title {
+      @include fontBoldLarge;
+    }
+
+    .journey-status {
+      padding: 0 10px;
+      background-color: blue;
+      color: white;
+
+      &.AWAITING.APPROVAL, &.RESUBMITTED {
+        background-color: orange;
+      }
+
+      &.NOT.APPROVED {
+        background-color: red;
+      }
+
+      &.APPROVED {
+        background-color: green;
+      }
+    }
+
+    .journey-duration {
+
+    }
+
+    .journey-modules {
+
+    }
+  }
+}
+
+.module-detail-overlay.journey-mode {
+  .module-header {
+    .module-other-info {
+      .enroll-button {
+        display: none;
+      }
+    }
+  }
+
+  .module-body {
+    .batches-content {
+      .enroll-button-container {
+        display: none;
+
+        .enroll-button.available {
+          opacity: 0.5;
+          pointer-events: none;
+        }
+      }
+    }
+  }
+}
+
+.master-journeys-list {
+  .search-input-form {
+    height: 36px;
+
+    .search-container {
+      height: 100%;
+
+      .search-input {
+        padding: 0;
+      }
+    }
+  }
+
+  .empty-parent-container {
+    height: inherit;
+  }
+
+  .empty-container {
+    height: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .journey-noresults-image {
+      width: 300px;
+    }
+
+    .journey-noresults-msg {
+      margin-top: 20px;
+      @include fontMedium;
+    }
+  }
+
+  .hierarchy-back-button {
+    .app-icon {
+      @include themeColor(fill, $accent);
+    }
+  }
+
+  .corp-panel-header {
+    justify-content: space-between;
+
+    .journey-header-right-view {
+      display: flex;
+    }
+
+    .corp-trainer-search-form {
+      position: initial;
+      @include make-dir-style-attribute(margin-right, margin-left, auto);
+    }
+
+    .search-filter-container {
+      position: relative;
+
+      .journey-tag-filter {
+        @include make-dir-style-attribute(left, right, 150px);
+        width: 300px !important;
+
+        .filter {
+          height: 100px;
+          padding-bottom: 15px;
+
+          &.multi-filter {
+            height: 150px;
+          }
+
+          .scrollbar-track {
+            &.track-vertical {
+              width: 4px !important;
+            }
+          }
+        }
+      }
+
+      .search-input-form {
+        background-color: white;
+        border: 1px solid;
+        @include themeColor(border-color, $accent);
+        border-radius: 3px;
+        width: 400px;
+
+        .search-container {
+          display: flex;
+          align-items: center;
+          padding: 8px;
+          width: 100%;
+
+          .search-input {
+            outline: 0;
+            border: none !important;
+            width: calc(100% - 50px);
+          }
+
+          .search-icon {
+            width: 24px;
+            height: 24px;
+          }
+
+          .default-filter-container {
+            z-index: 2;
+          }
+        }
+      }
+
+      .search-option {
+        position: absolute;
+        top: 0px;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        @include make-dir-style-attribute(right, left, 10px);
+
+        .spinner-container {
+          display: flex;
+
+          .loading-spinner {
+            height: 25px;
+            width: 25px;
+          }
+        }
+
+        .close-btn, .search-btn {
+          height: 24px;
+
+          .app-icon {
+            width: 24px;
+            height: 24px;
+          }
+        }
+
+        .search-btn {
+          @include hover-and-active("&") {
+            background-color: transparent !important;
+            .app-icon {
+              @include themeColor(fill, $accent, !important);
+            }
+          }
+        }
+      }
+    }
+
+    .journey-dropdown {
+      width: 200px;
+      @include make-dir-style-attribute(margin-right, margin-left, 10px);
+
+      &.sort-by-filter {
+        @include make-dir-style-attribute(margin-left, margin-right, auto);
+      }
+    }
+  }
+
+  .master-journeys {
+    &.journey-list {
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+
+      .corp-journey-transition-container {
+        width: 250px !important;
+        height: 360px !important;
+        margin: 10px 8px;
+
+        .flip-card-inner {
+          .flip-card-front {
+            margin: 0 !important;
+          }
+
+          .flip-card-back {
+            background-color: $light-forecolor-1;
+
+            .additional-options {
+              position: absolute;
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              height: 40px;
+              width: 65px;
+              top: 15px;
+              @include make-dir-style-attribute(right, left, 15px);
+
+              .options-button-container {
+                // top: 15px;
+                @include make-dir-style-attribute(left, right, 210px);
+                position: initial;
+                height: auto;
+              }
+
+              .tooltip-content-wrapper {
+                width: 25px;
+                text-align: center;
+                @include make-dir-style-attribute(margin-right, margin-left, 10px);
+
+                .tooltip-bubble {
+                  @include make-dir-style-attribute(left, right, -75%);
+
+                  &:after {
+                    @include make-dir-style-attribute(left, right, 80px);
+                  }
+                }
+
+                &.copied {
+                  .tooltip-bubble {
+                    @include make-dir-style-attribute(left, right, 65%);
+
+                    &:after {
+                      @include make-dir-style-attribute(left, right, 15px);
+                    }
+                  }
+                }
+
+                .copy-btn {
+                  margin: 0 10px;
+                }
+
+                .copied-cls {
+                  margin: 0 5px;
+                }
+              }
+            }
+
+            .journey-card-details {
+              padding: 20px 25px;
+
+              .journey-name {
+                @include fontBoldMedium;
+                margin-bottom: 35px;
+                width: 185px;
+                @include make-line-clamp(2);
+                word-break: break-word;
+
+                &.include-copy-link {
+                  width: 155px;
+                }
+              }
+
+              .journey-detail {
+                @include fontSmall;
+
+                .journey-modules, .journey-users, .journey-duration {
+                  padding: 5px 0;
+                }
+              }
+            }
+
+            .options-list {
+              .option-item {
+                &:first-child {
+                  border-radius: 5px 5px 0 0;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .journey-item {
+        padding: 0;
+        margin: 10px 8px;
+        width: 250px !important;
+        height: 360px !important;
+        border-radius: 5px;
+        top: 0;
+        position: relative;
+        background-color: white;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+        @include hover-and-active("&") {
+          box-shadow: 0px 9px 15px -3px rgba(0, 0, 0, 0.5);
+          cursor: pointer;
+        }
+
+        .journey-title {
+          padding: 30px 15px;
+          height: 250px;
+          position: relative;
+          @include fontBoldMedium;
+
+          .journey-name {
+            @include make-line-clamp(2);
+            word-break: break-word;
+          }
+
+          &.with-module-images {
+            padding: 0;
+
+            .journey-module-images-ctr {
+              height: 75%;
+              display: flex;
+              flex-wrap: wrap;
+
+              .journey-module-image {
+                object-fit: cover;
+                padding: 1px;
+              }
+
+              // 1 image
+              .image-1-of-1 {
+                width: 100%;
+                height: 100%;
+              }
+
+              // 2 images
+              .image-1-of-2, .image-2-of-2 {
+                width: 50%;
+              }
+
+              // 3 images
+              .image-1-of-3, .image-2-of-3 {
+                width: 50%;
+                height: 50%;
+              }
+
+              .image-3-of-3 {
+                width: 100%;
+                height: 50%;
+              }
+
+              // 4 images
+              .image-1-of-4, .image-2-of-4, .image-3-of-4, .image-4-of-4 {
+                width: 50%;
+                height: 50%;
+              }
+            }
+
+            .journey-name {
+              padding: 5px 15px 0;
+              height: 20%;
+            }
+          }
+
+          .read-only-overlay {
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            @include make-dir-style-attribute(left, right, 0);
+            color: $light-forecolor-1;
+            @include fontLarge;
+            font-weight: 800; //Intentional to match airbnb font
+            height: 75%;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+          }
+        }
+
+        .journey-detail {
+          padding: 0px 15px;
+
+          .journey-modules, .journey-duration, .journey-users {
+            @include fontSmall;
+            padding: 5px 0;
+          }
+
+          .adaptive-users {
+            position: absolute;
+            bottom: 0px;
+          }
+
+          .journey-status {
+            border: none;
+            background: $themeNeutral-2;
+            padding: 3px 15px;
+            position: absolute;
+            top: 10px;
+            @include make-dir-style-attribute(right, left, 10px);
+
+            .tag-text {
+              @include fontSmall;
+              color: white;
+            }
+          }
+
+          .journey-tag {
+            border: none;
+            background: $action-color;
+            position: absolute;
+            top: 160px;
+
+            .tag-text {
+              @include fontSmall;
+              color: white;
+            }
+          }
+        }
+
+        .button-container {
+          position: absolute;
+          bottom: 0;
+          @include make-dir-style-attribute(right, left, 0);
+        }
+
+        .module-options-dropdown {
+          min-width: 40px;
+          height: 38px;
+          position: absolute;
+          @include make-dir-style-attribute(right, left, 0);
+          top: 0;
+
+          .Select-arrow-zone {
+            display: none;
+          }
+
+          .Select-control {
+            width: 40px;
+            height: 38px;
+            @include make-dir-style-attribute(padding-right, padding-left, 10px);
+            background-color: transparent;
+            border: none;
+
+            .Select-multi-value-wrapper {
+              width: 100%;
+            }
+          }
+
+          .Select-input {
+            display: none;
+            padding: 0px;
+          }
+
+          .Select-value {
+            @include make-dir-style-attribute(padding-left, padding-right, 0);
+            width: 100%;
+
+            .app-icon {
+              transform: rotate(90deg);
+              fill: white;
+            }
+
+            .Select-value-label {
+              .user-context-item {
+                position: relative;
+                @include make-dir-style-attribute(left, right, 5px);
+                top: 5px;
+
+                .item-text {
+                  display: none;
+                }
+              }
+            }
+          }
+
+          .Select-menu-outer {
+            width: 90px;
+            @include make-dir-style-attribute(right, left, 0);
+
+            .Select-option {
+              padding: 2px 8px 2px 5px;
+              color: $light-forecolor-1;
+
+              &:last-child {
+                border-bottom-right-radius: 0;
+                border-bottom-left-radius: 0;
+              }
+
+              .app-icon {
+                fill: $light-forecolor-1;
+              }
+
+              .user-context-item {
+                display: flex;
+                align-items: center;
+              }
+            }
+
+            .Select-option.is-selected {
+              display: none;
+            }
+          }
+
+          .Select.is-open {
+            // background-color: darken($overlay-6, 5%) !important;
+            @include themeColor(background-color, $accentLight, !important);
+          }
+
+          @include hover-and-active("&") {
+            // background-color: darken($overlay-6, 5%) !important;
+            @include themeColor(background-color, $accentLight, !important);
+          }
+
+          .Select-menu-outer {
+            border: 1px solid !important;
+            @include themeColor(border-color, $accentLight, !important);
+
+            .Select-option {
+              // background-color: darken($overlay-6, 5%) !important;
+              @include themeColor(background-color, $accentLight, !important);
+
+              @include hover-and-active("&") {
+                // background-color: darken($overlay-6, 10%) !important;
+                @include themeColor(background-color, $accentDark, !important);
+              }
+            }
+          }
+        }
+
+        .local-overlay {
+          border-radius: inherit;
+        }
+      }
+    }
+  }
+
+  .journey-user-list {
+    max-height: calc(100% - 120px);
+    padding: 0 15px;
+    overflow: hidden;
+    overflow-y: auto;
+
+    .user-listing-item {
+      height: 80px;
+      width: calc(100% / 5);
+      padding: 10px 2px 0;
+      align-items: center;
+      @include hover-and-active("&") {
+        background-color: $dark-grey;
+        .user-details {
+          .user-name, .user-metadata, .user-role {
+            color: $light-forecolor-1;
+          }
+        }
+      }
+
+      .user-details {
+        .user-metadata, .user-role {
+          color: $dark-grey;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+
+  .search-widget {
+    height: 100%;
+
+    .widget-title {
+      display: none;
+    }
+
+    .data-row {
+      .row-item {
+        &.dates {
+          text-align: center;
+        }
+
+        .result-status {
+          display: flex;
+          align-items: center;
+
+          .status-dot {
+            width: 8px;
+            height: 8px;
+            margin: 5px;
+            border-radius: 5px;
+
+            &.pass {
+              background-color: #3AB876;
+            }
+
+            &.fail {
+              background-color: #DA3832;
+            }
+
+            &.pending {
+              background-color: #F6A609;
+            }
+          }
+        }
+      }
+    }
+
+    .header-row, .data-row {
+      display: flex;
+      align-items: center;
+
+      .row-item {
+        .progress-circle {
+          text-align: center;
+        }
+      }
+    }
+
+    .widget-scroll-container {
+      height: 100%;
+
+      .widget-grid {
+        min-height: auto;
+      }
+    }
+  }
+
+  .user-selection-container {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+
+    .app-button {
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+    }
+  }
+
+  .journey-scorecard-analytics {
+    height: 100%;
+    width: 100%;
+    border: none;
+  }
+
+  .Select {
+    .Select-input {
+      outline: none;
+    }
+
+    .Select-menu-outer {
+      z-index: 9;
+    }
+  }
+
+  .journey-module-analytics-ctr {
+    .user-status-checkbox {
+      @include make-dir-style-attribute(margin-right, margin-left, 20px !important)
+    }
+  }
+
+  .journey-analytics-container {
+    height: 100%;
+
+    .export-journey-btn {
+      position: absolute;
+      top: 10px;
+      @include make-dir-style-attribute(right, left, 15px);
+    }
+  }
+
+  .search-widget {
+    &.journey-analytics {
+      .widget-grid-ctr {
+        .header-row {
+          background-color: $light-forecolor-1;
+        }
+
+        height: calc(100% - 190px) !important;
+      }
+
+      &.with-title {
+        height: calc(100% - 50px);
+
+        .widget-grid-ctr {
+          height: calc(100% - 140px) !important
+        }
+      }
+
+      &.by-elements {
+        .widget-grid-ctr {
+          height: calc(100% - 115px) !important
+        }
+
+        .buttons-ctr {
+          .record-count-msg {
+            position: absolute;
+            margin: 10px;
+          }
+        }
+      }
+
+      .number-column {
+        min-width: 160px !important;
+        max-width: 160px !important;
+      }
+    }
+
+    &.journey-module-analytics {
+      .widget-grid-ctr {
+        .header-row {
+          background-color: $light-forecolor-1;
+        }
+
+        height: calc(100% - 190px) !important;
+      }
+
+      &.with-title {
+        .widget-grid-ctr {
+          height: calc(100% - 140px) !important
+        }
+      }
+
+      .number-column {
+        min-width: 160px !important;
+        max-width: 160px !important;
+      }
+    }
+  }
+
+  .empty-journey-analytics {
+    @include make-dir-style-value(float, left, right);
+    width: 100%;
+  }
+
+  .widget-grid-ctr {
+    .row-item {
+      line-height: 18px;
+    }
+  }
+
+  .tabs-container {
+    &.analytics-tabs {
+      margin: 0;
+    }
+  }
+
+  .journeys-header {
+    margin: 15px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid $light-grey;
+    position: relative;
+
+    .journeys-heading {
+      @include fontBoldMedium;
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .controller-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .import-btn-container {
+      @include make-dir-style-attribute(margin-left, margin-right, 10px);
+    }
+
+    .app-button {
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+    }
+
+    .import-btn {
+      @include themeColor(color, $accent, !important);
+      background: $light-forecolor-1 !important;
+      @include hover-and-active("&") {
+        @include themeColor(background-color, $accentMildLight, !important);
+      }
+    }
+
+    .cta-button {
+      @include themeColor(color, $accent, !important);
+      box-shadow: none;
+    }
+  }
+
+  .Select-msg {
+    @include fontNormal;
+  }
+
+  .delete-user-btn {
+    @include make-dir-style-attribute(margin-left, margin-right, 15px !important);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .app-icon {
+      height: 25px;
+      width: 25px;
+    }
+  }
+
+  .user-listing-ctr {
+    height: calc(100% - 86px); // 56px(header-height) + 30px(header-margintop&bottom) = 86px
+
+    .user-listing {
+      height: 100%;
+
+      .user-listing-left-pane {
+        display: flex;
+        flex-flow: wrap;
+      }
+    }
+  }
+
+  .all-selected-users-ctr {
+    width: 100%;
+    z-index: 0;
+    display: flex;
+    color: #fff;
+    justify-content: center;
+    padding: 3px 0;
+    @include fontSmall;
+    top: 45px;
+    @include themeColor(background-color, $accent);
+
+    .message-text {
+      margin: 0 10px;
+    }
+
+    .clickable {
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  .local-overlay {
+    &.score-card-preview {
+      padding: 0;
+
+      .template-view {
+        height: 100%;
+        border: 0;
+      }
+    }
+  }
+}
+
+.sidebar-opened {
+  .master-journeys-list {
+    display: flex;
+    flex-direction: column;
+
+    .buttons-container {
+      &.assign-journey {
+        width: calc(100% - 336px);
+      }
+    }
+  }
+}
+
+.journey-sequencer-ctr {
+  height: calc(100% - 90px);
+
+  .journey-sequencer-view {
+    height: calc(100% - 50px);
+    display: flex;
+    padding: 15px;
+    width: 100%;
+    max-width: 1500px;
+    margin-left: auto;
+    margin-right: auto;
+
+    .bottom-overview-title {
+      @include fontBoldNormal;
+    }
+
+    .left-pane {
+      position: relative;
+      min-height: 1px;
+      padding-right: 15px;
+      padding-left: 15px;
+      width: 100%;
+
+      .drag-drop-header {
+        margin-bottom: 15px;
+
+        .journey-flow {
+          @include fontBoldNormal;
+        }
+
+        .jounrey-info {
+          margin: 10px 0;
+        }
+      }
+
+      .droppable-container {
+        height: calc(100% - 70px);
+        border: 1px dashed;
+        border-radius: 5px;
+        @include themeColor(border-color, $accent);
+
+        .selected-module {
+          height: 100%;
+
+          .module-sewuence {
+            height: 100%;
+            padding: 10px;
+
+            .module-item-ctr {
+              display: flex;
+
+              .module-order-num {
+                position: relative;
+                padding: 2px;
+                border-radius: 50%;
+                margin: 5px 5px 0 5px;
+                min-width: 30px;
+                max-width: 30px;
+                min-height: 30px;
+                max-height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                @include themeColor(background-color, $accent);
+                color: $light-forecolor-1;
+              }
+
+              .mock-item {
+                height: 100px;
+                opacity: 0.5;
+                border: 1px solid;
+                border-style: dashed;
+                align-items: center;
+                justify-content: center;
+                @include fontBoldNormal;
+                color: $disable-color;
+              }
+
+              .module-item {
+                box-shadow: 1px 0px 7px 0px rgba(0, 0, 0, 0.1);
+                background-color: white;
+                border-radius: 5px;
+                margin: 5px 10px 10px 10px;
+                width: 100%;
+                display: flex;
+
+                .module-type-info {
+                  height: 100px;
+                  max-width: 150px;
+
+                  .module-image {
+                    height: 100%;
+                    width: 150px;
+                    border-top-left-radius: 5px;
+                    border-bottom-left-radius: 5px;
+                  }
+                }
+
+                .module-name-container {
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: center;
+                  @include make-dir-style-attribute(margin-left, margin-right, 50px);
+
+                  .module-info {
+                    display: flex;
+                    flex-direction: column;
+
+                    .module-name {
+                      @include fontBoldNormal;
+                      @include make-line-clamp(2);
+                    }
+
+                    .module-type {
+                      margin-top: 10px;
+                      max-width: 120px;
+                    }
+
+                    .due-date {
+                      display: flex;
+                      align-items: center;
+                      margin-top: 10px;
+                      @include fontTiny;
+
+                      .app-icon {
+                        height: 20px;
+                        width: 20px;
+                      }
+
+                      .item-content {
+                        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+                      }
+                    }
+                  }
+                }
+
+                .action-btns {
+                  @include make-dir-style-attribute(margin-left, margin-right, auto);
+                  display: flex;
+                  align-items: center;
+                  flex-direction: column;
+                  justify-content: center;
+
+                  .unsequence-btn {
+                    .app-icon {
+                      fill: $cancellation-color;
+                    }
+
+                    @include hover-and-active("&") {
+                      background-color: $cancellation-color !important;
+                    }
+                  }
+
+                  .move-icon {
+                    .app-icon {
+                      height: 27px;
+                    }
+
+                    @include hover-and-active("&") {
+                      @include themeColor(background-color, $accent);
+                    }
+                  }
+                }
+              }
+            }
+
+            .module-item-ctr:not(:last-child) {
+              .module-order-num::after {
+                content: '';
+                height: 85px;
+                position: absolute;
+                top: 100%;
+                left: 50%; //rtl not necessary here
+                width: 2px;
+                background: $light-grey;
+                animation: joinItems 0.5s 1;
+                animation-timing-function: linear;
+
+              }
+
+              @keyframes joinItems {
+                0% {
+                  height: 7px;
+                }
+
+                50% {
+                  height: 14px;
+                }
+
+                100% {
+                  height: 22px;
+                }
+              }
+            }
+
+            &.empty-list {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              .drag-msg {
+                @include fontBoldMedium;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .right-pane {
+      min-width: 600px;
+      max-width: 600px;
+      height: 100%;
+      position: relative;
+      min-height: 1px;
+      padding-right: 15px;
+      padding-left: 15px;
+
+      .search-header {
+        .header {
+          @include fontBoldNormal;
+        }
+
+        .search {
+          margin: 10px 0;
+
+          .combined-input-box {
+            width: 460px;
+            border-color: $light-grey;
+            background: $light-grey;
+          }
+
+          .app-button {
+            border-color: $light-grey;
+
+            .app-icon {
+              fill: $themeNeutral-5;
+            }
+          }
+
+          .clear-btn {
+            display: flex;
+            justify-content: center;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            margin-top: 2px;
+            @include make-dir-style-attribute(margin-left, margin-right, -20px);
+
+            .app-icon {
+              height: 12px;
+              width: 12px;
+            }
+
+          }
+        }
+      }
+
+      .non-sequenced-modules {
+        height: calc(100% - 70px);
+      }
+
+      .journey-element-collection {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      &.hide-list {
+        display: none;
+      }
+    }
+  }
+
+  .buttons {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.modules-container {
+  margin: 30px 45px;
+  width: calc(100% - 90px);
+
+  .recommended-modules {
+    padding: 0;
+
+    .module-heading {
+      @include fontHuge;
+      @include make-dir-style-value(text-align, left, right);
+      padding: 10px 15px;
+
+      .search-text {
+        @include fontBoldHuge;
+      }
+    }
+
+    .search-highlight {
+      @include fontBoldNormal;
+      color: $textcolor;
+    }
+
+    .artifact-search-ctr {
+      .tag-container {
+        margin: 5px 5px 0 0 !important;
+      }
+    }
+
+    .nlp-search-modules-ctr {
+      height: 100%;
+
+      .load-more-container {
+        text-align: center;
+
+        .show-more-button {
+          display: block;
+          margin: 0 auto 10px auto;
+        }
+      }
+    }
+
+    .module-category {
+      width: 100%;
+
+      &.recommended-modules-row {
+        flex-direction: row !important;
+        width: 100%;
+
+        .module-listing-scrolling-element:first-child {
+          display: flex;
+          align-items: center;
+        }
+
+        .learning-navigation-btn {
+          background: #fff;
+          border-radius: 50%;
+          height: 35px;
+          width: 35px;
+          display: flex;
+          border: 1px solid;
+          @include themeColor(border-color, $accent);
+          display: flex;
+          justify-content: center;
+          position: absolute;
+          top: 50%;
+          z-index: 2;
+
+          &.show-more-button {
+            @include make-dir-style-attribute(right, left, 0);
+            transform: translateY(-50%);
+          }
+
+          &.show-prev-button {
+            @include make-dir-style-attribute(left, right, 0);
+            transform: scale3d(0, 0, 0) translateY(-50%);
+            transition: all 0.5s ease-in;
+
+            &.visible {
+              transform: scale3d(1, 1, 1) translateY(-50%);
+            }
+
+            .app-icon {
+              transform: rotate(180deg);
+              height: 15px;
+              width: 15px;
+            }
+          }
+        }
+
+        &.loading-view {
+          -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */
+          filter: grayscale(100%);
+        }
+
+        .module-listing {
+          width: 100%;
+          flex-wrap: nowrap;
+
+          &.loaded {
+            // margin: 0 auto;
+            position: relative;
+            width: fit-content;
+            justify-content: start;
+
+            :first-child {
+              @include make-dir-style-attribute(margin-left, margin-right, 0);
+            }
+          }
+        }
+      }
+
+      display: flex;
+      flex-direction: column;
+      //padding: 0 0 30px
+      .module-category-heading {
+        @include fontLarge;
+        @include themeColor(color, $accent);
+      }
+
+      .module-category-text {
+        @include fontNormal;
+      }
+
+      .module-listing {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        .module-item-container {
+          display: flex;
+          flex-direction: column;
+          width: 277px;
+          min-width: 277px;
+          margin: 20px;
+          position: relative;
+          transition: box-shadow 0.3s, top 0.2s;
+          border-radius: 5px;
+          border: solid 1px $light-grey;
+          outline: none;
+          overflow: hidden;
+          // height: calc(322px + 7px + 34px + 1px) ;
+          box-shadow: 0 1px 8px 0 $shadow-color-2;
+          align-items: flex-start;
+          @include hover-and-active("&") {
+            box-shadow: 0 9px 35px -3px rgba(0, 0, 0, 0.5);
+          }
+
+          &.without-skill-tag {
+            // height: calc(322px + 7px + 34px + 1px - 40px);
+            height: 327px;
+
+          }
+
+          @include media-md-devices {
+            width: 260px;
+            min-width: 260px;
+            margin: 20px 10px;
+          }
+
+          &.with-image {
+            height: $card-height-with-img;
+          }
+
+          &.without-image {
+            height: $card-height-without-img;
+          }
+
+          &.without-image + .show-more-card {
+            height: $card-height-without-img;
+          }
+
+          &.journey-mode.with-image {
+            height: $card-height-with-img;
+            // .add-journey{
+            //   border-radius: 0;
+            // }
+          }
+
+          &.journey-mode.without-image {
+            height: $card-height-without-img;
+            // .add-journey{
+            //   border-radius: 0;
+            // }
+          }
+
+          .module-details {
+            margin: 0 19px;
+            width: calc(100% - 38px);
+            position: relative;
+
+            .price-info {
+              position: absolute;
+              @include make-dir-style-attribute(right, left, 10px);
+              top: -15px;
+              width: 70px;
+              height: 25px;
+              text-align: center;
+              @include themeColor(background-color, $accent);
+              border-radius: 15px;
+              color: $light-forecolor-1;
+              line-height: 25px;
+
+              &.free {
+                background-color: $themeNeutral-4;
+              }
+            }
+
+            .program-skill-name {
+              max-width: 200px;
+              height: 20px;
+            }
+
+            .module-name {
+              @include fontBoldNormal; //13
+              height: 38px;
+              @include make-line-clamp(2);
+              display: -webkit-box !important;
+              line-height: 19px;
+              color: $text-dark-1;
+              margin-top: 16px;
+            }
+
+            .module-description {
+              flex: 1;
+              height: 68px;
+              color: $text-light-1;
+              @include fontSmall;
+              @include make-line-clamp(4);
+              margin-top: 10px;
+            }
+
+            .program-skill-name {
+              margin: 10px 0;
+            }
+
+            .rating-stars-ctr {
+              padding: 0 25px;
+            }
+
+            .module-type-name {
+              height: 40px;
+              margin-top: 12px;
+
+              &.mooc-provider-logo {
+                height: 40px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+              }
+
+              &.name-text {
+                text-transform: uppercase;
+                @include fontNormal;
+                color: $text-dark-1;
+                margin-top: 10px;
+                align-self: center;
+                text-align: center;
+              }
+            }
+
+            .rating-card {
+              position: absolute;
+              @include make-dir-style-attribute(left, right, -20px);
+              text-align: center;
+              line-height: 22px;
+              top: -22px;
+              height: 22px;
+              width: 50px;
+              z-index: 1;
+              @include fontBoldTiny;
+              background-color: $light-forecolor-1;
+              box-shadow: 0 1px 8px 0 rgba(0, 0, 0, 0.08);
+              opacity: 0.8;
+              border-radius: 0 5px 0 0;
+
+              .rate {
+                @include fontBoldNormal;
+              }
+            }
+          }
+
+          .module-image {
+            width: 277px;
+            height: 130px;
+            object-fit: cover;
+          }
+
+          & > div {
+            margin-bottom: 10px;
+          }
+
+          &.without-image {
+            .module-details {
+              .rating-card {
+                top: 0 !important;;
+              }
+            }
+          }
+
+          &:first-child {
+            @include make-dir-style-attribute(margin-left, margin-right, 0);
+          }
+        }
+      }
+
+      .show-more-button {
+        align-self: center;
+      }
+    }
+  }
+
+  &.recommendations {
+    .filter-options-container {
+      .module-type-option, .programs, .program-option, .skill-option {
+        &:not(.selectable-filter) {
+          display: none;
+        }
+      }
+    }
+  }
+
+  &.search-results {
+    margin: 0 35px;
+    width: calc(100% - 70px);
+
+    .filter-options-container {
+      .filter-type-heading.programs, .filter-option.program-option, .filter-option.module-type-option:not(.selectable-filter),
+      .program-filters-ctr .show-more-button {
+        display: none;
+      }
+    }
+
+    .module-category {
+      &.empty-modules {
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .module-category-heading, .module-listing {
+        margin: 0;
+      }
+
+      .module-category-text {
+        margin: 10px 0 0;
+        padding: 0 !important;
+      }
+    }
+  }
+}
+
+.journey-module-analytics {
+  height: 100% !important;
+}
+
+.journey-analytics-module-container {
+  &.empty-journey-analytics {
+    float: none !important;
+
+    .rendering-rows-ctr {
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+  }
+
+  .journey-analytics {
+    .rendering-rows-ctr {
+      position: absolute;
+      width: 100%;
+      height: calc(100% - 135px);
+      background: rgba(255, 255, 255, .8);
+      z-index: 5;
+    }
+    .learner-tooltip{
+      .header-text{
+        width: fit-content;
+        margin: auto;
+      }
+    }
+  }
+}
+
+.journey-analytics-filter-option-container {
+  height: 60px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  width: 100%;
+
+  .heading {
+    @include fontBoldMedium;
+    width: 250px;
+  }
+
+  .user-status-checkbox {
+    margin: 0px !important;
+    width: 200px;
+  }
+
+  .user-search-control {
+    margin-top: 0px !important;
+    width: calc(100% - 200px) !important;
+
+    .search-form-wrapper {
+      display: block !important;
+    }
+  }
+}
+
+.journey-analytics-filter-container, .journey-analytics-filter-option-container {
+  position: relative;
+  @include make-dir-style-attribute(margin-left, margin-right, auto);
+
+  .additional-filter-option {
+    display: flex;
+    width: 270px;
+    @include make-dir-style-attribute(right, left, 0px);
+    position: absolute;
+    justify-content: space-between;
+    bottom: 20px;
+
+    .reload-btn {
+      margin: 0 !important;
+    }
+
+    .learner-sort-ctr {
+      margin: 0 5px 0 10px;
+      border: 1px solid;
+      @include themeColor(border-color, $accent);
+      background: transparent;
+
+      .learner-sort-dropdown {
+        width: 100%;
+
+        .Select-menu-outer {
+          @include make-dir-style-attribute(left, right, 12px);
+          width: 170px;
+        }
+      }
+
+      .Select-value {
+        width: 170px;
+        @include themeColor(color, $accent);
+      }
+
+      .Select-value-label {
+        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+        @include themeColor(color, $accent);
+      }
+
+      .Select-arrow {
+        @include themeColor(border-top-color, $accent);
+      }
+    }
+
+    .reminder-btn {
+      z-index: 2;
+      margin: 0 10px;
+
+      &.disabled {
+        color: #adb8b8;
+        pointer-events: none;
+      }
+
+      .menu-action-overlay {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(41, 44, 70, 0.6);
+        left: 0; // RTL is not needed
+        top: 0;
+      }
+
+      &.disabled {
+        color: $dark-grey;
+        pointer-events: none;
+      }
+
+      .Select {
+        &.disabled {
+          pointer-events: none;
+          opacity: 0.6;
+        }
+      }
+
+      .action-heading {
+        width: 200px;
+
+        .Select {
+          margin: 0;
+          padding: 0;
+
+          .Select-control {
+            border: none;
+            border-bottom: 1px solid;
+            cursor: pointer;
+            @include themeColor(border-bottom-color, $accent);
+
+            .Select-placeholder {
+              @include themeColor(color, $accent);
+            }
+
+            .Select-arrow-zone {
+              position: absolute;
+              @include make-dir-style-attribute(right, left, 0);
+              top: 0;
+              line-height: 36px;
+
+              .Select-arrow {
+                @include themeColor(border-top-color, $accent);
+              }
+            }
+          }
+        }
+      }
+
+      .Select-arrow-zone {
+        .Select-arrow {
+          border-width: 10px 8px 2.5px;
+        }
+      }
+
+      .template-options {
+        border: 1px solid lightgray;
+        top: 33px;
+        box-shadow: none;
+
+        .list-group-item {
+          height: 48px;
+          padding: 15px;
+          border-radius: 0;
+
+          &:last-child {
+            border-bottom-right-radius: 5px;
+            border-bottom-left-radius: 5px;
+          }
+
+          &.disable-action {
+            background: none;
+            cursor: initial;
+            color: $light-grey;
+
+            .icon-info-ctr {
+              @include themeColor(fill, $accent);
+            }
+
+            .app-icon {
+              fill: $light-grey;
+            }
+          }
+
+          &.complete-mark-item {
+            &.disable-action {
+              pointer-events: initial;
+              @include hover-and-active("&") {
+                color: $light-grey;
+                background-color: transparent;
+              }
+            }
+          }
+
+          .alert-icon {
+            width: 25px;
+            height: 20px;
+          }
+
+          .alert-label {
+            @include make-dir-style-attribute(margin-left, margin-right, 5px);
+          }
+
+          .description-tooltip-ctr {
+            position: absolute;
+            top: 8px;
+            @include make-dir-style-attribute(right, left, 0);
+            @include hover-and-active("&") {
+              .program-description {
+                display: block;
+              }
+            }
+
+            .program-description {
+              top: 30px;
+              z-index: 1;
+              display: none;
+              padding: 5px;
+              width: 250px !important;
+              margin-top: 5px;
+              border-radius: 5px;
+              background-color: $light-forecolor-1;
+              border: 1px solid;
+              @include themeColor(border-color, $accent);
+              color: $textcolor;
+              @include fontSmall;
+              width: 200px;
+              @include make-dir-style-attribute(right, left, 0px);
+              max-height: 115px;
+              overflow: auto;
+              position: absolute;
+              text-transform: initial;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .user-status-checkbox {
+    width: fit-content;
+    position: initial;
+    margin-top: -48px;
+    @include make-dir-style-value(float, right, left);
+    @include make-dir-style-attribute(margin-right, margin-left, 150px);
+  }
+
+  .user-search-control {
+    position: initial;
+    width: 150px;
+    margin-top: -55px;
+    @include make-dir-style-value(float, right, left);
+
+    .search-form-wrapper {
+      display: none;
+    }
+
+    .advance-search-container {
+      transition: all 0.25s;
+      @include prefix-provider("transform", scale3d(1, 0, 1));
+      opacity: 0;
+      position: absolute !important;
+      transform-origin: top;
+      background-color: #fff !important;
+      z-index: 2;
+      padding: 10px;
+      width: 100%;
+      height: 55vh;
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      top: 0px;
+      @include make-dir-style-attribute(right, left, 0px);
+
+      .udf-scroll-container {
+        max-height: 50vh !important;
+        overflow: auto;
+        width: 100%;
+
+        .udf-filters-ctr {
+          width: 100%;
+          border-bottom: 1px solid #efefef;
+          overflow: auto;
+          padding-bottom: 20px;
+          display: flex;
+          flex-wrap: wrap;
+
+          .udf-option {
+            .string-type-input {
+              border: 1px solid #ccc;
+              height: 33px;
+              width: 100%;
+              border-radius: 3px;
+              padding: 0 10px !important;
+            }
+          }
+        }
+      }
+
+      .udf-option {
+        padding: 5px 10px !important;
+        @include fontBoldSmall;
+        display: block;
+
+        input {
+          border: 1px solid #ccc !important;
+          height: 36px !important;
+          width: 100%;
+          border-radius: 5px !important;
+          padding: 0 10px;
+          @include fontSmall;
+        }
+
+        .input-label-item {
+          padding-bottom: 5px;
+          @include make-dir-style-value(text-align, left, right);
+        }
+
+        .Select-control {
+          border-radius: 5px;
+          @include make-dir-style-value(text-align, left, right);
+
+          .Select-input {
+            input {
+              border: 0 none !important;
+              height: #{$app-button-height - 2}px !important;
+            }
+          }
+        }
+
+        &.default-filters {
+          padding: 5px 10px !important;
+
+          input {
+            width: 100%;
+          }
+        }
+      }
+
+      .text-left-align {
+        @include make-dir-style-value(text-align, left, right);
+      }
+
+      .btn-ctr {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
+
+        .app-button {
+          margin: 15px 10px 5px;
+        }
+      }
+
+      &.show-advanced-search {
+        opacity: 1;
+        border: 1px solid #efefef;
+        box-shadow: 0px 15px 48px -16px #adadad;
+        transform: scale3d(1, 1, 1);
+      }
+
+      .filter-container {
+        height: calc(100% - 60px); // Ignoring Button Container height
+        width: 100%;
+
+        .filter-with-scrollbar {
+          align-items: center;
+          display: flex;
+          flex-wrap: wrap;
+        }
+      }
+
+      .Select {
+        .Select-menu-outer {
+          top: initial;
+          @include make-dir-style-value(text-align, left, right);
+        }
+      }
+
+      .completion-time-period {
+        position: relative;
+
+        .rd-container-attachment {
+          bottom: auto !important;
+          top: 35px !important;
+          z-index: 1;
+          box-shadow: 0px 15px 25px -16px #adadad;
+        }
+      }
+
+      .tooltip-ctr {
+        position: relative;
+        @include hover-and-active('&') {
+          .tooltip-text {
+            display: block;
+          }
+        }
+
+        .tooltip-text {
+          position: absolute;
+          background: white;
+          z-index: 1;
+          border: 1px solid #ccc;
+          @include make-dir-style-value(text-align, left, right);
+          padding: 8px;
+          width: 380px;
+          top: 100%;
+          @include make-dir-style-attribute(left, right, 0);
+          display: none;
+          @include fontSmall;
+          box-shadow: 0px 16px 16px -16px #adadad;
+          border-radius: 5px;
+          white-space: pre;
+
+          strong {
+            @include fontBoldSmall;
+            display: block;
+            margin-bottom: 3px;
+          }
+        }
+      }
+    }
+  }
+
+  &.audience-filter {
+    position: initial;
+    margin: initial !important;
+
+    .user-search-control {
+      position: initial;
+      width: initial;
+      margin: initial;
+
+      .search-form-wrapper {
+        display: block !important;
+      }
+    }
+  }
+}
+
+.journey-view-v2 {
+  .journey-step {
+    height: calc(100% - 50px);
+    @include make-dir-style-attribute(margin-left, margin-right, 30px);
+  }
+
+  .journey-form {
+    .expanding-textarea {
+      border: none !important;
+    }
+
+    .journey-name {
+      textarea {
+        padding-top: 10px !important;
+      }
+    }
+  }
+
+  .body-below-full-screen-header {
+    .tabs-container {
+      @include make-dir-style-attribute(padding-left, padding-right, 36px);
+      margin-top: 10px !important;
+    }
+
+    .top-tabbar {
+      margin: 0;
+    }
+
+    .active-tab {
+      border-bottom: none !important;
+    }
+
+    .journey-step {
+      display: flex;
+      flex-direction: column;
+
+      .Select {
+        width: 50%;
+      }
+    }
+
+    .external-page-frame {
+      height: calc(100% - 50px);
+      width: 100%;
+      border: none;
+    }
+
+    .journey-configure-view {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 0 10px 54px;
+      height: calc(100% - 50px);
+
+      .skill-uer-addition-views {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: initial;
+        text-align: initial;
+
+        .skill-user-addition-listing {
+          width: 95%;
+        }
+      }
+
+      .save-container {
+        position: fixed;
+        bottom: 0;
+        @include make-dir-style-attribute(right, left, 50%);
+      }
+
+      .skill-mappings-ctr {
+        display: flex;
+        flex-direction: column;
+
+        .skill-mappings-header {
+          padding: 5px 0;
+          @include fontBoldMedium;
+        }
+
+        .skill-mapping-rule-ctr {
+          margin: 15px 0;
+
+          .skill-mapping-rule-header {
+            padding: 5px 0;
+            @include fontBoldNormal;
+          }
+
+          .skill-mapping-rule-selector {
+            width: 50%;
+            max-width: 400px;
+
+            .Select-clear {
+              display: none;
+            }
+
+            .journey-item-display, .journey-item {
+              color: initial;
+
+              .skill-rule-item {
+                display: flex;
+                @include fontSmall;
+
+                .skill-rule-type {
+                  @include fontBoldSmall;
+                  width: 35%;
+                }
+
+                .skill-rule-values {
+                  width: 65%;
+                }
+              }
+
+              .journey-mapping-hover {
+                display: none;
+              }
+            }
+
+            .Select-value {
+              .skill-rule-type {
+                width: initial !important;
+              }
+
+              .skill-rule-values {
+                width: initial !important;;
+              }
+
+              /*              .journey-item-display {
+                              @include hover-and-active("&") {
+                                .journey-mapping-hover {
+                                  display: block;
+                                  width: 200px;
+                                  background: white;
+                                  position: absolute;
+                                  top: -20px;
+                                  border-radius: 10px;
+                                  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.25);
+                                  .journey-item {
+                                    width: 100%;
+                                  }
+                                }
+                              }
+                            }*/
+            }
+
+            .Select-option {
+              background: initial !important;
+              border-bottom: 1px solid #e6e6e6;
+              @include hover-and-active("&") {
+                background: $bg-grey !important;
+              }
+            }
+          }
+        }
+      }
+
+      .skill-mapping-users-ctr {
+        margin: 15px 0;
+
+        .radio-group {
+          display: flex;
+          flex-direction: column;
+          align-items: baseline;
+
+          .radio-element:first-child {
+            margin-bottom: 20px;
+          }
+        }
+
+        .user-selection-ctr {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .selection-list {
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+
+            .round-thumbnail {
+              width: 30px;
+              height: 30px;
+
+              &:not(:first-child) {
+                @include make-dir-style-attribute(margin-left, margin-right, -10px);
+              }
+
+              &:last-child {
+                @include make-dir-style-attribute(margin-right, margin-left, 5px);
+              }
+
+              &.user-thumbnail {
+                .thumbnail-name {
+                  @include fontNormal;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+1) {
+                .thumbnail-name {
+                  background-color: #D9166F;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+2) {
+                .thumbnail-name {
+                  background-color: #7E883F;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+3) {
+                .thumbnail-name {
+                  background-color: #1995AD;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+4) {
+                .thumbnail-name {
+                  background-color: #7C51A1;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+5) {
+                .thumbnail-name {
+                  background-color: #A25A20;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+6) {
+                .thumbnail-name {
+                  background-color: #005B94;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+7) {
+                .thumbnail-name {
+                  background-color: #F15B67;
+                }
+              }
+
+              &.user-thumbnail:nth-child(8n+8) {
+                .thumbnail-name {
+                  background-color: #4CB5F5;
+                }
+              }
+            }
+
+          }
+        }
+      }
+
+      /*      .journey-assignment-settings-ctr {
+              margin: 15px 0;
+            }*/
+      .assignment-settings {
+        padding: 15px 0;
+        width: 100%;
+        @include make-dir-style-value(float, left, right);
+
+        .assignment-heading {
+          @include fontBoldMedium;
+          margin: 5px 0;
+        }
+
+        .setting-container {
+          width: 100%;
+          @include make-dir-style-value(float, left, right);
+
+          .setting-row {
+            width: 100%;
+            @include make-dir-style-value(float, left, right);
+            padding: 10px 0;
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+
+            .batch-option:first-child {
+              margin-bottom: 20px;
+            }
+
+          }
+        }
+
+        .batch-selection-radio {
+          height: 25px;
+          border-radius: 50%;
+          border: 2px solid;
+          margin: 5px 2px;
+          padding: 2px;
+          @include themeColor(border-color, $accent);
+
+          .batch-selection-inner {
+            width: 16px;
+            height: 17px;
+            border-radius: 50%;
+            @include make-dir-style-value(float, left, right);
+
+            &.checked-state {
+              @include themeColor(background-color, $accent);
+            }
+          }
+        }
+
+        .batch-option {
+          display: flex;
+          cursor: pointer;
+          padding: 0;
+          align-items: center;
+
+          .option-heading {
+            @include fontBoldNormal;
+          }
+
+          &.batch-option-readonly {
+            opacity: 0.6;
+          }
+        }
+
+      }
+
+      .checkbox-data {
+        .setting-container {
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+
+        .setting-row {
+          padding-top: 0 !important;
+          margin-top: 10px !important;
+        }
+      }
+
+      .assignment-settings {
+        .invite-preference-description {
+          display: flex;
+          flex-direction: column;
+
+          .option-desc {
+            @include fontSmall;
+          }
+        }
+
+        .description-tooltip-ctr {
+          display: flex;
+          position: relative;
+          @include hover-and-active("&") {
+            .assignment-type-description {
+              display: block;
+            }
+          }
+
+          .assignment-type-description {
+            z-index: 1;
+            display: none;
+            padding: 5px;
+            border-radius: 5px;
+            background-color: $light-forecolor-1;
+            border: 1px solid;
+            @include themeColor(border-color, $accent);
+            color: $textcolor;
+            @include fontSmall;
+            width: 300px;
+            max-height: 115px;
+            overflow: auto;
+            position: absolute;
+            @include make-dir-style-attribute(right, left, -300px);
+          }
+        }
+      }
+
+      .entity-tags {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 0 15px;
+
+        .tags-heading {
+          // margin: 10px 0;
+          @include fontBoldMedium;
+        }
+
+        .tag-rows {
+          // margin: 5px 0;
+          .primary-tag {
+            margin: 10px 0;
+          }
+
+          .secondary-tag {
+            margin: 14px 0;
+          }
+        }
+
+        .input-label-item {
+          width: 172px;
+          min-width: 172px;
+          @include fontBoldNormal;
+        }
+
+        .tag-desc {
+          margin: 6px 0;
+          @include fontSmall;
+        }
+
+        .Select {
+          width: 311px;
+          min-width: 311px;
+          /* height: 41px;*/
+          .Select-control {
+            /*height: 41px;*/
+            border-radius: 5px;
+
+            .Select-multi-value-wrapper .Select-input input {
+              height: 24px !important;
+            }
+
+            .Select-value {
+              background-color: transparent;
+              border: none;
+
+              .Select-value-icon {
+                @include themeColor(background-color, $accent);
+                color: $light-forecolor-1 !important;
+                @include fontSmall;
+                width: 16px !important;
+                height: 16px !important;
+              }
+
+              .Select-value-label {
+                @include fontNormal;
+                color: $light-forecolor-1;
+              }
+            }
+          }
+        }
+      }
+    }
+
+
+    .journey-skill-plan {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 54px;
+      height: calc(100% - 50px);
+      align-items: center;
+      justify-content: center;
+
+      .new-corp-module-explore-item {
+        min-height: 190px;
+        min-width: 170px;
+        height: 190px;
+        width: 170px;
+
+        .img-container {
+          height: 75px;
+
+          .module-image {
+            object-fit: cover;
+          }
+
+          .artifact-info {
+            @include fontBoldTiny;
+          }
+        }
+
+        .module-text-details-ctr {
+          padding: 8px;
+          height: 85px;
+          background: $light-forecolor-1;
+
+          .selection-indicator {
+            height: 16px;
+            width: 16px;
+            top: -60px;
+            z-index: 5;
+
+            &.blank-selection {
+              background: white;
+            }
+          }
+        }
+
+        .module-btm-details {
+          margin-top: 7px;
+
+          .module-type-name {
+            height: 20px;
+          }
+        }
+
+        .module-details-container {
+          height: 75px;
+
+          .module-name {
+            @include fontBoldSmall;
+          }
+
+          .program-skill-name {
+            display: none;
+          }
+
+          .module-description {
+            @include fontTiny;
+            height: 30px;
+          }
+        }
+
+        .module-btm-details {
+          .module-type-name {
+            @include fontBoldSmall;
+          }
+
+          .module-wallet-price-info {
+            @include fontBoldSmall;
+          }
+        }
+      }
+
+      .header-ctr {
+        @include fontBoldNormal;
+        margin-bottom: 10px;
+        align-self: baseline;
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        .skills-selected {
+          @include make-dir-style-attribute(margin-left, margin-right, auto);
+        }
+      }
+
+      .search-ctr {
+        position: relative;
+        display: flex;
+        @include make-dir-style-attribute(margin-left, margin-right, 10px);
+
+        .app-icon {
+          position: absolute;
+          fill: $very-dark-grey;
+          width: 20px;
+          height: 20px;
+          top: 7px;
+          @include make-dir-style-attribute(right, left, 5px);
+        }
+
+        .search-input {
+          width: 270px;
+          border: 1px solid #D3DAE6;
+          border-radius: 50px;
+          height: 30px;
+          padding: initial;
+          @include make-dir-style-attribute(padding-right, padding-left, 30px);
+          @include make-dir-style-attribute(padding-left, padding-right, 10px);
+        }
+
+        .search-input:focus {
+          border: solid 1px #d8dedf;
+          border-bottom-color: #d8dedf !important;
+        }
+      }
+
+      .journey-skills-ctr {
+        width: 100%;
+        height: calc(100% - 50px);
+
+        .journey-skills-table {
+          border: 1px solid #D3DAE6;
+          border-radius: 1px;
+          height: 100%;
+
+          .data-ctr {
+            width: 100%;
+            height: calc(100% - 50px);
+
+            .tiny-item {
+              width: 40px;
+              justify-content: center;
+
+              .icon-only {
+                transform: rotate(90deg);
+              }
+            }
+
+            .large-item {
+              width: calc(30% - 140px);
+            }
+
+            .med-item {
+              width: 120px;
+            }
+
+            .header-row {
+              height: 50px;
+              background: rgba(211, 218, 230, 0.5);
+              display: flex;
+              @include fontBoldSmall;
+
+              .header-row-item {
+                display: flex;
+                align-items: center;
+                position: relative;
+                margin: auto 0;
+
+                .checkbox-row {
+                  .checkbox-btn {
+                    margin: auto;
+                  }
+                }
+
+                .tool-tip {
+                  display: none;
+                  @include make-dir-style-attribute(left, right, 0);
+                  top: -70px;
+                  height: 60px;
+                  width: max-content;
+                  max-width: 350px;
+                  min-width: 200px;
+                  @include fontSmall;
+                  color: $accent;
+                  @include make-dir-style-value(text-align, left, right);
+                  border-radius: 6px;
+                  padding: 8px 12px;
+                  position: absolute;
+                  z-index: 1;
+                  background-color: $light-forecolor-1;
+                  box-shadow: 0px 9px 15px -3px rgba(0, 0, 0, .50);
+                  justify-content: center;
+                  align-items: center;
+                }
+
+                .tool-tip::after {
+                  content: "";
+                  position: absolute;
+                  bottom: -20px;
+                  @include make-dir-style-attribute(margin-left, margin-right, 15px);
+                  @include make-dir-style-attribute(left, right, 0);
+                  border-width: 10px;
+                  border-style: solid;
+                  border-color: transparent transparent transparent transparent;
+                  border-top-color: $light-forecolor-1;
+                }
+
+                @include hover-and-active("&") {
+                  .tool-tip {
+                    display: flex;
+                  }
+                }
+              }
+            }
+
+            .row-ctr {
+              height: 100%;
+            }
+
+            .row-item {
+              height: 40px;
+              border-bottom: 1px solid $dark-grey;
+              display: flex;
+              @include fontSmall;
+
+              .data-item {
+                display: flex;
+                align-items: center;
+
+                .app-button {
+                  display: flex;
+                  justify-content: flex-start;
+                }
+
+                .Select {
+                  width: 60px;
+
+                  .Select-control, .Select-multi-value-wrapper {
+                    height: 30px;
+                  }
+
+                  .Select-control, .Select-menu-outer {
+                    border: none !important;
+                  }
+
+                  &:not(.is-disabled) {
+                    .Select-value-label {
+                      color: black;
+                    }
+
+                    .Select-arrow {
+                      border-color: black transparent transparent;
+                    }
+                  }
+                }
+
+                .is-disabled {
+                  .Select-control {
+                    background-color: $very-light-grey;
+                  }
+                }
+
+                .mandatory-module, .mandatory-artifacts {
+                  @include overflow-ellipsis;
+                  cursor: pointer;
+                  @include make-dir-style-attribute(padding-right, padding-left, 15px);
+                  @include hover-and-active('&') {
+                    @include themeColor(color, $accent);
+                  }
+                }
+
+                .disable-mandatory-artifacts{
+                  color: #adb8b8 !important;
+                  cursor: text;
+                }
+
+                .cta-button {
+                  @include fontBoldSmall;
+                }
+
+                .checkbox-row {
+                  .checkbox-btn {
+                    margin: auto;
+                  }
+                }
+              }
+
+              .text-green {
+                color: $action-color;
+              }
+
+              .text-orange {
+                color: $action-hover-color
+              }
+
+              .text-red {
+                color: $cancellation-color
+              }
+
+              .skill-score-chart-cls {
+                position: relative;
+
+                .skill-score-chart-container {
+                  display: none;
+                  width: 400px;
+                  height: 200px !important;
+                  background-color: #fff;
+                  position: absolute;
+                  @include make-dir-style-attribute(left, right, -20px);
+                  bottom: 50px;
+                  z-index: 100;
+                  box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.25);
+                  position: fixed;
+
+                  &:after {
+                    content: "";
+                    position: absolute;
+                    top: 100%;
+                    @include make-dir-style-attribute(left, right, 16px);
+                    border-width: 10px;
+                    border-style: solid;
+                    border-color: transparent;
+                    border-top-color: #ffffff;
+                  }
+
+                  .toggle-fullscreen-btn {
+                    position: absolute;
+                    @include make-dir-style-attribute(right, left, 5px);
+                    top: 5px;
+                    height: 30px;
+                    width: 30px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 5;
+
+                    .app-icon {
+                      height: 25px;
+                      width: 25px;
+                      fill: $very-dark-grey;
+                    }
+                  }
+
+                  .skill-score-chart {
+                    display: flex;
+                    width: 90%;
+                    height: 90%;
+                    position: relative;
+                    margin-top: auto;
+                  }
+                }
+
+                &:hover .skill-score-chart-container {
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .review-lisring {
+        .module-search-results-container {
+          height: 80%;
+          width: 80%;
+          max-width: 920px;
+
+          .review-search-ctr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: calc(100% - 40px);
+            margin-bottom: 10px;
+
+            .skills-count {
+              @include fontBoldSmall;
+            }
+
+            .search-ctr {
+              @include make-dir-style-attribute(margin-right, margin-left, auto);
+              @include make-dir-style-attribute(margin-left, margin-right, 0px);
+
+              .search-input {
+                @include make-dir-style-attribute(padding-right, padding-left, 30px);
+                @include make-dir-style-attribute(padding-left, padding-right, 10px !important);
+              }
+
+              .app-icon {
+                @include make-dir-style-attribute(right, left, 5px);
+              }
+
+              .search-input:focus {
+                border: solid 1px #d8dedf;
+                border-bottom-color: #d8dedf !important;
+              }
+
+              .search-icon-ctr {
+                @include make-dir-style-attribute(right, left, 10px);
+                position: absolute;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 0 50px 50px 0;
+                cursor: pointer;
+                @include hover-and-active('&') {
+                  background: $normal-grey;
+                  .app-icon {
+                    fill: $light-forecolor-1;
+                  }
+                }
+
+                .app-icon {
+                  position: initial;
+                }
+              }
+            }
+          }
+
+          .review-header {
+            margin: 0 auto;
+          }
+
+          .review-content-ctr {
+            height: calc(100% - 100px);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .header-ctr {
+            margin-bottom: 30px;
+          }
+        }
+
+        .skill-item {
+          display: flex;
+          flex-direction: column;
+          width: calc(100% - 40px);
+          margin: 0 auto;
+          margin-bottom: 15px;
+
+          .skill-header {
+            background: rgba(0, 114, 188, 0.05);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            height: 50px;
+            border: 1px solid rgba(0, 114, 188, 0.05);
+            cursor: pointer;
+
+            .total-content {
+              display: flex;
+              @include fontBoldTiny;
+              margin: 0 10px;
+
+              .total-header {
+                color: $dark-grey;
+              }
+
+              .total-value {
+                color: initial;
+              }
+            }
+
+            .skill-name {
+              @include fontBoldNormal;
+              @include make-dir-style-attribute(margin-right, margin-left, auto)
+            }
+
+            .skill-selected-time {
+              @include fontBoldTiny;
+              color: $dark-grey;
+              display: flex;
+              align-items: center;
+
+              .selected-hours {
+                color: initial;
+              }
+
+              .info-ctr {
+                position: relative;
+                @include make-dir-style-attribute(margin-left, margin-right, 5px);
+                display: flex;
+                align-items: center;
+
+                .app-icon {
+                  fill: $cancellation-color;
+                  width: 12px;
+                  height: 12px;
+                }
+
+                .tool-tip {
+                  display: none;
+                  @include make-dir-style-attribute(left, right, -168px);
+                  top: 30px;
+                  height: 60px;
+                  width: max-content;
+                  max-width: 350px;
+                  min-width: 200px;
+                  @include fontSmall;
+                  color: initial;
+                  text-align: left;
+                  border-radius: 6px;
+                  padding: 8px 12px;
+                  position: absolute;
+                  z-index: 1;
+                  background-color: $light-forecolor-1;
+                  box-shadow: 0px 9px 15px -3px rgba(0, 0, 0, .50);
+                  justify-content: center;
+                  align-items: center;
+                }
+
+                .tool-tip::after {
+                  content: "";
+                  position: absolute;
+                  top: -20px;
+                  border-width: 10px;
+                  border-style: solid;
+                  border-color: transparent transparent transparent transparent;
+                  border-bottom-color: $light-forecolor-1;
+                }
+
+                @include hover-and-active("&") {
+                  .tool-tip {
+                    display: flex;
+                  }
+                }
+              }
+            }
+
+            .arrow-ctr {
+              width: 25px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              .app-icon {
+                width: 15px;
+                height: 15px;
+              }
+
+              .down-arrow {
+                transform: rotate(90deg);
+                margin-bottom: 0px;
+              }
+
+              .up-arrow {
+                transform: rotate(-90deg);
+                margin-bottom: 10px;
+              }
+            }
+          }
+
+          .module-details-ctr {
+            display: none;
+            border: 1px solid $normal-grey;
+            border-top: none;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            border-radius: 5px;
+            flex-direction: column;
+
+            .mandatory-module-item {
+              height: 120px;
+              width: 820px;
+              display: flex;
+              box-shadow: 2px 2px 16px rgba(190, 205, 226, 0.4), -8px -8px 16px rgba(255, 255, 255, 0.1);
+              border-radius: 8px;
+              margin-bottom: 10px;
+              position: relative;
+
+              .delete-btn-ct {
+                position: absolute;
+                top: 5px;
+                @include make-dir-style-attribute(right, left, 5px);
+                width: 30px;
+                height: 30px;
+
+                .deletion-icon {
+                  width: 30px;
+                  height: 30px;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+
+                  .app-icon {
+                    width: 20px;
+                    height: 20px;
+                  }
+                }
+              }
+
+              .module-image {
+                min-width: 178px;
+                max-width: 178px;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 8px 0 0 8px;
+              }
+
+              .module-detail-ctr {
+                padding: 10px 20px 5px 20px;
+                display: flex;
+                flex-direction: column;
+
+                .module-name {
+                  @include fontBoldNormal;
+                  margin-bottom: 10px;
+                  @include make-line-clamp(1);
+                  @include make-dir-style-attribute(padding-right, padding-left, 10px);
+                }
+
+                .module-desc {
+                  height: 40px;
+                  @include make-line-clamp(2);
+                }
+
+                .module-type {
+                  height: 30px;
+                  display: flex;
+                  align-items: center;
+
+                  .module-type-name.mooc-provider-logo {
+                    width: 120px;
+                    height: 100%;
+                    background-size: contain;
+                    background-repeat: no-repeat;
+                  }
+                }
+
+                .skill-name {
+                  border: 1px solid $dark-grey;
+                  box-sizing: border-box;
+                  border-radius: 100px;
+                  padding: 10px;
+                  @include fontBoldSmall;
+                  color: $dark-grey;
+                }
+              }
+            }
+
+            &.is-open {
+              display: flex;
+            }
+          }
+        }
+      }
+
+      .module-listing {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: initial;
+        text-align: initial;
+
+        &.skill-user-addition-view .development-journey-container {
+          height: 100%;
+
+          .no-results-wrapper {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+
+            .search-icon {
+              width: 130px;
+              height: 130px;
+            }
+          }
+        }
+
+        .module-search-results-container {
+          height: calc(100% - 20px);
+          width: calc(100% - 20px);
+          background: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          padding: 10px 0;
+
+          .skill-score-chart-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+
+            .toggle-fullscreen-btn {
+              position: absolute;
+              @include make-dir-style-attribute(right, left, 5px);
+              top: 5px;
+              height: 30px;
+              width: 30px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              .app-icon {
+                height: 25px;
+                width: 25px;
+                fill: $very-dark-grey;
+              }
+            }
+
+            .skill-score-chart {
+              height: 90%;
+              width: 90%;
+            }
+          }
+
+          .search-ctr {
+            @include make-dir-style-attribute(margin-left, margin-right, 50px);
+            @include make-dir-style-attribute(margin-right, margin-left, auto);
+
+            .search-input {
+              @include make-dir-style-attribute(padding-right, padding-left, 30px);
+              @include make-dir-style-attribute(padding-left, padding-right, 10px !important);
+            }
+
+            .app-icon {
+              @include make-dir-style-attribute(right, left, 5px);
+            }
+
+            .search-input:focus {
+              border: solid 1px #d8dedf;
+              border-bottom-color: #d8dedf !important;
+            }
+
+            .search-icon-ctr {
+              @include make-dir-style-attribute(right, left, 10px);
+              position: absolute;
+              width: 30px;
+              height: 30px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 0 50px 50px 0;
+              cursor: pointer;
+              @include hover-and-active('&') {
+                background: $normal-grey;
+                .app-icon {
+                  fill: $light-forecolor-1;
+                }
+              }
+
+              .app-icon {
+                position: initial;
+              }
+            }
+          }
+
+          .header-ctr {
+            @include fontBoldLarge;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            @include make-dir-style-attribute(padding-left, padding-right, 50px);
+            @include make-dir-style-attribute(padding-right, padding-left, 10px);
+
+            .artefact-header, .module-header {
+              margin: 0 auto;
+            }
+
+            .close-btn {
+              height: 30px;
+              width: 30px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              .app-icon {
+                height: 15px;
+                width: 15px;
+                fill: $dark-grey;
+              }
+            }
+          }
+
+          .modules-container {
+            height: calc(100% - 80px);
+          }
+
+          .recommended-modules {
+            height: 100%;
+            display: flex;
+
+            .search-filter-facets-container {
+              height: 100%;
+              width: 18vw;
+            }
+
+            .nlp-search-modules-ctr {
+              width: calc(100% - 18vw);
+            }
+
+            .explorable-group-heading {
+              display: none;
+            }
+          }
+
+          .button-container {
+            margin-top: auto;
+          }
+        }
+      }
+    }
+  }
+}
+
+.journey-creation-splash-view {
+  .body-below-full-screen-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    .journey-selection-msg {
+      @include fontBoldMedium;
+      @include themeColor(color, $accent);
+      margin-bottom: 20px;
+    }
+
+    .journey-typeps-ctr {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    .no-permission-tooltip {
+      .tooltip-bubble {
+        top: 45px;
+        width: 250px;
+        @include make-dir-style-attribute(left, right, 35px);
+        background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+
+        &.tooltip-position-bottom {
+          &:after {
+            background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+          }
+        }
+
+        .tooltip-message {
+          color: $light-forecolor-1;
+        }
+      }
+    }
+
+    .journey-type-item {
+      width: 360px;
+      height: 365px;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      position: relative;
+      @include make-dir-style-attribute(margin-right, margin-left, 30px);
+      cursor: pointer;
+
+      .selection-indicator {
+        border: 1px solid #BAC7D5;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        top: 10px;
+        @include make-dir-style-attribute(left, right, 20px);
+      }
+
+      .journey-type-img {
+        width: 100%;
+        height: 60%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .journey-type-desc {
+        height: 40%;
+        padding: 10px 20px;
+
+        .journey-type-header {
+          @include fontBoldNormal;
+          margin-bottom: 10px;
+        }
+
+        .journey-type-definition {
+          @include fontSmall;
+          color: $very-dark-grey;
+        }
+      }
+
+      &.disabled {
+        opacity: 0.5;
+        cursor: initial;
+      }
+    }
+
+    .active {
+      @include themeColor(border-color, $accent);
+      border: 2px solid;
+
+      .selection-indicator {
+        @include themeColor(border-color, $accent);
+        border: 5px solid;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+.entity-tags {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 15px;
+
+  .tags-heading {
+    // margin: 10px 0;
+    @include fontBoldMedium;
+  }
+
+  .tag-rows {
+    // margin: 5px 0;
+    .primary-tag {
+      margin: 10px 0;
+    }
+
+    .secondary-tag {
+      margin: 14px 0;
+    }
+  }
+
+  .input-label-item {
+    width: 172px;
+    min-width: 172px;
+  }
+
+  .tag-desc {
+    margin: 6px 0;
+    @include fontSmall;
+  }
+
+  .Select {
+    width: 311px;
+    min-width: 311px;
+
+    &.v2 {
+      &.is-open {
+        .Select-control {
+          .Select-arrow-zone {
+            padding-top: 10px;
+
+            .Select-arrow {
+              transform: rotate(225deg);
+            }
+          }
+        }
+      }
+
+      .Select-control {
+        ::-webkit-scrollbar {
+          width: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background-color: darkgrey;
+          border-radius: 5px;
+        }
+
+        .Select-multi-value-wrapper {
+          width: 100%;
+
+          .Select-value {
+            background-color: rgba(0, 0, 0, 0.06) !important;
+            color: $forecolor !important;
+
+            .Select-value-icon {
+              background-color: rgba(0, 0, 0, 0.65) !important;
+            }
+
+            .Select-value-label {
+              color: $forecolor !important;
+            }
+          }
+        }
+
+        .Select-arrow-zone {
+          padding-top: 5px;
+
+          .Select-arrow {
+            border: solid rgba(0, 0, 0, 0.65);
+            border-width: 0 2px 2px 0;
+            display: inline-block;
+            padding: 3px;
+            transform: rotate(45deg);
+
+          }
+        }
+      }
+
+      .Select-menu-outer {
+        ::-webkit-scrollbar {
+          width: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+          background-color: darkgrey;
+          border-radius: 5px;
+        }
+
+        .Select-menu {
+          .Select-option {
+            &.is-focused {
+              @include themeColor(background-color, $accentMildLight, !important);
+              color: $forecolor !important;
+            }
+          }
+        }
+      }
+
+    }
+
+    &.Select--multi .Select-multi-value-wrapper .Select-input input {
+      height: 24px !important;
+    }
+
+    /* height: 41px;*/
+    .Select-control {
+      /*height: 41px;*/
+      border-radius: 5px;
+
+      .Select-value {
+        background-color: transparent;
+        border: none;
+
+        .Select-value-icon {
+          @include themeColor(background-color, $accent);
+          color: $light-forecolor-1;
+          @include fontSmall;
+          width: 16px !important;
+          height: 16px !important;
+        }
+
+        .Select-value-label {
+          @include fontNormal;
+          color: $content-font-color !important;
+        }
+      }
+    }
+  }
+}
+
+.journey-view-page {
+  height: 100%;
+
+  .full-screen-header {
+    background-color: $light-forecolor-1;
+    margin-bottom: 2px;
+
+    .hierarchy-back-button {
+      margin: 10px 15px;
+      height: 36px !important;
+      width: 36px !important;
+      position: initial !important;
+    }
+  }
+
+  .journey-preview {
+    height: calc(100% - 55px);
+    padding: 25px 0 !important;
+    background-color: $light-forecolor-1;
+
+    .journey-widget-container {
+      height: 100%;
+
+      .journeys-listing {
+        height: 100%;
+        background-color: transparent !important;
+
+        .journeys-items {
+          .development-journey-container {
+            border: none;
+
+            .journey-header-container {
+              cursor: initial;
+
+              .accordion-icon-next {
+                visibility: hidden;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.survey-analytics-container.journey-survey-analytics {
+  .external-page-frame {
+    width: 100%;
+    height: calc(100% - 56px);
+    border: none;
+    margin: 0 auto;
+  }
+}

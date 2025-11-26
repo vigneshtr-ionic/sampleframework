@@ -1,0 +1,7 @@
+const MICRO_EXPERIENCE_TYPE = {
+    OJT: 1,
+    SALES_PITCH: 2,
+    GUIDED_FLOOR_TRAINING: 3
+}
+
+export default MICRO_EXPERIENCE_TYPE;

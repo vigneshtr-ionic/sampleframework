@@ -1,0 +1,82 @@
+
+.AdvancedSelectOptionRenderer{
+  &-options{
+    background:#c92434;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 40px;
+    color: #000;
+    background-color: #fff;
+    transition: color 0.25s, min-height 0.25s, background-color 0.25s;
+    &:hover{
+      color: #fff;
+      min-height: 60px;
+      @include themeColor(background-color, $accent);
+      .AdvancedSelectOptionRenderer-option img{
+          height: 50px;
+          @include make-dir-style-attribute(margin-left, margin-right, 20px);
+
+      }
+      .AdvancedSelectOptionRenderer-option svg{
+          height: 50px;
+          max-width: 50px; // svg width overflow issue handeled
+          @include make-dir-style-attribute(margin-left, margin-right, 20px);
+          fill: #fff;
+      }
+      .AdvancedSelectOptionRenderer-option-name{
+        @include make-dir-style-attribute(padding-left, padding-right, 5px);
+      }
+    }
+  }
+  &-option{
+    display:inline-block !important;
+    svg{
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      display: inline-block;
+      vertical-align: middle;
+      height: 30px;
+      max-width: 30px;
+      width: auto;
+      fill: #000;
+      @include dir-ltr {
+        transition: height 0.25s, margin-left 0.7s, fill 0.25s;
+      }
+      @include dir-rtl {
+        transition: height 0.25s, margin-right 0.7s, fill 0.25s;
+      }
+    }
+    img{
+      @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      display: inline-block;
+      border-radius: 3px;
+      position: relative;
+      vertical-align: middle;
+      height: 30px;
+      width: auto;
+      min-width: 30px;
+      @include dir-ltr {
+        transition: height 0.25s, margin-left 0.7s;
+      }
+      @include dir-rtl {
+        transition: height 0.25s, margin-right 0.7s;
+      }
+    }
+    .AdvancedSelectOptionRenderer-option-name{
+      @include make-dir-style-attribute(padding-left, padding-right, 10px);
+      @include dir-ltr {
+        transition: padding-left 0.9s;
+      }
+      @include dir-rtl {
+        transition: padding-right 0.9s;
+      }
+    }
+  }
+  &-multiselect{
+    margin: 30px 0 !important;
+    overflow: unset !important;
+    .Select-placeholder{
+      padding: 0 !important
+    }
+  }
+}

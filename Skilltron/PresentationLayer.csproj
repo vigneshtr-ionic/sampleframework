@@ -1,0 +1,674 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{0F7E5D17-258F-454C-A89A-63ACFABDDCF6}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Skilltron</RootNamespace>
+    <AssemblyName>Skilltron</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <Use64BitIISExpress>
+    </Use64BitIISExpress>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ComponentSpace.SAML2">
+      <HintPath>..\ExternalLibraries\SAML\ComponentSpace.SAML2.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.KeyVault.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Azure.KeyVault.Core.1.0.0\lib\net40\Microsoft.Azure.KeyVault.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Data.Edm, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Edm.5.7.0\lib\net40\Microsoft.Data.Edm.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.OData, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.OData.5.7.0\lib\net40\Microsoft.Data.OData.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Data.Services.Client, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Data.Services.Client.5.7.0\lib\net40\Microsoft.Data.Services.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.Diagnostics, Version=2.8.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\ExternalLibraries\Azure\Microsoft.WindowsAzure.Diagnostics.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAzure.ServiceRuntime, Version=2.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Spatial, Version=5.7.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Spatial.5.7.0\lib\net40\System.Spatial.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Images\cc-off.svg" />
+    <Content Include="Images\cc-on.svg" />
+    <Content Include="index.html" />
+    <Content Include="adfsauth.html" />
+    <Content Include="adfs\samlauthauth.aspx" />
+    <Content Include="desktopLauncher.html" />
+    <Content Include="ErrorPage.html" />
+    <Content Include="flowplayer.commercial-7.0.3\embed.min.js" />
+    <Content Include="flowplayer.commercial-7.0.3\flowplayer.js" />
+    <Content Include="flowplayer.commercial-7.0.3\flowplayer.min.js" />
+    <Content Include="flowplayer.commercial-7.0.3\indexnotrequired.html" />
+    <Content Include="flowplayer.commercial-7.0.3\license.txt" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\icons\flowplayer.svg" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\skin.css" />
+    <Content Include="Fonts\fontawesome-webfont.svg" />
+    <Content Include="Fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="handleauth.aspx" />
+    <Content Include="handleauth.html" />
+    <Content Include="Images\404_img.png" />
+    <Content Include="Images\gmeet.png" />
+    <Content Include="Images\unauthorized-401.svg" />
+    <Content Include="Images\appstore_logo.png" />
+    <Content Include="Images\ai_summary_star.svg" />
+    <Content Include="Images\aiIcon.svg" />
+    <Content Include="Images\App_Only_Wide.png" />
+    <Content Include="Images\business-meeting.jpg" />
+    <Content Include="Images\ClientSegmentGraphic\corp.svg" />
+    <Content Include="Images\ClientSegmentGraphic\edu.svg" />
+    <Content Include="Images\ClientSegmentGraphic\login-banner.webp" />
+    <Content Include="Images\dot.png" />
+    <Content Include="Images\gameinar-logo.png" />
+    <Content Include="Images\physical.png" />
+    <Content Include="Images\illustrations\congrats-flag.svg" />
+    <Content Include="Images\illustrations\left-feather.svg" />
+    <Content Include="Images\illustrations\right-feather.svg" />
+    <Content Include="Images\illustrations\star.svg" />
+    <Content Include="Images\illustrations\certification-loader.gif" />
+    <Content Include="Images\leaderboard\first.png" />
+    <Content Include="Images\leaderboard\redeemPoints.png" />
+    <Content Include="Images\leaderboard\collectPoints.png" />
+    <Content Include="Images\buzz\buzz-post.png" />
+    <Content Include="Images\buzz\no-result.svg" />
+    <Content Include="Images\buzz\no-user-request-found.svg" />
+    <Content Include="Images\buzz\teams-yet-created.svg" />
+    <Content Include="Images\teams\emptyusers.svg" />
+    <Content Include="Images\LearnerWalkThrough\Site_Walkthrough_01.png" />
+    <Content Include="Images\LearnerWalkThrough\Site_Walkthrough_02.png" />
+    <Content Include="Images\msteams.png" />
+    <Content Include="Images\Rocket.svg" />
+    <Content Include="Images\Coaching.svg" />
+    <Content Include ="Images\profile\MysticBrushIcon.png "/>
+    <Content Include ="Images\profile\FlatfantasyImg.png" />
+    <Content Include="Images\StarIcon.svg" />
+    <Content Include="Images\NoLicenseAssigned.svg" />
+    <Content Include="Images\NoResultsFound.svg" />
+    <Content Include="Images\journeySurvey\endOfJourneySurvey.png" />
+    <Content Include="Images\journeySurvey\FeedbackIllustration.png" />
+    <Content Include="Images\journeySurvey\standaloneSurvey.png" />
+    <Content Include="Images\JourneyExploreIcon.svg" />
+    <Content Include="Images\EmptyCoursePoster.jpg" />
+    <Content Include="Images\profile\EmptyAvatar.png" />
+    <Content Include="Images\flashcard\accomplishment.svg" />
+    <Content Include="Images\flashcard\confetti.png" />
+    <Content Include="Images\flashcard\disappointment.svg" />
+    <Content Include="Images\flashcard\hand.png" />
+    <Content Include="Images\flashcard\image-item-placeholder.png" />
+    <Content Include="Images\flashcard\iphone.png" />
+    <Content Include="Images\flashcard\timer.svg" />
+    <Content Include="Images\flashcard\video-item-placeholder.png" />
+    <Content Include="Images\google_play_logo.png" />
+    <Content Include="Images\hard_coded\AddFirst.png" />
+    <Content Include="Images\home_screen\touch-icon-ipad-retina.png" />
+    <Content Include="Images\home_screen\touch-icon-ipad.png" />
+    <Content Include="Images\home_screen\touch-icon-iphone-retina.png" />
+    <Content Include="Images\home_screen\touch-icon-iphone.png" />
+    <Content Include="Images\IconsSprite.svg">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Images\bars.svg" />
+    <Content Include="Images\file.svg" />
+    <Content Include="Images\ppt.svg" />
+    <Content Include="Images\merit_point.svg" />
+    <Content Include="Images\EmptySkillPoster.png" />
+    <Content Include="Images\hard_coded\back.png" />
+    <Content Include="Images\hard_coded\Delhivery-logo-Transparent.png" />
+    <Content Include="Images\hard_coded\Learntron_200px.png" />
+    <Content Include="Images\hard_coded\spinner.gif" />
+    <Content Include="Images\hard_coded\html5.jpg" />
+    <Content Include="Images\hard_coded\learners.png" />
+    <Content Include="Images\hard_coded\Mobile-UX-Design1.jpg" />
+    <Content Include="Images\hard_coded\modules.png" />
+    <Content Include="Images\hard_coded\MongoDB.png" />
+    <Content Include="Images\hard_coded\Notification.png" />
+    <Content Include="Images\hard_coded\ResponsiveWeb.jpg" />
+    <Content Include="Images\hard_coded\RWD.png" />
+    <Content Include="Images\hard_coded\Scrum.png" />
+    <Content Include="Images\hard_coded\talentedge-logo.png" />
+    <Content Include="Images\hard_coded\user1.png" />
+    <Content Include="Images\hard_coded\Web.jpg" />
+    <Content Include="Images\IconsSpriteV2.svg" />
+    <Content Include="Images\illustrations\activitiesToDo.svg" />
+    <Content Include="Images\illustrations\AdaptiveJourney.svg" />
+    <Content Include="Images\illustrations\buzzPostReplies.svg" />
+    <Content Include="Images\illustrations\classroom_1.png" />
+    <Content Include="Images\illustrations\classroom_2.png" />
+    <Content Include="Images\illustrations\classroom_3.png" />
+    <Content Include="Images\illustrations\CompletionBadge.svg" />
+    <Content Include="Images\illustrations\corp-empty-skills.png" />
+    <Content Include="Images\illustrations\coursesByColleague.svg" />
+    <Content Include="Images\illustrations\coursesToLearn.svg" />
+    <Content Include="Images\illustrations\joinscreen.svg" />
+    <Content Include="Images\illustrations\journeycompletionbg.svg" />
+    <Content Include="Images\illustrations\live_1.png" />
+    <Content Include="Images\illustrations\live_2.png" />
+    <Content Include="Images\illustrations\live_3.png" />
+    <Content Include="Images\illustrations\lobby-view.svg" />
+    <Content Include="Images\illustrations\manager-feedback.svg" />
+    <Content Include="Images\illustrations\evaluation-icon-background.svg" />
+    <Content Include="Images\illustrations\moduleToComplete.svg" />
+    <Content Include="Images\illustrations\peer-feedback.svg" />
+    <Content Include="Images\illustrations\module-survey.svg" />
+    <Content Include="Images\illustrations\pointsEarned.svg" />
+    <Content Include="Images\illustrations\reportee-feedback.svg" />
+    <Content Include="Images\illustrations\self-feedback.svg" />
+    <Content Include="Images\illustrations\selfpaced_1.png" />
+    <Content Include="Images\illustrations\selfpaced_2.png" />
+    <Content Include="Images\illustrations\selfpaced_3.png" />
+    <Content Include="Images\illustrations\standalone-survey-feedback.svg" />
+    <Content Include="Images\illustrations\StandardJourney.svg" />
+    <Content Include="Images\illustrations\teamaward.svg" />
+    <Content Include="Images\illustrations\trendingModules.svg" />
+    <Content Include="Images\illustrations\Trophy.svg" />
+    <Content Include="Images\illustrations\whatsNewJourney.svg" />
+    <Content Include="Images\illustrations\withaward.svg" />
+    <Content Include="Images\illustrations\EmptySearchView.svg" />
+    <Content Include="Images\illustrations\EmptySkills.svg" />
+    <Content Include="Images\illustrations\assessment-feedback.png" />
+    <Content Include="Images\illustrations\feedback-vector.svg" />
+    <Content Include="Images\illustrations\corp-empty-session.svg" />
+    <Content Include="Images\illustrations\create-team-coachmark-image.svg" />
+    <Content Include="Images\illustrations\impersonate-bar.svg" />
+    <Content Include="Images\journey_widget\Approved.svg" />
+    <Content Include="Images\journey_widget\AwaitingApproval.svg" />
+    <Content Include="Images\journey_widget\Calendar.svg" />
+    <Content Include="Images\journey_widget\Draft.svg" />
+    <Content Include="Images\journey_widget\EmptyJourney.svg" />
+    <Content Include="Images\journey_widget\ic_module.svg" />
+    <Content Include="Images\journey_widget\ic_time.svg" />
+    <Content Include="Images\journey_widget\journeyCompleted.gif" />
+    <Content Include="Images\journey_widget\CompletionPoints.svg" />
+    <Content Include="Images\journey_widget\PendingJourneysCompleted.gif" />
+    <Content Include="Images\Loader.gif" />
+    <Content Include="Images\mobile_full.png" />
+    <Content Include="Images\module\selfpaced-1.jpg" />
+    <Content Include="Images\module\selfpaced-2.jpg" />
+    <Content Include="Images\module\selfpaced-3.jpg" />
+    <Content Include="Images\module\selfpaced-4.jpg" />
+    <Content Include="Images\module\selfpaced-5.jpg" />
+    <Content Include="Images\mooclogos\big-think-logo.png" />
+    <Content Include="Images\mooclogos\culture-wizard-logo.jpg" />
+    <Content Include="Images\mooclogos\gamelearn-logo.jpg" />
+    <Content Include="Images\mooclogos\hmm-logo.jpg" />
+    <Content Include="Images\mooclogos\rosetta-stone-logo.jpg" />
+    <Content Include="Images\mooclogos\udemy-logo.png" />
+    <Content Include="Images\other-courses-bg.jpg" />
+    <Content Include="Images\skills\personalized-skills\competency-indicator.svg" />
+    <Content Include="Images\skills\personalized-skills\career-progression.gif" />
+    <Content Include="Images\skills\personalized-skills\career-progression-completion-confetti.gif" />
+    <Content Include="Images\LearnerLanding\NotifyIconAnimated.gif" />
+    <Content Include="Images\LearnerLanding\EmptyCertificateViewIcon.svg" />
+    <Content Include="Images\LearnerLanding\BuzzPostBgImg.svg" />
+    <Content Include="Images\skills\personalized-skills\complete-career-advancement.png" />
+    <Content Include="Images\skills\personalized-skills\growth-personalized-learning-tile.svg" />
+    <Content Include="Images\skills\personalized-skills\growth-personalized-learning-tile-fullscreen.svg" />
+    <Content Include="Images\skills\proficiency-selector\basic.svg" />
+    <Content Include="Images\skills\proficiency-selector\expert.svg" />
+    <Content Include="Images\skills\proficiency-selector\intermediate.svg" />
+    <Content Include="Images\skills\proficiency-selector\master.svg" />
+    <Content Include="Images\skills\proficiency-selector\professional.svg" />
+    <Content Include="Images\skills\personalized-skills\feedback-score.svg" />
+    <Content Include="Images\skills\personalized-skills\modules.svg" />
+    <Content Include="Images\skills\personalized-skills\learning-agility.svg" />
+    <Content Include="Images\skills\personalized-skills\target-learning-hours.svg" />
+    <Content Include="Images\skills\personalized-skills\empty-data.svg" />
+    <Content Include="Images\skills\personalized-skills\exploreMoreSkills.png" />
+    <Content Include="Images\skills\personalized-skills\skillRoleTileDesign.svg" />
+    <Content Include="Images\skills\personalized-skills\roleScore.svg" />
+    <Content Include="Images\SpriteIcons.png" />
+    <Content Include="Images\stop-watch.svg" />
+    <Content Include="Images\illustrations\Survey.svg" />
+    <Content Include="Images\leaderboard\second.png" />
+    <Content Include="Images\zoom.png" />
+    <Content Include="Images\progressPopup.svg" />
+    <Content Include="Images\illustrations\ojt.svg" />
+    <Content Include="Images\illustrations\ojt-learner.svg" />
+    <Content Include="Images\illustrations\workflow-learner.svg" />
+    <Content Include="Images\illustrations\workflow-approver.svg" />
+    <Content Include="Images\illustrations\ojt-completed.svg" />
+    <Content Include="Images\illustrations\micro-experience-empty.svg" />
+    <Content Include="Images\illustrations\guided-floor-training.svg" />
+    <Content Include="Images\illustrations\sales-pitch.svg" />
+    <Content Include="Images\illustrations\sendEmailCertificateZipView.svg" />
+    <Content Include="Images\illustrations\InProgressAvatar.svg" />
+    <Content Include="Images\Success.svg" />
+    <Content Include="Images\AudioBanner.jpg" />
+    <Content Include="Images\recommendation\EmptyResultImage.svg" />
+    <Content Include="Images\recommendation\Lock.svg" />
+    <Content Include="Images\SearchV2_Placeholder.svg" />
+    <Content Include="Images\SearchV2_Placeholder_2.svg" />
+    <Content Include="Images\nsfwReport\close.svg" />
+    <Content Include="Images\nsfwReport\threeDots.svg" />
+    <Content Include="Images\nsfwReport\alreadyReported.gif" />
+    <Content Include="Images\versioning\versionWithActivitiesAndSettings.svg" />
+    <Content Include="Images\versioning\versionWithLearner.svg" />
+    <Content Include="Images\versioning\versionWithoutLearner.svg" />
+    <Content Include="Images\versioning\createVersionWithoutLearner.svg" />
+    <Content Include="Images\versioning\createVersionWithLearner.svg" />
+    <Content Include="Images\artifact\video-playback-unavailable.svg" />
+    <Content Include="Images\contentGeneration\create-button.svg" />
+    <Content Include="Images\contentGeneration\content-folder.svg" />
+    <Content Include="Images\contentGeneration\empty-screen-image.svg" />
+    <Content Include="packages.config" />
+    <Content Include="package.json" />
+    <Content Include="Rosetta.html" />
+    <Content Include="Scripts\adfs\adfsAuthManager.js" />
+    <Content Include="Scripts\App\components\EmailSender.js" />
+    <Content Include="Scripts\App\components\CopyToClipBoard.js" />
+    <Content Include="Scripts\App\MoocIntegrations\MoocHelper.js" />
+    <Content Include="Scripts\App\overrides\ClientCSSLoader.js" />
+    <Content Include="Scripts\App\overrides\Connector_Override.js" />
+    <Content Include="Scripts\App\overrides\Logo_Override.js" />
+    <Content Include="Scripts\App\views\EntityContextTagView.js" />
+    <Content Include="Scripts\global\ClientScriptLoader.js" />
+    <Content Include="Scripts\global\Logger.js" />
+    <Content Include="Scripts\Libraries\flowplayerhls\hls.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\froala_editor.pkgd.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\align.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\align.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\char_counter.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\char_counter.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\code_beautifier.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\code_beautifier.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\code_view.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\code_view.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\colors.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\colors.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\draggable.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\draggable.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\emoticons.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\emoticons.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\entities.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\entities.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\file.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\file.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\font_family.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\font_family.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\font_size.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\font_size.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\forms.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\forms.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\fullscreen.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\fullscreen.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\help.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\help.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\image.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\image.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\image_manager.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\image_manager.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\inline_class.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\inline_class.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\inline_style.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\inline_style.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\line_breaker.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\line_breaker.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\line_height.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\line_height.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\link.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\link.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\lists.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\lists.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\paragraph_format.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\paragraph_format.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\paragraph_style.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\paragraph_style.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\print.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\print.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\quick_insert.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\quick_insert.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\quote.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\quote.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\save.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\save.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\special_characters.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\special_characters.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\table.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\table.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\url.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\url.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\video.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\video.min.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\word_paste.js" />
+    <Content Include="Scripts\Libraries\FroalaEditor\plugins\word_paste.min.js" />
+    <Content Include="Scripts\Libraries\fullcalendar\fullcalendarMobileView.js" />
+    <Content Include="Scripts\Libraries\Highcharts\highcharts-more.js" />
+    <Content Include="Scripts\Libraries\Highcharts\highcharts.js" />
+    <Content Include="Scripts\Libraries\LiveClassDetect\detect.min.js" />
+    <Content Include="Scripts\Libraries\Loggly\loggly.js" />
+    <Content Include="Scripts\Libraries\pubnub\pubnub.4.21.6.min.js" />
+    <Content Include="Scripts\Libraries\SystemJs\system.js" />
+    <Content Include="Styles\animate.min.css" />
+    <Content Include="Styles\normalize.min.css" />
+    <Content Include="Styles\ClientOverrides\Mahindra.css" />
+    <Content Include="Styles\ClientOverrides\Naspers.css" />
+    <Content Include="Styles\ClientOverrides\TalentPepz.css" />
+    <Content Include="Styles\cropper.min.css" />
+    <Content Include="Styles\font-awesome.min.css" />
+    <Content Include="Styles\froala_editor.pkgd.min.css" />
+    <Content Include="Styles\froala_style.min.css" />
+    <Content Include="Styles\fullcalendar.min.css" />
+    <Content Include="Styles\react-range-slider.min.css" />
+    <Content Include="Styles\react-select.min.css" />
+    <Content Include="Styles\rome.min.css" />
+    <Content Include="Fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="Fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="Fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="Scripts\App\config\dev-webapp-config.json" />
+    <Content Include="flowplayer.commercial-7.0.3\README" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\icons\flowplayer.eot" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\icons\flowplayer.ttf" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\icons\flowplayer.woff" />
+    <Content Include="flowplayer.commercial-7.0.3\skin\icons\flowplayer.woff2" />
+    <Content Include="PresentationLayer.wpp.targets" />
+    <Content Include="package-lock.json" />
+    <Content Include="corecomponents-config.json" />
+    <Content Include="Fonts\fontawesome-webfont.eot" />
+    <Content Include="Fonts\fontawesome-webfont.ttf" />
+    <Content Include="Fonts\fontawesome-webfont.woff" />
+    <Content Include="Fonts\fontawesome-webfont.woff2" />
+    <Content Include="Fonts\FontAwesome.otf" />
+    <Content Include="Certificates\disprz.pfx" />
+    <Content Include="Certificates\internal.cert" />
+    <Content Include="Fonts\Tajawal-Bold.ttf" />
+    <Content Include="Fonts\Tajawal-ExtraBold.ttf" />
+    <Content Include="Fonts\Tajawal-Medium.ttf" />
+    <Content Include="Fonts\Tajawal-Regular.ttf" />
+    <None Include="Properties\PublishProfiles\Skilltron.pubxml" />
+    <Content Include="Scripts\App\config\prod-webapp-config.json" />
+    <Content Include="saml.config" />
+    <Content Include="Scripts\App\data\resfiles\res-en.json" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Dubai.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.India.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.QA.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.SEA.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Staging.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.UK.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.US.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\App\components\OLD_TopBar.js" />
+    <Content Include="Scripts\App\components\OLD_UserMetricItem.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="adfs\samlauthauth.aspx.cs">
+      <DependentUpon>samlauthauth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="adfs\samlauthauth.aspx.designer.cs">
+      <DependentUpon>samlauthauth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AppClasses\AddCustomHeaderFilter.cs" />
+    <Compile Include="AppClasses\ClientCSSHandler.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="handleauth.aspx.cs">
+      <DependentUpon>handleauth.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="handleauth.aspx.designer.cs">
+      <DependentUpon>handleauth.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="apps\" />
+    <Folder Include="media\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'US|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'India|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'UK|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Bajajj|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Centum|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'QA|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'SEA|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Dubai|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Postgres|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'China|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CertificateListener|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Postgres_NonInteractive|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'regression|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Regression_NonInteractive|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Indonesia|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Indonesia_NonInteractive|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CUAT|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CUAT_NonInteractive|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <SaveServerSettingsInUserFile>True</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <Target Name="CustomBeforePublish">
+    <Message Text="********************************** CustomBeforePublish ***********************************" Importance="high" />
+    <!-- Executables are dynamically added  in sanity -->
+  </Target>
+</Project>

@@ -1,0 +1,2 @@
+DROP TRIGGER IF EXISTS TrgAfterUpdated_Evaluation_Audience_Completion;
+GO

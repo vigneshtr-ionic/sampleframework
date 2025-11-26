@@ -1,0 +1,6 @@
+﻿{
+  "configuration": {
+    "server": "http://localhost/skilltronApi/",
+    "version": "1.0.0"
+  }
+}

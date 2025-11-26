@@ -1,0 +1,25 @@
+.report-analytics-view {
+  height: calc(100% - 50px) !important;
+  &.detailed-analytics {
+    height: 100% !important;
+  }
+  .batch-analytics-title-ctr {
+    &.heading-ctr {
+      background-color: transparent;
+      justify-content: flex-end !important;
+      padding: 0 25px;
+    }
+  }
+  .search-widget {
+    .widget-grid-ctr {
+      &.empty-data {
+        .widget-grid {
+          .empty-content {
+            display: table-cell;
+            vertical-align: middle;
+          }
+        }
+      }
+    }
+  }
+}

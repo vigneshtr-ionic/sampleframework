@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace WebApiService.Models
+{
+    public enum AuditLogEvents
+    {
+        USERCREATION,
+        USERMODIFICATION,
+        USERDELETION,
+        USERDEACTIVATION,
+        BULKACTIVATION,
+        BULKDEACTIVATION,
+        BULKMANAGERMAPPING,
+        SKILLENROLLMENT,
+        SKILLUNENROLLMENT,
+        SKILLDELETION,
+        MODULEENROLLMENT,
+        MODULEUNENROLLMENT,
+        MODULERESET,
+        MODULECOMPLETIONMARKING,
+        MODULEDELETION,
+        MODULEMOVE,
+        CLASSROOMATTENDANCEMARKING,
+        JOURNEYENROLLMENT,
+        JOURNEYUNENROLLMENT,
+        JOURNEYDELETION,
+        IMPERSONATEUSER,
+        BATCHDELETION,
+        USERDEVICEREGISTRATION,
+        USERDEVICEDEREGISTRATION,
+        BATCHUNENROLLMENT
+    }
+}

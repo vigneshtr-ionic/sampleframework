@@ -1,0 +1,6 @@
+UPDATE Constants_Role_Permissions SET User_Role_Permission_Name = 'Administer all Settings' where User_Role_Permission_Id = 5
+
+UPDATE Constants_Role_Permissions SET User_Role_Permission_Name = 'Add a Program' where User_Role_Permission_Id = 18
+
+UPDATE Constants_Role_Permissions SET User_Role_Permission_Context_Id = 1 where 
+User_Role_Permission_Id = 18 AND User_Role_Permission_Context_Id = 3

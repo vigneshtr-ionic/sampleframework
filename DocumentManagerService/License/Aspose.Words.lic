@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<License>
+  <Data>
+    <LicensedTo>Harness Handitouch Private Limited</LicensedTo>
+    <LicenseType>Developer OEM</LicenseType>
+    <LicenseNote>Limited to 1 developer.</LicenseNote>
+    <OrderID>120608053134</OrderID>
+    <OEM>This is a redistributable license</OEM>
+    <Products>
+      <Product>Aspose.Words for .NET</Product>
+    </Products>
+    <EditionType>Enterprise</EditionType>
+    <SerialNumber>3d3117d4-edf1-4acd-82cf-1ba5ce93efb3</SerialNumber>
+    <SubscriptionExpiry>20130608</SubscriptionExpiry>
+    <LicenseVersion>2.2</LicenseVersion>
+  </Data>
+  <Signature>jfiOFnsxV0wvLzMHnQfRer8pT2eJaek08phxCJ2M7gusr6L5s2baLqxpFDWOllkhV/KPgwTR7TCaGwG9Ds+88zF0DpkzfkLXffCK8C3x8iOi/PJlVFopLLXpfG4qHWugCFMe0d9abMIQOWGNIrqA7iuPO4qpYFHfP+OlgO27lBw=</Signature>
+</License>

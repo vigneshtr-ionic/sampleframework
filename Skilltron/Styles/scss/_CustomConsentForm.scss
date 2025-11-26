@@ -1,0 +1,22 @@
+.custom-consent-form-container
+{
+    //overriding disprz dialogbox z-index to show loader on top of dialogbox
+    z-index: 500 !important;
+    .custom-consent-form-body
+    {
+        display: flex;
+        max-height: 500px;
+        min-width: 500px;
+        flex-direction: column;
+        gap:20px;
+        .custom-consent-form-content
+        {
+            padding: 10px 0px;
+        }
+    } 
+}
+.custom-consent-form-snackbar
+{
+    //overriding disprz snackbar z-index
+    z-index: 700 !important;
+}

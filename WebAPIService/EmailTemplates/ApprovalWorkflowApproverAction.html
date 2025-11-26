@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+      @font-face {
+        font-family: "Open San";
+        font-style: italic;
+        font-weight: 400;
+        src: local("Open Sans"), local("OpenSans"),
+          url("http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff")
+            format("woff");
+      }
+
+      body {
+        font-family: "Verdana", "Open Sans", "Helvetica Neue", Helvetica,
+          sans-serif;
+      }
+      hr {
+        width: 90%;
+        border-top: 1px solid #ccc;
+        margin: 0 auto;
+      }
+
+      td {
+        font-size: 14px;
+      }
+
+      td.txt_content {
+        white-space: pre-wrap;
+      }
+      .header {
+        color: #ffffff;
+        text-align: center;
+      }
+
+      .module-details {
+        font-size: 14px;
+        padding: 10px 25px;
+      }
+      .module-details > table > tbody > tr > td {
+        background-color: #f2effc;
+        height: 40px;
+        margin-top: 10px;
+        padding-left: 15px;
+        align-items: center;
+      }
+      .action-button-container {
+        margin-top: 15px;
+        margin-bottom: 50px;
+      }
+      span {
+        color: #8c8c8c;
+      }
+    </style>
+  </head>
+  <body style="margin: 0px auto; padding: 0; color: #444">
+    <table align="center" width="640px">
+      <tbody>
+        <tr
+          style="
+            background-image: url('https://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/approvalWorkflow/approval_workflow_background.jpg');
+            background-repeat: no-repeat;
+            height: 435px;
+          "
+        >
+          <td>
+            <table
+              border="0"
+              cellspacing="0"
+              cellpadding="0"
+              align="center"
+              style="color: #ffffff; text-align: center"
+            >
+              <tbody>
+                <tr>
+                  <td style="height: 200px">
+                    <img
+                      style="height: 200px; width: 200px"
+                      src="https://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/approvalWorkflow/learning_request.png"
+                    />
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-size: 22px">New Learning Request</td>
+                </tr>
+                <tr>
+                  <td style="font-size: 14px; padding: 20px; line-height: 20px">
+                    The {{learnerTerminology}}, {{learnerName}} has requested to
+                    consume the below mentioned {{moduleTerminology}} Please
+                    Approve or decline the same at the earliest.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="module-details">
+            <table width="100%">
+              <tbody>
+                <tr>
+                  <td>{{learnerTerminology}} name : {{learnerName}}</td>
+                </tr>
+                <tr style="height: 5px"></tr>
+                <tr>
+                  <td>{{moduleTerminology}} name : {{entityName}}</td>
+                </tr>
+                <tr style="height: 5px"></tr>
+
+                <tr>
+                  <td>{{moduleTerminology}} Type : {{entityType}}</td>
+                </tr>
+                <tr style="height: 5px"></tr>
+                {{#if isILT}}
+                <tr>
+                  <td>Batch Details : {{batchName}}</td>
+                </tr>
+                <tr style="height: 5px"></tr>
+                {{/if}} {{#if hasSessions}}
+                <tr>
+                  <td style="padding: 10px; line-height: 30px">
+                    <table>
+                      <tbody>
+                        <tr>
+                          <td>Session Details :</td>
+                        </tr>
+                        {{#each sessionDetails}}
+                        <tr>
+                          <td>
+                            {{sessionName}}
+                            <span>Start Date </span>
+                            ({{startDate}}),
+                            <span>End Date</span>
+                            ({{endDate}}),
+                            <span>Time </span>
+                            {{time}}
+                          </td>
+                        </tr>
+                        {{/each}}
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr style="height: 5px"></tr>
+                {{/if}}
+                <tr>
+                  <td>Request Date : {{requestDate}}</td>
+                </tr>
+                <tr style="height: 5px"></tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <table class="action-button-container" align="center">
+              <tbody>
+                <tr>
+                  <td>
+                    <a
+                      style="
+                        color: #5d38df;
+                        margin-right: 10px;
+                        border: 1px solid #d8d8d8;
+                        padding: 12px 20px;
+                        border-radius: 8px;
+                        text-decoration: none;
+                      "
+                      href="{{approvalActionUrl}}/reject"
+                      >Decline</a
+                    >
+                  </td>
+                  <td>
+                    <a
+                      style="
+                        color: #ffffff;
+                        background-color: #5d38df;
+                        color: #ffffff;
+                        padding: 12px 20px;
+                        border-radius: 8px;
+                        text-decoration: none;
+                      "
+                      href="{{approvalActionUrl}}/approve"
+                      >Approve</a
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td class="footer">
+            <table width="100%">
+              <tbody>
+                <tr>
+                  <img
+                    src="https://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/approvalWorkflow/Footer.jpg"
+                    height="144"
+                  />
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

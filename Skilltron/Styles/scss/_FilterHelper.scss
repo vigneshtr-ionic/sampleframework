@@ -1,0 +1,53 @@
+.filters-container {
+  padding: 0; // If not Edge, assuming some 40px on the left
+
+  .filter-item {
+    height: 70px;
+    background-color: $component-bg-color;
+    margin: 2px 0;
+    // color: black;
+    @include make-dir-style-value(float, left, right);
+    width: 100%;
+
+    .filter-handle {
+      background-color: $caption-light-bg-color;
+      width: 10px;
+      height: 100%;
+      @include make-dir-style-value(float, left, right);
+    }
+    .filter-item-content {
+      @include center-content-inside-div;
+      padding: 0 5px;
+      .filter-item-name {
+        padding: 0 15px;
+      }
+    }
+    &:not(.active-filter) {
+      .filter-item-icon {
+        fill: initial !important;
+      }
+    }
+    @include hover-and-active("&:not(.not-selectable)") {
+      background-color: $caption-light-bg-color;
+      cursor: pointer;
+    }
+  }
+
+  .filter-item.active-filter {
+    background-color: $component-bg-color;
+
+    .filter-handle {
+      background-color: $caption-normal-bg-color;
+    }
+    .filter-item-name {
+      color: $caption-normal-bg-color;
+      font-weight: bold;
+    }
+
+    @include hover-and-active("&") {
+      cursor: auto;
+      background-color: $component-bg-color;
+    }
+  }
+
+}

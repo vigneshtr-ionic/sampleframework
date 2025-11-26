@@ -1,0 +1,183 @@
+$field-height: 35;
+@include themify(".form-heading", "color", $accent);
+.data-input-form {
+  @include center-content-inside-div;
+  overflow: hidden;
+  overflow-y: auto;
+
+  hr {
+    margin: 10px 0;
+    border-top: 1px solid;
+    @include themeColor(border-top-color, $accent, !important);
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+  }
+
+  .form-heading {
+    @include fontLarge;
+    text-transform: capitalize;
+    margin: 10px 0;
+    /*text-decoration: underline;*/
+
+    &.small-heading {
+      text-transform: capitalize;
+      text-decoration: none;
+    }
+  }
+
+  input {
+    height: #{$field-height}px;
+  }
+
+  // Base CSS for any field
+  .input-item {
+    margin: 10px 0;
+    @include media-xs-devices {
+      margin: 5px 0;
+    }
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+  }
+
+  // CSS for a input field that needs to occupy half the width of an input-item
+  .half-width {
+    @include make-dir-style-value(float, left, right);
+    @include media-sm-devices-up {
+      width: calc(50% - 5px);
+      @include make-dir-style-attribute(margin-right, margin-left, 5px);
+      & + .half-width {
+        @include make-dir-style-attribute(margin-right, margin-left, initial);
+        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+      }
+    }
+    @include media-xs-devices {
+      width: 100%;
+      margin-bottom: 10px;
+      & + .half-width {
+        margin-bottom: 0; // The following half-width field need not have bottom margin in xs devices
+      }
+    }
+    &.batch-end-date-with-clear {
+      .batch-end-date {
+        .datetime-picker-input {
+          width: calc(100% - 36px);
+        }
+      }
+      .icon-only {
+        display: inline-block;
+        vertical-align: bottom;
+      }
+    }
+  }
+
+  // Required fields will have an asterisk at the end
+  .required-field {
+    @include make-dir-style-value(float, left, right);
+
+    & > input, & > .expanding-textarea, & > .dropdown, & > .image-selector-ctr, & > .combined-input, & > .invalid-message, & > .Select {
+      @include make-dir-style-value(float, left, right);
+      width: calc(100% - 15px);
+    }
+    .required-field-icon {
+      width: 15px;
+      height: 10px;
+    }
+  }
+
+  .expanding-textarea {
+    border: none;
+    border-bottom: solid 1px $light-grey;
+    @include themeColor(color, $accent);
+    @include make-dir-style-value(float, left, right);
+    &.active > pre {
+      min-height: #{$field-height - 2}px; // Subtract 2 px border on top and bottom edges from this block element height
+    }
+    & textarea:focus {
+      border-bottom: 1px solid;
+      @include themeColor(color, $accent);
+    }
+    & textarea, & pre {
+      padding: 5px 0 0;
+    }
+  }
+
+  .dropdown {
+      .app-button {
+      width: 100%;
+    }
+  }
+
+  .combined-input {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    .loading-spinner, .app-button, .app-icon {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 0);
+      top: 0;
+    }
+
+    .app-button {
+      width: 36px;
+      .app-icon {
+        position: relative;
+        @include make-dir-style-attribute(right, left, 0);
+      }
+    }
+
+    input {
+      width: 100%;
+      height: 36px;
+      @include make-dir-style-attribute(padding-right, padding-left, 36px);
+      @include make-dir-style-attribute(border-right, border-left, 0px transparent);
+    }
+  }
+
+  input[type=number] {
+    // Below CSS will remove the spin-button from the number-field
+    &::-webkit-inner-spin-button, &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  .label-text {
+    padding: 0;
+    line-height: #{$field-height}px;
+    @include make-dir-style-value(float, left, right);
+    &.clickable {
+      @include hover-and-active("&") {
+        cursor: pointer;
+      }
+    }
+  }
+
+  .input-label-item {
+    text-transform: uppercase;
+    @include fontSmall;
+    @include media-xs-devices {
+      @include fontSmall;
+    }
+    & + .input-item, & + .combined-input > .input-item, & + .combined-input > .app-button {
+      margin-top: 0 !important;
+    }
+  }
+
+  .invalid-message {
+    @include make-dir-style-value(float, left, right);
+    width: 100%;
+    color: white;
+    background-color: $cancellation-color;
+    padding: 5px;
+    @include fontSmall;
+  }
+
+  .button-container {
+    margin: 10px 0;
+    .app-button {
+      margin: 0 10px;
+    }
+  }
+}

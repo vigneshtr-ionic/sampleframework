@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        @font-face {
+            font-family: 'Open San';
+            font-style: italic;
+            font-weight: 400;
+            src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+        }
+
+        body {
+            font-family: 'Verdana','Open Sans','Helvetica Neue', Helvetica, sans-serif;
+        }
+        hr {
+            width: 90%;
+            border-top: 1px solid #ccc;
+            margin: 0 auto;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        td.txt_content {
+            white-space: pre-wrap;
+        }
+
+    </style>
+</head>
+<body style="margin:0px auto;padding:0;">
+    <table align="center" style="margin: 0 auto; font-size: 14px;">
+        <tbody align="center">
+            <tr height="25px" style="height: 25px;"></tr>
+            <tr>
+                <td width="32px;" style="width: 32px;"></td>
+                <td>
+                    <table height="100%" style="min-width:348px;background-color:#fff;" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+
+                            <tr height="44px" style="height: 44px;">
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr align="center">
+                                <td width="32px" style="width: 32px;"></td>
+                                <td>
+                                    <table border="0" cellspacing="0" style="border-collapse: collapse;">
+                                        <tbody>
+                                     
+                                            <tr>
+                                                <td>
+                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; padding: 10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td align="left" style="color: #444;" class="txt_content">{{emailHeaderText}}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                                <td>
+                                                                    <table width="100%" cellspacing="0" cellpadding="10px" style="max-width: 600px; margin: 0 auto; border-collapse: collapse">
+                                                                        <thead>
+                                                                            <tr style="background-color:#2f96ea; color: #fff; font-weight: bold;">
+                                                                                <td style="padding: 10px; min-width: 100px;">Course Name</td>
+                                                                                <td style="padding: 10px; min-width: 100px;">Lesson Name</td>
+                                                                                <td style="padding: 10px; min-width: 90px;">Timings</td>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            {{#each classes}}
+                                                                            <tr style="border-bottom: 1px solid #ddd;">
+                                                                                <td style="padding: 10px;">
+                                                                                    {{courseName}}
+                                                                                </td>
+                                                                                <td style="padding: 10px;">
+                                                                                    {{lessonName}}
+                                                                                </td>
+                                                                                <td style="padding: 10px;">
+                                                                                    {{startTime}} - {{endTime}}
+                                                                                </td>
+                                                                            </tr>
+                                                                            {{/each}}
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width: 600px; padding: 10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="color: #000;" class="txt_content">{{emailFooterText}}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="50px" style="height: 50px;">
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                        <tbody>
+                                                            <tr height="10px;" style="height: 10px;">
+                                                                <td align="{{emailFooterAlignment}}">
+                                                                    <img src="{{emailFooterImageUrl}}" height="67" style="height:67px;object-fit:contain" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px" style="height: 8px;"></tr>
+                                                            <tr height="8px" style="height: 8px;"></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="32px" style="width: 32px;"></td>
+                            </tr>
+
+                            <tr height="20px" style="height: 20px;"></tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td width="32px;" style="width: 32px;"></td>
+            </tr>
+            <tr height="25px" style="height: 25px;"></tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,7 @@
+IF COL_LENGTH('Constants_Notification_Types','MetaData') IS NOT NULL
+BEGIN
+Alter Table Constants_Notification_Types
+Alter Column MetaData NVARCHAR(MAX) 
+END
+GO;
+

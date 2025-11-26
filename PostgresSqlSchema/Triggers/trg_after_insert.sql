@@ -1,0 +1,1 @@
+CREATE TRIGGER trg_after_insert AFTER INSERT ON public.evaluation_audiences FOR EACH ROW EXECUTE FUNCTION trgafterinsert_evaluation_audiences();

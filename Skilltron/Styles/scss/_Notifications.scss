@@ -1,0 +1,273 @@
+.notification-container {
+  // width: 500px;
+  width: 100%;
+  height: 354px;
+  min-height: 354px !important;
+  max-width: 435px;
+  border-radius: 5px;
+  position: absolute !important;
+  top: #{$top-bar-height}px;
+  @include make-dir-style-attribute(right, left, 30px);
+  z-index: 999;
+  max-height: calc(100vh - #{$top-bar-height}px);
+  @include media-xs-devices {
+	@include make-dir-style-attribute(right, left, 0px);
+    max-height: calc(100vh - #{$xs-top-bar-height}px);
+    top: #{$xs-top-bar-height}px;
+    width: 100%;
+    &.full-length-notification-container {
+      min-height: calc(100vh - #{$xs-top-bar-height}px);
+    }
+  }
+  overflow: auto;
+  background-color: #fff;
+  min-height: 60px;
+  @include media-md-devices-up {
+    max-height: 50vh;
+  }
+  .notification-heading {
+    height: 45px;
+    border-bottom: 1px solid #DDE1E8;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    @include fontModerateNormal;
+
+    .dismiss-notification-button{
+      @include make-dir-style-attribute(margin-left, margin-right, auto);
+      height: 30px;
+      min-height: 30px;
+      @include fontNormal;
+      @include themeColor(color, $accent);
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    
+  }
+  
+  .notifications-scroll {
+    & > div:nth-child(2) {
+      display: none;
+    }
+    height: calc(100% - 45px) !important;
+  }
+  ul.notification-list {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .loading-animation-ctr {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    li {
+      border-bottom: 1px solid $light-grey;
+
+      .notification-item {
+        position: relative;
+        min-height:80px;
+        padding: 10px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        transition: all 0.25s;
+        &.clickable {
+          cursor: pointer;
+          @include not-touch-devices {
+            &:hover {
+              background-color: darken($very-light-grey, 10%);
+            }
+          }
+        }
+        /*.notification-message, .entity-icon, .skill-image {
+          @include make-dir-style-value(float, left, right);
+        }*/
+        .reportee-icon{
+          margin: 0 5px;
+        }
+        .entity-icon {
+          height: 40px;
+          width: 40px;
+          &.team-icon {
+            .app-icon {
+              padding: 5px;
+            }
+          }
+          &.app-icon[data-icon='icon-self-paced'] {
+            width: 56px;
+            height: 56px;
+            position: relative;
+            @include make-dir-style-attribute(left, right, -8px);
+          }
+          &.class-in-progress {
+            background-color: white;
+            border: solid #41c9cd 2px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+          }
+          &.workflow-icon-cls {
+            width: 35px;
+            margin: 0 3px;
+          }
+        }
+        .notification-message {
+          @include fontSmall;
+          padding: 0 10px;
+          flex: 1;
+          div.message {
+            @include make-dir-style-attribute(padding-right, padding-left, 10px);
+            min-height: 35px;
+            margin: 0 auto;
+          }
+          .created-time {
+            width: calc(100% - 90px); //90px is dismiss button width
+            @include make-dir-style-value(float, left, right);
+            @include fontTiny;
+            color: $very-dark-grey;
+            padding-top: 10px;
+          }
+          .loading-spinner {
+            position: absolute;
+            bottom: 10px;
+            @include make-dir-style-attribute(right, left, 10px);
+          }
+          .read-more{
+            @include themeColor(color, $accent);
+            cursor: pointer;
+          }
+        }
+        .skill-image {
+          background-size: contain;
+          width: 100px;
+          height: 67px;
+          background-repeat: no-repeat;
+        }
+        .notification-close-button {
+          height: 28px;
+          width: 28px;
+          .app-icon {
+            height: 28px;
+            width: 28px;
+          }
+        }
+      }
+    }
+
+    .load-more-container {
+      .app-button {
+        border-width: 0;
+        background: none;
+        @include hover-and-active("&") {
+          @include themeColor(color, $accent);
+          .app-icon {
+            color: white;
+          }
+        }
+      }
+    }
+  }
+  .loading-spinner {
+    border-right-color: transparent;
+  }
+
+  .center-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+}
+
+.highlight-text {
+	@include fontBoldTiny;
+}
+
+//New fix for Notification container with New Top Bar
+.new-top-bar {
+  .notification-container {
+    @include media-md-devices-up {
+      max-height: 50vh;
+    }
+  }
+}
+.notification-deletion-progress{
+  svg{
+    path:last-child{
+      @include themeColor(stroke, $accent);
+    }
+  }
+}
+.notification-container-overlay{
+  background-color: rgba(255,255,255,0.8);
+  height: initial;
+  z-index: 10;
+  .notification-deletion-progress{
+    padding: 10px;
+  }
+}
+
+.invalid-notification-pop-container {
+  background-color: rgba(255, 255, 255, 1);
+  width: 550px;
+  height: 400px;
+  padding: 20px 48px 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  
+  .error-bell {
+    width: 262px;
+    height: 150px;
+    margin-bottom: 28px;
+  }
+  
+  .header-text {
+    @include fontBoldLarge;
+    color: black;
+  }
+  
+  .desc {
+    color: black;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .popup-close-button {
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    padding: 10px 20px !important;
+    margin-top: 40px;
+  }
+
+  .close-icon-button {
+    width: 34px;
+    height: 34px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0px;
+    @include make-dir-style-attribute(right, left, -40px);
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 100%;
+    .app-icon {
+      width: 24px;
+      height: 24px;
+      fill: rgba(0, 0, 0, 0.7);
+    }
+    @include hover-and-active("&") {
+      background-color: rgba(255, 255, 255, 1) !important;
+      .app-icon {
+        fill: rgba(0, 0, 0, 0.7) !important;
+      }
+    }
+  }
+}

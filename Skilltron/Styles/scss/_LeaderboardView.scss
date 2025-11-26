@@ -1,0 +1,999 @@
+/*New Theme Neutral Colors*/
+$background-color: white;
+$background-color-2: #fcfcfc;
+$highlight-color: #3c3f82;
+$shadow-color-1: rgba(0, 0, 0, 0.14);
+$shadow-color-2: rgba(0, 0, 0, 0.08);
+$shadow-color-3: rgba(0, 0, 0, 0.12);
+$shadow-color-4: rgba(0, 0, 0, 0.5);
+$shadow-color-5: rgba(0, 0, 0, 0.2);
+$border: #dde1e8;
+$module-completion-status: rgb(0, 170, 116);
+$module-completion-status-2: rgba(0, 170, 116, 0.2);
+$module-not-started-color: rgba(60, 60, 60, 0.42);
+
+$text-white: white;
+$text-grey-1: #9ca6ab;
+$text-dark-1: #3b4449;
+$text-dark-2: #3c3c3c;
+$text-light-1: rgb(98, 113, 122);
+$text-light-2: lighten(rgb(98, 113, 122), 0.6); /*#62717A*/
+
+.corporate-learner-landing-page {
+  .my-journey-view-container {
+    #leaderboard {
+      &.my-leaderboard-widget {
+        .widget-top-bar-container {
+          .heading-container {
+            .widget-top-bar-heading {
+              width: auto;
+              @include make-dir-style-attribute(
+                margin-right,
+                margin-left,
+                50px
+              );
+            }
+            .additional-items-container {
+              flex: 1;
+              justify-content: flex-end;
+              .user-field-dropdown-container {
+                @include make-dir-style-attribute(
+                  margin-right,
+                  margin-left,
+                  auto
+                );
+              }
+              .input-label-item {
+                @include themeColor(color, $accent);
+                margin-bottom: 5px;
+              }
+            }
+          }
+        }
+        .body-below-full-screen-header {
+          .filter-section {
+            &.from-time-period-list {
+              .filter-option {
+                &.custom-filter-selector {
+                  &::before {
+                    top: 6px !important;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .corp-thumbnail-image {
+          .thumbnail-image {
+            width: 100%;
+            height: 100%;
+          }
+        }
+        .grouped-modal-filter-ctr {
+          .filter-options {
+            width: 1200px;
+            .filter-content {
+              .filter-section {
+                min-width: 198px;
+                padding: 10px 15px;
+                .filter-option {
+                  padding: 4px 0;
+                }
+                &.from-time-period-list {
+                  min-width: 300px;
+                  .filter-option {
+                    position: relative;
+                    @include make-dir-style-attribute(
+                      padding-left,
+                      padding-right,
+                      15px
+                    );
+                    .filter-option-checkbox {
+                      display: none;
+                    }
+                    &::before {
+                      content: "";
+                      width: 16px;
+                      height: 16px;
+                      border: 2px solid #a1aab0;
+                      border-radius: 50%;
+                      position: absolute;
+                      @include make-dir-style-attribute(left, right, 0);
+                    }
+                    &::after {
+                      content: "";
+                      width: 8px;
+                      height: 8px;
+                      border-radius: 50%;
+                      position: absolute;
+                      background: #fff;
+                      @include make-dir-style-attribute(left, right, 4px);
+                    }
+                    &.active-filter {
+                      &::before {
+                        border-color: #00be83;
+                      }
+                      &::after {
+                        background: #00be83;
+                      }
+                    }
+                    &.custom-filter-selector {
+                      &::before {
+                        top: 8px;
+                      }
+                      &::after {
+                        top: 12px;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        .leaderboard-fullscreen-ctr {
+          .grouped-modal-filter-ctr {
+            .filter-options {
+              .filter-content {
+                .filter-section {
+                  &.from-time-period-list,
+                  &.to-time-period-list {
+                    .filter-option {
+                      &::after {
+                        top: 9px;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .leaderboard-user-card {
+        min-height: 326px;
+        width: 282px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        background: white;
+        border-radius: 5px;
+        .user-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          .user-thumbnail-ctr {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            .user-thumbnail {
+              height: 100px;
+              width: 100px;
+              @include fontBoldMammoth;
+            }
+            .user-rank {
+              position: absolute;
+              bottom: -19px;
+              height: 40px;
+              width: 40px;
+            }
+          }
+          .user-info {
+            margin-top: 50px;
+            text-align: center;
+            .user-fullname {
+              @include fontBoldMedium;
+              margin: 2px 0;
+            }
+            .user-udf {
+              height: 50px;
+              margin: 2px 0;
+            }
+            .user-score {
+              color: black;
+              @include fontBoldNormal;
+              padding-top: 10px;
+              margin: 2px 0;
+              margin-bottom: 40px;
+            }
+          }
+        }
+      }
+
+      .leaderboard-user-card-with-xoxo-integration {
+        min-height: 326px;
+        width: 282px;
+        display: flex;
+        flex-direction: column;
+        background: white;
+        border-radius: 5px;
+        .img-content {
+          height: 60%;
+          width: 282px;
+          position: relative;
+          padding: 5px;
+          img {
+            height: 100%;
+            width: 100%;
+          }
+          .available-points {
+            position: absolute;
+            color: $light-forecolor-1;
+            @include fontBoldNormal;
+          }
+          .redeemed-points {
+            position: absolute;
+            width: 50px;
+            color: #a1307d;
+            @include fontBoldTiny;
+          }
+          .content-header {
+            position: absolute;
+            top: 30px;
+            left: 28px;
+            letter-spacing: 3px;
+            color: #ffdb70;
+            text-transform: uppercase;
+            @include fontBoldLarge;
+            -webkit-text-stroke-width: 2px;
+            z-index: 3;
+          }
+          .content-header-background-1 {
+            top: 20px;
+            color: transparent;
+            -webkit-text-stroke-width: 0.2px;
+            -webkit-text-stroke-color: #f5e6b9;
+            z-index: 2;
+          }
+          .content-header-background-2 {
+            top: 10px;
+            color: transparent;
+            -webkit-text-stroke-width: 0.2px;
+            -webkit-text-stroke-color: #f5e6b9;
+            z-index: 1;
+            opacity: 0.3;
+          }
+          .redeemed-text {
+            position: absolute;
+            color: #a1307d;
+            @include fontBoldTiny;
+          }
+          &.congratulation-content {
+            .redeem-button {
+              position: absolute;
+              top: 75px;
+              background-color: #ffdb70;
+              @include make-dir-style-attribute(right, left, 22px);
+              width: 80px;
+              padding: 5px 10px;
+              height: auto;
+              border: none;
+              @include fontBoldNormal;
+              border-radius: 5px;
+              span {
+                @include fontBoldMedium;
+              }
+            }
+            .available-text {
+              position: absolute;
+              color: $light-forecolor-1;
+              @include fontBoldNormal;
+              @include make-dir-style-attribute(right, left, 103px);
+              top: 80px;
+            }
+            .available-points {
+              @include make-dir-style-attribute(right, left, 110px);
+              top: 100px;
+              min-width: 50px;
+            }
+            .redeemed-points {
+              @include make-dir-style-attribute(right, left, 10px);
+              bottom: 77px;
+            }
+            .redeemed-text {
+              @include make-dir-style-attribute(right, left, 62px);
+              bottom: 77px;
+            }
+          }
+          &.collect-content {
+            .available-points {
+              @include make-dir-style-attribute(right, left, 20px);
+              top: 92px;
+              min-width: 125px;
+              span {
+                @include fontNormal;
+              }
+            }
+            .redeemed-points {
+              @include make-dir-style-attribute(right, left, 18px);
+              bottom: 18px;
+            }
+            .content-header {
+              left: 25px;
+              text-transform: none;
+              @include fontBoldNormal;
+              @include make-dir-style-attribute(left, right, 15px);
+            }
+            .content-header-background-1 {
+              top: 23px;
+            }
+            .content-header-background-2 {
+              top: 13px;
+            }
+            .redeemed-text {
+              @include make-dir-style-attribute(right, left, 70px);
+              bottom: 18px;
+            }
+            .redeem-alert-text {
+              @include fontBoldTiny;
+              color: #ffdb70;
+              position: absolute;
+              bottom: 45px;
+              @include make-dir-style-attribute(right, left, 10px);
+            }
+          }
+        }
+        .user-content {
+          display: flex;
+          align-items: center;
+          height: 40%;
+          margin: 20px 0;
+          .user-thumbnail-ctr {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            .user-thumbnail {
+              height: 80px;
+              width: 80px;
+              @include fontBoldMammoth;
+            }
+            .user-rank {
+              position: absolute;
+              bottom: -15px;
+              height: 30px;
+              width: 30px;
+            }
+          }
+          .user-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            .user-fullname {
+              @include fontBoldMedium;
+              margin: 2px 0;
+            }
+            .user-score {
+              color: black;
+              @include fontBoldNormal;
+              margin: 2px 0;
+              .tooltip-content-wrapper {
+                .tooltip-bubble {
+                  min-width: 70px;
+                  top: -10px;
+                  @include make-dir-style-attribute(left, right, -100px);
+                  background: linear-gradient(
+                      0deg,
+                      rgba(255, 255, 255, 0.12),
+                      rgba(255, 255, 255, 0.12)
+                    ),
+                    #121212;
+                  &.tooltip-position-left {
+                    &:after {
+                      top: 18px;
+                      background: linear-gradient(
+                          0deg,
+                          rgba(255, 255, 255, 0.12),
+                          rgba(255, 255, 255, 0.12)
+                        ),
+                        #121212;
+                    }
+                  }
+                  .tooltip-message {
+                    color: $light-forecolor-1;
+                    @include fontNormal;
+                    text-align: center;
+                  }
+                }
+                &.default-cursor {
+                  cursor: pointer;
+                }
+              }
+              &.show-logs {
+                @include themeColor(color, $accent);
+                cursor: pointer;
+                .tooltip-content-wrapper {
+                  text-decoration: underline;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .user-thumbnail-ctr {
+        cursor: pointer;
+        .user-thumbnail {
+          height: 60px;
+          width: 60px;
+          background: pink;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          @include fontHuge;
+          color: black;
+          margin: 0 10px;
+          &.round-thumbnail {
+            border: none;
+          }
+        }
+        &.hide-pointer {
+          cursor: default;
+        }
+        @include hover-and-active("&") {
+          .user-details {
+            outline: 5px solid;
+            @include themeColor(outline-color, $accentVeryLight);
+          }
+        }
+      }
+      .user-rank {
+        @include themeColor(background, $accent);
+        border-radius: 50%;
+        height: 30px;
+        width: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: white;
+        &.large-rank {
+          width: auto !important;
+          padding: 10px;
+          border-radius: 20px;
+        }
+      }
+    }
+  }
+}
+
+.leaderboard-fullscreen-ctr {
+  height: 100%;
+  padding: 10px;
+  .leaderboard-list-scrollbar {
+  }
+  .search-info {
+    @include fontNormal;
+    margin: 10px 0;
+    .clear-search {
+      @include make-dir-style-attribute(margin-left, margin-right, 8px);
+      cursor: pointer;
+      border-bottom: 1px solid;
+    }
+  }
+  .leaderboard-controls {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    position: fixed;
+    top: 10px;
+    @include make-dir-style-attribute(right, left, 20px);
+    z-index: 1;
+    .expanding-search-bar {
+      margin: 0 10px;
+    }
+  }
+
+  .leaderboard-listing {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-height: 600px;
+
+    .leaderboard-user-card {
+      margin: 20px;
+      @include make-dir-style-attribute(margin-left, margin-right, 0);
+    }
+  }
+}
+
+.leaderboard-container,
+.leaderbaord-view-dashbaord {
+  width: 100%;
+  position: relative;
+  display: flex;
+  height: 400px;
+  align-items: center;
+  .show-loading-animation {
+    min-width: unset;
+  }
+  .scrolling-wrapper {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    height: 100%;
+    padding-top: 17px;
+  }
+
+  .leaderboard-top-users-section {
+    position: relative;
+    background: #fff;
+    border-radius: 5px;
+    width: 477px;
+    min-width: 477px;
+    padding: 20px;
+    .leaderboard-confetti {
+      position: absolute;
+      top: 10px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 250px;
+      z-index: 0;
+      padding-bottom: 21px;
+    }
+  }
+  &.no-next-users {
+    .next-few-users-section {
+      background-color: rgba(255, 255, 255, 0.8);
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      min-height: 326px;
+    }
+  }
+  .next-few-users-section,
+  .leaderboard-user-listing {
+    display: flex;
+    flex-direction: column;
+    min-width: 460px;
+    margin: 0 10px;
+    min-height: 332px;
+    flex: 1;
+    .leaderboard-user-item {
+      display: flex;
+      height: 75px;
+      align-items: center;
+      margin: 4px 0;
+      background: #fff;
+      border-radius: 5px;
+      padding: 20px;
+      position: relative;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      .user-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        .user-full-name {
+          @include fontBoldNormal;
+        }
+        .user-udf {
+          @include fontSmall;
+        }
+      }
+      .user-points {
+        @include make-dir-style-attribute(margin-left, margin-right, auto);
+        @include fontBoldNormal;
+        @include themeColor(color, $accent);
+        @include make-dir-style-value(text-align, right, left);
+      }
+      .user-thumbnail-ctr {
+        .user-thumbnail {
+          .thumbnail-name {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+  }
+
+  .current-user-card-ctr {
+    height: 326px;
+    .leaderboard-details-btn {
+      padding: 0px 60px !important;
+    }
+  }
+  .top-user-container {
+    display: flex;
+    align-items: center;
+    height: 160px;
+    position: relative;
+    z-index: 1;
+    .leaderboard-item {
+      position: relative;
+      z-index: 0;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 59px;
+      flex: 1;
+      height: unset;
+      border-bottom: none;
+      text-align: center;
+      min-width: 120px;
+      max-width: 150px;
+      &:nth-child(1) {
+        padding-top: 133px;
+        &:only-child {
+          padding-top: 36px;
+          max-width: initial;
+        }
+      }
+      &:nth-child(2) {
+        padding-top: 36px;
+      }
+      &:nth-child(3) {
+        padding-top: 80px;
+      }
+      .user-info {
+        margin-top: 5px;
+        min-height: 44px;
+      }
+      .user-thumbnail-ctr {
+        position: relative;
+        height: 70px;
+        .user-tag {
+          position: absolute;
+          top: 33px;
+          @include make-dir-style-attribute(left, right, 1px);
+        }
+        .user-thumbnail {
+          width: 65px;
+          height: 65px;
+          @include media-md-devices-down {
+            width: 50px;
+            height: 50px;
+          }
+        }
+        .user-rank {
+          position: absolute;
+          bottom: -8px;
+          @include make-dir-style-attribute(left, right, 19%);
+        }
+      }
+
+      .user-image-wrapper {
+        position: relative;
+        .central-large {
+          height: 90px;
+          width: 90px;
+        }
+        .user-rank {
+          position: absolute;
+          bottom: -5px;
+          @include make-dir-style-attribute(right, left, 26%);
+        }
+      }
+    }
+  }
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 5px 16px;
+  min-height: 90px;
+  border-bottom: solid 1px $border;
+  .user-udf {
+    color: $text-light-2;
+    @include fontSmall; //11px
+    line-height: 13px;
+  }
+  .user-rank {
+    width: 25px;
+    height: 25px;
+    border-radius: 15px;
+    color: white;
+    @include fontBoldSmall;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 10px;
+    @include themeColor("background-color", $accent);
+  }
+  .user-thumbnail {
+    @include make-dir-style-value(float, left, right);
+    background-repeat: no-repeat;
+    background-size: 100%;
+    border-radius: 50%;
+    width: #{$thumbnail-size}px;
+    height: #{$thumbnail-size}px;
+    margin: #{($top-bar-height-inner - $thumbnail-size) / 2}px #{$top-bar-button-margin}px;
+    @include media-xs-devices {
+      width: #{$thumbnail-size-xs}px;
+      height: #{$thumbnail-size-xs}px;
+      margin: #{($xs-top-bar-height-inner - $thumbnail-size-xs) / 2}px #{$top-bar-button-margin-xs}px;
+    }
+    .thumbnail-name {
+      font-size: 20px;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #7e883f;
+    }
+    &.central-large {
+      width: 77px;
+      height: 77px;
+    }
+  }
+}
+
+.bench-container {
+  height: 126px;
+  background: transparent;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+
+  .bench-part {
+    &:nth-child(3) {
+      background-color: var(--semantic-color-widget-two-light);
+      height: 116px;
+      border-radius: 10px;
+      width: 32%;
+    }
+
+    &:nth-child(2) {
+      background-color: var(--semantic-color-widget-seven-light);
+      height: 146px;
+      border-radius: 10px;
+      width: 32%;
+    }
+
+    &:nth-child(1) {
+      background-color: var(--semantic-color-widget-six-light);
+      height: 106px;
+      border-radius: 10px;
+      width: 32%;
+    }
+
+    .bench-score {
+      margin: 10px 15px;
+      color: $background-color;
+      text-align: center;
+      @include fontBoldNormal;
+    }
+
+    .bench-name {
+      margin: 10px 15px;
+      color: $background-color;
+      text-align: center;
+      @include make-line-clamp(2);
+      @include fontBoldNormal;
+    }
+  }
+}
+
+.leaderboard-logs-overlay {
+  .leaderboard-logs-container {
+    height: 600px;
+    width: 720px;
+    color: black;
+    background: white;
+    border-radius: 5px;
+    position: relative;
+
+    .close-btn-container {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 10px);
+      z-index: 5;
+      top: 10px;
+      .leaderboard-logs-close-btn {
+        height: 30px;
+        width: 30px;
+        padding: 5px;
+        .app-icon {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+  }
+  .tabs-container {
+    .leaderboard-log-section {
+      height: calc(100% - 60px);
+    }
+  }
+}
+.local-overlay {
+  .user-details-close-btn {
+    position: relative;
+    z-index: 1;
+    top: 20px;
+    @include make-dir-style-attribute(left, right, 225px);
+    height: 20px;
+    width: 20px;
+    background-color: rgba(87, 99, 108, 0.5) !important;
+    .close-btn-icon {
+      fill: white;
+      height: 10px;
+      width: 20px;
+    }
+    @include hover-and-active("&") {
+      background-color: rgba(87, 99, 108, 0.5) !important;
+    }
+  }
+  .leaderboard-detail-overlay {
+    height: 496px;
+    width: 420px;
+    border-radius: 8px;
+    background-color: white;
+    color: black;
+    padding: 10px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    .loading-detail {
+      position: absolute;
+      top: 50%;
+      @include make-dir-style-attribute(left, right, 40%);
+    }
+    .user-detail-list {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      .user-list {
+        display: flex;
+        margin-bottom: 20px;
+        @include fontBoldNormal;
+        .user-field-name {
+          flex: 1;
+          display: flex;
+          justify-content: flex-start;
+          color: #6f6f6f;
+          @include make-dir-style-value(text-align, left, right);
+        }
+        .user-field-value {
+          flex: 1;
+          display: flex;
+          justify-content: flex-start;
+          @include make-dir-style-attribute(padding-left, padding-right, 20px);
+        }
+      }
+    }
+    .user-detail-container {
+      border-radius: 10px;
+      width: 100%;
+      background-color: #f5f5f5;
+      box-shadow: 2px 2px #f5f5f5;
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      .thumbnail-ctr {
+        display: flex;
+        align-items: center;
+        position: relative;
+        .user-thumbnail-overlay {
+          height: 50px;
+          width: 50px;
+          background: pink;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          @include fontHuge;
+          color: black;
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+        }
+        .user-detail {
+          display: flex;
+          flex-direction: column;
+          padding: 0px 10px;
+          .user-score {
+            text-align: left;
+            display: flex;
+            justify-content: flex-start;
+            background-color: white;
+            color: black;
+            border-radius: 20px;
+            width: max-content;
+            padding: 5px;
+            @include fontBoldSmall;
+            span {
+              margin-left: 5px;
+            }
+          }
+          .user-name {
+            @include fontBoldMedium;
+          }
+        }
+      }
+      .ribbon {
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 30px);
+        top: 10px;
+        color: white;
+        .ribbon-ctr {
+          position: relative;
+          @include make-dir-style-attribute(left, right, 250px);
+          .app-icon {
+            height: 100%;
+            width: 100%;
+            @include themeColor(fill, $accent);
+          }
+        }
+        .rank-text {
+          @include fontMedium;
+          position: absolute;
+          @include make-dir-style-attribute(right, left, 7px);
+          top: 3px;
+        }
+        .user-rank {
+          @include fontBoldLarge;
+          background: transparent !important;
+          position: absolute;
+          top: 22px;
+          @include make-dir-style-attribute(right, left, 10px);
+          color: white;
+        }
+      }
+    }
+  }
+}
+.custom-filter-selector {
+  display: flex;
+  flex-direction: column;
+  .custom-filter {
+    background-color: white;
+    color: black;
+    display: flex;
+    flex-direction: column;
+    align-self: baseline;
+    @include make-dir-style-attribute(margin-left, margin-right, 10px);
+    text-align: left;
+    .filter-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 5px;
+      .to-text,
+      .to-selector,
+      .from-text,
+      .from-selector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 10px;
+        .Select {
+          width: 100px;
+          ::-webkit-scrollbar {
+            width: 6px;
+          }
+          ::-webkit-scrollbar-thumb {
+            background-color: darkgrey;
+            border-radius: 5px;
+          }
+        }
+        .Select-menu-outer {
+          .Select-option {
+            background: linear-gradient(
+              90deg,
+              var(--accentVeryMildLight) 0%,
+              var(--accentGradientRight) 100%
+            );
+            &.is-focused {
+              @include themeColor(background-color, $accent);
+              color: white;
+            }
+          }
+        }
+        .to-month,
+        .to-year,
+        .from-month,
+        .from-year {
+          flex: 50%;
+        }
+      }
+    }
+  }
+}

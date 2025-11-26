@@ -1,0 +1,84 @@
+.score-meter {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  height: 100%;
+  .meter-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: 10px; 
+    margin-top: auto;
+    margin-bottom: auto;
+    background: linear-gradient(89.99deg, #EE2C26 0.44%, #F04B24 11.4%, #F26823 22.36%, #F6981E 32.8%, #FDB214 43.24%, #FFCB02 53.16%, #BDCB30 64.12%, #6BBD45 74.03%, #45B647 83.43%, #1A99C6 100.65%);
+    .progress-value {
+      height: 100%;
+      border-radius: 10px;
+      &.green-clr {
+        background: $action-color;
+      }
+      &.yellow-clr {
+        background: #F5A700;
+      }
+      &.red-clr {
+        background: $cancellation-color;
+      }
+    }
+  }
+  .progress-ctr {
+    background: $light-grey;
+  }
+  .values-ctr {
+    position: absolute;
+    display: flex;
+    .progress-icon {
+      height: 24px;
+      width: 24px;
+      @include themeColor(fill,$accent);
+      @include make-dir-style-attribute(margin-left,margin-right,-12px);
+      &.green-clr {
+        fill: $action-color !important;
+      }
+      &.yellow-clr {
+        fill: #F5A700 !important;
+      }
+      &.red-clr {
+        fill: $cancellation-color !important;
+      }
+    }
+  }
+  .value-text {
+    @include fontSmall;
+    margin-top: -7px;
+    position: absolute;
+    @include make-dir-style-attribute(margin-left,margin-right,5px);
+  }
+  .left-text {
+    @include make-dir-style-attribute(margin-left,margin-right,-35px);
+  }
+  .meter-value-pointer {
+    height: 25px;
+    width: 5px;
+    border-radius: 10px;
+    @include themeColor(background,$accent);
+  }
+  .start-end-ctr {
+    display: flex;
+    position: absolute;
+    top: -17px;
+    width: 100%;
+    @include fontSmall;
+    .end-msg {
+      @include make-dir-style-attribute(margin-left,margin-right,auto)
+    }
+  }
+  .green-clr{
+    color:$action-color;
+  }
+  .yellow-clr{
+    color:$warning-color;
+  }
+  .red-clr{
+    color:$cancellation-color;
+  }
+}

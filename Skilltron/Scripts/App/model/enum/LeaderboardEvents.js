@@ -1,0 +1,32 @@
+Skilltron.model.LeaderboardEvents={
+    externalClassroomModuleCompletion : "externalClassroomModuleCompletion",
+    onAssignmentActivityCompleted : "onAssignmentActivityCompleted",
+    onAttendLiveClass : "onAttendLiveClass",
+    onAttendLiveClassAndWatchRecordingReplay : "onAttendLiveClassAndWatchRecordingReplay",
+    onBuzzPostCommentCreated : "onBuzzPostCommentCreated",
+    onBuzzPostCreated : "onBuzzPostCreated",
+    onClassroomModuleCompletion : "onClassroomModuleCompletion",
+    onClassroomSurveySubmitted : "onClassroomSurveySubmitted",
+    onDocumentActivityCompleted : "onDocumentActivityCompleted",
+    onEarlySelfPacedModuleCompletion : "onearlySelfPacedModuleCompletion",
+    onFlashCardActivityCompleted : "onFlashCardActivityCompleted",
+    onInteractiveActivityCompleted : "onInteractiveActivityCompleted",
+    onMaxScoreCredit : "onMaxScoreCredit",
+    onMoocModuleCompleted : "onMoocModuleCompleted",
+    onQuizActivityFailCompleted : "onQuizActivityFailCompleted",
+    onQuizActivityPassCompleted : "onQuizActivityPassCompleted",
+    onSelfPacedModuleCompleted : "onSelfPacedModuleCompleted",
+    onSelfPacedModuleSurveySubmitted : "onSelfPacedModuleSurveySubmitted",
+    onUserFirstLogin : "onUserFirstLogin",
+    onUserLogin : "onUserLogin",
+    onVideoActivityCompleted : "onVideoActivityCompleted",
+    onWatchRecordingReplay : "onWatchRecordingReplay",
+    onWebLinkActivityCompleted : "onWebLinkActivityCompleted",
+    onYouTubeActivityCompleted : "onYouTubeActivityCompleted",
+    onArtifactArticleCompleted : "onArtifactArticleCompleted",
+    onArtifactVideoCompleted : "onArtifactVideoCompleted",
+    onArtifactPodcastCompleted: "onArtifactPodcastCompleted",
+    onJourneyCompleted: "onJourneyCompleted"
+};
+
+module.exports = Skilltron.model.LeaderboardEvents;

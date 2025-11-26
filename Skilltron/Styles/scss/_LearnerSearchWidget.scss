@@ -1,0 +1,380 @@
+.learner-search-widget {
+  overflow: visible !important;
+  .module-search-form {
+    overflow: visible;
+    .learner-search-container {
+      background-color: $light-forecolor-1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 1px 0 8px 2px #dddada;
+      .search-illustration-icon {
+        width: 151px;
+        height: 207px;
+        position: absolute;
+        top: 0;
+        opacity: 0;
+        right: calc(100% + 50%);
+        transition: right 400ms linear, opacity 400ms linear;
+      }
+      .quote-container {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        .quote {
+          margin-bottom: 8px;
+          span {
+            margin: 0 25px;
+            @include fontSemiboldHuge;
+            font-size: 22px;
+          }
+          .quote-icon {
+            fill: $textcolor;
+            width: 25px;
+            height: 25px;
+            position: relative;
+            &.begin {
+              bottom: 7px;
+            }
+            &.end {
+              @include prefix-provider("transform", rotate(180deg));
+              top: 15px
+            }
+          }
+        }
+      }
+    }
+  }
+  .widget-top-bar-heading {
+    display: none;
+  }
+  .search-container {
+    width: 600px;
+    padding: 0;
+    position: relative;
+    max-width: 100% !important;
+    border: none !important;
+    margin: auto !important;
+    @include prefix-provider("transition", width 400ms linear);
+    .search-input {
+      width: 100%;
+      height: 60px;
+      border-radius: 30px;
+      @include fontLarge;
+      padding: 10px 20px;
+      color: $textcolor;
+      background-color: #f0f0f0;
+      @include make-dir-style-attribute(padding-left, padding-right, 55px);
+      @include prefix-provider("transition", background-position 400ms linear);
+      &::placeholder {
+        color: $textcolor;
+        @include prefix-provider("transition", color 400ms linear);
+        opacity: 0.5;
+      }
+      &:-ms-input-placeholder {
+        color: $textcolor;
+        @include prefix-provider("transition", color 400ms linear);
+        opacity: 0.5;
+      }
+      &:-ms-input-placeholder {
+        color: $textcolor;
+        @include prefix-provider("transition", color 400ms linear);
+        opacity: 0.5;
+      }
+    }
+    .search-in-progress {
+      position: absolute;
+      color: $textcolor;
+      display: flex;
+      align-items: center;
+      @include make-dir-style-attribute(right, left, 10px);
+      .spinner-container {
+        width: 40px;
+        background-color: transparent;
+      }
+    }
+    .search-icon {
+      position: absolute;
+      fill: $textcolor;
+      opacity: 0.5;
+      @include make-dir-style-attribute(left, right, 22px);
+      z-index: 1;
+      width: 22px;
+      height: 22px;
+      @include prefix-provider("transition", fill 400ms linear);
+    }
+    .learner-search-clear {
+      position: absolute;
+      @include make-dir-style-attribute(right, left, 48px);
+      z-index: 1;
+      @include hover-and-active("&") {
+        cursor: pointer;
+      }
+      .clear-icon {
+        @include prefix-provider("transition", fill 400ms linear);
+        width: 12px;
+        height: 12px;
+        opacity: 0.5;
+        fill: $textcolor !important;
+      }
+    }
+    .filter-indicator {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      @include make-dir-style-attribute(right, left, 15px);
+      width: 28px;
+      height: 28px;
+      .indicator-icon {
+        width: 28px;
+        height: 28px;
+      }
+      &.filter-applied {
+        &::after {
+          content: "";
+          width: 6px;
+          height: 6px;
+          background-color: $cancellation-color;
+          position: absolute;
+          border-radius: 50%;
+          @include make-dir-style-attribute(right, left, -2px);
+          top: 1px;
+        }
+      }
+    }
+  }
+  .default-filter-shown {
+    .search-container {
+      width: 750px;
+      .search-input {
+        opacity: 1;
+      }
+      .search-icon {
+        opacity: 1;
+      }
+      .learner-search-clear {
+        .clear-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  &.widget-zindex {
+    .default-filter-container {
+      z-index: 3;
+    }  
+  }
+
+  .default-filter-container {
+    background-color: white;
+    padding: 15px 25px;
+    position: absolute;
+    z-index: 4;
+    width: 750px;
+    top: calc(100% + 10px);
+    left: 50%; // RTL not needed
+    transform: translateX(-50%);
+    box-shadow: 1px 0 8px 2px #dddada;
+    border-radius: 10px;
+    .filter{
+      margin: 18px 0;
+      .filter-title {
+        text-transform: capitalize;
+        margin-bottom: 10px;
+        @include fontBoldNormal;
+      }
+      .filter-options {
+        display: flex;
+        flex-wrap: wrap;
+        .option-label {
+          @include make-dir-style-attribute(margin-right, margin-left, 10px);
+          margin-bottom: 5px;
+          margin-top: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          &.check-type {
+            width: calc(25% - 10px);
+            justify-content: flex-start;
+            .option-txt {
+              width: calc(100% - 25px);
+              @include make-line-clamp(1);
+            }
+            .filter-option-checkbox {
+              width: 20px;
+              height: 20px;
+              @include make-dir-style-attribute(margin-right, margin-left, 5px);
+              fill: #767694;
+              @include prefix-provider("transition", fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms);
+            }
+            &.selected {
+              .filter-option-checkbox {
+                @include themeColor(fill, $accent);
+              }
+            }
+          }
+
+          @include hover-and-active("&") {
+            cursor: pointer;
+          }
+          &.tag-type {
+            margin: 8px 0;
+            @include make-dir-style-attribute(margin-right, margin-left, 10px);
+            @include make-dir-style-attribute(margin-left, margin-right, 0);
+            background-color: #eee;
+            padding: 5px 15px;
+            border-radius: 15px;
+            @include make-dir-style-attribute(margin-right, margin-left, 12px);
+            @include make-dir-style-attribute(margin-left, margin-right, 0);
+            &.selected {
+              @include themeColor(background-color, $accentLight);
+              color: $light-forecolor-1 !important;
+            }
+          }
+        }
+      }
+    }
+    .button-ctr {
+      justify-content: flex-end;
+      .app-button {
+        border-radius: 18px;
+        &.search-btn {
+          @include make-dir-style-attribute(margin-left, margin-right, 0 !important);
+        }
+        @include hover-and-active("&") {
+          cursor: pointer;
+        }
+      }
+    }
+    .learner-search-clear {
+      @include make-dir-style-attribute(right, left, 22px);
+      bottom: calc(100% + 28px);
+    }
+  }
+}
+
+.corporate-learner-landing-page {
+  .widget-container {
+    &.learner-search-widget {
+      .widget-top-bar-container {
+        display: none;
+      }
+    }
+  }
+}
+
+.top-bar-container {
+  &.learner-search-widget {
+    &.new-top-bar {
+      .collapsible-top-bar {
+        .module-search-form {
+          .learner-search-container {
+            background-color: transparent;
+            padding: 0;
+            box-shadow: none;
+            .search-illustration-icon, .quote-container {
+              display: none;
+            }
+          }
+          .search-container {
+            height: 50px;
+            width: 400px;
+            @include prefix-provider("transition", width 400ms linear);
+            .search-input {
+              padding: 10px 20px;
+              color: $textcolor;
+              @include fontMedium;
+              @include make-dir-style-attribute(padding-left, padding-right, 50px);
+              height: 100%;
+              background-image: none;
+              box-shadow: none;
+              @include prefix-provider("transition", font-size 400ms linear);
+              border: 1px solid #d8dedf;
+              &::placeholder {
+                color: $textcolor;
+              }
+              &:-ms-input-placeholder {
+                color: $textcolor;
+              }
+              &:-ms-input-placeholder {
+                color: $textcolor;
+              }
+            }
+            .search-icon {
+              fill: $textcolor;
+              width: 18px;
+              height: 18px;
+            }
+            .filter-indicator {
+              width: 22px;
+              height: 22px;
+              .indicator-icon {
+                width: 22px;
+                height: 22px;
+              }
+            }
+            .learner-search-clear {
+              bottom: calc(100% + 24px);
+            }
+            .search-in-progress {
+              color: $textcolor;
+              opacity: 0.5;
+              .spinner-container {
+                width: 28px;
+                .loading-spinner {
+                  border-color: $textcolor;
+                }
+              }
+            }
+          }
+          .default-filter-shown {
+            .search-container {
+              width: 750px;
+              .search-input {
+                @include themeColor(border-color, $accent);
+                @include fontLarge;
+                @include make-dir-style-attribute(padding-left, padding-right, 55px);
+                box-shadow: 1px 0 8px 2px #dddada;
+              }
+              .search-icon {
+                width: 22px;
+                height: 22px;
+              }
+            }
+          }
+        }
+      }
+    }
+    .explore, .more-options-dropdown, .top-bar-button, .language-selection {
+      transition: opacity 400ms linear, font-size 400ms linear, margin 400ms linear, padding 400ms linear;
+    }
+    &.hide-extra-elements {
+      .explore, .more-options-dropdown, .top-bar-button, .language-selection {
+        opacity: 0;
+        font-size: 0;
+        margin: 0;
+        padding: 0;
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+.corporate-learner-landing-page {
+  .my-journey-view-container {
+    .widget-container {
+      &.learner-search-widget {
+        padding: 70px 95px;
+        .widget-in-view {
+          .module-search-form .learner-search-container .search-illustration-icon {
+            opacity: 1;
+            right: calc(100% - 15px);
+          }
+        }
+      }
+    }
+  }
+}

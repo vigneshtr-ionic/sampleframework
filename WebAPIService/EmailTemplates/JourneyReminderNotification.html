@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Template Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        @font-face {
+            font-family: 'Open San';
+            font-style: italic;
+            font-weight: 400;
+            src: local('Open Sans'), local('OpenSans'), url('http://fonts.gstatic.com/s/opensans/v10/cJZKeOuBrn4kERxqtaUH3bO3LdcAZYWl9Si6vvxL-qU.woff') format('woff');
+        }
+
+        body {
+            font-family: 'Verdana','Open Sans','Helvetica Neue', Helvetica, sans-serif;
+        }
+
+        hr {
+            width: 90%;
+            border-top: 1px solid #ccc;
+            margin: 0 auto;
+        }
+
+        td {
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body style="margin:0px auto;padding:0;color:#444">
+    <table align="center" style="background-color:#FAFAFA; font-size: 14px;">
+        <tbody align="center">
+            <tr height="25px"></tr>
+            <tr>
+                <td width="32px;"></td>
+                <td>
+                    <table height="100%" style="min-width:348px;background-color:#fff;" border="0" cellspacing="0" cellpadding="0">
+                        <tbody>
+
+                            <tr height="20px">
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr align="center">
+                                <td width="32px"></td>
+                                <td>
+                                    <table border="0" cellspacing="0" style="border-collapse: collapse;">
+                                        <tbody>
+
+                                            <tr>
+                                                <td>
+                                                    <table align="left" border="0" cellspacing="0" cellpadding="0" style="max-width:600px; padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td align="left" style="color:#444;" class="txt_content"><b>{{emailHeaderText}}</b>
+                                                                This is to remind you to complete overdue elements in one of your current {{journeysTerminology}} shown below:
+																<br/><br/>
+                                                                {{journeyTerminology}} Name: {{journeyName}}
+																<br/>
+                                                                {{#if journeyStartDate}}															
+																Started on: {{journeyStartDate}}
+                                                                {{#else}}
+                                                                Status: Yet to Start
+                                                                {{/if}}
+                                                                <br/>
+                                                                Completion: {{journeyCompletionPercent}}
+																<br/>	
+																<br/>	
+																<br/>
+                                                                <b>The {{journeyTerminology}} has the below structure:</b>
+																</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table width="100%" cellspacing="0" cellpadding="0" border="0">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                                <td>
+                                                                    <table width="100%" cellspacing="0" cellpadding="10px" style="max-width: 600px; margin: 0 auto; border-collapse: collapse">
+                                                                        <thead>
+                                                                            <tr style="background-color:#2f96ea; color: #fff; font-weight: bold;">
+                                                                             
+                                                                                <td style="padding: 10px; min-width: 100px;">Element Name</td>
+                                                                                <td style="padding: 10px; min-width: 90px;">Element Type</td>
+																				<td style="padding: 10px; min-width: 90px;">Status</td>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            {{#each moduleList}}
+                                                                            <tr style="border-bottom: 1px solid #ddd;">
+																			<td style="padding: 10px;">
+																				{{#if isAllAtOnce}}
+																				<a href="{{moduleUrl}}">{{selfpacedModuleName}}</a>
+																				{{#else}}
+																				{{selfpacedModuleName}}
+																				{{/if}}
+                                                                                </td>
+                                                                                <td style="padding: 10px;">
+                                                                                    {{courseTypeName}}
+                                                                                </td>
+																				<td style="padding:10px;">
+                                                                                    <img src="http://heuristixapac.blob.core.windows.net/clientcontents/EmailAssets/skilltron/activity/{{completionStatusIconName}}"
+																							 width="17px" height="17px" style="color: #444; font-size: 12px; margin-right: 5px;vertical-align:middle" />
+                                                                                    {{completionStatus}}
+                                                                                </td>
+                                                                            </tr>
+                                                                            {{/each}}
+                                                                        </tbody>
+                                                                    </table>
+                                                                </td>
+                                                                <td width="10px" style="width: 10px;"></td>
+                                                            </tr>
+                                                            
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="width:100%">
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+																    {{emailFooterText}}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" align="left" style="max-width:600px;padding:10px;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="color:#444;" class="txt_content">
+                                                                														
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr height="50px">
+                                                <td>
+                                                    <table border="0" cellspacing="0" cellpadding="0" width="100%">
+                                                        <tbody>
+                                                            <tr height=10px;>
+                                                                <td align="{{emailFooterAlignment}}">
+                                                                    <img src="{{emailFooterImageUrl}}" height="67" style="height:67px;object-fit:contain" />
+                                                                </td>
+                                                            </tr>
+                                                            <tr height="8px"></tr>
+                                                            <tr height="8px"></tr>
+                                                        </tbody>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                                <td width="32px"></td>
+                            </tr>
+
+                            <tr height="20px"></tr>
+                        </tbody>
+                    </table>
+                </td>
+                <td width="32px;"></td>
+            </tr>
+            <tr height="25px"></tr>
+        </tbody>
+    </table>
+</body>
+</html>

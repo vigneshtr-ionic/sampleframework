@@ -1,0 +1,200 @@
+﻿.language-selection {
+    cursor: default;
+
+    .preferred-language {
+        height: auto;
+        width: 50%;
+        background-color: white;
+        border-radius: 10px;
+        position: relative;
+        color: black;
+
+        .language-header {
+            border-bottom: 1px solid $dark-grey;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .language-heading {
+                width: inherit;
+                padding: 10px 0px;
+                @include fontBoldLarge;
+            }
+
+            .info-block {
+                position: relative;
+                top: 3px;
+                background-color: transparent !important;
+                border-color: transparent !important;
+
+                .tooltip-content-wrapper {
+                    .tooltip-bubble {
+                        min-width: 100px;
+                        max-width: 100px;
+                        background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+
+                        &.tooltip-position-bottom {
+                            @include make-dir-style-attribute(left,right,-40px);
+
+                            &:after {
+                                width: 10px;
+                                height: 10px;
+                                @include make-dir-style-attribute(right, left, -120px);
+                                background: linear-gradient(0deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12)), #121212;
+                            }
+                        }
+
+                        .tooltip-message {
+                            color: $light-forecolor-1;
+                            @include fontNormal;
+                            @include make-dir-style-value(text-align, left, right);
+                        }
+                    }
+
+                    &.achiever-tooltip {
+                        .tooltip-bubble {
+                            min-width: 200px;
+
+                            &.tooltip-position-top {
+                                @include make-dir-style-attribute(left,right,-10px);
+                            }
+                        }
+                    }
+
+                    &.default-cursor {
+                        cursor: default;
+                    }
+                }
+
+                .info-icon {
+                    fill: $forecolor;
+                }
+            }
+
+            .close-popup {
+                position: absolute;
+                @include make-dir-style-attribute(right,left,10px);
+                cursor: pointer;
+
+                .close-icon {
+                    width: 20px;
+                    height: 20px;
+                    fill: $very-dark-grey;
+                }
+            }
+        }
+
+        .language-list {
+            display: flex;
+            padding: 10px 0px;
+
+            .language-item {
+                flex: 50%;
+                @include make-dir-style-attribute(border-right, border-left, 1px solid $dark-grey);
+
+                .combined-search-ctr {
+                    display: flex;
+                    align-items: center;
+                    border-radius: 5px;
+                    background-color: #eee;
+                    margin: 10px 15px 0px 15px;
+
+                    .search-icon {
+                        position: relative;
+                        top: 7px;
+                        @include make-dir-style-attribute(left,right,10px);
+
+                        &.app-icon {
+                            fill: black;
+                        }
+                    }
+
+                    input:focus {
+                        outline: none;
+                    }
+
+                    input[type="text"] {
+                        border: none;
+                        background: transparent;
+                        @include make-dir-style-attribute(padding-left,padding-right,10px);
+                    }
+                }
+
+                .selected-language {
+                    display: flex;
+                    align-items: center;
+                    margin: 0px 15px;
+                    padding: 10px 0px;
+                    border-bottom: 1px solid $dark-grey;
+
+                    .language-value {
+                        margin: 0px 10px;
+                    }
+
+                    .app-icon {
+                        width: 20px;
+                        height: 20px;
+                        fill: $correction;
+                    }
+                }
+
+                .language-container {
+                    height: 300px !important;
+
+                    .language-ctr {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+                        margin: 0px 15px;
+
+                        .language-text-display {
+                            padding: 7px 30px;
+                            text-align: left;
+                            width: 100%;
+                            cursor: pointer;
+
+                            @include hover-and-active("&") {
+                                @include themeColor(background-color, $accentMildLight);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .language-description {
+                flex: 50%;
+                display: flex;
+                align-items: center;
+
+                .text-description {
+                    margin: 0px 15px;
+                    border-radius: 5px;
+                    background-color: #EDF3FE;
+                    text-align: left;
+
+                    .description-heading {
+                        @include make-dir-style-value(padding,25px 0px 5px 15px, 3px 15px 0px 0px);
+                        @include fontBoldLarge;
+                        .description-text{
+                            @include make-dir-style-value(display, unset, flex)
+                        }
+                    }
+                    .description-text {
+                        @include make-dir-style-value(text-align, unset, right);
+                        ul {
+                            all: revert;
+
+                            li {
+                                padding-bottom: 15px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .save-button {
+            margin-bottom: 15px;
+        }
+    }
+}

@@ -1,0 +1,679 @@
+.corporate-learner-dashboard-page {
+  margin-top: 56px;
+  .dashboard-right-pane {
+    @include make-dir-style-attribute(margin-left, margin-right, auto);
+    background: white !important;
+    height: calc(100vh - 50px) !important;
+    .dashboard-right-pane-items {
+      padding: 25px 50px;
+    }
+    .corp-trainer-skills-iframe-container {
+      &.iframe-fixed {
+        margin-top: 56px;
+        @include make-dir-style-attribute(margin-left, margin-right, 70px);
+        width: calc(100% - 70px);
+        height: calc(100% - 56px);
+        z-index: 0 !important;
+        .content-collection-details-view {
+          margin-top: 56px;
+          @include make-dir-style-attribute(margin-left, margin-right, 70px);
+          width: calc(100% - 70px);
+          height: calc(100% - 56px);
+        }
+      }
+    }
+    &.left-pane-expanded {
+      width: calc(100% - 220px);
+      .corp-trainer-skills-iframe-container {
+        &.iframe-fixed {
+          width: calc(100% - 220px);
+          @include make-dir-style-attribute(margin-left, margin-right, 220px);
+          .content-collection-details-view {
+            width: calc(100% - 220px);
+            @include make-dir-style-attribute(margin-left, margin-right, 220px);
+          }
+        }
+      }
+    }
+    &.left-pane-collapse {
+      width: calc(100% - 70px);
+    }
+
+    &.Categorized-skills-widget {
+      .my-skill-listing-page-view {
+        height: calc(100% - 20px);
+      }
+      .program-categories-list {
+        height: 110px;
+        margin: 20px 5px 0px;
+        .scrollbar-track.track-horizontal {
+          display: none;
+        }
+        .program-categories {
+          display: flex;
+          height: 100px;
+          .program-category-name {
+            width: 100%;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            @include fontSemiboldNormal;
+            background: #fbfbfb;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            justify-content: space-between;
+            @include make-dir-style-attribute(margin-right, margin-left, 20px);
+            min-width: 240px;
+            border: 1px solid #d8d8d8;
+            box-shadow: none;
+            &.selected {
+              @include themeColor(background-color, $accent);
+              color: $light-forecolor-1 !important;
+            }
+            .app-icon {
+              width: 60px;
+              height: 60px;
+            }
+            @include hover-and-active("&") {
+              cursor: pointer;
+            }
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+      .My-new-Skills-Listing-View-ctr {
+        height: calc(100% - 20px) !important;
+        padding: 10px 0 !important;
+        &.with-program {
+          height: calc(100% - 130px) !important;
+        }
+        .programs-listing {
+          width: 300px;
+          @include make-dir-style-attribute(
+            border-right,
+            border-left,
+            1px solid #d8d8d8
+          );
+          @include make-dir-style-attribute(padding-right, padding-left, 5px);
+        }
+        .skills-under-program {
+          width: calc(100% - 300px);
+          .skills {
+            flex-wrap: wrap;
+            justify-content: center;
+            .learner-new-skill-listing-element {
+              min-width: 219px;
+              max-width: 219px;
+              height: 320px;
+              margin: 10px;
+              border-radius: 16px;
+              border: 1px solid #0000001f;
+              .flip-card-inner {
+                height: 318px;
+                border-radius: 16px;
+                .flip-card-front {
+                  .skill-image {
+                    height: 150px;
+                    border-top-left-radius: 16px;
+                    border-top-right-radius: 16px;
+                    img {
+                      border-top-left-radius: 16px;
+                      border-top-right-radius: 16px;
+                    }
+                  }
+                  .skill-info-ctr {
+                    border-top-left-radius: 16px;
+                    border-top-right-radius: 16px;
+                    .skill-description-ctr {
+                      @include make-line-clamp(2);
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      .additional-items-container {
+        .sort-field-name {
+          &.Select {
+            height: 36px;
+            line-height: 35px;
+            width: 100px;
+            display: flex;
+            justify-content: end;
+            .Select-menu-outer {
+              width: 180px;
+            }
+            .filter-button {
+              height: 36px;
+              width: 85px;
+              justify-content: center;
+              line-height: 35px;
+              border-style: solid;
+              border-width: 1px;
+              border-radius: 6px;
+              display: flex;
+              cursor: pointer;
+              align-items: center;
+              padding: 3px;
+              @include make-dir-style-attribute(
+                margin-left,
+                margin-right,
+                auto
+              );
+              .app-icon {
+                height: 22px;
+                width: 22px;
+                @include make-dir-style-attribute(
+                  margin-right,
+                  margin-left,
+                  2px
+                );
+              }
+              .filter-text {
+                color: #585561;
+              }
+              @include hover-and-active("&") {
+                @include themeColor(background, $accentVeryMildLight);
+              }
+            }
+            &.is-focused {
+              .Select-control {
+                border: none;
+                box-shadow: none;
+              }
+            }
+            .Select-arrow-zone {
+              display: none;
+            }
+            .Select-control {
+              border: none;
+            }
+          }
+        }
+      }
+    }
+
+    &.pending-evaluations-widget .pending-evaluations-ctr {
+      flex-wrap: wrap;
+      height: 100%;
+      padding-top: 10px;
+      .feedback-item {
+        width: 305px;
+        .feedback-icon {
+          border-radius: 16px 16px 0 0 !important;
+          width: 305px;
+          .category-text {
+            width: 305px;
+          }
+        }
+      }
+    }
+
+    .todo-filter-ctr,
+    .leadeboard-filter-ctr,
+    .buzz-filter-ctr {
+      margin: 0 15px;
+      .filter-ctr {
+        border-radius: 8px;
+        padding: 0 15px !important;
+        background: transparent;
+        color: #585561;
+        min-width: 80px;
+        border-color: #d9d9d9;
+        min-height: 40px;
+        @include hover-and-active("&") {
+          @include themeColor(background, $accentVeryMildLight);
+        }
+        .app-icon {
+          display: block;
+          width: 24px;
+          height: 24px;
+        }
+      }
+      .filter-applied-count {
+        color: white;
+        background: var(--accent);
+        height: 20px;
+        width: 20px;
+      }
+    }
+    .my-to-do-sort {
+      z-index: 7;
+    }
+    .dashboard-view-label {
+      @include fontSemiboldLarge;
+      color: #000;
+      padding-bottom: 17px;
+      display: flex;
+      align-items: flex-start;
+      .additional-header-items-container {
+        @include make-dir-style-attribute(margin-left, margin-right, 35px);
+        .social-teams-filter-container {
+          display: flex;
+          gap: 10px;
+          .social-filter-item {
+            min-height: 36px !important;
+            padding: 12px 16px 12px 12px !important;
+            border-radius: 8px !important;
+            > svg {
+              height: 16px;
+              width: 16px;
+            }
+          }
+        }
+      }
+    }
+    .dashboard-header-container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      .additional-items-container {
+        display: flex;
+        align-items: flex-start;
+        .add-certificate-btn {
+          border-radius: 8px;
+          margin-left: 10px;
+          height: 40px;
+          padding: 8px 24px !important;
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accent);
+          }
+        }
+
+        .time-filter-drop-down {
+          z-index: 5;
+        }
+
+        .view-leaderboard-settings-btn {
+          border: none;
+          border-radius: 4px;
+          @include fontSemiboldNormal;
+        }
+        .add-skill-btn,
+        .create-new-buzz-button,
+        .add-team-button {
+          border-radius: 8px;
+          min-height: 40px;
+          @include hover-and-active("&") {
+            @include themeColor(background-color, $accent);
+          }
+        }
+        .buzz-sort-ctr.dashboard {
+          .disprz-component-sort {
+            > :first-child {
+              > :last-child {
+                z-index: 999 !important; // for disprz sort component
+              }
+            }
+          }
+          .dashboard-sort-menu {
+            width: auto !important;
+          }
+        }
+        .social-learning-additional-items {
+          display: flex;
+          gap: 15px;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          .teams-search-addbutton-ctr {
+            display: flex;
+            gap: 10px;
+          }
+        }
+      }
+      .widget-search {
+        width: 315px;
+      }
+    }
+    &.my-learning-analytics-widget {
+      .dashboard-header-container {
+        .additional-header-items-container {
+          @include make-dir-style-attribute(margin-left, margin-right, 15px);
+          .completion-ctr {
+            .learning-completion-ctr {
+              &.show-loading-animation {
+                height: 40px;
+                width: 225px;
+              }
+
+              .completion-percentage-details {
+                display: flex;
+                align-items: center;
+                width: 260px;
+
+                &.hide {
+                  visibility: hidden;
+                }
+
+                .completion-heading {
+                  color: #333;
+                  @include fontNormal;
+                }
+
+                .learner-progress-bar {
+                  position: relative;
+                  margin: 0 5px;
+                  line-height: 1;
+
+                  .learner-percentage {
+                    position: absolute;
+                    border-radius: 50%;
+                    width: 60px;
+                    text-align: center;
+                    /* Start - IE11 fallback code*/
+                    color: #6a1ca6;
+                    /* End - IE11 fallback code*/
+                    color: var(--accent);
+                    font-size: 12px;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    &.Categorized-skills-widget {
+      .additional-items-container {
+        @include make-dir-style-attribute(margin-right, margin-left, 25px);
+      }
+    }
+    &.my-learning-analytics-widget .stat-row {
+      &.row-2 .learning-progress-stat-card {
+        border-radius: 16px !important;
+      }
+    }
+    &.my-learning-analytics-widget {
+      .learning-progress-stat-card {
+        border-radius: 16px;
+      }
+      .combo-stat-card {
+        > :first-child:only-child {
+          border-radius: 16px !important;
+          .icon-and-desc-ctr {
+            .desc {
+              @include fontNormal;
+            }
+          }
+        }
+
+        > :first-child:not(:only-child) {
+          @include make-dir-style-value(
+            border-radius,
+            16px 0 0 16px !important,
+            0 16px 16px 0 !important
+          );
+        }
+
+        > :last-child:not(:only-child) {
+          @include make-dir-style-value(
+            border-radius,
+            0 16px 16px 0 !important,
+            16px 0 0 16px !important
+          );
+        }
+      }
+    }
+
+    &.pending-evaluations-widget {
+      .feedback-item-icon-background {
+        border-radius: 16px 16px 0 0 !important;
+      }
+      .feedback-item {
+        border-radius: 16px;
+      }
+      .external-page-frame {
+        z-index: 20 !important;
+      }
+      #horizontal-scroller-scrollbars {
+        height: calc(100% - 60px) !important;
+      }
+    }
+
+    &.my-pending-courses-widget {
+      .fullscreen-pending-course-item {
+        border-radius: 16px !important;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        .module-progress-percentage-bar {
+          margin: 0 18px;
+        }
+      }
+      .pending-courses-full-screen-ctr {
+        .tabs-container {
+          @include make-dir-style-attribute(padding-left, padding-right, 0px);
+        }
+        .fullscreen-pending-course {
+          height: calc(100% - 150px) !important;
+        }
+      }
+    }
+    .empty-learner-widget-view {
+      .app-icon {
+        height: 260px;
+        width: 260px;
+      }
+      .summary-text {
+        @include fontSemiboldLarge;
+        color: #262626;
+        font-weight: 700;
+        line-height: 24px;
+        letter-spacing: 0.2px;
+      }
+    }
+    .reportees-empty-data-view .empty-child-text {
+      @include fontSemiboldMedium;
+      color: #8c8c8c;
+      text-align: center !important;
+      font-weight: 500;
+      line-height: 22px;
+      letter-spacing: 0.2px;
+    }
+
+    .pending-artifacts-full-screen-ctr {
+      height: Calc(100% - 40px) !important;
+      .pending-artifact-list-ctr {
+        background: white;
+        @include make-dir-style-value(justify-content, left, right);
+        margin: 5px 5px 5px 0px !important;
+        gap: 10px !important;
+        .new-corp-module-explore-item {
+          margin: unset !important;
+        }
+      }
+    }
+
+    &.creator-economy-widget {
+      padding: unset !important;
+    }
+
+    &.my-people-widget {
+      .my-people-container-ctr {
+        height: 90% !important;
+        padding-top: 10px !important;
+      }
+      .my-people {
+        flex-wrap: wrap !important;
+      }
+    }
+    &.corp-social-learning-widget {
+      .team-row {
+        .module-search-results-container {
+          width: 100% !important;
+          padding: 0;
+          .skill-list.course-list.team-listing-container {
+            padding: 0;
+            .team-item {
+              @include make-dir-style-attribute(margin-left, margin-right, 0px);
+              @include make-dir-style-attribute(
+                margin-right,
+                margin-left,
+                20px
+              );
+            }
+          }
+        }
+      }
+    }
+    &.my-learning-analytics-widget {
+      .learning-analytics-ctr {
+        overflow: auto;
+        height: calc(100% - 90px);
+        transition: unset !important;
+        .card-stat-ctr.with-left-bar {
+          height: 160px;
+          .info-section {
+            height: 65px;
+          }
+        }
+        .learning-progress-stat-card {
+          border-radius: 16px;
+        }
+      }
+    }
+
+    &.widget-container {
+      @media (min-width: 768px) and (max-width: 1023px) {
+        padding: 24px !important;
+      }
+      @media (min-width: 1024px) and (max-width: 1439px) {
+        padding: 15px !important;
+      }
+      @media (min-width: 1440px) and (max-width: 1919px) {
+        padding: 15px !important;
+      }
+      @media (min-width: 1920px) {
+        padding: 64px !important;
+      }
+    }
+  }
+}
+
+.corporate-learner-landing-page .my-journey-view-container {
+  .my-people-widget {
+    .empty-learner-widget-view-old-llp {
+      > svg {
+        width: 280px !important;
+        height: 250px !important;
+      }
+      .summary-text {
+        color: rgb(51, 51, 51);
+      }
+    }
+  }
+}
+
+
+.cache-refresh-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 95px;
+  background-color: transparent;
+  border-bottom: 1px solid #D8D8D8;
+  align-items: center;
+
+  &.left-pane-expanded {
+    @include make-dir-style-attribute(
+      margin-left,
+      margin-right,
+      auto
+    );
+    width: calc(100% - 220px);
+    padding: 4px 48px;
+    background-color: #f7f7f7;
+  }
+  
+  &.left-pane-collapse {
+    @include make-dir-style-attribute(
+      margin-left,
+      margin-right,
+      auto
+    );
+    width: calc(100% - 70px);
+    padding: 4px 48px;
+    background-color: #f7f7f7;
+  }
+
+  .title {
+    @include fontMedium;
+  }
+
+  .app-button {
+    .app-icon {
+      width: 24px;
+      height: 20px;
+    }
+    .app-button-label {
+      @include fontBoldNormal;
+      @include make-dir-style-attribute(
+        margin-left,
+        margin-right,
+        6px
+      );
+    }
+  }
+
+  .tooltip-content-wrapper {
+    &.menu-items {
+      display: flex;
+      align-items: center;
+      .tooltip-bubble {
+        min-width: 90px;
+        max-width: 350px;
+        width: max-content;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.12)
+          ),
+          #121212;
+        box-shadow: none;
+        border-radius: 8px;
+        &.tooltip-position-bottom {
+          @include make-dir-style-attribute(left, right, 0%);
+          &:after {
+            background: linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.12),
+                rgba(255, 255, 255, 0.12)
+              ),
+              #121212;
+            border-top-left-radius: 25%;
+            width: 15px;
+            height: 15px;
+            box-shadow: none;
+            @include make-dir-style-attribute(
+              left,
+              right,
+              100px
+            );
+          }
+        }
+        .tooltip-message {
+          color: $light-forecolor-1;
+          @include fontNormal;
+          @include make-dir-style-value(text-align, left, right);
+        }
+      }
+    }
+  }
+}
+// RTL not required
+.dashboard-view-all{
+  display: flex;
+  justify-content: flex-end;
+}

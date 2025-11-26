@@ -1,0 +1,102 @@
+.approval-workflow-entity-mapping{
+    display: flex;
+    align-items: baseline;
+    .approval-header, .module-cost-header{
+        display: flex;
+        align-items: center;
+        @include fontBoldNormal;
+        margin-bottom: 5px;
+        .workflow-tooltip{
+            height: 25px;
+            .tooltip-bubble{
+                width: 370px;
+            }
+            .info-icon{
+                height: 25px;
+                width: 25px;
+                @include themeColor(fill, $accent);
+            }
+        }
+    }
+    .approval-workflow-block{
+        width: 400px;
+        
+        .approval-workflow-select{
+            margin: 5px 13px 5px 0;
+            .Select-control{
+                border-radius: 5px;
+                .Select-multi-value-wrapper {
+                    padding: 3px;
+                    .Select-value, .Select-placeholder {
+                        line-height: 40px;
+                        @include make-dir-style-attribute(padding-left, padding-right, 20px);
+                        background-color: rgba(0,0,0,0);
+                        border: none;
+                        .Select-value-label{
+                            @include fontSemiboldNormal;
+                            color: $content-font-color;
+                        }
+                    }
+                }
+                .Select-arrow-zone{
+
+                }
+            }
+            .Select-menu-outer{
+                .Select-menu{
+                    .Select-option{
+                        .select-item{
+                            display: flex;
+                            align-items: center;
+                            .default-tab{
+                                border-radius: 20px;
+                                padding: 5px 10px;
+                                background-color: #4285F6;
+                                color: #FFFFFF;
+                                @include make-dir-style-attribute(margin-left, margin-right, 10px);
+                                @include fontSmall;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .selected-workflow-info{
+            @include themeColor(background-color, $accent);
+            color: $light-forecolor-1;
+            min-height: 60px;
+            border-radius: 5px;
+            padding: 10px;
+            @include make-dir-style-attribute(margin-right, margin-left, 13px);
+            .request-type{
+                @include fontBoldSmall;
+            }
+            .approvers-list {
+                @include fontSmall;
+                .approver-item{
+                    font-style: italic;
+                }
+            }
+            .request-type, .approvers-list{
+                display: flex;
+                flex-wrap: wrap;
+                margin: 5px 0;
+            }
+            .separator{
+                margin: 0 5px;
+            }
+        }
+        
+    }  
+    .input-item {
+        &.module-cost{
+            min-height: 34px;
+            max-height: 72px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 41px;
+            min-width: 200px;
+        }
+    } 
+}

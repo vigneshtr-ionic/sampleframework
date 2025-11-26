@@ -1,0 +1,106 @@
+.news-bucket-container {
+  display: flex;
+  flex-direction: column;
+  min-width:375px;
+  max-width:375px;
+  height: 100%;
+  zoom:65%;
+  .popular-post-container {
+    position: relative;
+    height: 220px;
+    margin: 10px 10px 5px 10px;
+    cursor: pointer;
+    .bottom-layer {
+      height: 220px;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      @include make-dir-style-attribute("left", "right", 0);
+      background: linear-gradient(180deg,transparent 0,rgba(0,0,0,.6) 70%,rgba(0,0,0,.9)) repeat scroll 0 0 transparent;
+    }
+    .image-ctr {
+      width: 100%;
+      height: 100%;
+    }
+    .bottom-left {
+      position: absolute;
+      bottom: 8px;
+      @include make-dir-style-attribute("left", "right", 16px);
+      color: white;
+      .genre {
+        background: red;
+        width: fit-content;
+        .genre-name {
+          color: white;
+          padding: 5px;
+          @include fontBoldSmall;
+        }
+      }
+      .title-ctr {
+        width: 90%;
+        word-break: break-word;
+        @include fontBoldSmall;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .source-ctr {
+        @include fontSmall;
+      }
+    }
+  }
+
+  .news-post-container {
+    display: flex;
+    flex-direction: row;
+    margin: 5px 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.23);
+    cursor: pointer;
+    .post-image-wraper {
+      height: 80px;
+      margin:5px;
+      img {
+        width: 90px;
+        height: 70px;
+      }
+    }
+    .post-content-wraper {
+      display:flex;
+      flex-direction: column;
+      justify-content: space-between;
+      @include make-dir-style-attribute("margin-left", "margin-right", 15px);
+      height: 80px;
+      .post-title {
+        @include fontBoldSmall;
+        padding: 10px 10px 0px 10px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+      }
+      .post-source-info {
+        @include fontSmall;
+        padding: 10px;
+      }
+    }
+  }
+  .more-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0px 10px;
+    cursor: pointer;
+    .more-button {
+      background: #02b875;
+      width: 50%;
+      color: white;
+      @include fontBoldSmall;
+      padding: 5px;
+      margin-top: -20px;
+      width: fit-content;
+      @include make-dir-style-attribute(margin-right,margin-left,10px);
+    }
+  }
+}

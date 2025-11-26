@@ -1,0 +1,82 @@
+.generic-modal-ctr{
+    /*
+        common css props
+    */
+    $header-text: #262626;
+    $description-color: #585561;
+    $warning-button-color: #ea8701;
+    $header-bg-color:  #f3f2f3;
+    $line-border-color: #d8d8d8;
+    $border-line-style: 1px solid $line-border-color;
+    
+    .generic-action-modal-ctr{
+        width: 430px;
+        overflow: hidden;
+        color: $forecolor;
+        @include border-radius(16px);
+        background: $light-forecolor-1;      
+        @include flex($justify-content: space-between, $direction: column);
+
+        .header-ctr{
+            @include flex($align-items: center);
+            padding: 14px 20px;
+            background: $header-bg-color;
+            gap: 10px;
+
+            .app-icon {
+                width: 25px;
+                height: 25px;
+                transform: rotate(180deg);
+                &.warning-cls{
+                    fill: $warning-button-color;
+                }
+            }
+            .header-txt {
+                padding-top: 4px;
+                @include fontBoldLarge;          
+            }
+        }
+        .modal-body-ctr{
+            padding: 22px;
+            text-align: start;
+            flex-direction: column;
+            .modal-body-desc{
+                @include fontNormal;
+                color: $description-color;
+                padding-bottom: 9px;
+            }
+        }
+        .modal-footer-ctr{
+            padding: 18px;
+            padding-top: 0;
+            @include flex($justify-content: flex-end, $align-items: center);     
+
+            .app-footer-button {
+                min-width: 90px;
+                min-height: 40px;
+                border: none;
+                @include fontNormal;
+                @include border-radius(8px);
+            }
+
+            .cancel-btn {          
+                &.warning-cls {
+                    color: $warning-button-color;
+                }
+                border: $border-line-style;
+                background: $light-forecolor-1;
+                @include hover-and-active("&") {
+                    border-color: $line-border-color;
+                    background-color: $light-forecolor-1;            
+                }
+            }
+            .proceed-btn {          
+                min-width: 127px;
+                color: $light-forecolor-1 !important;
+                &.warning-cls {
+                    background: $warning-button-color;
+                }
+            }
+        }
+    }
+}

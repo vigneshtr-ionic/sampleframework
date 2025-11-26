@@ -1,0 +1,8 @@
+GO
+
+IF COL_LENGTH('BuzzPosts','Reply_Count') IS NULL
+BEGIN
+  ALTER TABLE BuzzPosts ADD Reply_Count INT NOT NULL DEFAULT 0;
+END
+
+GO

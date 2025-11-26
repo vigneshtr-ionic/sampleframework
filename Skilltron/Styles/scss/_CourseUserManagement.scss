@@ -1,0 +1,380 @@
+$left-pane-bg-color: #6969ac;
+
+.course-user-management {
+  .empty-data-view-ctr {
+    .app-icon {
+      height: 200px;
+      width: 200px;
+    }
+  }
+  .skill-details {
+    .course-edit-button.app-button {
+      position: absolute;
+      top: 0;
+      @include make-dir-style-attribute(right, left, 0);
+      .app-icon {
+        fill: #fff;
+      }
+      @include hover-and-active("&") {
+        background-color: white;
+        .app-icon {
+          // fill: rgb(29, 102, 111);
+          @include themeColor(fill, $accent, !important);
+        }
+      }
+    }
+  }
+  .items-under-skill-ctr {
+    .parsed-users-list {
+      .text-center.buttons-ctr {
+        display: flex;
+        justify-content: center;
+        .settings-container {
+          opacity: 1;
+          @include make-dir-style-value(float, left, right);
+          .download-setting-checkbox, .settings-text, .loading-spinner, .save-complete-icon {
+            @include make-dir-style-value(float, left, right);
+          }
+          button {
+            margin: 0px;
+          }
+          .settings-text {
+            line-height: 36px;
+          }
+        }
+      }
+    }
+  }
+  .user-mapping-container {
+    // background-color: $left-pane-bg-color !important;
+    @include themeColor(background-color, $accent);
+    .batch-user-roles-container {
+      height: 100%;
+      overflow: auto;
+    }
+  }
+  &.collapsed {
+    .user-mapping-container {
+      padding: 0 !important;
+    }
+  }
+  .categorized-user-listing {
+    height: auto;
+
+    .batch-listing-item {
+      width: 100%;
+      padding: 5px 30px;
+      display: flex;
+      position: relative;
+      align-items: center;
+      min-height: 50px;
+      .batch-name {
+        width: 100%;
+      }
+      &.selectable {
+        transition: background-color 300ms ease;
+        @include not-touch-devices {
+          cursor: pointer;
+          &:hover, &.selected {
+            background-color: rgba(0, 0, 0, 0.4)
+          }
+        }
+      }
+      .user-delete-btn, .user-edit-btn {
+        display: none;
+        @include make-dir-style-value(float, right, left);
+      }
+      &:hover {
+        .user-edit-btn {
+          bottom: 36px;
+        }
+        .user-delete-btn {
+          bottom: 0;
+        }
+        .user-delete-btn, .user-edit-btn {
+          display: block;
+          position: absolute;
+          @include make-dir-style-attribute(right, left, 10px);
+          top: 0;
+          bottom: 0;
+          margin: auto;
+          .app-icon {
+            fill: #fff;
+          }
+          @include hover-and-active("&") {
+            background-color: white;
+            .app-icon {
+              fill: rgb(29, 102, 111);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.batch-user-listing:not(.empty-data-view-ctr) {
+  justify-content: flex-start;
+  background-color: #fff;
+  padding: 0 20px;
+  z-index: 1;
+
+
+  .lesson-planning .topic-listing .datepicker-view{
+      .student-end-date-picker{
+        width: initial;
+        height: initial;
+        .container{
+            width: initial;
+            padding: 0 20px;
+        }
+        .rd-container.rd-container-attachment {
+            bottom: initial !important;
+        }
+      }
+  }
+
+
+  .batch-basic-details {
+    .batch-name-field, .batch-end-date-field {
+      @include make-dir-style-value(float, left, right);
+      width: 300px;
+      .edit-icon-wrapper{
+          display: flex;
+      }
+      .editable-expanding-textarea {
+        margin: 10px 0;
+      }
+    }
+    .batch-end-date-field {
+      .datetime-picker-input {
+        width: 100%;
+      }
+      .rd-container{
+          bottom:initial !important;
+          top: calc(0% + 35px) !important;
+          z-index:1;
+      }
+    }
+
+  }
+  .copy-label {
+    @include make-dir-style-attribute(padding-right, padding-left, 10px);
+  }
+  .local-overlay.fixed-loading {
+    position: fixed;
+  }
+  .user-conflict-container {
+    .heading-text, .conflict-user-list {
+      padding-bottom: 10px;
+    }
+  }
+  .user-group-listing {
+    .form-heading.small-heading {
+      @include occupy-full-width;
+    }
+    .batch-name {
+      padding: 10px;
+      .batch-label {
+        @include fontBoldNormal()
+      }
+      pre {
+        padding-left: 0px;
+      }
+    }
+  }
+
+  .user-listing-header {
+    .header-text {
+        position: relative;
+        @include make-dir-style-value(text-align, left, right);
+        width: auto;
+    }
+
+    .export-button {
+        position: absolute;
+        @include make-dir-style-value(text-align, right, left);
+        width: 100%;
+    }
+}
+
+  .datepicker-view{
+     .datepicker-wrapper{
+         height: 400px;
+     }
+  }
+  .overlay-close {
+    position: absolute;
+    @include make-dir-style-attribute(right, left, 0);
+    top: 0;
+    z-index: 1;
+  }
+  &.user-split-view {
+    @include make-dir-style-attribute(padding-right, padding-left, 0);
+    .user-group-listing {
+      width: 50%;
+      height: 100%;
+      overflow: auto;
+
+      .user-role-group {
+        .user-listing {
+          .user-listing-item {
+            width: 50%;
+          }
+        }
+      }
+    }
+    .profile-doc-ctr {
+      position: relative;
+      @include make-dir-style-value(float, left, right);
+      width: 50%;
+      height: 100%;
+      .doc-iframe {
+        width: 100%;
+        height: 100%;
+        @include make-dir-style-value(float, left, right);
+      }
+      .overlay-close {
+        @include make-dir-style-attribute(right, left, 20px);
+      }
+    }
+
+  }
+  .user-group-listing {
+    .batch-name {
+      .expanding-textarea {
+        background: transparent;
+      }
+    }
+    width: 100%;
+    position: relative;
+    @include make-dir-style-value(float, left, right);
+    .user-role-group {
+      padding: 5px 0;
+      @include occupy-full-width;
+      .role-name-display {
+        // background-color: lighten($left-pane-bg-color, 10%);
+        @include themeColor(background-color, $accent, !important);
+        padding: 2px 10px;
+        @include fontNormal;
+        display: flex;
+        align-items: center;
+        .role-name {
+          flex: 1;
+          color: white;
+        }
+        .category-add-user {
+          .app-icon {
+            fill: white;
+          }
+        }
+      }
+      .user-listing {
+        @include occupy-full-width;
+        .user-listing-item {
+          width: 25%;
+          .user-metadata, .user-role {
+            color: $dark-grey;
+          }
+          .user-delete-btn {
+            .app-icon {
+              fill: $dark-forecolor-1;
+            }
+            @include hover-and-active("&") {
+              background-color: $dark-forecolor-1;
+              .app-icon {
+                fill: white;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.batch-control-view {
+    height: 100%;
+    .heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      // background-color: lighten($left-pane-bg-color, 10%);
+      @include themeColor(background-color, $accent, !important);
+      padding: 0 10px;
+      @include fontLarge;
+      color: white;
+    }
+    .button-container {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top: solid 1px lighten($left-pane-bg-color, 10%);
+
+      .blankall-settings-dropdown {
+        .Select-menu-outer {
+          bottom: 35px;
+          top: auto;
+          max-height: 300px;
+          .Select-menu {
+            max-height: 100%;
+            .Select-option.is-selected {
+              display: none;
+            }
+          }
+        }
+      }
+
+      .blanked-view {
+        width: 100%;
+        .timer {
+          @include make-dir-style-value(float, left, right);
+          line-height: 35px;
+          .time-counter {
+            font-weight: bold;
+          }
+        }
+        .app-button {
+          @include make-dir-style-value(float, right, left);
+        }
+      }
+
+    }
+    .student-listing {
+      height: calc(100% - 40px - 50px);
+      overflow: auto;
+      display: block;
+      .user-listing-item {
+        position: initial;
+        display: initial;
+        padding: 15px 10px;
+        margin: 5px;
+        width: calc(50% - 10px);
+        background-color: rgba(black, 0.1);
+        @include make-dir-style-value(float, left, right);
+        .user-details {
+          @include make-dir-style-value(float, left, right);
+          .user-metadata {
+            @include fontNormal;
+            color: $dark-grey;
+          }
+          .user-role {
+            display: none; // No need to show this value on this listing
+          }
+        }
+      }
+    }
+   }
+
+  }
+
+.batch-details-input-form {
+  .batch-end-date {
+    .datetime-picker-input {
+      width: 100%;
+    }
+  }
+}
+
+

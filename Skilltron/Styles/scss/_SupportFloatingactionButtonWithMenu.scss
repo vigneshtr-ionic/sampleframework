@@ -1,0 +1,223 @@
+@import "_Fonts";
+@import "ThemeColorDefinitions";
+@import "_Base";
+
+.fab {
+  display: flex;
+  position: fixed;
+  height: 40px;
+  z-index: get-z-index("modal", "fab", "fab-icon");
+  flex-direction: column;
+  @include make-dir-style-attribute(right, left, 0);
+}
+.feedback-options {
+  background: #fff;
+  box-shadow: 0px 1px 5px 3px rgba(0, 0, 0, 0.07);
+  color: $themeNeutral-9;
+  position: absolute;
+  width: 206px;
+  @include make-dir-style-attribute(right, left, 0);
+  @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 10px);
+  @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 10px);
+  
+  &.feedback-options-top{
+    bottom: 40px;
+  }
+  &.feeback-options-bottom{
+    top:40px;
+  }
+}
+.feedback-option {
+  height: 50%;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+.text-container {
+  flex-direction: column;
+  @include make-dir-style-attribute(left, right, 0);
+}
+.line {
+  width: 240px;
+  height: 1px;
+  background: $normal-grey;
+}
+.feedback-options-title-text {
+  color: $themeNeutral-5;
+  @include fontSemiboldNormal;
+  line-height: normal;
+}
+.feedback-options-svg {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  .app-icon {
+    @include themeColor(fill, $accent, !important);
+    width: 100%;
+    height: 100%;
+  }
+}
+.feedback-overlay {
+  background-color: rgb(0 0 0 / 75%);
+  height: 100vh;
+  position: fixed;
+  width: 100%;
+  z-index: get-z-index("modal", "base");
+  inset: 0;
+  display: none;
+  &.visible {
+    display: block;
+  }
+}
+.feedback-web {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: get-z-index("modal", "fab", "feedback-popup");
+  position: fixed; 
+  top: 50%;         
+  left: 50%;        
+  transform: translate(-50%, -50%); 
+}
+.draggable-area {
+  position: fixed;
+  background-color: transparent;
+  border: 3px solid transparent;
+  transition: border 0.3s ease;
+  z-index: get-z-index("default", "fab", "fab-icon-scroller");
+  @include make-dir-style-attribute(right, left, 0);
+  &.enable {
+    border: 3px solid #00000044; 
+  }
+}
+.fab-container {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  cursor: pointer;
+  @include make-dir-style-attribute(right, left, 0);
+
+  .tooltip-content-wrapper{
+    display: flex;
+    padding: 5px;
+    cursor: grab;
+    
+    .tooltip-bubble{
+      max-width: 140px;
+      height: 34px;
+      border-radius: 8px;
+      
+      &.tooltip-position-left{
+        @include make-dir-style-attribute(right, left,  calc(100% + 12px / 2));
+        @include dir-rtl{
+          right: unset;
+        }
+        &:after{
+          @include make-dir-style-attribute(right, left, -10px);
+          @include dir-ltr{
+            @include prefix-provider("transform", rotate(45deg) translateX(-65%));
+          }
+          @include dir-rtl{
+            right: unset;
+            box-shadow: none;
+            @include prefix-provider("transform", rotate(45deg) translateY(-65%));
+          }
+        }
+      }
+      .tooltip-message{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        height: 100%;
+        @include fontNormal;
+      }
+
+    }
+  }
+
+.fab-icon-container{
+  @include themeColor(background-color, $accent, !important);
+  box-shadow:  rgba(0, 0, 0, 0.1) 0px 1px 4px, rgba(0, 0, 0, 0.2) 0px 2px 12px;
+  height: 40px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  flex-direction: row;
+  @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 12px);
+  @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 12px);
+  &.fab-chat{
+    width: 40px;
+    color: transparent;
+    transition: all 0.3s;
+  }
+  
+  &.close-container-bottom{
+    @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 12px);
+    @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 0);
+  }
+  &.close-container-top{
+    @include make-dir-style-attribute(border-top-left-radius, border-top-right-radius, 0);
+    @include make-dir-style-attribute(border-bottom-left-radius, border-bottom-right-radius, 12px);
+  }
+
+  .fab-svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:3px;
+    &.chat .app-icon {
+      width: 40px;
+      height: 40px;
+    }
+    .app-icon{
+      fill: #fff;
+    }
+    &.fab-close{
+      padding: 10px;
+      }
+  }
+
+.fab-text {
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+&:hover.fab-chat {
+  color: #fff;
+  width: 175px;
+}
+}
+
+@mixin draggable-highlight-style {
+  background: #D2C7FF;
+  border: 3px solid #D2C7FF;
+}
+.draggable-highlight{
+  @include draggable-highlight-style;
+}
+
+.drag-and-drop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: grab;
+  align-self: center;
+  &:hover ~ .draggable-highlight-hover {
+      @include draggable-highlight-style
+  }
+  &:hover ~ .draggable-area{
+    border: 3px solid #00000044; 
+  }
+  .app-icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+}
+}

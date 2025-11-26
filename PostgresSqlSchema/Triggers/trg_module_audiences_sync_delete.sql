@@ -1,0 +1,1 @@
+CREATE TRIGGER trg_module_audiences_sync_delete AFTER DELETE ON public.module_audiences REFERENCING OLD TABLE AS deleted FOR EACH STATEMENT EXECUTE FUNCTION fn_trg_module_audiences_sync_delete();

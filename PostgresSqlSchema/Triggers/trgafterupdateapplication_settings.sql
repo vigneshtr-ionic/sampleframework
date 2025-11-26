@@ -1,0 +1,1 @@
+CREATE TRIGGER trgafterupdateapplication_settings AFTER UPDATE ON public.application_settings REFERENCING OLD TABLE AS deleted NEW TABLE AS inserted FOR EACH STATEMENT EXECUTE FUNCTION trgafterupdateapplication_settings();

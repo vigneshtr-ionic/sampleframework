@@ -1,0 +1,788 @@
+
+.skill-panel-container {
+  @include make-dir-style-value(float, left, right);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background-color: #fff;
+  position: relative;
+  .skill-list-view {
+    width: 100% !important;
+    height: 100%;
+  }
+
+  .skill-list {
+    @include center-content-and-make-scrollable;
+    height: 100%;
+    background: $light-forecolor-1;
+
+    .skill-container { // all elements will have right and bottom border
+      width: 50%;
+      //margin: 12px 10px 12px 10px;
+      @include make-dir-style-value(float, left, right);
+      //border: 4px solid $light-forecolor-1;
+      padding: 0;
+      position: relative;
+      outline: none;
+      .tool-tip-text-ctr {
+        transform: translateY(-100%);
+        max-height: 200px;
+        overflow-y: auto;
+        width: 320px !important;
+        @include hover-and-active('&') {
+          display: block;
+        }
+      }
+      @include hover-and-active("&") {
+        .app-button {
+          @include themeColor(background-color, $accentLight);
+        }
+        .course-desc-icon {
+          &.app-icon {
+            fill: #fff !important;
+          }
+        }
+
+        .buttons-container {
+          .app-button {
+            color: $light-forecolor-1 !important;
+            &.secondary-button {
+              background-color: $cancellation-color;
+            }
+            &.action {
+              background-color: $themeNeutral-4;
+            }
+          }
+        }
+      }
+      &.count-less-than-threshold { // number of skills <= 2 for mobile and <=5 for tablets, PCs
+        height: 50%;
+      }
+
+      &.count-above-threshold { // number of skills <= 2 for mobile and <=5 for tablets, PCs
+        @media (min-height: 700px) {
+          height: 33.33%; // two decimals required since we lose a few pixels due to rounding off
+        }
+        @media (min-height: 550px) and (max-height: 700px) {
+          height: 40%;
+        }
+        @media (max-height: 549px) {
+          height: 50%;
+        }
+      }
+
+      @include media-xs-devices {
+        margin: 5px 5px 0 5px;
+        width: 100%;
+        height: calc(30vh + 40px); // approximately 2.5 skills will be displayed
+        border-bottom: none;
+        border-right: none;
+      }
+
+      .skill-edit-button {
+        // background-color: transparent;
+        background-color: #fff;
+        position: absolute;
+        @include make-dir-style-attribute(right, left, 0);
+        top: 0;
+        margin: 15px;
+        @include hover-and-active("&") {
+          @include themeColor(background-color, $accentLight, !important);
+          .app-icon {
+            fill: #fff;
+          }
+        }
+        .app-icon {
+          fill: grey;
+          height: 24px; // making height small reduces the size of the image and makes it look better
+          width: 36px;
+        }
+        &.skill-delete {
+          position: absolute;
+          @include make-dir-style-attribute(right, left, 45px);
+          top: 0;
+        }
+      }
+
+      .skill-title-fix {
+        // font-size: 25px !important;
+        @include fontLarge;
+        margin: 8px auto !important;
+        padding: 0 15px;
+        width: max-content;
+        text-transform: uppercase;
+      }
+
+      &.empty-skill {
+        //border: 2px solid $light-forecolor-1;
+
+        .skill-title {
+          height: 100%;
+          @include fontSmall;
+          display: none; // hidden by default. Will be revealed on hover of skill-container
+        }
+      }
+
+      &:hover.empty-skill {
+        border: none;
+        border-bottom: 4px solid $light-forecolor-1;
+        border-right: 4px solid $light-forecolor-1;
+        .skill-title {
+          border: none;
+          display: flex;
+          background-image: none;
+          justify-content: center;
+          text-align: center;
+        }
+      }
+    }
+
+    li {
+      height: 100%;
+      width: 100%;
+    }
+
+    li:nth-child(2n+1) { // odd numbered elements will have additional left border
+      //margin-left: 2px;
+    }
+
+    li:nth-child(1), li:nth-child(2) { // first two elements will have additional top border
+      //margin-top: 2px;
+    }
+
+    .skill-title-overlay {
+      //background-color: rgba(18, 1, 1, 0.3);
+    }
+
+    .skill-container:nth-child(6n+1) {
+      background-color: $overlay-1;
+      .skill-image {
+        background-color: $overlay-1;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-1-transparent;
+      }
+    }
+
+    .skill-container:nth-child(6n+2) {
+      background-color: $overlay-2;
+      .skill-image {
+        background-color: $overlay-2;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-2-transparent;
+      }
+    }
+
+    .skill-container:nth-child(6n+3) {
+      background-color: $overlay-3;
+      .skill-image {
+        background-color: $overlay-3;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-3-transparent;
+      }
+    }
+
+    .skill-container:nth-child(6n+4) {
+      background-color: $overlay-4;
+      .skill-image {
+        background-color: $overlay-4;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-4-transparent;
+      }
+    }
+
+    .skill-container:nth-child(6n+5) {
+      background-color: $overlay-5;
+      .skill-image {
+        background-color: $overlay-5;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-5-transparent;
+      }
+    }
+
+    .skill-container:nth-child(6n+0) {
+      background-color: $overlay-6;
+      .skill-image {
+        background-color: $overlay-6;
+      }
+      .skill-title-overlay {
+        //background-color: $overlay-6-transparent;
+      }
+    }
+
+    .skill-title {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      @include fontLarge;
+      width: 100%;
+      height: 90px;
+      text-align: start;
+      position: absolute;
+      bottom: 0;
+      color: white;
+      white-space: pre-wrap;
+      padding: 0 10px 5px 10px;
+      //background: linear-gradient(to bottom, rgba(0,0,0,0) 0%,rgba(0,0,0,0.65) 30%,rgba(0,0,0,0.75) 100%);
+      background-image: linear-gradient(180deg, transparent 0%, rgba(18, 1, 1, 0.3) 30%, rgba(18, 1, 1, 1) 100%);
+      text-shadow: black 1px 1px 0;
+
+      @include media-xs-devices {
+        @include mobile-fontBoldLarge;
+        height: 60px;
+        padding: 0 5px;
+      }
+    }
+
+    .skill-title-overlay {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+
+    }
+
+    .skill-image {
+      width: 100%;
+      //height: calc(100% - 90px);
+      height: 100%;
+      //filter: grayscale(80%);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    .program-name-display {
+      position: absolute;
+      top: 15px;
+      @include make-dir-style-attribute(left, right, 15px);
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 2px 15px;
+      border-radius: 15px;
+      color: white;
+    }
+  }
+}
+
+.skill-listing {
+  width: calc(100% - 61px) !important;
+  margin-left: 61px !important;
+  margin-top: 3px !important;
+}
+
+.fixed-skill-name {
+  transform: rotate(270deg) translateY(100%);
+  transform-origin: left bottom 0;
+  position: fixed;
+  z-index: 9999;
+  bottom: 0;
+  height: 56px;
+  width: calc(100vh - 63px);
+  line-height: 56px;
+  @include themeColor(background-color, $accent);
+  text-align: center;
+  font-size: 30px;
+  color: #fff;
+}
+
+/*
+.snoBubble {
+  margin: auto;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  border-radius: 12px;
+  background: #4eacdd;
+  text-align: center;
+  color: white;
+}
+*/
+
+.learner-completion-container {
+  //position: absolute;]
+  position: relative;
+  top: 0;
+  width: 100%;
+
+  .learner-completion-text {
+    @include fontSmall;
+    position: absolute;
+    bottom: 8px;
+    left: 4px;
+    color: $light-grey;
+    display: none; // hiding this, since UI needs to slightly reworked to position this on a correct place
+
+    @include media-xs-devices {
+      display: none; // hiding it on mobile phones
+    }
+  }
+
+  .learner-completion-bar {
+    display: block;
+    bottom: 0;
+    //height:2px;
+    position: absolute;
+    width: 100%;
+  }
+}
+
+/*.skillActionButton {
+  width: 100%;
+  height: 64px;
+  line-height: 64px;
+  border: #d9d9d9 1px solid;
+  margin: 4px 0px 5px 0px;
+  box-shadow: 1px 1px 2px #040404;
+  background: white;
+  padding: 0px;
+  text-align: start;
+
+  @include media-xs-devices {
+    height: 50px;
+    line-height: 50px;
+  }
+}
+
+.resumeLearningIcon::before {
+  @include app-button-before;
+  background-position: -370px -220px;
+  width: 40px;
+  height: 64px;
+
+  @include media-xs-devices {
+    height: 50px;
+    background-position: -370px -226px;
+  }
+}
+
+.resumeBuzzIcon::before {
+  @include app-button-before;
+  background-position: -430px -220px;
+  width: 40px;
+  height: 64px;
+
+  @include media-xs-devices {
+    height: 50px;
+    background-position: -430px -226px;
+  }
+}
+*/
+
+/*
+.unreadContainer {
+  @include make-dir-style-value(float, right, left);
+  @include fontTiny;
+
+  .notificationBubble {
+    margin: 6px;
+  }
+
+  .newBubbleText {
+    line-height: 10px;
+    text-align: center;
+  }
+}
+*/
+
+.add-new-skill {
+  @include center-content-inside-div;
+  height: calc(100% - #{$content-panel-header-height}px);
+  //width: 100%; //#{$add-new-bubble-icon-width}px;
+}
+
+.skills-scalars-container {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  //background: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%,rgba(0,0,0,1) 100%);
+
+  .scalar-display {
+    .scalar-display-icon {
+      fill: white !important;
+    }
+    .scalar-display-value {
+      @include fontLarge;
+      @include media-xs-devices {
+        @include mobile-fontLarge;
+      }
+    }
+    .scalar-display-caption {
+      @include media-xs-devices {
+        @include mobile-fontTiny;
+      }
+    }
+  }
+  .peer-benchmark-widget {
+    margin-top: initial;
+    width: initial;
+    .peers-count {
+      @include media-xs-devices {
+        @include mobile-fontTiny;
+      }
+    }
+  }
+}
+
+.skill-panel-ctr {
+  height: calc(100% - 45px) !important;
+  @include media-xs-devices {
+    height: 100% !important;
+  }
+}
+
+/*
+.selfEnrollButton {
+  width: 260px;
+  height: 64px;
+  line-height: 64px;
+  border: #d9d9d9 1px solid;
+  margin: auto;
+  box-shadow: 1px 1px 2px #040404;
+  background: #25688e;
+  color: white;
+  padding: 0px;
+  text-align: start;
+}
+
+.selfEnrollButton::before {
+  @include app-button-before;
+  background-position: -656px -140px;
+  width: 64px;
+  height: 64px;
+}
+
+*/
+
+.skills-details-input-form {
+
+  .skill-creation-form {
+    height: calc(100% - 60px);
+    overflow: hidden;
+    margin-top: -10px;
+  }
+
+  &.tabbed-view {
+    height: calc(100% - 130px) !important;
+  }
+  .permissions-display {
+    color: $action-color;
+    margin-top: 0;
+    .info-icon {
+      @include make-dir-style-value(float, left, right);
+      fill: $action-color;
+    }
+    .display-text {
+      @include make-dir-style-value(float, left, right);
+      width: calc(100% - 30px);
+      padding: 5px 0;
+    }
+  }
+  .skill-name{
+      textarea{
+          padding-top: 6px !important ;
+          padding-bottom: 6px !important ;
+          @include make-dir-style-attribute(padding-left, padding-right, 10px !important);
+          @include make-dir-style-attribute(padding-right, padding-left, 45px !important);
+      }
+    .skill-mapper {
+      width: calc(100% - 175px);
+    }
+    .skill-mapping-btn {
+      @include make-dir-style-attribute(margin-left,margin-right,10px);
+      margin-top: 40px;
+    }
+
+  }
+  .disprz-skill-name {
+    position: relative;
+    .disprz-skill-input {
+      width: 100%;
+      background: white;
+      border-radius: 5px;
+	  border: 1px solid #c4c4c4 !important;
+
+    }
+    .mapper-select {
+      width: 120px;
+      background: white;
+      border-radius: 5px;
+      position: absolute;
+      z-index: 100;
+      @include make-dir-style-attribute(right,left,0);
+      top: 62px;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, .13), 0 0.6px 2px rgba(0, 0, 0 ,.10);
+      .mapper-option {
+        height: 30px;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        @include hover-and-active("&") {
+          @include themeColor(background,$accentLight);
+          color: white;
+        }
+      }
+    }
+    .session-edit-btn {
+      position: absolute;
+      height: 30px;
+      width: 30px;
+      @include make-dir-style-attribute(right,left,0px);
+      .app-icon {
+        height: 100%;
+        width: 100%;
+      }
+    }
+  }
+  .description {
+    .expanding-textarea {
+      min-height: 65px;
+    }
+  }
+
+  .permission-container {
+      @include themeColor(background-color, $accent);
+      @include themeColor(border-color, $accent);
+      border-radius: 5px;
+      max-width: 590px;
+      @include fontSmall;
+      border: 1px solid;
+      padding: 0 15px 15px;
+      margin-top: -10px;
+      .heading {
+        color: $light-forecolor-1;
+        margin-bottom: 5px;
+        @include make-dir-style-attribute(margin-left, margin-right, -15px);
+      }
+      .permission-info-splitter {
+        padding: 15px 12px 0;
+        &:nth-child(3n+1) {
+          clear: both;
+        }
+      }
+      ul {
+        list-style-type: disc;
+        li {
+          color: $light-forecolor-1;
+          &.inactive {
+            color: $disabletextcolor;
+            text-decoration: line-through;
+          }
+        }
+      }
+  }
+}
+
+
+$analytics-details-ctr-margin: 40;
+$xs-analytics-details-ctr-margin: 10;
+$analytics-info-line-height: 40;
+$xs-analytics-info-line-height: 30;
+$analytics-buttons-ctr-height: 55;
+$button-container-height: 55;
+.skill-analytics-ctr {
+  .panel-header {
+    @include overflow-ellipsis();
+  }
+  .learner-module-completion-ctr {
+    height: calc(100% - #{$content-panel-header-height + $analytics-details-ctr-margin + $button-container-height}px);
+    margin-top: #{$analytics-details-ctr-margin}px;
+    // margin-bottom: #{$analytics-details-ctr-margin}px;
+    @include media-xs-devices {
+      height: calc(100% - #{$content-panel-header-height + $xs-analytics-details-ctr-margin + $button-container-height}px);
+      margin-top: #{$xs-analytics-details-ctr-margin}px;
+      // margin-bottom: #{$xs-analytics-details-ctr-margin}px;
+    }
+    .header-row, .learner-module-completion-list, .data-row {
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+      @include dir-rtl {
+        @include make-dir-style-value(float, right, left);
+      }
+    }
+    .header-row .header-item, .data-row .data-item {
+      line-height: #{$analytics-info-line-height}px;
+      padding: 0;
+      @include make-dir-style-value(float, left, right);
+      @include dir-rtl {
+        @include make-dir-style-value(float, right, left);
+      }
+      @include fontNormal();
+      @include media-xs-devices {
+        line-height: #{$xs-analytics-info-line-height}px;
+        @include mobile-fontNormal();
+      }
+    }
+    .header-row {
+      border-top: solid 1px $normal-grey;
+    }
+    .learner-module-completion-list {
+      border-top: solid 1px $normal-grey;
+      border-bottom: solid 1px $normal-grey;
+      height: calc(100% - #{$analytics-info-line-height}px);
+      overflow: auto;
+      @include media-xs-devices {
+        height: calc(100% - #{$xs-analytics-info-line-height}px - #{$analytics-buttons-ctr-height}px);
+      }
+    }
+  }
+  .buttons-ctr {
+    height: #{$button-container-height}px;
+    padding: 10px 0;
+    width: 100%;
+    @include make-dir-style-value(float, left, right);
+    @include dir-rtl {
+      @include make-dir-style-value(float, right, left);
+    }
+  }
+}
+
+.skill-empty-view.empty-data-view-ctr {
+  // @include themeColor(background-color, $accent2);
+  background-color: transparent;
+  .summary-text {
+    @include themeColor(color, $accent, !important);
+  }
+  .not-themed {
+    @include themeColor(fill, $accent);
+  }
+}
+
+@include themify(".header-row .header-item", "color", $accent);
+
+.my-todo-items-listing {
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 80px);
+  overflow: hidden;
+  overflow-y: auto;
+  .todo-item {
+    margin: 10px 10px 0;
+    padding: 10px;
+    outline: none;
+    border-bottom: solid 1px $light-grey;
+    .todo-item-basic-info {
+      width: calc(100% - 70px);
+      padding: 0 10px 10px;
+      @include make-dir-style-value(float, left, right);
+      .todo-item-name {
+        @include fontBoldNormal;
+      }
+      .skill-name {
+        color: $dark-grey;
+      }
+      .todo-item-action-text {
+        width: 100%;
+        margin-top: 5px;
+        padding-top: 5px;
+      }
+    }
+    .module-type-info {
+      width: 70px;
+      @include make-dir-style-value(float, left, right);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .module-type-icon {
+        width: 40px;
+        height: 40px;
+      }
+      .module-type-name {
+        @include fontTiny;
+        text-align: center;
+      }
+    }
+  }
+}
+
+.skill-without-image-container {
+  width: 350px !important;
+  min-height: 329px;
+  margin: 10px;
+  @include make-dir-style-value(float, left, right);
+  .course-item {
+    margin: 5px 0 !important;
+  }
+  .skill-without-image {
+    height: 88px;
+    width: auto !important;
+  }
+}
+
+.skill-creation-tabbed-view {
+  .iframe-ctr {
+    height: calc(100% - 110px);
+    display: flex;
+    align-content: center;
+    justify-content: center;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .app-form-container {
+    .skills-details-input-form {
+      &.tabbed-view {
+        height: calc(100% - 200px) !important;
+      }
+    }
+  }
+}
+
+.themeNeutralBg1 {
+  background-image: linear-gradient(to bottom, $analytics-1 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg2 {
+  background-image: linear-gradient(to bottom, $analytics-2 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg3 {
+  background-image: linear-gradient(to bottom, $analytics-3 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg4 {
+  background-image: linear-gradient(to bottom, $analytics-4 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg5 {
+  background-image: linear-gradient(to bottom, $analytics-5 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg6 {
+  background-image: linear-gradient(to bottom, $analytics-6 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg7 {
+  background-image: linear-gradient(to bottom, $analytics-7 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg8 {
+  background-image: linear-gradient(to bottom, $analytics-8 15%, #efefef 65%) !important;
+}
+
+.themeNeutralBg9 {
+  background-image: linear-gradient(to bottom, $analytics-9 15%, #efefef 65%) !important;
+}
+
+
+.corp-skill-builder {
+  position: fixed;
+  top: 0;
+  @include make-dir-style-attribute(left,right,0);
+  height: 100%;
+  width: 100%;
+  background-color: rgba(56, 52, 52, 0.6);
+  z-index: 999;
+  .external-page-frame {
+    height: 100%;
+    width: 492px;
+    background: white;
+    @include make-dir-style-attribute(right,left,0);
+    position: absolute;
+    top: -2px;
+  }
+}

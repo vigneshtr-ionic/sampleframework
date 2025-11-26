@@ -1,0 +1,14 @@
+.season-loading-overlay {
+    background-color: #fcfcfc;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .loading-gif {
+      height: 300px;
+      width: 300px;
+      object-fit: contain;
+    }
+}

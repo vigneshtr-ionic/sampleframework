@@ -1,0 +1,127 @@
+.student-learning-analytics {
+  display: flex;
+  flex-direction: column;
+  .learning-analytics-header {
+    color: inherit;
+    @include fontLarge;
+    padding: 30px 0px 0px 0px;
+    @include make-dir-style-attribute(margin-left, margin-right, 30px);
+  }
+  
+  .learning-analytics-container {
+    height:100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .learning-analytics-listing {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      background-color: $very-light-grey;
+      margin-top: 15px;
+
+      .item-container {
+        height: 75px;
+        display: inline-flex;
+        align-items: flex-start;
+        justify-content: center;
+        margin: 30px 10px 0;
+
+        .item-image {
+          width:50px;
+          height:50px;
+          @include themeColor(fill, $accent);
+        }
+
+        .item-details-container {
+          display: inline-flex;
+          flex-direction: column;
+
+          .item-value {
+            @include fontMedium;
+            line-height: 21px;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+          }
+
+          .item-description {
+            margin-top:3px;
+            @include fontMedium;
+            line-height:17px;
+            text-overflow:ellipsis;
+            white-space:nowrap;
+            overflow:hidden;
+            width:100%;
+          }
+        }
+      }
+    }
+    .learning-analytics-right-pane {
+      height:100%;
+    }
+
+    .search-widget {
+      .widget-title {
+        display: none;
+      }
+      .widget-grid-ctr {
+        margin-top: 20px;
+        height: calc(100% - 60px);
+      }
+    }
+  }
+
+  .student-learning-analytics-grid-container {
+    height: calc(100% - 110px);
+	padding: 0px;
+  }
+	.student-activity-grid-ctr {
+		.student-activity-grid-header {
+			width:66.666%;
+		}
+		.student-learning-analytics-grid-container {
+			width:66.666%;
+		}
+	}
+	
+    .cancel-btn {
+      display: none !important;
+    }
+
+    .use-btn {
+      display: none !important;
+    }
+  .search-widget {
+    .header-row {
+      height:auto;
+      .row-item {
+        .sortable-header-text {
+          white-space: initial !important;
+        }
+      }
+    }
+    .buttons-ctr {
+      border-top:none;
+    }
+  }
+  .activity-type-lbl{
+    @include fontModerateSmall;
+    color: lightgray;
+    text-transform: uppercase;
+  }
+}
+
+.student-analytics-progressbar-container {
+  margin-top: 10px;
+  .header-text {
+    margin-top: -10px;
+  }
+}
+
+
+//New file

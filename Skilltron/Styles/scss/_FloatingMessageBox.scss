@@ -1,0 +1,88 @@
+.floating-message-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 8px;
+    gap: 14px;
+
+    &.sticky {
+        position: fixed;
+        top: 0;
+    }
+
+    &.info {
+        background: #C3D7FC;
+        border: 2px solid #699BF7;
+        box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.3);
+    }
+
+    .icon-ctr{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 22px;
+        .icon-controller {
+            width: 18px;
+            height: 18px;
+            aspect-ratio: 1/1;
+            cursor: pointer;
+        }
+    }
+
+    .floating-message-content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        .title {
+            @include fontBoldMedium;
+            padding: 0px !important;
+        }
+
+        .message {
+            @include fontNormal;
+        }
+
+    }
+
+    .icon-pointer {
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        border-radius: 4px;
+        background: rgb(0, 0, 0);
+        transform: rotate(45deg);
+    }
+
+    .defintion-container {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.04), 0px 4px 32px rgba(0, 0, 0, 0.16);
+        border-radius: 8px;
+        background: rgb(0, 0, 0);
+        color: #FFFFFF;
+        width: 476px;
+        padding: 12px;
+        margin-left: -30px;
+        margin-top: 5px;
+        z-index: 2;
+
+        .title {
+            @include fontBoldMedium;
+
+            &.definition {
+                color: #FFFFFF;
+            }
+        }
+
+        .message {
+            @include fontNormal;
+
+            &.definition {
+                color: #FFFFFF;
+            }
+        }
+    }
+}

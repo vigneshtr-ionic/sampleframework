@@ -1,0 +1,114 @@
+
+.expanding-textarea {
+  position: relative;
+  background: white;
+
+  .remaining-character{
+    position:absolute;
+    top:8px;
+    @include make-dir-style-attribute(right, left, 10px);
+    color:$dark-grey;
+  }
+  textarea, pre {
+    padding: 5px;
+    outline: 0;
+    border: 0;
+    line-height: 1.4;
+    background: transparent;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+
+  textarea {
+    width: 100%;
+    /* This height is used when JS is disabled */
+    height: 100px;
+  }
+  &.active > textarea {
+    /* Hide any scrollbars */
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    @include make-dir-style-attribute(left, right, 0);
+    height: 100%;
+    /* Remove WebKit user-resize widget */
+    resize: none;
+  }
+
+  pre {
+    display: none;
+    font-family: inherit;
+    font-size: inherit;
+    word-break: initial;
+    margin: 0;
+    color: initial;
+  }
+  &.active > pre {
+    display: block;
+    /* Hide the text; just using it for sizing */
+    visibility: hidden;
+    &.readonly {
+      visibility: visible;
+    }
+  }
+
+  &.with-icon {
+    padding-inline-end: 35px;
+    position: relative;
+  }
+  &.disabled {
+    opacity: 0.8;
+    background-clip: border-box;
+    background-color: #f3f3f3;
+  }
+
+}
+
+.remaining-text-footer {
+  width: calc(100% - 15px);
+  @include make-dir-style-value(text-align, right, left);
+  font-size: 10px;
+  line-height: 20px;
+  font-weight: 500;
+
+  &.max-limit-reached {
+    color: #DA3832;
+  }
+}
+.editable-expanding-textarea {
+  .expanding-textarea.active {
+    @include make-dir-style-value(float, left, right);
+  }
+
+  &.viewing {
+    .expanding-textarea.active {
+      max-width: calc(100% - 35px);
+    }
+  }
+  &.editing {
+    .expanding-textarea.active {
+      min-width: 200px;
+      max-width: calc(100% - 70px);
+      outline: solid 1px $light-grey;
+    }
+  }
+  &.beta-ctr{
+    .expanding-textarea.active {
+      max-width: calc(100% - 70px) !important;
+    }
+    .activity-beta-tag{
+      @include make-dir-style-attribute(margin-left,margin-right,5px);
+    }
+  }
+  .pencil-button-icon, .done-button-icon, .close-button-icon {
+    @include make-dir-style-value(float, left, right);
+    height: 30px;
+    .app-icon {
+      width: 30px;
+      height: 30px;
+    }
+  }
+  .app-button + .app-button {
+    margin: initial;
+  }
+}

@@ -1,0 +1,25 @@
+<svg width="20" height="23" viewBox="0 0 20 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_818_1137)">
+<rect width="19.5748" height="23" fill="white"/>
+<path d="M11.3004 6.4502L12.2077 9.91709C12.708 11.8261 14.199 13.3182 16.108 13.8173L19.5749 14.7247L16.108 15.632C14.199 16.1323 12.7069 17.6233 12.2077 19.5322L11.3004 22.9991L10.3931 19.5322C9.89278 17.6233 8.40179 16.1312 6.49281 15.632L3.02591 14.7247L6.49281 13.8173C8.40179 13.3171 9.89387 11.8261 10.3931 9.91709L11.3004 6.4502Z" fill="url(#paint0_linear_818_1137)"/>
+<path d="M3.93756 4.53125L4.36983 6.18022C4.6079 7.08863 5.31774 7.79847 6.22615 8.03655L7.87512 8.46881L6.22615 8.90108C5.31774 9.13915 4.6079 9.84899 4.36983 10.7574L3.93756 12.4064L3.5053 10.7574C3.26722 9.84899 2.55738 9.13915 1.64897 8.90108L0 8.46881L1.64897 8.03655C2.55738 7.79847 3.26722 7.08863 3.5053 6.18022L3.93756 4.53125Z" fill="url(#paint1_linear_818_1137)"/>
+<path d="M8.51572 0L8.81633 1.14759C8.982 1.77953 9.4757 2.27323 10.1076 2.4389L11.2552 2.73951L10.1076 3.04012C9.4757 3.20578 8.982 3.69949 8.81633 4.33143L8.51572 5.47901L8.21511 4.33143C8.04944 3.69949 7.55574 3.20578 6.9238 3.04012L5.77621 2.73951L6.9238 2.4389C7.55574 2.27323 8.04944 1.77953 8.21511 1.14759L8.51572 0Z" fill="url(#paint2_linear_818_1137)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_818_1137" x1="4.40498" y1="9.70099" x2="13.041" y2="20.7835" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00A3FF"/>
+<stop offset="1" stop-color="#FF00C7"/>
+</linearGradient>
+<linearGradient id="paint1_linear_818_1137" x1="0.656258" y1="6.0782" x2="4.76589" y2="11.352" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00A3FF"/>
+<stop offset="1" stop-color="#FF00C7"/>
+</linearGradient>
+<linearGradient id="paint2_linear_818_1137" x1="6.2328" y1="1.07627" x2="9.09202" y2="4.74547" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00A3FF"/>
+<stop offset="1" stop-color="#FF00C7"/>
+</linearGradient>
+<clipPath id="clip0_818_1137">
+<rect width="19.5748" height="23" fill="white"/>
+</clipPath>
+</defs>
+</svg>

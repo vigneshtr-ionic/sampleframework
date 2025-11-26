@@ -1,0 +1,610 @@
+$app-button-height: 36;
+$app-button-height-xs: 32;
+.app-button {
+  height: #{$app-button-height}px;
+  line-height: #{$app-button-height - 1}px;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: #{$app-button-height / 2}px;
+  transition: background-color 0.35s , color 0.35s !important;
+
+  &.v2{
+    border-radius: 5px;
+  }
+  @include fontNormal;
+  @include media-xs-devices {
+    @include mobile-fontNormal;
+    height: #{$app-button-height-xs}px;
+    line-height: #{$app-button-height-xs}px;
+    border-radius: #{$app-button-height-xs / 2}px;
+  }
+
+  .app-button-label {
+    @include make-dir-style-attribute(padding-right, padding-left, 6px);
+  }
+
+  .app-icon {
+    width: #{$app-button-height - 2}px;
+    height: #{$app-button-height - 2}px;
+    background-repeat: no-repeat;
+    transition: fill 0.35s !important;
+    @include make-dir-style-value(float, left, right);
+    @include media-xs-devices {
+      width: #{$app-button-height-xs - 2}px;
+      height: #{$app-button-height-xs - 2}px;
+    }
+  }
+  &.large-button {
+    width: 136px;
+    height: 100px;
+    @include prefix-provider(border-radius,0);
+    border:none;
+    .app-icon {
+      display: block;
+      width: 50px;
+      height: 50px;
+      margin: 5px auto 0;
+      float: initial !important;
+    }
+  }
+  &.btn-disabled {
+    opacity: 0.5;
+  }
+  &.btn-readonly, &.btn-disabled {
+    cursor: default;
+  }
+  &:focus {
+    outline: none;
+  }
+
+  &.icon-only {
+    background-color: transparent;
+    .app-icon {
+      width: #{$app-button-height}px;
+      height: #{$app-button-height}px;
+      @include media-xs-devices {
+        width: #{$app-button-height-xs - 2}px;
+        height: #{$app-button-height-xs - 2}px;
+      }
+    }
+  }
+  &.btn-disabled, &.btn-readonly {
+    @include hover-and-active("&") {
+      background-color: transparent;
+    }
+  }
+  &:not(.icon-only) + &:not(.icon-only) { // Have gap between buttons when they are side-by-side
+    @include make-dir-style-attribute(margin-left, margin-right, 10px);
+  }
+  &.platform-help {
+    .app-button-label {
+      @include fontBoldNormal;
+    }
+  }
+}
+
+//default-color for icon-correct && icon-wrong
+
+.app-icon{
+  svg{
+    #icon-correct{
+      fill: #00a652 !important;
+    }
+    #icon-wrong{
+      fill: #ed1c24 !important;
+    }
+  }
+  .result{
+    fill: $action-color !important;
+  }
+}
+
+.app-button.icon-only {
+  border: solid 0px lightgray;
+  padding: 0;
+}
+
+@mixin app-button-before {
+  width: 36px;
+  height: 36px;
+  background-repeat: no-repeat;
+  @include make-dir-style-value(float, left, right);
+}
+
+.icon-correct > .app-icon:not(.not-themed){
+  fill: #00aa74 !important;
+}
+.icon-cross > .app-icon:not(.not-themed){
+  fill: #c92434 !important;
+}
+
+// RTL Button icons transformation
+.app-icon[data-icon="icon-back"],
+.app-icon[data-icon="icon-previous"],
+.app-icon[data-icon="icon-next"],
+.app-icon[data-icon="icon-continue"],
+.app-icon[data-icon="icon-start"],
+.app-icon[data-icon="icon-join"] {
+  @include dir-rtl {
+    transform: rotateZ(180deg);
+  }
+}
+
+// BUTTON NEW STYLE - START
+
+.app-button {
+  &.action, &:not(.icon-only), &.classroom-main-btn, &.add-button {
+    color: $light-forecolor-1;
+    @include themeColor(border-color, $accent);
+    @include themeColor(background-color, $accent);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 20px !important;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 100px;
+    .app-button-label {
+      float: none;
+      @include make-dir-style-attribute(padding-right, padding-left, 0px);
+      white-space: nowrap;
+    }
+    .app-icon {
+      display: none;
+    }
+    @include hover-and-active("&:not(.btn-disabled)") {
+      @include themeColor(border-color, $accentLight);
+      @include themeColor(background-color, $accentLight);
+    }
+  }
+  &.btn-disabled {
+    color: $disable-color !important;
+    border-color: $disable-color !important;
+    opacity: 1 !important;
+    background-color: transparent !important;
+  }
+  &.secondary-button, &.launch-button {
+    @include themeColor(color, $accent);
+    @include themeColor(border-color, $accent);
+    background-color: transparent !important;
+    @include hover-and-active("&:not(.btn-disabled)") {
+      @include themeColor(background-color, $accentMildLight, !important);
+      @include themeColor(color, $accent);
+    }
+    &.btn-disabled {
+      color: $disable-color !important;
+      border-color: $disable-color !important;
+      opacity: 1 !important;
+      background-color: transparent !important;
+    }
+  }
+  &.negative-button {
+    @include themeColor(border-color, $accent);
+    @include themeColor(color, $accent,!important);
+    background-color:$light-forecolor-1!important;
+    @include hover-and-active("&:not(.btn-disabled)") {
+        @include themeColor(background-color, $accentMildLight, !important);
+        @include themeColor(color, $accent);
+    }
+  }
+  &.positive-button {
+    @include themeColor(background-color,$accent,!important);
+    color:$light-forecolor-1;
+    @include hover-and-active("&:not(.btn-disabled)") {
+        @include themeColor(background-color,$accentLight,!important);
+    }
+  }
+  &.cta-button {
+    background-color: transparent !important;
+    border: none !important;
+    @include themeColor(color, $accent);
+    padding: 0 !important;
+    .app-icon {
+      @include themeColor(fill, $accent);
+      display: block !important;
+    }
+    @include hover-and-active("&:not(.btn-disabled)") {
+      background-color: transparent !important;
+      border: none !important;
+      @include themeColor(color, $accentLight);
+      box-shadow: none;
+      .app-icon {
+        @include themeColor(fill, $accentLight);
+      }
+    }
+    &.btn-disabled {
+      color: $disable-color !important;
+      .app-icon {
+        fill: $disable-color !important;
+      }
+    }
+  }
+  &.cta-button-disabled {
+    background-color: transparent !important;
+    border: none !important;
+    color: $disable-color !important;
+    .app-icon {
+      fill: $disable-color !important;
+      display: block !important;
+    }
+    @include hover-and-active("&:not(.btn-disabled)") {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none;
+      color: $disable-color !important;
+      .app-icon {
+        fill: $disable-color !important;
+        display: block !important;
+      }
+    }
+  }
+  &.hierarchy-back-button {
+    .app-icon {
+      @include themeColor(fill, $accent, !important);
+    }
+    @include hover-and-active("&:not(.btn-disabled)") {
+      @include themeColor(background-color, $accentLight, !important);
+    }
+    @include dir-rtl {
+      @include prefix-provider("transform", rotate(180deg));
+    }
+    &.back-btn {
+      z-index: 11 !important;
+      margin: 23px 15px;
+      align-items: center;
+      justify-content: center;
+      display: flex;
+      border-radius: 50% !important;
+      top: 0 !important;
+      .app-icon {
+        width: 22px !important;
+        height: 22px !important;
+        transform: rotate(180deg);
+      }
+      @include hover-and-active("&") {
+        .app-icon {
+          fill: $light-forecolor-1 !important;
+        }
+      }
+    }
+    &.trainer-back-btn {
+      margin: 18px 15px;
+    }
+  }
+  @include fontNormal;
+  &.icon-only {
+    background-color: transparent;
+    @include themeColor(color, $accent);
+    .app-icon {
+      display: block;
+      @include themeColor(fill, $accent);
+    }
+    @include hover-and-active("&") {
+      @include themeColor(background-color, $accent, !important);
+      .app-icon {
+        fill: $light-forecolor-1 !important;
+      }
+    }
+    &.view-password {
+      &.is-selected {
+        @include themeColor(background-color, $accent, !important);
+      }
+    }
+
+    &.search-button {
+      @include hover-and-active("&") {
+        box-shadow: none;
+        cursor: pointer;
+        background-color: $normal-grey !important;
+      }
+    }
+  }
+  &.search-button {
+    width: #{$app-button-height}px;
+    height: #{$app-button-height}px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .app-icon {
+      width: #{($app-button-height / 2) - 3}px;
+      height: #{($app-button-height / 2) - 3}px;
+    }
+  }
+  &.plain-button {
+    background-color: transparent;
+    border: 1px solid transparent;
+    @include fontBoldNormal;
+    @include themeColor(color, $accent, !important);
+    @include hover-and-active("&:not(.btn-disabled)") {
+      @include themeColor(background-color, $accentMildLight, !important);
+      @include themeColor(border-color, $accent, !important);
+    }
+    .app-icon {
+      @include themeColor(fill, $accent, !important);
+    }
+    &.btn-disabled {
+      color: $disable-color !important;
+      .app-icon {
+        fill: $disable-color !important;
+      }
+    }
+  }
+}
+html {
+  .app-content-container {
+    .app-button {
+      text-transform: capitalize;
+      &.close-alert-button {
+        &.floating-action-button {
+          @include themeColor(background-color, $accent, !important);
+          .app-icon {
+            fill: $light-forecolor-1 !important;;
+          }
+          @include hover-and-active("&:not(.btn-disabled)") {
+            @include themeColor(background-color, $accentLight, !important);
+          }
+        }
+      }
+      &.icon-only {
+        &.collapsable-collar {
+          .app-icon {
+            fill: $light-forecolor-1 !important;;
+          }
+        }
+        &.deletion-icon {
+          background-color: transparent !important;
+          padding: 0 !important;
+          .app-icon {
+            fill: $deletion !important;
+          }
+          @include hover-and-active("&") {
+            background-color: $deletion-light !important;
+            .app-icon {
+              fill: $light-forecolor-1 !important;
+            }
+          }
+          &.btn-disabled {
+            color: $disable-color !important;
+            .app-icon {
+              fill: $disable-color !important;
+            }
+            @include hover-and-active("&") {
+              background-color: transparent !important;
+            }
+          }
+        }
+        &.correction-icon {
+          background-color: transparent !important;
+          padding: 0 !important;
+          .app-icon {
+            fill: $correction !important;
+          }
+          @include hover-and-active("&") {
+            background-color: $correction !important;
+            .app-icon {
+              fill: $light-forecolor-1 !important;
+            }
+          }
+          &.btn-disabled {
+            color: $disable-color !important;
+            .app-icon {
+              fill: $disable-color !important;
+            }
+            @include hover-and-active("&") {
+              background-color: transparent !important;
+            }
+          }
+        }
+        &.btn-disabled {
+          .app-icon {
+            fill: $disable-color !important;
+          }
+          @include hover-and-active("&") {
+            background-color: transparent !important;
+          }
+        }
+      }
+      &.secondary-deletion-button {
+        background-color: transparent !important;
+        border-color: $dark-grey !important;
+        color: $dark-grey !important;
+        @include hover-and-active("&") {
+          background-color: $deletion-light !important;
+          border-color: $deletion-light !important;
+          color: $light-forecolor-1 !important;
+        }
+        &.btn-disabled {
+          color: $disable-color !important;
+          border-color: $disable-color !important;
+          background-color: transparent !important;
+          .app-icon {
+            fill: $disable-color !important;
+          }
+          @include hover-and-active("&") {
+            border-color: $disable-color !important;
+            background-color: transparent !important;
+          }
+        }
+      }
+      &.correction-button {
+        background-color: $correction !important;
+        border-color: $correction !important;
+        @include hover-and-active("&") {
+          background-color: $correction-light !important;
+        }
+        &.btn-disabled {
+          color: $disable-color !important;
+          border-color: $disable-color !important;
+          background-color: transparent !important;
+          .app-icon {
+            fill: $disable-color !important;
+          }
+          @include hover-and-active("&") {
+            border-color: $disable-color !important;
+            background-color: transparent !important;
+          }
+        }
+      }
+    }
+    .v-span-viewport-below-top-bar {
+      .hierarchy-back-button {
+        width: 36px !important;
+        height: 36px !important;
+        margin: 11px 7px !important;
+        border-radius: 50% !important;
+        z-index: 11;
+        @include hover-and-active("&:not(.btn-disabled)") {
+          @include themeColor(background-color, $accent, !important);
+          .app-icon {
+            fill: $light-forecolor-1 !important;
+          }
+        }
+        &.trainer-back-btn {
+          margin: 18px 15px !important;
+        }
+        &.init-poisitioned-backbtn {
+          margin: 18px 15px !important;
+          position: initial;
+        }
+      }
+    }
+    .class-room-view {
+      .class-room-right-pane {
+        .creation-btns {
+          background-color: $light-background;
+          padding: 8px 0;
+        }
+      }
+    }
+    .local-overlay {
+      .delete-confirmation, .confirmation-alert, .delete-confirmation-ctr, .buzz-alert, &.remove-module-confirmation, .alert-section {
+        .app-button {
+          min-width: 85px;
+          padding: 0 20px !important;
+          &.action {
+            background-color: $correction !important;
+            @include hover-and-active("&") {
+              background-color: $correction-light !important;
+            }
+          }
+          &.secondary-button {
+            background-color: $deletion !important;
+            @include hover-and-active("&") {
+              background-color: $deletion-light !important;
+            }
+          }
+          &.action, &.secondary-button {
+            color: $light-forecolor-1 !important;
+            border: 0 none;
+          }
+          &.secondary-outline-button {
+            background-color: transparent !important;
+            border: 1px solid $light-forecolor-1;
+          }
+        }
+      }
+    }
+    .selfpaced-module-view {
+      .module-header {
+        .back-button-container {
+          .app-button {
+            &.close-icon {
+              @include hover-and-active("&") {
+                background-color: transparent !important;
+                @include themeColor(color, $accent, !important);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.hierarchy-back-button.back-btn.trainer-back-btn {
+  z-index: 0 !important;
+  position: relative;
+}
+
+.input-group {
+  .app-button {
+    @include make-dir-style-value(padding, 0 45px 0  20px !important, 0  20px 0 45px  !important);
+    &.btn-disabled{
+      @include make-dir-style-value(padding, 0 20px !important, 0  20px  !important);
+    }
+  }
+  .input-group-addon {
+    padding: 0;
+    position: absolute;
+    @include make-dir-style-attribute(right, left, 35px);
+    z-index: 1;
+    top: 3px;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    @include make-dir-style-attribute(border-top-right-radius, border-top-left-radius, 18px);
+    @include make-dir-style-attribute(border-bottom-right-radius, border-bottom-left-radius, 18px);
+    .Select {
+      &.corp-template-options-container {
+        @include hover-and-active("&") {
+          width: 29px;
+          height: 29px;
+          .Select-arrow {
+            margin-bottom: -1px;
+          }
+        }
+        background: $light-forecolor-1 !important;
+        width: 28px;
+        height: 28px;
+        display: table;
+        text-align: center;
+        .Select-arrow-zone {
+          padding: 0;
+          width: 100%;
+          .Select-arrow {
+            border-color: transparent;
+            @include themeColor(border-top-color, $accent);
+            opacity: 1;
+          }
+        }
+        .options-list {
+          top: 34px;
+          min-width: 200px;
+        }
+      }
+      &.is-open {
+        .Select-arrow {
+          margin-bottom: 3px !important;
+        }
+      }
+    }
+    .disabled {
+      .app-icon {
+        fill: $disable-color !important;
+        @include hover-and-active("&") {
+          background-color: transparent;
+          fill: $disable-color !important;
+          cursor: default;
+        }
+      }
+    }
+  }
+}
+
+.top-bar-container {
+  &:not(.collapsed) + .v-span-viewport-below-top-bar {
+    .hierarchy-back-button {
+      @include hover-and-active("&:not(.btn-disabled)") {
+        @include themeColor(background-color, $accent, !important);
+        .app-icon {
+          fill: $light-forecolor-1 !important;
+        }
+      }
+      &.back-btn {
+        &.btn-disabled {
+          @include hover-and-active("&") {
+            background-color: transparent !important;
+          }
+        }
+      }
+    }
+  }
+}

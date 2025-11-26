@@ -1,0 +1,1 @@
+CREATE TRIGGER trgaftedelete_organisation_meta_data_definitions AFTER DELETE ON public.organisation_meta_data_definitions REFERENCING OLD TABLE AS deleted FOR EACH STATEMENT EXECUTE FUNCTION fn_trgaftedelete_organisation_meta_data_definitions();

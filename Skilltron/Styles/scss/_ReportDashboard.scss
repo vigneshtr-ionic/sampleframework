@@ -1,0 +1,960 @@
+$content-color: #C5D645;
+$audience-color: #5FD3FE;
+$engagement-color: #B04590;
+
+$second-row-items-height: 330;
+$bottom-separator-margin-height: 0;
+
+.badgeiconContainer {
+  text-align: center;
+  margin-top: -5px;
+}
+
+.badgeicon {
+  height: 50px;
+  margin: 0px auto;
+  width: 100%;
+  margin-top: -5px;
+}
+
+.reportdashboard {
+  height: calc(100% + 20px);
+  //common styles
+  .second-row, .third-row {
+    .report-period-selector {
+      .admin-feedback {
+        .admin-analytics {
+          .datetime-picker-ctr {
+            .rd-container-attachment {
+              top: auto !important;
+              bottom: 100% !important;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .deleted-user-hint {
+    @include fontTiny;
+  }
+
+  .analytics-widget-container {
+    position: relative;
+    height: calc(100% - #{2 * $bottom-separator-margin-height}px);
+    margin-top: 5px;
+    .more-btn-ctr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @include media-md-devices-down {
+      min-height: 150px;
+      padding: 10px 0 20px;
+    }
+
+    .bottom-separator {
+      width: 100%;
+      position: absolute;
+      bottom: #{$bottom-separator-margin-height}px;
+      border-bottom: 1px solid $dark-grey;
+
+      @include media-md-devices-down {
+        width: 100%;
+      }
+    }
+
+    .user-knob:nth-child(6n+1) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-1;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-1;
+      }
+    }
+
+    .user-knob:nth-child(6n+2) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-2;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-2;
+      }
+    }
+
+    .user-knob:nth-child(6n+3) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-3;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-3;
+      }
+    }
+
+    .user-knob:nth-child(6n+4) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-4;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-4;
+      }
+    }
+
+    .user-knob:nth-child(6n+5) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-5;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-5;
+      }
+    }
+
+    .user-knob:nth-child(6n+6) {
+      .activetext,
+      .activevalue,
+      .scalar-display-value {
+        color: $overlay-6;
+      }
+
+      .scalar-display-icon {
+        fill: $overlay-6;
+      }
+    }
+  }
+
+  .first-row, .second-row, .third-row, .fourth-row {
+    @include make-dir-style-value(float, left, right);
+    width: calc(100% - 20px);
+    min-height: 300px;
+  }
+
+  .first-row {
+    //height: 550px;
+    .usage-statistics-ctr {
+      .analytics-widget-container.fetching-message.usage-summary-container {
+        height: 475px;
+      }
+    }
+
+    .completion-rates-list {
+      @include make-dir-style-attribute(float, none, none);
+
+      .header-row {
+        line-height: normal !important;
+      }
+    }
+
+    .button-container {
+      margin-bottom: 10px;
+      margin-top: 10px;
+      @include make-dir-style-value(float, left, right);
+      width: 100%;
+    }
+
+    .panel-title {
+      display: inline-block;
+      @include make-dir-style-value(float, left, right);
+      line-height: 36.2px;
+    }
+
+    @include media-sm-devices-down {
+      height: 580px;
+    }
+
+    @include media-xs-devices {
+      height: 610px;
+    }
+
+    .app-button {
+      @include media-sm-devices-down {
+        margin-top: 5px !important;
+      }
+    }
+
+    .analytics-widget-container.fetching-message {
+      height: 100%;
+    }
+
+    .analytics-widget-container.categorised-login-container {
+      padding: 0;
+      height: calc(100% - 130px);
+      margin: 20px 0;
+      position: inherit !important;
+      border-bottom: 1px solid $dark-grey;
+      @include media-sm-devices-down {
+        height: calc(100% - 85px);
+      }
+
+      .categorised-login-container {
+        height: calc(100% - 66px);
+        .chartContainer {
+          height: calc(100% - 20px);
+          .highcharts-container {
+            position: inherit !important;
+          }
+        }
+      }
+    }
+
+    .no-items-message {
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+      padding: 50px;
+      text-align: center;
+    }
+
+    &.full-height {
+      height: 100% !important;
+
+      .usage-detailed-summary ul, .usage-detailed-summary ul > li, .usage-detailed-summary ul > li > div {
+        position: inherit !important;
+      }
+      .usage-detailed-summary {
+        height: calc(100% - 40px);
+        position: inherit !important;
+        .search-widget {
+          position: relative;
+          .buttons-ctr {
+            display: flex;
+            align-items: center;
+            .child-buttons {
+              display: inline-flex;
+              align-items: center;
+              justify-content: flex-end;
+              @include make-dir-style-value(margin-left, auto, initial);
+              @include make-dir-style-value(margin-right, initial, auto);
+            }
+          }
+          .numbered-pagination-ctr {
+            align-items: center;
+          }
+        }
+        .rendering-rows-ctr {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background: rgba(255, 255, 255, 0.8);
+          z-index: 5;
+        }
+        .search-widget .widget-grid-ctr.no-bottom-buttons {
+          height: calc(100% - 70px) !important;
+        }
+        .button-container {
+          margin-bottom: 10px;
+          margin-top: 10px;
+          @include make-dir-style-value(float, left, right);
+          width: 100%;
+        }
+
+        .completion-rates-list {
+          padding: 0;
+          height: 100%;
+          overflow-x: auto;
+          width: inherit;
+          display: flex;
+          flex-direction: column;
+          flex-wrap: wrap;
+
+          .widget-title {
+            display: none;
+          }
+
+          &.search-widget {
+            .widget-grid-ctr {
+              .widget-grid {
+                display: table;
+              }
+            }
+          }
+
+          .widget-grid-ctr {
+            width: auto;
+            overflow-y: hidden;
+            overflow-x: auto;
+            height: calc(100% - 40px);
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-self: stretch;
+            align-items: center;
+            flex-direction: column;
+            margin: 0 auto;
+
+            .header-row {
+              height: auto;
+              display: flex;
+              width: auto;
+              align-self: flex-start;
+            }
+
+            .widget-grid {
+              width: auto;
+              flex-direction: column;
+              display: flex;
+              align-self: flex-start;
+
+              .data-row {
+                width: auto;
+                min-height: auto !important;
+                line-height: 15px;
+                padding: 10px 0;
+
+                .app-login-count-ctr {
+                  width: 85px !important;
+                }
+              }
+            }
+
+            .row-item {
+              @include fontNormal;
+            }
+          }
+
+          @include media-xs-devices-landscape {
+            height: initial !important;
+          }
+        }
+
+        .search-widget .header-row {
+          line-height: 38px !important;
+        }
+      }
+
+      .usage-summary-container ul, .usage-summary-container ul > li, .usage-summary-container ul > li > div {
+        position: inherit !important;
+      }
+
+      .usage-summary-container {
+        position: inherit !important;
+        height: 100%;
+        .usage-summary-container {
+          height: initial;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .delete-hint {
+          @include make-dir-style-attribute(margin-left, margin-right, initial);
+        }
+
+        .udf-filter-dropdown.dropdown {
+          .Select-menu-outer {
+            max-height: initial;
+
+            .Select-menu {
+              max-height: initial;
+
+              .Select-option {
+                min-height: 38px;
+              }
+            }
+          }
+
+        }
+
+        .logins {
+          @include make-dir-style-value(float, left, right);
+          width: 100%;
+          margin-top: 20px;
+          position: relative;
+        }
+
+        .button-container {
+          margin-bottom: 10px;
+          margin-top: 10px;
+          @include make-dir-style-value(float, left, right);
+          width: 100%;
+        }
+
+        .completion-rates-list {
+          padding: 0;
+          height: calc(100% - 66px);
+
+          .widget-title {
+            display: block !important;
+            padding: 0;
+            height: 40px;
+            @include fontLarge;
+            @include media-md-devices-down {
+              @include fontNormal;
+            }
+            @include media-sm-devices-down {
+              padding: 20px;
+            }
+          }
+          @include media-md-devices-down {
+            height: initial !important;
+          }
+        }
+
+        @include media-md-devices-down {
+          margin-top: 0 !important;
+        }
+
+        .app-button {
+          @include media-sm-devices-down {
+            margin-top: 5px !important;
+          }
+        }
+
+        .search-widget {
+          height: calc(100% - 40px);
+
+          .widget-title {
+            display: none;
+          }
+
+          .header-row {
+            border-top-color: transparent !important;
+            border-bottom-color: $light-grey !important;
+            line-height: normal;
+
+            & > div {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 100%;
+
+              &.heading {
+                justify-content: flex-start;
+                color: $textcolor !important;
+              }
+            }
+
+            @include media-xs-devices {
+              display: none;
+            }
+          }
+
+          .widget-grid {
+            .data-row:last-child {
+              @include fontBoldNormal;
+            }
+          }
+        }
+      }
+    }
+
+    .analytics-widget-container.fetching-message {
+      position: relative !important;
+      .center-message {
+        position: absolute !important;
+      }
+      .loading-spinner {
+        position: relative !important;
+      }
+    }
+
+    .panel-title {
+      width: 100%;
+      padding: 0;
+    }
+  }
+
+  @include media-lg-devices {
+    .second-row, .third-row {
+      //height: #{$second-row-items-height}px;
+      margin-top: 10px;
+
+      .fetching-message {
+        height: #{$second-row-items-height}px;
+      }
+
+      .analytics-widget-container {
+        padding: 20px 0 20px;
+        margin-top: 0;
+      }
+    }
+  }
+
+  .report-date-container-dashboard {
+    height: 66px;
+
+    .panel-title {
+      display: inline-block;
+      @include make-dir-style-value(float, left, right);
+      @include make-dir-style-value(margin-left, "0", "10px");
+      line-height: 36.2px;
+    }
+  }
+
+  .fourth-row {
+    display: flex;
+    @include media-lg-devices {
+      margin-top: 10px;
+    }
+
+    .analytics-widget-container.fetching-message {
+      height: calc(100% - 20px - #{$second-row-items-height}px);
+      min-height: 100px;
+      margin: 0 auto;
+    }
+
+    .no-items-message {
+      width: 100%;
+      @include make-dir-style-value(float, left, right);
+      padding: 50px;
+      text-align: center;
+    }
+
+    .completion-rates-list {
+      @include media-md-devices-up {
+        .header-row {
+          line-height: 1;
+          display: flex;
+          width: 100%;
+          align-items: center;
+        }
+      }
+    }
+  }
+  // user count metric styles
+  .footer-note {
+    @include fontSmall;
+    @include make-dir-style-value(float, left, right);
+    padding-top: 10px;
+  }
+
+  .scalar-display {
+    .icon-and-value {
+      .scalar-display-value {
+        @include fontNormal;
+      }
+    }
+  }
+  // activity trend styles
+  .activityTrendContainer {
+    @include make-dir-style-value(float, left, right);
+    // based on the left side dill calulated 271 px height. leftsidedivheight - dropdown height
+    height: 271px;
+    width: 100%;
+
+    .chartContainer {
+      height: 100%;
+    }
+  }
+
+  .dropdown {
+    @include make-dir-style-value(float, left, right);
+
+    @include media-md-devices-down {
+      width: 100%;
+    }
+
+    .app-button {
+      color: inherit;
+      border: none;
+      height: initial;
+      line-height: inherit;
+      background-color: transparent;
+
+      .dropdown-arrow {
+        fill: inherit;
+        height: 25px;
+      }
+    }
+
+    @include not-touch-devices {
+      .app-button:hover {
+        color: inherit;
+        border: none;
+        background-color: transparent;
+
+        .dropdown-arrow, .dropdown-arrow:hover {
+          fill: inherit;
+        }
+      }
+    }
+
+    .user-context-item {
+      width: 100%;
+    }
+
+    .user-context-item {
+      @include make-dir-style-value(float, left, right);
+
+      .item-text {
+        @include make-dir-style-value(float, left, right);
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .dropdown-items {
+      .user-context-item {
+        .item-text {
+          font-size: inherit;
+          font-family: inherit;
+        }
+      }
+    }
+
+    .is-focused:not(.is-open) > .Select-control {
+      border: none;
+    }
+
+    .Select-control {
+      border: none;
+
+      &:hover {
+        @include prefix-provider("box-shadow", none);
+      }
+    }
+  }
+
+  .panel-title, .dropdown .user-context-item .item-text {
+    @include fontBoldNormal;
+  }
+
+  .panel-title {
+    padding-bottom: 10px;
+    @include make-dir-style-attribute(padding-left, padding-right, 10px);
+
+    @include media-xs-devices {
+      text-align: center;
+    }
+    &.chart-title {
+      display: flex;
+      align-items: center;
+      .delete-hint {
+        @include fontSmall;
+        font-style: italic;
+        @include make-dir-style-attribute(margin-left, margin-right, auto);
+        .important {
+          color: $deletion;
+        }
+      }
+    }
+  }
+
+  .activityTrendContainer, .completion-rates-list {
+    padding: 30px 0 0;
+
+    @include media-md-devices-down {
+      padding: 15px 15px 0;
+    }
+  }
+
+  .analytics-widget-container {
+    &.skill-rankings {
+      .rankingwidget {
+        padding: 0;
+      }
+      .panel-title {
+        @include make-dir-style-attribute(padding-left, padding-right, 0);
+      }
+    }
+
+    .dropdown {
+      @include media-xs-devices {
+        text-align: center;
+      }
+
+      .app-button {
+        float: none;
+      }
+    }
+    &.learning-summary {
+      height: auto;
+      .Select-menu-outer {
+        z-index: 2;
+      }
+    }
+  }
+  // ranking widget styles
+  .rankingwidget {
+    .ranking-bar-container {
+      @include media-md-devices-down {
+        padding: 0 20px;
+      }
+
+      @include fontSmall;
+
+      @include media-xs-devices {
+        @include mobile-fontSmall;
+      }
+
+      &.nodata-field {
+        text-align: center;
+
+        @include media-sm-devices-up {
+          padding: 20px;
+        }
+      }
+    }
+
+    .ranking-bar {
+      color: white;
+      @include make-dir-style-attribute(border-right, border-left, 1px solid #ffffff);
+      text-align: center;
+
+      .bottom-align {
+        transform: translate(-50%, 0%);
+      }
+    }
+  }
+
+  .completion-rates-list {
+    @include make-dir-style-value(float, left, right);
+    &.search-widget {
+      @include make-dir-style-value(float, none, none);
+      height: calc(100% - 66px);
+    }
+    .widget-grid-ctr {
+      .header-row {
+        border-top-color: transparent !important;
+        border-bottom-color: $light-grey !important;
+
+        @include media-xs-devices {
+          display: none;
+        }
+
+        .row-item {
+          @include fontNormal;
+          //@include fontSmall;
+        }
+      }
+
+      .row-item.text-center {
+        @include media-xs-devices {
+          text-align: inherit;
+        }
+      }
+
+      .row-item {
+        @include fontNormal;
+        //@include fontSmall;
+      }
+    }
+
+    @include media-md-devices-down {
+      @include fontSmall;
+    }
+  }
+
+  .ranking-tile-text {
+    bottom: 0px;
+    height: 60px;
+
+    span {
+      width: calc(100% - 10px);
+      display: block;
+      display: -webkit-box;
+      max-height: 60px; /* Fallback for non-webkit */
+      margin: 0 auto;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      bottom: 5px;
+      text-align: center;
+      @include fontSmall;
+
+      @include media-xs-devices {
+        @include mobile-fontNormal;
+      }
+    }
+  }
+
+  .rankingwidget {
+    .title {
+      @include fontNormal;
+
+      @include media-xs-devices {
+        @include mobile-fontNormal;
+      }
+
+      padding: 10px 0px;
+
+      .tile-notes {
+        @include fontSmall;
+        float: inherit;
+        color: #333;
+      }
+    }
+  }
+
+  .content-ranking.rankingwidget {
+    .title {
+      color: $content-color;
+    }
+
+    .ranking-bar {
+      background-color: $content-color;
+    }
+  }
+
+  .audience-ranking.rankingwidget {
+    .title {
+      color: $audience-color;
+    }
+
+    .ranking-bar {
+      background-color: $audience-color;
+    }
+  }
+
+  .engagement-ranking.rankingwidget {
+    .title {
+      color: $engagement-color;
+    }
+
+    .ranking-bar {
+      background-color: $engagement-color;
+    }
+  }
+
+  .search-widget {
+    .widget-title {
+      display: none;
+    }
+
+    @include media-xs-devices {
+      .data-row {
+        @include mobile-fontNormal;
+
+        .learner-type {
+          @include mobile-fontBoldNormal;
+        }
+      }
+    }
+  }
+
+  .progress-box {
+    width: 150px;
+
+    .knobtext {
+      text-align: center;
+    }
+  }
+
+  .knobtile {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px;
+
+    @include media-xs-devices {
+      padding: 10px;
+    }
+
+    & > div.scalar-display {
+      width: 100%;
+      height: 44px;
+    }
+
+    .totalvalue {
+      @include fontLarge;
+    }
+
+    .activevalue {
+      @include fontMammoth;
+    }
+
+    .totaltext, .totalvalue {
+      color: $dark-grey;
+    }
+  }
+
+  .user-count-metric-progress {
+    position: relative;
+    @include make-dir-style-value(float, left, right);
+    @include center-content-inside-div;
+    align-items: center;
+
+    .progress-text {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      padding: 0px;
+      margin: 0px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  .report-period-selector {
+    height: 130px;
+    width: 600px;
+    margin: 0 10px;
+    @include make-dir-style-value(float, left, right);
+  }
+}
+
+.user-full-name-container {
+  width: 200px;
+  @include make-dir-style-value(float, left, right);
+}
+
+.user-name-container {
+  width: 200px;
+  @include make-dir-style-value(float, left, right);
+}
+
+.count-container {
+  width: 105px;
+  @include make-dir-style-value(float, left, right);
+}
+
+.added-columns-container {
+  width: 160px;
+  @include make-dir-style-value(float, left, right);
+}
+
+@include themify(".reportdashboard .learners-knob .app-icon", "fill", $accent);
+@include themify(".reportdashboard .learners-knob .scalar-display-value", "color", $accent);
+
+@include themify(".reportdashboard .learners-knob .activetext,.reportdashboard .learners-knob .activevalue", "color", $accent);
+@include themify(".reportdashboard .skillmaster-knob .activetext,.reportdashboard .skillmaster-knob .activevalue", "color", $accent);
+
+.admin-view-container {
+  &.dashboard-view {
+    .detailed-view {
+      overflow-y: initial;
+      .admin-dashboard-container {
+        height: 100%;
+        padding-bottom: 10px;
+        .period-selector-container {
+          height: 15%;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+          .report-period-selector {
+            max-width: 600px;
+            margin: 5px auto;
+            border-radius: 5px;
+            .duration-selection-tabs-ctr {
+              height: initial;
+              &.expanded {
+                height: initial;
+              }
+            }
+          }
+        }
+        .dashboard-analytics-container {
+          height: 85%;
+          padding: 0 10px;
+        }
+      }
+    }
+  }
+
+}

@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{149633DF-ECF1-4373-AC83-F5721F0058CE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebAPIService.Test</RootNamespace>
+    <AssemblyName>WebAPIService.Test</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <TestProjectType>UnitTest</TestProjectType>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Postgres|AnyCPU'">
+    <OutputPath>bin\Postgres\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'China|AnyCPU'">
+    <OutputPath>bin\China\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CertificateListener|AnyCPU'">
+    <OutputPath>bin\CertificateListener\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'regression|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\regression\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Regression_NonInteractive|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Regression_NonInteractive\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Indonesia|AnyCPU'">
+    <OutputPath>bin\Indonesia\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Indonesia_NonInteractive|AnyCPU'">
+    <OutputPath>bin\Indonesia_NonInteractive\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CUAT|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\CUAT\</OutputPath>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'CUAT_NonInteractive|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\CUAT_NonInteractive\</OutputPath>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Dapper">
+      <Version>2.0.123</Version>
+    </PackageReference>
+    <PackageReference Include="DisprzApiTesting">
+      <Version>1.1.2</Version>
+    </PackageReference>
+    <PackageReference Include="DisprzCoreLibrary.NetFramework">
+      <Version>1.5.45</Version>
+    </PackageReference>
+    <PackageReference Include="EntityFramework">
+      <Version>6.1.3</Version>
+    </PackageReference>
+    <PackageReference Include="EPPlus">
+      <Version>4.5.3.2</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNet.WebApi.Core">
+      <Version>5.2.3</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Net.Http">
+      <Version>2.2.29</Version>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.2.0" />
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>13.0.3</Version>
+    </PackageReference>
+    <PackageReference Include="sqlmapper">
+      <Version>2.0.0</Version>
+    </PackageReference>
+    <PackageReference Include="Refit">
+      <Version>6.3.2</Version>
+    </PackageReference>
+    <PackageReference Include="System.Net.Http">
+      <Version>4.3.4</Version>
+    </PackageReference>
+    <PackageReference Include="System.Text.Json">
+      <Version>7.0.1</Version>
+    </PackageReference>
+    <PackageReference Include="xunit" Version="2.4.1" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.1" />
+    <PackageReference Include="coverlet.collector" Version="1.0.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Comparers\LearnerModuleActivityComparer.cs" />
+    <Compile Include="Comparers\ModuleCompletionPointsComparer.cs" />
+    <Compile Include="Comparers\VideoActivityDetailsComparer.cs" />
+    <Compile Include="Comparers\FlashCardActivityComparer.cs" />
+    <Compile Include="Comparers\DocumentActivityDetailsComparer.cs" />
+    <Compile Include="AppClasses\Helpers\AppHelpersTest.cs" />
+    <Compile Include="AppClasses\Helpers\LocalizeTextHelperTest.cs" />
+    <Compile Include="Constants\UserConstants.cs" />
+    <Compile Include="Constants\HostedModuleConstants.cs" />
+    <Compile Include="Constants\HostedUserConstants.cs" />
+    <Compile Include="Constants\UserConstants.cs" />
+    <Compile Include="Controllers\LearningArchitectureControllerTest.cs" />
+    <Compile Include="Controllers\ActivityControllerTest.cs" />
+    <Compile Include="Controllers\ArtifactControllerTest.cs" />
+    <Compile Include="Controllers\AzureModuleSearchControllerTest.cs" />
+    <Compile Include="Controllers\ClassroomModuleControllerTest.cs" />
+    <Compile Include="Controllers\FlashcardActivityControllerTest.cs" />
+    <Compile Include="Controllers\ModuleControllerTest.cs" />
+    <Compile Include="Controllers\SkillControllerTest.cs" />
+    <Compile Include="Controllers\QuizControllerTest.cs" />
+    <Compile Include="Controllers\RecommendationControllerTest.cs" />
+    <Compile Include="Controllers\UserControllerTest.cs" />
+    <Compile Include="Controllers\SystemControllerTest.cs" />
+    <Compile Include="Controllers\WebhookControllerTest.cs" />
+    <Compile Include="Handlers\AuthHeaderHandler.cs" />
+    <Compile Include="Helpers\DBEntityHelperTestCase.cs" />
+    <Compile Include="Interfaces\IAnalytics.cs" />
+    <Compile Include="Helpers\TestHelper.cs" />
+    <Compile Include="Modal\ArtifactResultModal.cs" />
+    <Compile Include="Helpers\DataHelper.cs" />
+    <Compile Include="Interfaces\IActivityControllerTest.cs" />
+    <Compile Include="Interfaces\IArtifactControllerTest.cs" />
+    <Compile Include="Interfaces\IAzureModuleSearchControllerTest.cs" />
+    <Compile Include="Interfaces\IClassroomModuleControllerTest.cs" />
+    <Compile Include="Interfaces\IFlashcardActivityControllerTest.cs" />
+    <Compile Include="Interfaces\ILearningArchitectureControllerTest.cs" />
+    <Compile Include="Interfaces\IModuleControllerTest.cs" />
+    <Compile Include="Interfaces\IProgramControllerTest.cs" />
+    <Compile Include="Interfaces\ISkillControllerTest.cs" />
+    <Compile Include="Interfaces\IQuizActivityControllerTest.cs" />
+    <Compile Include="Interfaces\IRecommendationControllerTest.cs" />
+    <Compile Include="Interfaces\IUserControllerTest.cs" />
+    <Compile Include="Interfaces\ISystemControllerTest.cs" />
+    <Compile Include="Interfaces\IWebhookControllerTest.cs" />
+    <Compile Include="Modal\ErrorResponse.cs" />
+    <Compile Include="Modal\LearnerModuleAnalyticsRequest.cs" />
+    <Compile Include="Modal\ModuleUnEnrollmentLog.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WebAPIService\WebAPIService.csproj">
+      <Project>{9b62fbb9-884f-4266-98bd-5e9c21f6aaef}</Project>
+      <Name>WebAPIService</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

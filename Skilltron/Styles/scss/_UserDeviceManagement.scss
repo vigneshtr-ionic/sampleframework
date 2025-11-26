@@ -1,0 +1,103 @@
+.user-admin-section {
+  &.empty-data-view-ctr {
+    .app-icon {
+      fill: $dark-grey !important;
+    }
+    .summary-text {
+      color: $dark-grey;
+      text-align: center;
+    }
+    .add-button {
+      border-color: $dark-grey !important;
+      .app-icon {
+        fill: $dark-grey !important;
+      }
+      &:hover {
+        border-color: $light-grey !important;
+      }
+    }
+  }
+}
+
+.user-device-container {
+  height: 100%;
+  overflow: hidden;
+  .user-device-list-container {
+    height: calc(100% - 80px);
+
+    .widget-title {
+      line-height: initial;
+    }
+    &.search-widget {
+      .widget-title {
+        display: none;
+      }
+      .widget-grid-ctr {
+        &.no-bottom-buttons, &.empty-data {
+          height: calc(100% - 80px) !important;
+        }
+      }
+    }
+    .widget-grid {
+      .data-row {
+        .user-restricted-devices {
+          padding: 5px 0;
+          @include occupy-full-width;
+          .restriction-row {
+            position: relative;
+            padding: 2px 5px;
+            outline: none;
+            background-color: $light-grey;
+            @include occupy-full-width;
+            .device-id, .remove-device-btn, .loading-spinner {
+              @include make-dir-style-value(float, left, right);
+            }
+            .device-id {
+              &.name-indicator {
+                @include fontBoldNormal;
+              }
+              line-height: #{$app-button-height}px;
+              width: calc(100% - #{$app-button-height}px);
+            }
+            &.local-overlay {
+              background-color: rgba(66, 69, 169, 0.7);
+            }
+          }
+          .restriction-row + .restriction-row, .add-new-device-btn {
+            margin-top: 5px;
+          }
+          .local-overlay {
+            .delete-confirmation {
+              .confirmation-text {
+                @include make-dir-style-value(margin, 0 5px 0 0, 0 0 0 5px);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .user-device-filter-container {
+    .search-form-wrapper {
+      display: none;
+    }
+    .advance-search-container {
+      .udf-scroll-container {
+        display: none;
+      }
+    }
+  }
+  .user-device-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+    background: #efefef;
+    .button-container {
+      display: flex;
+      .user-device-filter-container {
+        position: initial;
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+CREATE TRIGGER trg_after_update AFTER UPDATE ON public.evaluation_audiences FOR EACH ROW EXECUTE FUNCTION trgafterupdate_evaluation_audiences();

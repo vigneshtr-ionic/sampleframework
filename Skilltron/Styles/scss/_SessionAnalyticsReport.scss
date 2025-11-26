@@ -1,0 +1,1035 @@
+$theme-color-text: $lesson-planning-color-text;
+$theme-color-light-bg: $lesson-planning-color-light-bg;
+$theme-color-dark: $lesson-planning-color-dark;
+$theme-color-hover: $lesson-planning-color-hover;
+$button-color: $dark-forecolor-1;
+@include themify(".tabs-container .tab-item.active-tab>div:first-child", "border-bottom-color", $accent);
+.admin-view-container{
+  .student-analytics-ctr{
+    .attendance-outer-ctr{
+      .attendance-details-ctr {
+        .session-details-ctr{
+          .attendance-analytics{
+            margin:0;
+            width:100%;
+          }
+        }
+      }
+    }
+  }
+}
+.student-analytics-ctr {
+  height: 100%;
+  width: 100%;
+  transition: width 300ms ease;
+  padding: 0 15px;
+  background-color: rgb(247, 247, 247);
+  color: #000 !important;
+  .analytics-change-ctr {
+    height: 50px;
+    width: 100%;
+    background-color: #FFFFFF;
+    line-height: 65px;
+    // border-bottom: 1px solid !important;
+    @include themeColor(border-bottom-color, $accent, !important);
+
+    .tab-item {
+      border: none;
+      text-transform: uppercase;
+      &.active-tab > div:first-child {
+        width: 40%;
+        border-bottom: 4px solid;
+        @include themeColor(border-bottom-color, $accent, !important);
+        position: relative;
+        @include media-sm-devices-down {
+          width: initial !important;
+        }
+        &:after {
+          content: '';
+          width: 0;
+          height: 0;
+          border-left: 5px solid transparent;
+          border-right: 5px solid transparent;
+          border-bottom: 5px solid;
+          position: absolute;
+          left: 0;
+          right: 0;
+          margin: 0 auto;
+          bottom: 0;
+          @include themeColor(color, $accent);
+        }
+        .tab-item-text {
+          @include themeColor(color, $accent);
+        }
+        .app-icon {
+          @include themeColor(fill, $accent);
+        }
+      }
+      .app-icon {
+        fill: #333;
+      }
+      .tab-item-text {
+        @include fontBoldMedium;
+        color: #333;
+        display: flex !important;
+      }
+      @include media-sm-devices-down {
+        min-width: initial !important;
+      }
+    }
+  }
+
+  .attendance-outer-ctr {
+    height: 100%;
+    .attendance-details-ctr {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      height: calc(100% - 170px);
+      overflow: auto;
+
+      .session-details-ctr {
+        padding: 10px 0;
+        width: 100%;
+        .attendance-analytics {
+          height: 100%;
+          //@include themeColor(color, $accent);
+
+          .data-row {
+            @include make-dir-style-value(float, left, right);
+            padding-bottom: 10px;
+            width: 100%;
+            min-height: 40px;
+            line-height: 30px;
+            .row-item {
+              padding: 0 5px;
+              @include make-dir-style-value(text-align, left, right);
+              line-height: 21px;
+              min-height: 40px;
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+              &.column{
+                flex-direction: column;
+              }
+              &.details {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                &.graph {
+                  justify-content: center;
+                }
+              }
+              /*.total-class-ctr {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                .class-duration-ctr {
+                  display: flex;
+                  justify-content: space-around;
+                  flex-direction: row;
+                  margin: 0 auto;
+                  padding: 0 5px;
+                  flex-wrap: wrap;
+                  width: 100%;
+                }
+              }*/
+            }
+            .list-item-heading {
+              display: flex;
+              justify-content: flex-start;
+              align-items: center;
+              flex-wrap: wrap;
+              width: 100%;
+              .app-icon {
+                height: 36px;
+                width: 36px;
+                fill: #000;
+              }
+              .list-item-text {
+                text-transform: uppercase;
+                @include fontBoldNormal;
+                width: calc(100% - 40px);
+                line-height: 18px;
+                @include make-dir-style-attribute(margin-left, margin-right, 4px);
+              }
+            }
+            .attendance-graph-ctr {
+              /*display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-around;*/
+              .graph-ctr {
+                display: flex;
+                flex-direction: column;
+              }
+              @include media-xs-devices {
+                justify-content: flex-start;
+              }
+            }
+          }
+        }
+      }
+
+      .session-analytics-attendance-list {
+        height: calc(100% - 180px);
+        margin-bottom: 20px;
+        background: white;
+        box-shadow: 0 0 4.6px 0.4px rgba(0, 0, 0, 0.12);
+        border-radius: 5px;
+        .report-title {
+          padding: 0 5px;
+          @include fontBoldMedium;
+          color: $textcolor;
+          height: 60px;
+          display: flex;
+          align-items: center;
+        }
+        .search-widget {
+          height: calc(100% - 60px);
+          .widget-title {
+            display: none;
+          }
+          .widget-scroll-container {
+            height: calc(100% - 55px);
+            .widget-grid-ctr {
+              height: 100% !important;
+            }
+          }
+        }
+
+        .widget-grid-ctr {
+          height: 100%;
+          .percentage-graph {
+            min-width: 180px !important;
+          }
+          .header-row {
+            @include media-xs-devices {
+              display: none;
+            }
+          }
+          .widget-grid {
+            .data-row {
+              /*&:nth-child(odd) {
+                background-color: #eee;
+              }*/
+              .percentage-graph {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                flex-wrap: wrap;
+              }
+            }
+          }
+        }
+        .class-duration-ctr {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+        }
+        .header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        &.sync-container-for-draft {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+          width: 100%;
+          background: transparent;
+          box-shadow: none;
+        }
+        .header, &.sync-container-for-draft {
+          .sync-container {
+            &.corp-trainer-search-form {
+              position: initial;
+              .combined-input-box {
+                border-radius: 5px;
+                @include make-dir-style-attribute(margin-right, margin-left, 10px);
+              }
+              .sync-button {
+                .loading-spinner {
+                  margin: 0 10px;
+                  width: 20px;
+                  height: 20px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  .percentage-and-timing-ctr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px 10px 0;
+    .progressbar-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column-reverse;
+      height: 10px;
+      margin: 0 5px 10px 0;
+      .progress-bar {
+        width: 200px;
+        // background-color: $theme-color-light-bg;
+        @include themeColor(background-color, $accentTranslucent);
+        box-shadow: none;
+        overflow: hidden;
+        border: 1px solid;
+        @include themeColor(border-color, $accentDark);
+      }
+    }
+    .total-time-ctr {
+      //align-self: flex-start;
+    }
+    .percentage-ctr {
+      display: flex;
+      width: 220px;
+      background-color: #eeeeee;
+      align-self: center;
+      height: 10px;
+      border: 1px solid;
+      @include themeColor(border-color, $accentDark);
+      .start-time {
+        background-color: transparent;
+      }
+      .intermediate-time {
+        background-color: #a94973;
+      }
+      .end-time {
+        background-color: transparent;
+      }
+    }
+    .timing-ctr {
+      justify-content: space-between;
+      display: flex;
+      width: 100%;
+      .from-time, .to-time {
+        display: inline-block;
+      }
+    }
+
+    .student-progress-ctr {
+      height: 10px;
+      .progress-bar {
+        // background-color: $lesson-planning-color-light-bg;
+        @include themeColor(background-color, $accentTranslucent);
+        position: relative;
+        border: 1px solid;
+        @include themeColor(border-color, $accentDark);
+        box-shadow: none;
+        overflow: hidden;
+        .student-session-progress {
+          height: 100%;
+          // background-color: $lesson-planning-color-text;
+          @include themeColor(background-color, $accent);
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+        }
+      }
+    }
+  }
+
+  .progressbar-item.circle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column-reverse;
+    height: 105px;
+    padding: 10px;
+    .progress-circle {
+      background-color: transparent !important;
+      box-shadow: none;
+      @include make-dir-style-value(float, left, right);
+      width: 85px;
+      height: 100%;
+      font-size: 16px;
+      line-height: 20px;
+      text-align: center;
+      -webkit-transition: width .6s ease;
+      -o-transition: width .6s ease;
+      transition: width .6s ease;
+    }
+  }
+
+  .feedback-ctr {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    height: calc(100% - 230px);
+    overflow: auto;
+    position: relative;
+    width: 100%;
+    transition: top 0.25s , height 0.25s;
+    &.feedback-summary{
+      justify-content: flex-start !important;
+      height: calc(100% - 150px) !important;
+      &.no-time-duration-dropdowns{
+          height: calc(100% - 74px) !important;
+          top: -40px !important;
+          // background-color: $themeNeutral-9 !important;
+      }
+      .toggle-average-button{
+        bottom: 0px !important;
+        position: absolute;
+      }
+    }
+
+    .participant-percent-ctr {
+      height: 130px;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      padding: 10px;
+      @include fontBoldNormal;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+
+      .inactive-count {
+        height: 25px;
+        width: 25px;
+        @include themeColor(background-color, $accent);
+        color: white;
+        text-align: center;
+        border-radius: 15px;
+        @include make-dir-style-attribute(padding-right, padding-left, 2px);
+        display: inline-block;
+        @include make-dir-style-attribute(margin-left, margin-right, 5px);
+        line-height: 26px;
+      }
+    }
+    .feedback-students-widget {
+      margin: 20px auto 0;
+      height: 100%;
+      @include media-xs-devices {
+        margin-top: 30px;
+      }
+      .widget-title {
+        display: none;
+      }
+      &.search-widget {
+        .widget-grid-ctr {
+          .widget-grid {
+            display: table;
+          }
+        }
+      }
+      .widget-grid-ctr {
+        display: flex;
+        flex-direction: column;
+        width: auto;
+        flex-wrap: nowrap;
+        height: 100%;
+        .header-row {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: nowrap;
+          justify-content: center;
+          width: 98.5%; //Reduced from 100% as question has more width when compared to widget-grid-ctr with scroll
+          height: auto;
+          min-height: 40px;
+          align-items: center;
+          @include fontBoldNormal;
+          text-transform: uppercase;
+          @include themeColor(border-top-color, $accent);
+          border-bottom: none;
+          .row-item {
+            // color: $theme-color-text;
+            @include themeColor(color, $accent);
+            @include make-dir-style-value(text-align, left, right);
+            &.course-name-ctr {
+              width: 250px !important;
+            }
+            &.teacher-name-ctr {
+              width: 350px !important;
+            }
+            &.student-name-ctr {
+              width: 190px;
+            }
+            &.admin-feedback-star-rating{
+              width: 400px !important;
+              @include make-dir-style-attribute(margin-left, margin-right,20px);
+            }
+            &.live-classes-ctr {
+              width: 140px !important;
+              text-align: center !important;
+            }
+            &.live-session-ctr {
+              width: 180px !important;
+            }
+            &.program-ctr {
+              width: 90px !important;
+            }
+          }
+          .added-columns-container {
+            width: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            line-height: 21px;
+            height: auto;
+            padding: 2px 5px;
+            text-transform: none;
+            &.extra-width {
+              width: 400px;
+            }
+          }
+        }
+        .widget-grid {
+          width: auto;
+          display: flex;
+          flex-direction: column;
+          .data-row {
+            width: auto;
+            min-height: 54px !important;
+            display: flex !important;
+            position: relative;
+            height: auto !important;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            line-height: 20px !important;
+            .added-columns-container {
+              width: 300px;
+              .rating-stars-ctr {
+                min-height: 30px;
+                line-height: 28px;
+                margin-left: -5px; //Because of bad vertical alignment for Stars ctr (SVG image).
+                .total-rating-ctr {
+                  height: 30px;
+                }
+                .rating-value-ctr {
+                  height: 30px;
+                }
+                .rate-text-ctr {
+                  height: 32px;
+                }
+                .app-icon {
+                  height: 24px !important;
+                  width: 24px !important;
+                  vertical-align: middle;
+                }
+              }
+              .progressbar-item {
+                display: flex;
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                .progress-star {
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 100%;
+                  height: 50px;
+                  position: relative;
+                  transition: 1s;
+                  .total-stars {
+                    display: flex;
+                    height: 50px;
+                    width: 100%;
+                    .total_stars {
+                      height: 45px;
+                      width: 45px;
+                    }
+                  }
+                  .rating-stars {
+                    display: flex;
+                    height: 50px;
+                    position: absolute;
+                    left: 0;
+                    .rating_stars {
+                      fill: $lesson-planning-color-text;
+                      height: 45px;
+                      width: 45px;
+                    }
+                  }
+                }
+              }
+              &.extra-width {
+                width: 400px;
+              }
+            }
+            .row-item {
+              @include make-dir-style-value(text-align, left, right);
+              &.course-name-ctr {
+                width: 250px !important;
+              }
+              &.teacher-name-ctr {
+                width: 350px !important;
+              }
+              &.student-name-ctr {
+                width: 190px;
+                text-transform: uppercase;
+              }
+              &.admin-feedback-star-rating{
+                width: 400px !important;
+                padding: 0;
+                margin: 10px 0 10px 30px !important;
+              }
+              &.live-classes-ctr {
+                width: 140px !important;
+                text-align: center !important;
+                margin: 10px 0 !important;
+              }
+              &.live-session-ctr {
+                width: 180px !important;
+                margin: 10px 0 !important;
+              }
+              &.program-ctr {
+                width: 90px !important;
+                margin: 10px 0 !important;
+              }
+              &.row-padding{
+                margin: 10px 0 !important;
+              }
+            }
+            &:nth-child(odd) {
+              background-color: #eee;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .empty-data-view-ctr {
+    height: calc(100% - 120px);
+  }
+
+  .buttons-ctr {
+    background-color: transparent;
+    padding: 8px 0;
+    height: 100px;
+
+    .app-button {
+      // border-color: $button-color;
+      // color: $button-color;
+      .app-icon {
+        // fill: $button-color;
+      }
+      @include hover-and-active("&") {
+        // background-color: $button-color;
+        // color: white;
+        .app-icon {
+          // fill: white;
+        }
+      }
+    }
+  }
+}
+
+.batch-analytics-title-ctr {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  position: relative;
+  // background-color: $theme-color-dark;
+  @include themeColor(color, $accent);
+  background-color: $themeNeutral-8;
+  margin-top: 20px;
+  padding: 0 6px;
+  .app-icon {
+      @include themeColor(fill, $accent);
+  }
+  .session-analytics-title {
+    @include fontBoldLarge;
+    width: calc(100% - 80px);
+    @include make-dir-style-value(text-align, left, right);
+    // color: white;
+    height: 30px;
+    line-height: 35px;
+    text-transform: uppercase;
+  }
+  .batch-analytics-close-icon {
+    @include hover-and-active("&") {
+        @include themeColor(background-color, $accentTranslucent);
+      .app-icon {
+          @include themeColor(fill, $accent);
+      }
+    }
+  }
+  @include media-md-devices-down {
+    margin-top: 5px;
+  }
+}
+.drilldown-lesson{
+    .student-analytics-ctr{
+        .attendance-outer-ctr{
+            height: calc(100% - 50px);
+        }
+        .batch-analytics-heading-ctr{
+            display: none
+        }
+        background-color: #fff;
+        padding: 0;
+        .session-analytics-attendance-list {
+            background-color: #fff !important;
+            &.display-details {
+              &.search-widget {
+                &.show {
+                  height: 250px;
+                  .widget-scroll-container {
+                    height: 100%;
+                    .widget-grid-ctr {
+                      height: 100% !important;
+                    }
+                  }
+                }
+              }
+            }
+        }
+        .session-details-ctr{
+            background-color: #fff !important;
+            .data-row{
+                display: flex !important;
+                justify-content: center;
+            }
+        }
+        .search-widget , .search-widget-ctr{
+            margin: 0;
+            width: 100%;
+        }
+    }
+
+}
+.white-bg{
+  background: #fff !important;
+}
+
+.admin-feedback{
+    .live-class-analytics-percentage{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 30px;
+    }
+  .row-item{
+    position: relative;
+  }
+  &.live-class-analytics{
+      .time-tabs-ctr{
+        z-index:auto;
+      }
+      .duration-selection-tabs-ctr{
+          justify-content: center !important;
+      }
+      .time-selection-tabs{
+          position: relative;
+          z-index: 9999999 !important;
+      }
+      .time-date-selector-ctr{
+          width: 600px;
+          // @include make-dir-style-value(float, right, left);
+          margin: 0 auto;
+          top: -10px;
+      }
+    .header-row{
+        .row-item{
+            text-transform: uppercase !important;
+        }
+      line-height: 20px !important;
+      height: 70px !important;
+    }
+  }
+  .empty-data-view-ctr{
+    .app-icon {
+        @include themeColor(fill, $accent);
+      }
+    }
+  .student-analytics-ctr > .center-message {
+    top: 40% !important;
+    transform: translateY(-100%) !important;
+  }
+  .filter-btn{
+    position: relative;
+    top: 100%;
+    transform: translateY(-100%);
+    &-container{
+      padding: 0;
+    }
+  }
+  .summary-text {
+      @include themeColor(color, $accent);
+  }
+  .buttons-ctr{
+    display: flex;
+    justify-content: center;
+  }
+  .widget-grid{
+    height: 60vh !important;
+    overflow: auto;
+  }
+  .course-name-text{
+    @include themeColor(color, $accent);
+    @include themeColor(border-bottom-color, $accent);
+    border-bottom: 1px solid !important;
+    cursor: pointer;
+    padding-bottom: 1px;
+    transition: color 0.75s, border-bottom 0.75s, padding-bottom 1.25s;
+    @include hover-and-active("&"){
+      color: #000;
+      padding-bottom: 3px;
+    }
+  }
+  .feedback-ctr > .drilldown-head-nopad{
+    padding: 0;
+    margin: 0 auto;
+  }
+  .select-clear-zone{
+    width: 0px;
+    display: none;
+  }
+  .feedback-students-widget .header-row {
+    width: 100% !important;
+    justify-content: unset !important;
+  }
+  .batch-analytics-title-ctr{
+     .session-analytics-title{
+      height: auto !important;
+      line-height: normal !important;
+      text-align: center !important;
+    }
+    margin: 10px auto;
+    @include themeColor(color, $accent);
+    background-color: $themeNeutral-8;
+    .app-icon{
+        @include themeColor(fill, $accent);
+    }
+    width: 100%;
+    z-index: 2;
+  }
+  .admin-analytics{
+    margin: 20px auto 0;
+    flex-direction: row;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    position: relative;
+    max-width: 500px;
+    .feedback-widget-container{
+        width: 100%;
+        .feedback-widget{
+            width: calc(100% - 15px);
+        }
+        .required-field{
+            .Select{
+                @include make-dir-style-value(float, left, right);
+            }
+            .required-field-icon{
+                @include make-dir-style-value(float, right, left);
+                width: 15px;
+                height: 10px;
+            }
+        }
+
+    }
+    @include media-xs-devices {
+      .input-item .datepicker-flex{
+        flex: 0 0 50%;
+      }
+      .filter-btn-container{
+        flex: 0 0 100%;
+        margin-top: 10px;
+      }
+      .filter-btn{
+        margin: 0 auto;
+      }
+      max-width: 100% !important;
+    }
+    .input-label-item{
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .datepicker-container{
+      .label-text{
+        color: #6e6eb4;
+        @include fontBoldLarge;
+      }
+      .datetime-picker-ctr .rd-container-attachment{
+            z-index: 99 !important;
+            bottom: auto!important;
+            top: calc(0% + 35px) !important;
+            @include make-dir-style-attribute(left, right, 0px);
+            border: 1px solid lightgray;
+          }
+      .datepicker{
+        padding: 0 !important;
+      }
+    }
+  }
+  &.av-report-view-ctr {
+    .student-analytics-ctr {
+      &.av-report-ctr {
+        transition: none;
+      }
+    }
+  }
+}
+
+
+.av-report-view-ctr{
+    overflow: hidden;
+    &.empty-data-view-ctr{
+        height: calc(100% - 100px);
+    }
+	.av-report-ctr ul, .av-report-ctr ul>li, .av-report-ctr ul>li>div {
+		position : inherit !important; 
+	}
+    .av-report-ctr{
+        margin-top: 20px;
+        height: calc(100% - 140px) !important;
+        .widget-scroll-container{
+            height: calc(100% - 50px);
+        }
+        .clickable{
+            @include themeColor(color , $accent);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .search-widget{
+            display: flex;
+            align-items: center;
+        }
+        .av-report-search-widget{
+            height: 100%;
+            .widget-grid-ctr {
+              .header-and-filters-ctr {
+                .search-and-filter-row {
+                  clear: both;
+                }
+                .header-row {
+                  padding-bottom: 0;
+                  .row-item {
+                    margin-bottom: 0;
+                  }
+                }
+              }
+            }
+            .widget-title{
+                display: none;
+            }
+            .header-row{
+                height: auto !important;
+                padding: 10px 0;
+            }
+            .widget-grid{
+                height: calc(100% - 150px) !important;
+            }
+            .no-bottom-buttons{
+                height: 100% !important;
+                overflow-y: hidden;
+            }
+            .buttons-ctr {
+              border-top: none;
+            }
+        }
+    }
+    .page-header{
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        width: 200% !important;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        position: relative;
+        height: 100%;
+        transform: translateX(0%);
+        transition: transform 0.25s;
+        margin: 0 !important;
+        padding: 30px 0;
+        &.drilldown-view{
+            @include prefix-provider(transform, translateX(-50%));
+            @include dir-rtl {
+              @include prefix-provider(transform, translateX(50%));
+            }
+            .buttons-ctr{
+              @include make-dir-style-attribute(left, right, 75%);
+            }
+        }
+        .buttons-ctr{
+            position: fixed;
+            bottom: 0;
+            @include make-dir-style-attribute(left, right, 25%);
+            width: 180px;
+            @include prefix-provider(transform, translateX(-50%));
+            @include dir-rtl {
+              @include prefix-provider(transform, translateX(50%));
+            }
+            transition: left 0.25s;
+        }
+        .time-tabs{
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            .time-tabs-ctr{
+                height: 100px !important;
+            }
+          .student-analytics-ctr{
+            .data-row,.header-row {
+              .text-center{
+                text-align:center;
+              }
+            }
+          }
+        }
+        .drilldown-header-info{
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            height: 100%;
+            .app-button{
+                border-width: 0px !important;
+                padding: 0;
+                @include hover-and-active("&"){
+                    background-color: #fff;
+                    @include themeColor(color , $accent);
+                    .app-icon{
+                        @include themeColor(fill , $accent , !important)
+                    }
+                }
+            }
+            .drilldown-header-info-node{
+                display: flex;
+                align-items: flex-start;
+                justify-content: center;
+                flex-direction: column;
+                padding: 0 30px;
+                height: 100%;
+                width: 100%;
+                .drilldown-header-info-ctr{
+                    @include fontSemiboldMedium;
+                    @include themeColor(color, $accent, !important);
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                }
+            }
+        }
+    }
+}

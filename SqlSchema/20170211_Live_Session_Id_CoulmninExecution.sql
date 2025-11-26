@@ -1,0 +1,18 @@
+BEGIN TRANSACTION
+GO
+ALTER TABLE dbo.Lesson_Execution ADD
+	Live_Session_Id int NOT NULL CONSTRAINT DF_Lesson_Execution_Live_Session_Id DEFAULT (0)
+GO
+ALTER TABLE dbo.Lesson_Execution SET (LOCK_ESCALATION = TABLE)
+GO
+COMMIT
+
+
+BEGIN TRANSACTION
+GO
+ALTER TABLE dbo.Lesson_Execution_DELETED ADD
+	Live_Session_Id int NOT NULL CONSTRAINT DF_Lesson_Execution_DELETED_Live_Session_Id DEFAULT (0)
+GO
+ALTER TABLE dbo.Lesson_Execution_DELETED SET (LOCK_ESCALATION = TABLE)
+GO
+COMMIT
